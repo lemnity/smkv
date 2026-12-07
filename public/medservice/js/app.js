@@ -113,7 +113,8 @@
 
     const card = { kind: $('#cityKind'), name: $('#cityName'), addr: $('#cityAddr'), tel: $('#cityTel'), dist: $('#cityDist') };
     let current = null;
-    const select = (id, focus) => {
+    const cityLive = $('#cityLive');
+    const select = (id, focus, announce) => {
       const c = byId[id];
       if (!c) return;
       $$('.pin', pins).forEach((b) => { const on = b.dataset.id === id; b.setAttribute('aria-pressed', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -138,6 +139,7 @@
       card.tel.href = telHref(c.tel);
       card.dist.textContent = dist(c);
       if (citySel) citySel.value = id;
+      if (announce && cityLive) cityLive.textContent = `${c.name}, ${KIND[c.kind].toLowerCase()}, ${c.addr}`;
       if (focus) $(`.pin[data-id="${id}"]`, pins).focus();
     };
 
@@ -153,7 +155,7 @@
       b.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-label', `${c.name}, ${KIND[c.kind].toLowerCase()}`);
       b.innerHTML = `<span class="pin__label" aria-hidden="true">${c.name}</span>`;
-      b.addEventListener('click', () => select(c.id));
+      b.addEventListener('click', () => select(c.id, false, true));
       pins.appendChild(b);
     });
 
@@ -161,7 +163,7 @@
     pins.addEventListener('keydown', (e) => {
       const cur = document.activeElement.dataset.id;
       if (!cur) return;
-      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(CITIES[e.key === 'Home' ? 0 : CITIES.length - 1].id, true); return; }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(CITIES[e.key === 'Home' ? 0 : CITIES.length - 1].id, true, true); return; }
       const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
       if (!d) return;
       e.preventDefault();
@@ -175,12 +177,12 @@
         const score = along + Math.abs(dx * d[1] + dy * d[0]) * 2;
         if (score < bestScore) { bestScore = score; best = c.id; }
       });
-      if (best) select(best, true);
+      if (best) select(best, true, true);
     });
 
     if (citySel) {
       CITIES.forEach((c) => citySel.add(new Option(c.name, c.id)));
-      citySel.addEventListener('change', () => select(citySel.value));
+      citySel.addEventListener('change', () => select(citySel.value, false, true));
     }
     select('almaty');
   }
@@ -189,7 +191,8 @@
   const chips = $('#netChips');
   if (chips) {
     const det = { kind: $('#netKind'), city: $('#netCity'), addr: $('#netAddr'), tel: $('#netTel') };
-    const show = (id) => {
+    const netLive = $('#netLive');
+    const show = (id, announce) => {
       const c = byId[id];
       $$('button', chips).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
       det.kind.textContent = c.id === HUB.id ? KIND[c.kind] : `${KIND[c.kind]}, ${dist(c)}`;
@@ -197,6 +200,7 @@
       det.addr.textContent = c.addr;
       det.tel.innerHTML = `${c.tel} <span class="pill__arrow" aria-hidden="true"></span>`;
       det.tel.href = telHref(c.tel);
+      if (announce) netLive.textContent = `${c.name}, ${KIND[c.kind].toLowerCase()}, ${c.addr}, телефон ${c.tel}`;
     };
     CITIES.forEach((c) => {
       const b = document.createElement('button');
@@ -204,7 +208,7 @@
       b.className = 'chip-btn' + (c.kind === 'hq' ? ' chip-btn--hq' : '');
       b.dataset.id = c.id;
       b.textContent = c.name;
-      b.addEventListener('click', () => show(c.id));
+      b.addEventListener('click', () => show(c.id, true));
       chips.appendChild(b);
     });
     show('almaty');
@@ -256,6 +260,15 @@
   } else {
     revealEls.forEach((n) => n.classList.add('is-in'));
   }
+
+  /* ---------- ticker: pause / play (WCAG 2.2.2) ---------- */
+  const tick = $('#tickerToggle');
+  if (tick) tick.addEventListener('click', () => {
+    const on = tick.getAttribute('aria-pressed') !== 'true';
+    tick.setAttribute('aria-pressed', String(on));
+    tick.closest('.ticker').classList.toggle('is-paused', on);
+    $('.sr-only', tick).textContent = on ? 'Запустить бегущую строку' : 'Остановить бегущую строку';
+  });
 
   /* ---------- header: solid once the page scrolls ---------- */
   const top = $('#top');

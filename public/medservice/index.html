@@ -31,7 +31,7 @@
 
 <header class="top" id="top">
   <div class="top__row">
-    <a class="brand" href="#main" aria-label="Медсервис Плюс, в начало">
+    <a class="brand" href="#main" aria-label="MSP, Медсервис Плюс, в начало">
       <img src="assets/msp-logo.svg" width="78" height="33" alt="MSP — Медсервис Плюс">
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
@@ -82,7 +82,7 @@
           <div class="stage__pins" id="mapPins"></div>
         </div>
 
-        <figcaption class="glass card-city" aria-live="polite">
+        <figcaption class="glass card-city">
           <p class="card-city__kind"><span class="live" aria-hidden="true"></span><span id="cityKind">Головной офис и склад</span></p>
           <p class="card-city__name" id="cityName">Алматы</p>
           <p class="card-city__addr" id="cityAddr">ул. Тюлькубасская, 4А</p>
@@ -92,6 +92,7 @@
           </div>
           <label class="sr-only" for="citySel">Город на карте</label>
           <select class="card-city__pick" id="citySel"></select>
+          <p class="sr-only" id="cityLive" role="status"></p>
         </figcaption>
 
         <div class="glass chip chip--cold" aria-hidden="true"><span class="chip__swatch"></span>+2…+8 °C в пути</div>
@@ -103,6 +104,7 @@
 
   <!-- STANDARDS TICKER -->
   <section class="ticker" aria-label="Стандарты и сертификаты">
+    <button class="ticker__toggle" id="tickerToggle" type="button" aria-pressed="false"><span class="sr-only">Остановить бегущую строку</span><span aria-hidden="true"></span></button>
     <div class="ticker__track">
       <ul class="ticker__list">
         <li>GDP с 2013 года</li><li>GMP ЕАЭС</li><li>ISO 9001</li><li>ISO 14001</li><li>ISO/IEC 27001</li><li>EcoVadis Silver, 76/100</li><li>UN Global Compact</li><li>20+ GDP-инспекций</li>
@@ -154,10 +156,10 @@
   <section class="numbers" aria-label="Компания в цифрах">
     <div class="wrap">
       <dl class="numbers__row" data-reveal>
-        <div><dd>4&nbsp;500</dd><dt>аптек и&nbsp;аптечных сетей</dt></div>
-        <div><dd>7&nbsp;000+</dd><dt>наименований в&nbsp;ассортименте</dt></div>
-        <div><dd>8&nbsp;777&nbsp;м²</dd><dt>GDP-склад в&nbsp;Алматы</dt></div>
-        <div><dd>100%</dd><dt>покрытие OTC и&nbsp;RX по&nbsp;стране</dt></div>
+        <div><dt>аптек и&nbsp;аптечных сетей</dt><dd>4&nbsp;500</dd></div>
+        <div><dt>наименований в&nbsp;ассортименте</dt><dd>7&nbsp;000+</dd></div>
+        <div><dt>GDP-склад в&nbsp;Алматы</dt><dd>8&nbsp;777&nbsp;м²</dd></div>
+        <div><dt>покрытие OTC и&nbsp;RX по&nbsp;стране</dt><dd>100%</dd></div>
       </dl>
     </div>
   </section>
@@ -271,11 +273,12 @@
       </div>
       <div class="network__panel" data-reveal>
         <div class="network__chips" id="netChips" role="group" aria-label="Выберите город"></div>
-        <div class="network__detail" aria-live="polite">
+        <div class="network__detail">
           <p class="network__kind" id="netKind"></p>
           <p class="network__city" id="netCity"></p>
           <p class="network__addr" id="netAddr"></p>
           <a class="pill pill--dark" id="netTel" href="#" data-goal="ms_call"></a>
+          <p class="sr-only" id="netLive" role="status"></p>
         </div>
       </div>
     </div>
@@ -311,7 +314,7 @@
           </div>
           <div class="field">
             <label for="f-phone">Телефон<span class="req" aria-hidden="true"> *</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required aria-describedby="err-phone">
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 700 000 00 00" required aria-describedby="err-phone">
             <p class="field__err" id="err-phone"></p>
           </div>
           <div class="field">
