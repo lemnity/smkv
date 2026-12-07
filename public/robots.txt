@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /rzs/
+Disallow: /medservice/
 
 Sitemap: https://simakoov.ru/sitemap.xml
