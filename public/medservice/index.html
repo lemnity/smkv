@@ -6,12 +6,13 @@
 <title>Медсервис Плюс — дистрибуция лекарств по Казахстану (концепт)</title>
 <meta name="description" content="Концепт главной страницы medservice.kz: дистрибуция лекарственных средств и медицинских изделий в аптеки и ЛПУ Казахстана с 1997 года.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#E4E8EA">
+<meta name="theme-color" content="#EEF6F5">
 <link rel="icon" href="assets/msp-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
 
 <!-- Yandex.Metrika counter (same counter as simakoov.ru) -->
 <script>
@@ -28,346 +29,321 @@
 <body>
 <a class="skip" href="#main">К содержанию</a>
 
-<header class="top">
-  <div class="wrap top__row">
+<header class="top" id="top">
+  <div class="top__row">
     <a class="brand" href="#main" aria-label="Медсервис Плюс, в начало">
       <img src="assets/msp-logo.svg" width="78" height="33" alt="MSP — Медсервис Плюс">
     </a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr-only">Меню</span><span aria-hidden="true"></span></button>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="#entry">Аптекам и ЛПУ</a>
-      <a href="#entry">Поставщикам</a>
+      <a href="#audience">Аптекам и ЛПУ</a>
+      <a href="#audience">Поставщикам</a>
       <a href="#services">Услуги</a>
-      <a href="#quality">Производство</a>
+      <a href="#production">Производство</a>
       <a href="#network">Филиалы</a>
-      <a href="#contacts">Контакты</a>
     </nav>
     <div class="top__tools">
-      <span class="lang" role="group" aria-label="Язык сайта"><a href="#" aria-current="true" lang="ru">ru</a><a href="https://kz.medservice.kz/" lang="kk" hreflang="kk">kz</a><a href="https://en.medservice.kz/" lang="en" hreflang="en">en</a></span>
-      <a class="top__phone num" href="tel:+77273315260" data-goal="ms_call">+7 727 331 52 60</a>
-      <a class="btn btn--ink" href="#contacts" data-role="pharmacy">Стать клиентом</a>
+      <a class="top__phone" href="tel:+77273315260" data-goal="ms_call">+7 727 331 52 60</a>
+      <a class="pill pill--dark pill--sm" href="#contacts" data-role="pharmacy">Стать клиентом</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr-only">Меню</span><span aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO: instrument -->
+  <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__aura" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <h1 id="hero-title">Лекарства по&nbsp;всему Казахстану. В&nbsp;допуске с&nbsp;1997&nbsp;года.</h1>
-        <p class="lead">Медсервис Плюс поставляет лекарственные средства и&nbsp;медицинские изделия в&nbsp;аптеки и&nbsp;ЛПУ. Собственные GDP-склады, холодовая цепь и&nbsp;производство по&nbsp;GMP&nbsp;ЕАЭС.</p>
+        <p class="badge"><span class="badge__dot" aria-hidden="true"></span>С 1997 года, 14 филиалов и 2 представительства</p>
+        <h1 id="hero-title">Лекарства, которые доходят до&nbsp;каждой аптеки Казахстана</h1>
+        <p class="lead">Медсервис Плюс поставляет лекарственные средства и&nbsp;медицинские изделия в&nbsp;4&nbsp;500 аптек и&nbsp;клиник. Свои GDP-склады, холодовая цепь и&nbsp;производство по&nbsp;GMP&nbsp;ЕАЭС.</p>
         <div class="hero__cta">
-          <a class="btn btn--ink" href="#contacts" data-role="pharmacy">Стать клиентом</a>
-          <a class="btn btn--line" href="#contacts" data-role="supplier">Предложить препарат</a>
+          <a class="pill pill--dark" href="#contacts" data-role="pharmacy">Стать клиентом <span class="pill__arrow" aria-hidden="true"></span></a>
+          <a class="pill pill--glass" href="#contacts" data-role="supplier">Предложить препарат</a>
         </div>
-        <dl class="readings">
-          <div><dt>аптек и&nbsp;аптечных сетей</dt><dd class="num">4&nbsp;500</dd></div>
-          <div><dt>наименований в&nbsp;ассортименте</dt><dd class="num">7&nbsp;000+</dd></div>
-          <div><dt>филиалов и&nbsp;представительств</dt><dd class="num">14&nbsp;+&nbsp;2</dd></div>
-        </dl>
       </div>
 
-      <figure class="scope" id="scope" aria-labelledby="scope-cap">
-        <div class="scope__stage" id="mapStage">
-          <svg class="scope__svg" id="mapSvg" viewBox="0 0 1000 560" role="img" aria-label="Карта сети Медсервис Плюс: 14 филиалов и 2 представительства, головной офис в Алматы"></svg>
-          <div class="scope__pins" id="mapPins"></div>
-          <div class="cross" id="cross" aria-hidden="true">
-            <span class="cross__h"></span><span class="cross__v"></span>
-            <span class="cross__x num" id="crossX"></span><span class="cross__y num" id="crossY"></span>
-          </div>
+      <figure class="stage" aria-labelledby="stage-cap">
+        <div class="stage__map" id="mapStage">
+          <svg class="stage__svg" id="mapSvg" viewBox="0 0 1000 560" role="img" aria-label="Карта сети Медсервис Плюс: 14 филиалов и 2 представительства, головной офис в Алматы">
+            <defs>
+              <linearGradient id="dotGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5BD1C2"/>
+                <stop offset="1" stop-color="#3D8BF2"/>
+              </linearGradient>
+              <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#E31E25"/>
+                <stop offset="1" stop-color="#FF7A59"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="stage__pins" id="mapPins"></div>
         </div>
-        <figcaption class="readout" aria-live="polite">
-          <p class="readout__kind" id="cityKind">головной офис и склад</p>
-          <p class="readout__city" id="cityName">Алматы</p>
-          <dl class="readout__rows">
-            <div><dt>адрес</dt><dd id="cityAddr">ул. Тюлькубасская, 4А</dd></div>
-            <div><dt>телефон</dt><dd><a class="num" id="cityTel" href="tel:+77273315260" data-goal="ms_call">+7 727 331 52 60</a></dd></div>
-            <div><dt>от Алматы</dt><dd class="num" id="cityDist">0 км</dd></div>
-          </dl>
+
+        <figcaption class="glass card-city" aria-live="polite">
+          <p class="card-city__kind"><span class="live" aria-hidden="true"></span><span id="cityKind">Головной офис и склад</span></p>
+          <p class="card-city__name" id="cityName">Алматы</p>
+          <p class="card-city__addr" id="cityAddr">ул. Тюлькубасская, 4А</p>
+          <div class="card-city__row">
+            <a class="card-city__tel" id="cityTel" href="tel:+77273315260" data-goal="ms_call">+7 727 331 52 60</a>
+            <span class="card-city__dist" id="cityDist">центральный склад</span>
+          </div>
           <label class="sr-only" for="citySel">Город на карте</label>
-          <select class="readout__pick" id="citySel"></select>
+          <select class="card-city__pick" id="citySel"></select>
         </figcaption>
-        <p class="scope__hint" id="scope-cap">Выберите город наНаведите на&nbsp;город или выберите его, чтобы снять показания филиала. Расстояние указано по&nbsp;прямой.nbsp;карте или вНаведите на&nbsp;город или выберите его, чтобы снять показания филиала. Расстояние указано по&nbsp;прямой.nbsp;списке, чтобы снять показания филиала. Расстояние указано поНаведите на&nbsp;город или выберите его, чтобы снять показания филиала. Расстояние указано по&nbsp;прямой.nbsp;прямой.</p>
+
+        <div class="glass chip chip--cold" aria-hidden="true"><span class="chip__swatch"></span>+2…+8 °C в пути</div>
+        <div class="glass chip chip--stat" aria-hidden="true"><b>7 000+</b><span>наименований</span></div>
+        <p class="sr-only" id="stage-cap">Выберите город на карте или в списке, чтобы увидеть адрес и телефон филиала.</p>
       </figure>
     </div>
   </section>
 
-  <!-- RULER: history -->
-  <section class="ruler" aria-labelledby="ruler-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="ruler-title">Шкала роста</h2>
-        <p>Каждая отметка — склад, филиал или стандарт, который мы получили и&nbsp;подтверждаем до&nbsp;сих пор.</p>
-      </div>
-    </div>
-    <div class="ruler__track" tabindex="0" aria-label="История компании, прокручивается по горизонтали">
-      <ol class="ruler__marks">
-        <li style="--y:0"><b class="num">1997</b><span>Начало работы на&nbsp;фармрынке Казахстана</span></li>
-        <li style="--y:1"><b class="num">1998</b><span>Филиалы в&nbsp;Астане, Шымкенте и&nbsp;Актобе</span></li>
-        <li style="--y:6"><b class="num">2003</b><span>Лидер продаж среди отечественных дистрибьюторов</span></li>
-        <li style="--y:9"><b class="num">2006</b><span>Костанай, Караганда, Семей</span></li>
-        <li style="--y:13"><b class="num">2010</b><span>Терминал <span class="num">13&nbsp;000&nbsp;м²</span></span></li>
-        <li style="--y:16"><b class="num">2013</b><span>Первый сертификат GDP</span></li>
-        <li style="--y:19"><b class="num">2016</b><span>Склад <span class="num">8&nbsp;777&nbsp;м²</span> в&nbsp;Алматы</span></li>
-        <li style="--y:21"><b class="num">2018</b><span>Распределительный склад в&nbsp;Шымкенте</span></li>
-        <li style="--y:24"><b class="num">2021</b><span>GMP для производственной площадки</span></li>
-        <li style="--y:27"><b class="num">2024</b><span>EcoVadis silver, Глобальный договор ООН</span></li>
-        <li style="--y:28"><b class="num">2025</b><span>Лицензия на&nbsp;производство, GMP&nbsp;ЕАЭС</span></li>
-      </ol>
+  <!-- STANDARDS TICKER -->
+  <section class="ticker" aria-label="Стандарты и сертификаты">
+    <div class="ticker__track">
+      <ul class="ticker__list">
+        <li>GDP с 2013 года</li><li>GMP ЕАЭС</li><li>ISO 9001</li><li>ISO 14001</li><li>ISO/IEC 27001</li><li>EcoVadis Silver, 76/100</li><li>UN Global Compact</li><li>20+ GDP-инспекций</li>
+      </ul>
+      <ul class="ticker__list" aria-hidden="true">
+        <li>GDP с 2013 года</li><li>GMP ЕАЭС</li><li>ISO 9001</li><li>ISO 14001</li><li>ISO/IEC 27001</li><li>EcoVadis Silver, 76/100</li><li>UN Global Compact</li><li>20+ GDP-инспекций</li>
+      </ul>
     </div>
   </section>
 
-  <!-- ENTRY: three audiences -->
-  <section class="entry" id="entry" aria-labelledby="entry-title">
+  <!-- AUDIENCE BENTO -->
+  <section class="audience" id="audience" aria-labelledby="aud-title">
     <div class="wrap">
-      <div class="head">
-        <h2 id="entry-title">Три входа в&nbsp;сеть</h2>
-        <p>Выберите, кто вы. Форма заявки внизу страницы запомнит выбор.</p>
+      <div class="sec-head" data-reveal>
+        <h2 id="aud-title">Один партнёр для всей цепочки: от&nbsp;производителя до&nbsp;полки</h2>
       </div>
-      <div class="entry__cols">
-        <article class="col">
-          <h3>Аптекам и&nbsp;ЛПУ</h3>
-          <p class="col__lead">Весь ассортимент у&nbsp;одного поставщика с&nbsp;доставкой из&nbsp;ближайшего филиала.</p>
-          <ul class="spec">
-            <li>Более <span class="num">7&nbsp;000</span> наименований: RX, OTC, медизделия, БАД</li>
-            <li>Доставка с&nbsp;соблюдением температурного режима</li>
-            <li>Заказы через B2B-кабинет</li>
-            <li>Маркетинговые акции для аптечных сетей</li>
-          </ul>
-          <div class="col__cta">
-            <a class="btn btn--ink" href="#contacts" data-role="pharmacy">Стать клиентом</a>
-            <a class="lnk" href="https://b2b.medservice.kz/login">B2B-кабинет</a>
+      <div class="bento bento--aud">
+        <article class="tile tile--photo" data-reveal>
+          <img class="tile__bg" src="assets/img/team.jpg" alt="" loading="lazy" width="1680" height="839">
+          <div class="tile__body">
+            <h3>Аптекам и&nbsp;клиникам</h3>
+            <p>Более 7&nbsp;000 наименований у&nbsp;одного поставщика. Доставка из&nbsp;ближайшего филиала с&nbsp;соблюдением температурного режима, заказы через B2B-кабинет.</p>
+            <div class="tile__cta">
+              <a class="pill pill--light" href="#contacts" data-role="pharmacy">Стать клиентом <span class="pill__arrow" aria-hidden="true"></span></a>
+              <a class="tile__link" href="https://b2b.medservice.kz/login">B2B-кабинет</a>
+            </div>
           </div>
         </article>
-        <article class="col">
-          <h3>Производителям</h3>
-          <p class="col__lead">Выведем препарат на&nbsp;рынок Казахстана: от&nbsp;регистрации до&nbsp;полки.</p>
-          <ul class="spec">
-            <li>Доступ к&nbsp;<span class="num">4&nbsp;500</span> аптекам в&nbsp;каждом регионе</li>
-            <li>Регистрация в&nbsp;странах Таможенного союза</li>
-            <li>Лонч, маркетплан, торговая команда из&nbsp;<span class="num">30</span> специалистов</li>
-            <li>Фармаконадзор <span class="num">24/7</span>, PSUR и&nbsp;RMP</li>
-          </ul>
-          <div class="col__cta">
-            <a class="btn btn--ink" href="#contacts" data-role="supplier">Предложить препарат</a>
-            <a class="lnk" href="https://partner.medservice.kz/">Портал партнёров</a>
+        <article class="tile tile--deep" data-reveal>
+          <div class="tile__body">
+            <h3>Производителям</h3>
+            <p>Выведем препарат на&nbsp;рынок Казахстана: регистрация в&nbsp;ЕАЭС, лонч и&nbsp;маркетплан, торговая команда из&nbsp;30 специалистов, фармаконадзор 24/7.</p>
+            <p class="tile__big">4&nbsp;500<span>аптек и&nbsp;сетей в&nbsp;каждом регионе</span></p>
+            <a class="pill pill--light" href="#contacts" data-role="supplier">Предложить препарат <span class="pill__arrow" aria-hidden="true"></span></a>
           </div>
         </article>
-        <article class="col">
-          <h3>Нужна услуга</h3>
-          <p class="col__lead">Инфраструктура дистрибьютора для фармкомпаний и&nbsp;аптек, отдельно от&nbsp;поставок.</p>
-          <ul class="spec">
-            <li>Хранение и&nbsp;аренда GDP-складов</li>
-            <li>Валидация складов, камер, транспорта</li>
-            <li>Контрольно-аналитическая и&nbsp;микробиологическая лаборатории</li>
-            <li>Юридическое сопровождение и&nbsp;комплаенс</li>
-          </ul>
-          <div class="col__cta">
-            <a class="btn btn--ink" href="#contacts" data-role="service">Обсудить задачу</a>
-            <a class="lnk" href="#services">Все услуги</a>
+        <article class="tile tile--soft" data-reveal>
+          <div class="tile__body">
+            <h3>Нужна услуга</h3>
+            <p>Инфраструктура дистрибьютора отдельно от&nbsp;поставок: хранение, валидация, лаборатория, юридическое сопровождение.</p>
+            <a class="pill pill--dark" href="#services">Смотреть услуги <span class="pill__arrow" aria-hidden="true"></span></a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- COLD CHAIN: recorder -->
-  <section class="chain" aria-labelledby="chain-title">
+  <!-- NUMBERS -->
+  <section class="numbers" aria-label="Компания в цифрах">
     <div class="wrap">
-      <div class="head head--inv">
-        <h2 id="chain-title">Три канала температуры</h2>
-        <p>Каждый груз едет в&nbsp;своём коридоре. По&nbsp;каждой поставке ведётся температурный отчёт, его можно запросить вместе с&nbsp;документами.</p>
-      </div>
-      <ol class="channels">
-        <li class="ch" style="--c: var(--t-cold)" data-min="2" data-max="8">
-          <div class="ch__id"><span class="ch__range num">+2…+8&nbsp;°C</span><span class="ch__what">вакцины, инсулины, иммунобиологические препараты</span></div>
-          <svg class="ch__plot" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-        </li>
-        <li class="ch" style="--c: var(--t-room)" data-min="15" data-max="25">
-          <div class="ch__id"><span class="ch__range num">+15…+25&nbsp;°C</span><span class="ch__what">большинство таблеток, сиропов и&nbsp;медизделий</span></div>
-          <svg class="ch__plot" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-        </li>
-        <li class="ch" style="--c: var(--t-frozen)" data-min="-22" data-max="-18">
-          <div class="ch__id"><span class="ch__range num">−20&nbsp;°C</span><span class="ch__what">препараты глубокой заморозки</span></div>
-          <svg class="ch__plot" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"></svg>
-        </li>
-      </ol>
-      <dl class="chain__facts">
-        <div><dt>GDP-склад в&nbsp;Алматы</dt><dd class="num">8&nbsp;777&nbsp;м²</dd></div>
-        <div><dt>складской терминал</dt><dd class="num">13&nbsp;000&nbsp;м²</dd></div>
-        <div><dt>государственных GDP-инспекций</dt><dd class="num">20+</dd></div>
-        <div><dt>управление складом</dt><dd>SAP HANA</dd></div>
+      <dl class="numbers__row" data-reveal>
+        <div><dd>4&nbsp;500</dd><dt>аптек и&nbsp;аптечных сетей</dt></div>
+        <div><dd>7&nbsp;000+</dd><dt>наименований в&nbsp;ассортименте</dt></div>
+        <div><dd>8&nbsp;777&nbsp;м²</dd><dt>GDP-склад в&nbsp;Алматы</dt></div>
+        <div><dd>100%</dd><dt>покрытие OTC и&nbsp;RX по&nbsp;стране</dt></div>
       </dl>
-      <p class="chain__note">Графики схематичны: они показывают коридор допуска каждого режима, а&nbsp;не&nbsp;данные конкретного рейса.</p>
     </div>
   </section>
 
-  <!-- SERVICES: spec table -->
-  <section class="services" id="services" aria-labelledby="srv-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="srv-title">Услуги</h2>
-        <p>Восемь направлений, которые мы выстроили для своей дистрибуции и&nbsp;открыли партнёрам.</p>
+  <!-- COLD CHAIN -->
+  <section class="cold" aria-labelledby="cold-title">
+    <div class="cold__glow" aria-hidden="true"></div>
+    <div class="wrap cold__grid">
+      <div class="cold__intro" data-reveal>
+        <h2 id="cold-title">Три температурных режима. Один стандарт&nbsp;GDP.</h2>
+        <p>Каждый груз едет в&nbsp;своём коридоре, по&nbsp;каждой поставке ведётся температурный отчёт. Склад 8&nbsp;777&nbsp;м² в&nbsp;Алматы, терминал 13&nbsp;000&nbsp;м², управление на&nbsp;SAP&nbsp;HANA.</p>
       </div>
-      <table class="spec-table">
-        <caption class="sr-only">Услуги Медсервис Плюс</caption>
-        <thead><tr><th scope="col">услуга</th><th scope="col">что входит</th><th scope="col">стандарт</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Логистика и&nbsp;хранение</th><td>Склады с&nbsp;автоматизированным управлением и&nbsp;охраной, доставка в&nbsp;ЛПУ по&nbsp;всей стране в&nbsp;трёх режимах, отчёт по&nbsp;каждому грузу</td><td class="num">GDP</td></tr>
-          <tr><th scope="row">Аренда складов</th><td>Площади на&nbsp;фармацевтических складах, обработка заказов на&nbsp;нашей инфраструктуре, гибкая тарификация</td><td class="num">GDP</td></tr>
-          <tr><th scope="row">Регистрация</th><td>ЛС, медизделия, БАД, косметика, дезсредства, ветпрепараты</td><td class="num">ТС ЕАЭС</td></tr>
-          <tr><th scope="row">Маркетинг и&nbsp;продвижение</th><td>Лонч, маркетплан, реклама, мониторинг полочной цены, регистрация цены в&nbsp;НЦЭЛС, клинические исследования</td><td class="num">—</td></tr>
-          <tr><th scope="row">Фармаконадзор</th><td>Мониторинг нежелательных реакций и&nbsp;сайта НЦЭЛС, PSUR и&nbsp;RMP, обучение локальных партнёров</td><td class="num">24/7</td></tr>
-          <tr><th scope="row">Валидация</th><td>Склады, холодильные камеры, автотранспорт, термоконтейнеры, чистые помещения, лабораторное оборудование</td><td class="num">GDP/GMP</td></tr>
-          <tr><th scope="row">Лаборатория</th><td>Контрольно-аналитическая и&nbsp;микробиологическая, квалификация оборудования OQ и&nbsp;PQ</td><td class="num">GLP</td></tr>
-          <tr><th scope="row">Юридические услуги</th><td>Локализация производства, ценовое регулирование, документы, комплаенс</td><td class="num">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- PRODUCTS: specimen plates -->
-  <section class="products" aria-labelledby="prd-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="prd-title">Эксклюзивная продукция</h2>
-        <p>Препараты, которые продаются только через MSP и&nbsp;партнёрские аптеки.</p>
-      </div>
-      <ul class="plates">
-        <li class="plate">
-          <div class="plate__img"><img src="assets/img/gedeliks.jpg" alt="Упаковка и флакон сиропа Геделикс" loading="lazy" width="540" height="540"></div>
-          <h3>Геделикс</h3>
-          <dl class="passport">
-            <div><dt>форма</dt><dd>сироп от&nbsp;кашля</dd></div>
-            <div><dt>объём</dt><dd class="num">100&nbsp;мл</dd></div>
-            <div><dt>группа</dt><dd>простуда и&nbsp;грипп</dd></div>
-          </dl>
+      <ul class="lanes">
+        <li class="lane" style="--c1:#7FE3FF; --c2:#2F8BFF" data-min="2" data-max="8" data-reveal>
+          <div class="lane__head"><span class="lane__t">+2…+8 °C</span><span class="lane__what">Вакцины, инсулины, иммунобиологические препараты</span></div>
+          <svg class="lane__plot" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"></svg>
         </li>
-        <li class="plate">
-          <div class="plate__img"><img src="assets/img/devit.jpg" alt="Упаковка Девит 50 000" loading="lazy" width="600" height="600"></div>
-          <h3>Девит 50&nbsp;000</h3>
-          <dl class="passport">
-            <div><dt>форма</dt><dd>таблетки, витамин&nbsp;D3</dd></div>
-            <div><dt>доза</dt><dd class="num">50&nbsp;000&nbsp;МЕ</dd></div>
-            <div><dt>группа</dt><dd>витамины и&nbsp;БАД</dd></div>
-          </dl>
+        <li class="lane" style="--c1:#FFD27A; --c2:#FF8A4C" data-min="15" data-max="25" data-reveal>
+          <div class="lane__head"><span class="lane__t">+15…+25 °C</span><span class="lane__what">Большинство таблеток, сиропов и&nbsp;медизделий</span></div>
+          <svg class="lane__plot" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"></svg>
         </li>
-        <li class="plate">
-          <div class="plate__img"><img src="assets/img/polioksidoniy.png" alt="Упаковка Полиоксидоний" loading="lazy" width="305" height="240"></div>
-          <h3>Полиоксидоний</h3>
-          <dl class="passport">
-            <div><dt>форма</dt><dd>иммуномодулятор</dd></div>
-            <div><dt>доза</dt><dd class="num">6 и&nbsp;12&nbsp;мг</dd></div>
-            <div><dt>группа</dt><dd>иммуностимуляторы</dd></div>
-          </dl>
+        <li class="lane" style="--c1:#B9A8FF; --c2:#6A5CFF" data-min="-22" data-max="-18" data-reveal>
+          <div class="lane__head"><span class="lane__t">−20 °C</span><span class="lane__what">Препараты глубокой заморозки</span></div>
+          <svg class="lane__plot" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"></svg>
         </li>
       </ul>
-      <a class="lnk" href="https://medservice.kz/eksklyuzivnaya-produktsiya">Весь каталог эксклюзивов</a>
+      <p class="cold__note">Графики схематичны: они показывают коридор каждого режима, а&nbsp;не&nbsp;данные конкретного рейса.</p>
     </div>
   </section>
 
-  <!-- QUALITY: protocol -->
-  <section class="quality" id="quality" aria-labelledby="q-title">
-    <div class="wrap quality__grid">
-      <div class="quality__media">
-        <img src="assets/img/lab.jpg" alt="Специалист лаборатории MSP работает с тестером растворения" loading="lazy" width="1280" height="640">
+  <!-- SERVICES BENTO -->
+  <section class="services" id="services" aria-labelledby="srv-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="srv-title">Услуги, которые мы выстроили для себя и&nbsp;открыли партнёрам</h2>
+        <a class="pill pill--glass" href="#contacts" data-role="service">Обсудить задачу <span class="pill__arrow" aria-hidden="true"></span></a>
       </div>
-      <div class="quality__text">
-        <h2 id="q-title">Производство и&nbsp;качество</h2>
-        <p>Собственная площадка выпускает твёрдые и&nbsp;жидкие лекарственные формы, каждую серию проверяет наша лаборатория. В&nbsp;Усть-Каменогорске открыт фармхаб.</p>
-        <a class="lnk" href="https://production.medservice.kz/">Сайт производственной площадки</a>
-      </div>
-      <table class="protocol">
-        <caption class="sr-only">Стандарты и сертификаты</caption>
-        <thead><tr><th scope="col">год</th><th scope="col">стандарт</th><th scope="col">область</th><th scope="col">статус</th></tr></thead>
-        <tbody>
-          <tr><td class="num">2013</td><th scope="row">GDP</th><td>дистрибуция, более <span class="num">20</span> инспекций</td><td><span class="ok">действует</span></td></tr>
-          <tr><td class="num">2016</td><th scope="row">ISO 14001</th><td>экологический менеджмент</td><td><span class="ok">действует</span></td></tr>
-          <tr><td class="num">2017</td><th scope="row">ISO 9001</th><td>менеджмент качества</td><td><span class="ok">действует</span></td></tr>
-          <tr><td class="num">2021</td><th scope="row">ISO/IEC 27001</th><td>информационная безопасность</td><td><span class="ok">действует</span></td></tr>
-          <tr><td class="num">2024</td><th scope="row">EcoVadis</th><td>серебро, <span class="num">76/100</span></td><td><span class="ok">действует</span></td></tr>
-          <tr><td class="num">2025</td><th scope="row">GMP ЕАЭС</th><td>твёрдые и&nbsp;жидкие формы</td><td><span class="ok">действует</span></td></tr>
-        </tbody>
-      </table>
+      <ul class="bento bento--srv">
+        <li class="svc svc--wide svc--grad" data-reveal>
+          <div class="svc__body"><span class="svc__tag">GLP</span><h3>Лаборатория</h3><p>Контрольно-аналитическая и&nbsp;микробиологическая. Квалификация оборудования OQ и&nbsp;PQ, ежегодный метрологический контроль.</p></div>
+        </li>
+        <li class="svc svc--tall" data-reveal><span class="svc__tag">GDP</span><h3>Логистика и&nbsp;хранение</h3><p>Склады с&nbsp;автоматизированным управлением и&nbsp;круглосуточной охраной. Доставка в&nbsp;ЛПУ по&nbsp;всей стране в&nbsp;трёх режимах с&nbsp;отчётом по&nbsp;каждому грузу.</p></li>
+        <li class="svc" data-reveal><span class="svc__tag">24/7</span><h3>Фармаконадзор</h3><p>Нежелательные реакции, мониторинг НЦЭЛС, PSUR и&nbsp;RMP.</p></li>
+        <li class="svc" data-reveal><span class="svc__tag">ЕАЭС</span><h3>Регистрация</h3><p>ЛС, медизделия, БАД, косметика, дезсредства, ветпрепараты.</p></li>
+        <li class="svc" data-reveal><span class="svc__tag">GDP / GMP</span><h3>Валидация</h3><p>Склады, камеры, транспорт, термоконтейнеры, чистые помещения.</p></li>
+        <li class="svc" data-reveal><span class="svc__tag">Лонч</span><h3>Маркетинг</h3><p>Маркетплан, реклама, полочная цена, регистрация цены в&nbsp;НЦЭЛС.</p></li>
+        <li class="svc" data-reveal><span class="svc__tag">Склад</span><h3>Аренда складов</h3><p>Площади и&nbsp;обработка заказов на&nbsp;нашей инфраструктуре.</p></li>
+        <li class="svc" data-reveal><span class="svc__tag">Право</span><h3>Юридические услуги</h3><p>Локализация производства, ценовое регулирование, комплаенс.</p></li>
+      </ul>
     </div>
   </section>
 
-  <!-- NETWORK: board -->
+  <!-- PRODUCTION: overlapping composition -->
+  <section class="production" id="production" aria-labelledby="prod-title">
+    <div class="wrap production__grid">
+      <div class="production__media" data-reveal>
+        <div class="production__frame"><img class="production__main" src="assets/img/lab.jpg" alt="Специалист лаборатории MSP работает с тестером растворения" loading="lazy" width="1280" height="640"></div>
+        <div class="glass production__card">
+          <p class="production__card-t">GMP ЕАЭС</p>
+          <p>Участки твёрдых и&nbsp;жидких лекарственных форм, лицензия на&nbsp;производство ЛС</p>
+        </div>
+      </div>
+      <div class="production__text" data-reveal>
+        <h2 id="prod-title">Собственное производство и&nbsp;контроль каждой серии</h2>
+        <p>Производственная площадка работает по&nbsp;GMP ЕАЭС, качество каждой серии проверяет наша лаборатория. В&nbsp;Усть-Каменогорске открыт фармхаб, строится участок жидких нестерильных форм.</p>
+        <ul class="facts">
+          <li><b>2021</b><span>первый сертификат GMP</span></li>
+          <li><b>EcoVadis</b><span>серебро, 76 из&nbsp;100</span></li>
+          <li><b>ISO 27001</b><span>информационная безопасность</span></li>
+        </ul>
+        <a class="pill pill--dark" href="https://production.medservice.kz/">Сайт производства <span class="pill__arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" aria-labelledby="prd-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="prd-title">Эксклюзивно в&nbsp;MSP и&nbsp;партнёрских аптеках</h2>
+        <a class="pill pill--glass" href="https://medservice.kz/eksklyuzivnaya-produktsiya">Весь каталог <span class="pill__arrow" aria-hidden="true"></span></a>
+      </div>
+      <ul class="shelf">
+        <li class="prd" style="--p1:#E3F6E4; --p2:#B9E7C4" data-reveal>
+          <div class="prd__img"><img src="assets/img/gedeliks.jpg" alt="Упаковка и флакон сиропа Геделикс" loading="lazy" width="540" height="540"></div>
+          <span class="prd__cat">Простуда и&nbsp;грипп</span>
+          <h3>Геделикс</h3>
+          <p>Сироп от&nbsp;кашля, 100&nbsp;мл</p>
+        </li>
+        <li class="prd" style="--p1:#FFF2D9; --p2:#FFD9A0" data-reveal>
+          <div class="prd__img"><img src="assets/img/devit.jpg" alt="Упаковка Девит 50 000" loading="lazy" width="600" height="600"></div>
+          <span class="prd__cat">Витамины и&nbsp;БАД</span>
+          <h3>Девит 50&nbsp;000</h3>
+          <p>Витамин D3, таблетки 50&nbsp;000&nbsp;МЕ</p>
+        </li>
+        <li class="prd" style="--p1:#E4EEFF; --p2:#BCD3FF" data-reveal>
+          <div class="prd__img"><img src="assets/img/polioksidoniy.png" alt="Упаковка Полиоксидоний" loading="lazy" width="305" height="240"></div>
+          <span class="prd__cat">Иммуностимуляторы</span>
+          <h3>Полиоксидоний</h3>
+          <p>Иммуномодулятор, 6 и&nbsp;12&nbsp;мг</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NETWORK -->
   <section class="network" id="network" aria-labelledby="net-title">
     <div class="wrap">
-      <div class="head">
-        <h2 id="net-title">Филиалы</h2>
-        <p>Свяжитесь с&nbsp;ближайшим филиалом напрямую или выберите город на&nbsp;карте в&nbsp;начале страницы.</p>
+      <div class="sec-head" data-reveal>
+        <h2 id="net-title">Филиал рядом, в&nbsp;каком бы регионе вы ни&nbsp;были</h2>
       </div>
-      <table class="board">
-        <caption class="sr-only">Филиалы и представительства</caption>
-        <thead><tr><th scope="col">город</th><th scope="col">тип</th><th scope="col">адрес</th><th scope="col">телефон</th><th scope="col"><span class="sr-only">На карте</span></th></tr></thead>
-        <tbody id="board"></tbody>
-      </table>
+      <div class="network__panel" data-reveal>
+        <div class="network__chips" id="netChips" role="group" aria-label="Выберите город"></div>
+        <div class="network__detail" aria-live="polite">
+          <p class="network__kind" id="netKind"></p>
+          <p class="network__city" id="netCity"></p>
+          <p class="network__addr" id="netAddr"></p>
+          <a class="pill pill--dark" id="netTel" href="#" data-goal="ms_call"></a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- CONTACT: request form -->
+  <!-- CONTACT -->
   <section class="contact" id="contacts" aria-labelledby="ct-title">
-    <div class="wrap contact__grid">
-      <div class="contact__info">
-        <h2 id="ct-title">Заявка</h2>
-        <p>Ответим в&nbsp;рабочее время и&nbsp;передадим заявку в&nbsp;филиал вашего города.</p>
-        <a class="contact__phone num" href="tel:+77273315260" data-goal="ms_call">+7 727 331 52 60</a>
-        <a class="contact__mail" href="mailto:info@medservice.kz" data-goal="ms_email">info@medservice.kz</a>
-        <dl class="contact__rows">
-          <div><dt>отдел продаж</dt><dd><a href="mailto:almatysales@medservice.kz" data-goal="ms_email">almatysales@medservice.kz</a></dd></div>
-          <div><dt>фармаконадзор, 24/7</dt><dd><a class="num" href="tel:+77717029595" data-goal="ms_call">+7 771 702 95 95</a></dd></div>
-          <div><dt>головной офис</dt><dd>Алматы, мкр. Мирас, 154</dd></div>
-        </dl>
-      </div>
+    <div class="wrap">
+      <div class="contact__panel">
+        <div class="contact__glow" aria-hidden="true"></div>
+        <div class="contact__info">
+          <h2 id="ct-title">Давайте работать вместе</h2>
+          <p>Оставьте заявку: ответим в&nbsp;рабочее время и&nbsp;подключим филиал вашего города.</p>
+          <a class="contact__phone" href="tel:+77273315260" data-goal="ms_call">+7 727 331 52 60</a>
+          <a class="contact__mail" href="mailto:info@medservice.kz" data-goal="ms_email">info@medservice.kz</a>
+          <dl class="contact__rows">
+            <div><dt>Отдел продаж</dt><dd><a href="mailto:almatysales@medservice.kz" data-goal="ms_email">almatysales@medservice.kz</a></dd></div>
+            <div><dt>Фармаконадзор, 24/7</dt><dd><a href="tel:+77717029595" data-goal="ms_call">+7 771 702 95 95</a></dd></div>
+          </dl>
+        </div>
 
-      <form class="form" id="leadForm" novalidate>
-        <fieldset class="roles">
-          <legend>Кто вы</legend>
-          <label><input type="radio" name="role" value="pharmacy" checked> Аптека или клиника</label>
-          <label><input type="radio" name="role" value="supplier"> Производитель</label>
-          <label><input type="radio" name="role" value="service"> Нужна услуга</label>
-        </fieldset>
-        <div class="field">
-          <label for="f-name">Имя<span class="req" aria-hidden="true"> *</span></label>
-          <input id="f-name" name="name" autocomplete="name" required aria-describedby="err-name">
-          <p class="field__err" id="err-name"></p>
-        </div>
-        <div class="field">
-          <label for="f-org">Компания</label>
-          <input id="f-org" name="org" autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f-city">Город</label>
-          <select id="f-city" name="city"></select>
-        </div>
-        <div class="field">
-          <label for="f-phone">Телефон<span class="req" aria-hidden="true"> *</span></label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required aria-describedby="err-phone">
-          <p class="field__err" id="err-phone"></p>
-        </div>
-        <div class="field field--wide">
-          <label for="f-msg">Комментарий</label>
-          <textarea id="f-msg" name="msg" rows="3"></textarea>
-        </div>
-        <div class="form__foot">
-          <button class="btn btn--signal" type="submit">Отправить заявку</button>
-          <p class="form__note">Поля со&nbsp;звёздочкой обязательны. Письмо откроется в&nbsp;вашей почтовой программе, адресат info@medservice.kz.</p>
-        </div>
-        <p class="form__status" id="formStatus" role="status"></p>
-      </form>
+        <form class="form" id="leadForm" novalidate>
+          <fieldset class="roles">
+            <legend>Кто вы</legend>
+            <label><input type="radio" name="role" value="pharmacy" checked> Аптека или клиника</label>
+            <label><input type="radio" name="role" value="supplier"> Производитель</label>
+            <label><input type="radio" name="role" value="service"> Нужна услуга</label>
+          </fieldset>
+          <div class="field">
+            <label for="f-name">Имя<span class="req" aria-hidden="true"> *</span></label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="err-name">
+            <p class="field__err" id="err-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Телефон<span class="req" aria-hidden="true"> *</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required aria-describedby="err-phone">
+            <p class="field__err" id="err-phone"></p>
+          </div>
+          <div class="field">
+            <label for="f-org">Компания</label>
+            <input id="f-org" name="org" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-city">Город</label>
+            <select id="f-city" name="city"></select>
+          </div>
+          <div class="field field--wide">
+            <label for="f-msg">Комментарий</label>
+            <textarea id="f-msg" name="msg" rows="3"></textarea>
+          </div>
+          <div class="form__foot">
+            <button class="pill pill--light" type="submit">Отправить заявку <span class="pill__arrow" aria-hidden="true"></span></button>
+            <p class="form__note">Поля со&nbsp;звёздочкой обязательны. Письмо откроется в&nbsp;почтовой программе, адресат info@medservice.kz.</p>
+          </div>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot__row">
-    <img src="assets/msp-logo.svg" width="62" height="26" alt="">
-    <p>ТОО «Казахская фармацевтическая компания „Медсервис Плюс“», <span class="num">1997–2026</span></p>
-    <nav aria-label="Соцсети">
+    <img src="assets/msp-logo.svg" width="70" height="30" alt="">
+    <p>ТОО «Казахская фармацевтическая компания „Медсервис Плюс“», 1997–2026</p>
+    <nav aria-label="Ссылки">
+      <a href="https://kz.medservice.kz/" lang="kk" hreflang="kk">Қазақша</a>
+      <a href="https://en.medservice.kz/" lang="en" hreflang="en">English</a>
       <a href="https://www.instagram.com/medservicepluskz">Instagram</a>
       <a href="https://www.facebook.com/medservicepluskz/">Facebook</a>
     </nav>

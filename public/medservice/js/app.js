@@ -1,4 +1,4 @@
-/* Медсервис Плюс — concept «Допуск». Behaviour without dependencies. */
+/* Медсервис Плюс — concept «фарма-тех». Behaviour without dependencies. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -7,6 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const goal = (name) => { try { window.ym && ym(106950026, 'reachGoal', name); } catch (_) {} };
   const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const telHref = (t) => 'tel:' + t.replace(/[^\d+]/g, '');
 
   /* ---------- data: branches from medservice.kz/kontakty ---------- */
   const CITIES = [
@@ -18,7 +19,7 @@
     { id: 'aktau', name: 'Актау', kind: 'branch', lon: 51.17, lat: 43.65, addr: '26 микрорайон, здание 66', tel: '+7 7292 20 34 96' },
     { id: 'taldykorgan', name: 'Талдыкорган', kind: 'branch', lon: 78.37, lat: 45.02, addr: 'ул. Д. Конаева, строение 5', tel: '+7 7282 41 28 46' },
     { id: 'taraz', name: 'Тараз', kind: 'branch', lon: 71.37, lat: 42.9, addr: 'ул. Махамбета батыра, 7/1', tel: '+7 7262 42 59 20', pos: 'up' },
-    { id: 'petropavl', name: 'Петропавловск', kind: 'branch', lon: 69.15, lat: 54.87, addr: 'ул. Г. Мусрепова, 23', tel: '+7 7152 50 13 18' },
+    { id: 'petropavl', name: 'Петропавловск', kind: 'branch', lon: 69.15, lat: 54.87, addr: 'ул. Г. Мусрепова, 23', tel: '+7 7152 50 13 18', pos: 'down' },
     { id: 'uralsk', name: 'Уральск', kind: 'branch', lon: 51.37, lat: 51.23, addr: 'ул. Поповича, 12/3', tel: '+7 7112 28 25 57' },
     { id: 'kostanay', name: 'Костанай', kind: 'branch', lon: 63.62, lat: 53.21, addr: 'ул. Уральская, 37/3', tel: '+7 7142 21 03 29', pos: 'left' },
     { id: 'karaganda', name: 'Караганда', kind: 'branch', lon: 73.1, lat: 49.8, addr: '134 учётный квартал, строение 1068', tel: '+7 7212 33 27 97' },
@@ -27,7 +28,7 @@
     { id: 'kokshetau', name: 'Кокшетау', kind: 'rep', lon: 69.39, lat: 53.28, addr: 'мкр. Центральный, 45-144', tel: '+7 701 660 91 47' },
     { id: 'kyzylorda', name: 'Кызылорда', kind: 'rep', lon: 65.5, lat: 44.85, addr: 'ул. Байтурсынова, 46б', tel: '+7 775 125 67 87' },
   ];
-  const KIND = { hq: 'головной офис и склад', branch: 'филиал', rep: 'представительство' };
+  const KIND = { hq: 'Головной офис и склад', branch: 'Филиал', rep: 'Представительство' };
   const byId = Object.fromEntries(CITIES.map((c) => [c.id, c]));
 
   /* great-circle distance from Almaty, rounded to 10 km */
@@ -38,7 +39,7 @@
     const a = Math.sin(dLat / 2) ** 2 + Math.cos(HUB.lat * r) * Math.cos(c.lat * r) * Math.sin(dLon / 2) ** 2;
     return Math.round(2 * R * Math.asin(Math.sqrt(a)) / 10) * 10;
   };
-  const fmt = (n) => n.toLocaleString('ru-RU');
+  const dist = (c) => (c.id === HUB.id ? 'центральный склад' : `≈ ${km(c).toLocaleString('ru-RU')} км от Алматы`);
 
   /* simplified border of Kazakhstan, [lon, lat] */
   const BORDER = [
@@ -65,27 +66,46 @@
     }
     return hit;
   };
+  const XY = Object.fromEntries(CITIES.map((c) => [c.id, proj(c.lon, c.lat)]));
 
-  /* ---------- the scope ---------- */
-  const svg = $('#mapSvg'), pins = $('#mapPins'), stage = $('#mapStage'), citySel = $('#citySel');
-  let select = () => {};
-
+  /* ---------- hero map: glowing dot matrix, brighter around branches ---------- */
+  const svg = $('#mapSvg'), pins = $('#mapPins'), citySel = $('#citySel');
   if (svg && pins) {
-    const dots = el('g', {});
+    const setAttrs = (n, o) => Object.entries(o).forEach(([k, v]) => n.setAttribute(k, v));
+    setAttrs($('#dotGrad'), { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 1000, y2: 560 });
+
+    const [hx, hy] = XY.almaty;
+    const dots = el('g', { class: 'dots', fill: 'url(#dotGrad)' });
     const STEP = 12;
     for (let y = STEP / 2; y < 560; y += STEP) {
       for (let x = STEP / 2; x < 1000; x += STEP) {
-        if (inside(unproj(x, y), BORDER)) dots.appendChild(el('rect', { class: 'dot', x: (x - 1.4).toFixed(1), y: (y - 1.4).toFixed(1), width: 2.8, height: 2.8 }));
+        if (!inside(unproj(x, y), BORDER)) continue;
+        let near = Infinity;
+        for (const id in XY) near = Math.min(near, Math.hypot(XY[id][0] - x, XY[id][1] - y));
+        const glow = Math.exp(-near / 60);
+        const d = el('circle', {
+          class: 'dot', cx: x, cy: y,
+          r: (1.5 + glow * 1.7).toFixed(2),
+          'fill-opacity': (0.2 + glow * 0.8).toFixed(2),
+        });
+        d.style.setProperty('--d', Math.round(Math.hypot(x - hx, y - hy) * 1.3) + 'ms');
+        dots.appendChild(d);
       }
     }
     svg.appendChild(dots);
 
-    const [hx, hy] = proj(HUB.lon, HUB.lat);
+    // arcs from Almaty to every branch; the selected one lights up
     const routes = {};
-    const rg = el('g', {});
+    const rg = el('g', { class: 'routes' });
+    const routeGrad = $('#routeGrad');
     CITIES.slice(1).forEach((c) => {
-      const [x, y] = proj(c.lon, c.lat);
-      const p = el('path', { class: 'route', d: `M${hx.toFixed(1)} ${hy.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}` });
+      const [x, y] = XY[c.id];
+      const len = Math.hypot(x - hx, y - hy);
+      const lift = Math.min(80, len * 0.2);
+      let nx = -(y - hy) / len, ny = (x - hx) / len;
+      if (ny > 0) { nx = -nx; ny = -ny; } // always bow upwards
+      const qx = (hx + x) / 2 + nx * lift, qy = (hy + y) / 2 + ny * lift;
+      const p = el('path', { class: 'route', d: `M${hx.toFixed(1)} ${hy.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}` });
       routes[c.id] = p;
       rg.appendChild(p);
     });
@@ -93,17 +113,21 @@
 
     const card = { kind: $('#cityKind'), name: $('#cityName'), addr: $('#cityAddr'), tel: $('#cityTel'), dist: $('#cityDist') };
     let current = null;
-    select = (id, focus) => {
+    const select = (id, focus) => {
       const c = byId[id];
       if (!c) return;
       $$('.pin', pins).forEach((b) => { const on = b.dataset.id === id; b.setAttribute('aria-pressed', String(on)); b.tabIndex = on ? 0 : -1; });
       if (current !== id) {
         Object.entries(routes).forEach(([k, p]) => p.classList.toggle('is-on', k === id));
         const r = routes[id];
-        if (r && !reduced && r.animate) {
-          const len = r.getTotalLength();
-          r.style.strokeDasharray = len;
-          r.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 420, easing: 'cubic-bezier(.3,.7,.2,1)' });
+        if (r) {
+          const [x, y] = XY[id];
+          setAttrs(routeGrad, { gradientUnits: 'userSpaceOnUse', x1: hx, y1: hy, x2: x, y2: y });
+          if (!reduced && r.animate) {
+            const len = r.getTotalLength();
+            r.style.strokeDasharray = len;
+            r.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 650, easing: 'cubic-bezier(.3,.7,.2,1)' });
+          }
         }
       }
       current = id;
@@ -111,14 +135,14 @@
       card.name.textContent = c.name;
       card.addr.textContent = c.addr;
       card.tel.textContent = c.tel;
-      card.tel.href = 'tel:' + c.tel.replace(/[^\d+]/g, '');
-      card.dist.textContent = c.id === 'almaty' ? '0 км, здесь терминал' : `≈ ${fmt(km(c))} км`;
+      card.tel.href = telHref(c.tel);
+      card.dist.textContent = dist(c);
       if (citySel) citySel.value = id;
       if (focus) $(`.pin[data-id="${id}"]`, pins).focus();
     };
 
     CITIES.forEach((c) => {
-      const [x, y] = proj(c.lon, c.lat);
+      const [x, y] = XY[c.id];
       const b = document.createElement('button');
       b.type = 'button';
       b.className = `pin pin--${c.kind}` + (c.pos ? ` pin--${c.pos}` : '');
@@ -127,7 +151,7 @@
       b.style.top = (y / 5.6) + '%';
       b.tabIndex = -1;
       b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-label', `${c.name}, ${KIND[c.kind]}`);
+      b.setAttribute('aria-label', `${c.name}, ${KIND[c.kind].toLowerCase()}`);
       b.innerHTML = `<span class="pin__label" aria-hidden="true">${c.name}</span>`;
       b.addEventListener('click', () => select(c.id));
       pins.appendChild(b);
@@ -141,11 +165,11 @@
       const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
       if (!d) return;
       e.preventDefault();
-      const [x0, y0] = proj(byId[cur].lon, byId[cur].lat);
+      const [x0, y0] = XY[cur];
       let best = null, bestScore = Infinity;
       CITIES.forEach((c) => {
         if (c.id === cur) return;
-        const [x, y] = proj(c.lon, c.lat), dx = x - x0, dy = y - y0;
+        const [x, y] = XY[c.id], dx = x - x0, dy = y - y0;
         const along = dx * d[0] + dy * d[1];
         if (along <= 0) return;
         const score = along + Math.abs(dx * d[1] + dy * d[0]) * 2;
@@ -154,33 +178,6 @@
       if (best) select(best, true);
     });
 
-    // crosshair: follows the pointer, snaps to the nearest city within reach
-    const cross = $('#cross'), cx = $('#crossX'), cy = $('#crossY');
-    const setCross = (px, py, rect) => {
-      cross.style.setProperty('--cx', px + 'px');
-      cross.style.setProperty('--cy', py + 'px');
-      const [lon, lat] = unproj(px / rect.width * 1000, py / rect.height * 560);
-      cx.textContent = `${lon.toFixed(2)}° в.д.`;
-      cy.textContent = `${lat.toFixed(2)}° с.ш.`;
-    };
-    if (matchMedia('(hover: hover)').matches) {
-      stage.addEventListener('pointermove', (e) => {
-        const rect = stage.getBoundingClientRect();
-        let px = e.clientX - rect.left, py = e.clientY - rect.top;
-        let snap = null, best = 36;
-        CITIES.forEach((c) => {
-          const [x, y] = proj(c.lon, c.lat);
-          const sx = x / 1000 * rect.width, sy = y / 560 * rect.height;
-          const d = Math.hypot(sx - px, sy - py);
-          if (d < best) { best = d; snap = { c, sx, sy }; }
-        });
-        if (snap) { px = snap.sx; py = snap.sy; select(snap.c.id); }
-        stage.classList.add('is-live');
-        setCross(px, py, rect);
-      });
-      stage.addEventListener('pointerleave', () => stage.classList.remove('is-live'));
-    }
-
     if (citySel) {
       CITIES.forEach((c) => citySel.add(new Option(c.name, c.id)));
       citySel.addEventListener('change', () => select(citySel.value));
@@ -188,56 +185,83 @@
     select('almaty');
   }
 
-  /* ---------- network board ---------- */
-  const board = $('#board');
-  if (board) {
+  /* ---------- network: city chips with a detail card ---------- */
+  const chips = $('#netChips');
+  if (chips) {
+    const det = { kind: $('#netKind'), city: $('#netCity'), addr: $('#netAddr'), tel: $('#netTel') };
+    const show = (id) => {
+      const c = byId[id];
+      $$('button', chips).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+      det.kind.textContent = c.id === HUB.id ? KIND[c.kind] : `${KIND[c.kind]}, ${dist(c)}`;
+      det.city.textContent = c.name;
+      det.addr.textContent = c.addr;
+      det.tel.innerHTML = `${c.tel} <span class="pill__arrow" aria-hidden="true"></span>`;
+      det.tel.href = telHref(c.tel);
+    };
     CITIES.forEach((c) => {
-      const tr = document.createElement('tr');
-      if (c.kind === 'hq') tr.className = 'is-hq';
-      tr.innerHTML = `<th scope="row">${c.name}</th><td>${KIND[c.kind]}</td><td>${c.addr}</td>` +
-        `<td><a class="num" href="tel:${c.tel.replace(/[^\d+]/g, '')}" data-goal="ms_call">${c.tel}</a></td>` +
-        `<td><button class="show" type="button" data-id="${c.id}">на карте</button></td>`;
-      board.appendChild(tr);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (c.kind === 'hq' ? ' chip-btn--hq' : '');
+      b.dataset.id = c.id;
+      b.textContent = c.name;
+      b.addEventListener('click', () => show(c.id));
+      chips.appendChild(b);
     });
-    board.addEventListener('click', (e) => {
-      const b = e.target.closest('.show');
-      if (!b) return;
-      select(b.dataset.id);
-      $('#scope').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-      $(`.pin[data-id="${b.dataset.id}"]`).focus({ preventScroll: true });
-    });
+    show('almaty');
   }
 
-  /* ---------- temperature channels: schematic tolerance corridor ---------- */
-  $$('.ch').forEach((li, k) => {
-    const plot = $('.ch__plot', li);
+  /* ---------- temperature lanes: schematic corridor with a gradient trace ---------- */
+  $$('.lane').forEach((li, k) => {
+    const plot = $('.lane__plot', li);
     const min = +li.dataset.min, max = +li.dataset.max, span = max - min;
-    const lo = min - span * 1.1, hi = max + span * 1.1;
-    const W = 800, H = 90, y = (t) => H - ((t - lo) / (hi - lo)) * H;
-    for (let gx = 0; gx <= W; gx += 100) plot.appendChild(el('line', { class: 'grid', x1: gx, x2: gx, y1: 0, y2: H }));
-    plot.appendChild(el('rect', { class: 'band', x: 0, y: y(max), width: W, height: y(min) - y(max) }));
+    const lo = min - span * 0.3, hi = max + span * 0.3;
+    const W = 800, H = 80, y = (t) => H - ((t - lo) / (hi - lo)) * H;
+    const gid = 'lg' + k;
+    const defs = el('defs', {});
+    const g = el('linearGradient', { id: gid, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: W, y2: 0 });
+    const s1 = el('stop', { offset: 0 }); s1.style.stopColor = 'var(--c1)';
+    const s2 = el('stop', { offset: 1 }); s2.style.stopColor = 'var(--c2)';
+    g.append(s1, s2); defs.appendChild(g); plot.appendChild(defs);
+    plot.appendChild(el('rect', { class: 'band', x: 0, y: y(max), width: W, height: y(min) - y(max), fill: `url(#${gid})` }));
     plot.appendChild(el('line', { class: 'edge', x1: 0, x2: W, y1: y(max), y2: y(max) }));
     plot.appendChild(el('line', { class: 'edge', x1: 0, x2: W, y1: y(min), y2: y(min) }));
     let seed = 11 + k * 17;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const mid = (min + max) / 2, pts = [];
-    for (let i = 0; i <= 160; i++) {
-      const t = mid + Math.sin(i / 11 + k * 2) * span * 0.22 + (rnd() - 0.5) * span * 0.24;
-      pts.push(`${(i * W / 160).toFixed(1)},${y(Math.min(max - span * 0.08, Math.max(min + span * 0.08, t))).toFixed(1)}`);
+    for (let i = 0; i <= 120; i++) {
+      const t = mid + Math.sin(i / 14 + k * 2) * span * 0.26 + Math.sin(i / 4 + k) * span * 0.06 + (rnd() - 0.5) * span * 0.08;
+      pts.push(`${(i * W / 120).toFixed(1)},${y(Math.min(max - span * 0.1, Math.max(min + span * 0.1, t))).toFixed(1)}`);
     }
-    const trace = el('polyline', { class: 'trace', points: pts.join(' ') });
+    const trace = el('polyline', { class: 'trace', points: pts.join(' '), stroke: `url(#${gid})` });
     plot.appendChild(trace);
-    if (!reduced && 'IntersectionObserver' in window) {
+    if (!reduced && 'IntersectionObserver' in window && trace.animate) {
       const len = trace.getTotalLength ? trace.getTotalLength() : 2000;
       trace.style.strokeDasharray = len;
       trace.style.strokeDashoffset = len;
       new IntersectionObserver((entries, obs) => {
         if (!entries[0].isIntersecting) return;
-        trace.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1400, delay: k * 160, easing: 'linear', fill: 'forwards' });
+        trace.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1600, delay: k * 180, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
         obs.disconnect();
-      }, { threshold: 0.5 }).observe(li);
+      }, { threshold: 0.4 }).observe(li);
     }
   });
+
+  /* ---------- reveal on scroll: one quiet entrance per block ---------- */
+  const revealEls = $$('[data-reveal]');
+  if (!reduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    revealEls.forEach((n) => io.observe(n));
+  } else {
+    revealEls.forEach((n) => n.classList.add('is-in'));
+  }
+
+  /* ---------- header: solid once the page scrolls ---------- */
+  const top = $('#top');
+  const onScroll = () => top.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* ---------- CTAs preselect the role in the form ---------- */
   $$('[data-role]').forEach((a) => a.addEventListener('click', () => {
@@ -250,6 +274,7 @@
   const setMenu = (open, back) => {
     burger.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
+    top.classList.toggle('is-menu', open);
     if (open) nav.querySelector('a').focus();
     else if (back) burger.focus();
   };
