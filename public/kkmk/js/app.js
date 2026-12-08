@@ -133,6 +133,7 @@
       const id = tabs[current].getAttribute('aria-controls');
       tabbar.forEach(b => b.classList.toggle('is-on', b.dataset.for === id));
       title.textContent = tabs[current].querySelector('.feat__name').textContent;
+      feat.dispatchEvent(new CustomEvent('featchange', { detail: id }));
       if (focus) tabs[current].focus();
     };
     const stopAuto = () => { auto = false; feat.classList.remove('is-auto'); };
@@ -177,6 +178,115 @@
         if (!auto) return;
         feat.classList.toggle('is-auto', en.isIntersecting);
       }, { threshold: 0.35 }).observe(showcase);
+    }
+  }
+
+  /* Neural mesh: nodes and links behind the phone, pulses flow from the club's services into the app */
+  const net = document.getElementById('net');
+  const hubsEl = document.getElementById('hubs');
+  if (net && hubsEl) {
+    const ctx = net.getContext('2d');
+    const hubLis = [...hubsEl.children];
+    hubLis.forEach(li => { li.style.setProperty('--x', li.dataset.x); li.style.setProperty('--y', li.dataset.y); });
+    let W = 0, H = 0, nodes = [], links = [], hubs = [], pulses = [], running = false, last = 0;
+    let rnd = 7;
+    const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647; // seeded: same mesh every visit
+    const build = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = net.clientWidth; H = net.clientHeight;
+      net.width = W * dpr; net.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rnd = 7; nodes = [];
+      const count = W < 600 ? 34 : 58;
+      for (let i = 0; i < count; i++) {
+        const x = rand() * W, y = rand() * H;
+        nodes.push({ x, y, bx: x, by: y, ph: rand() * Math.PI * 2, r: 1.5 + rand() * 1.8 });
+      }
+      hubs = hubLis.map(li => {
+        const n = { x: li.dataset.x / 100 * W, y: li.dataset.y / 100 * H, ph: rand() * 6, r: 4, hub: li };
+        n.bx = n.x; n.by = n.y; nodes.push(n); return n;
+      });
+      const center = { x: W / 2, y: H / 2, bx: W / 2, by: H / 2, ph: 0, r: 0, center: true };
+      nodes.push(center);
+      // links: each node to its 3 nearest neighbours, every hub straight into the app
+      const seen = new Set(); links = [];
+      nodes.forEach((n, i) => {
+        if (n.center) return;
+        nodes.map((m, k) => [k, (m.bx - n.bx) ** 2 + (m.by - n.by) ** 2])
+          .filter(([k]) => k !== i && !nodes[k].center)
+          .sort((p, q) => p[1] - q[1]).slice(0, 3)
+          .forEach(([k]) => { const key = i < k ? `${i}-${k}` : `${k}-${i}`; if (!seen.has(key)) { seen.add(key); links.push({ a: n, b: nodes[k] }); } });
+      });
+      hubs.forEach(h => links.push({ a: h, b: center, main: true }));
+      pulses = [];
+    };
+    let active = 's-feed';
+    const isHot = h => h.hub.dataset.tabs.split(' ').includes(active);
+    const setActive = id => { active = id; hubLis.forEach(li => li.classList.toggle('is-hot', li.dataset.tabs.split(' ').includes(id))); };
+    feat && feat.addEventListener('featchange', e => setActive(e.detail));
+    setActive('s-feed');
+
+    const spawn = () => {
+      // most pulses run from a hub into the app; hot hubs fire more often
+      if (rand() < 0.75) {
+        const pool = hubs.filter(h => isHot(h) || rand() < 0.35);
+        const h = pool[Math.floor(rand() * pool.length)] || hubs[0];
+        const link = links.find(l => l.main && l.a === h);
+        pulses.push({ link, t: 0, v: 0.35 + rand() * 0.25, hot: isHot(h) });
+      } else {
+        const link = links[Math.floor(rand() * links.length)];
+        if (!link.main) pulses.push({ link, t: 0, v: 0.5 + rand() * 0.4, hot: false });
+      }
+    };
+    const draw = (time = 0) => {
+      const dt = Math.min((time - last) / 1000, 0.05) || 0; last = time;
+      const k = time / 1000;
+      ctx.clearRect(0, 0, W, H);
+      nodes.forEach(n => {
+        if (n.center) return;
+        const amp = n.hub ? 2 : 6;
+        n.x = n.bx + Math.sin(k * 0.6 + n.ph) * amp;
+        n.y = n.by + Math.cos(k * 0.5 + n.ph) * amp;
+      });
+      links.forEach(l => {
+        ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.b.x, l.b.y);
+        if (l.main) {
+          const g = ctx.createLinearGradient(l.a.x, l.a.y, l.b.x, l.b.y);
+          const hot = isHot(l.a);
+          g.addColorStop(0, hot ? 'rgba(179,60,23,.55)' : 'rgba(179,60,23,.22)');
+          g.addColorStop(1, 'rgba(179,60,23,0.04)');
+          ctx.strokeStyle = g; ctx.lineWidth = hot ? 1.6 : 1;
+        } else { ctx.strokeStyle = 'rgba(120,80,50,.13)'; ctx.lineWidth = 1; }
+        ctx.stroke();
+      });
+      nodes.forEach(n => {
+        if (n.center || n.hub) return;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(179,60,23,.35)'; ctx.fill();
+      });
+      if (running) {
+        if (rand() < dt * 9) spawn();
+        pulses = pulses.filter(p => (p.t += p.v * dt) < 1);
+      }
+      pulses.forEach(p => {
+        const { a, b } = p.link;
+        const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
+        const r = p.hot ? 3.4 : 2.4;
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+        glow.addColorStop(0, p.hot ? 'rgba(214,82,38,.55)' : 'rgba(201,164,106,.45)');
+        glow.addColorStop(1, 'rgba(201,164,106,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, r * 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = p.hot ? '#B33C17' : '#C9A46A'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      });
+      if (running) requestAnimationFrame(draw);
+    };
+    build(); draw();
+    new ResizeObserver(() => { build(); if (!running) draw(); }).observe(net);
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => {
+        const was = running; running = en.isIntersecting;
+        if (running && !was) { last = performance.now(); requestAnimationFrame(draw); }
+      }, { threshold: 0.1 }).observe(net);
     }
   }
 
