@@ -311,9 +311,15 @@
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <h2 id="news-title">Новости</h2>
-        <a class="pill pill--glass" href="https://medservice.kz/novosti">Все новости <span class="pill__arrow" aria-hidden="true"></span></a>
+        <div class="sec-head__actions">
+          <div class="news__nav">
+            <button class="news__btn news__btn--prev" type="button" aria-label="Предыдущие новости" aria-controls="newsTrack" disabled></button>
+            <button class="news__btn news__btn--next" type="button" aria-label="Следующие новости" aria-controls="newsTrack"></button>
+          </div>
+          <a class="pill pill--glass" href="https://medservice.kz/novosti">Все новости <span class="pill__arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
-      <ul class="news__grid">
+      <ul class="news__grid" id="newsTrack">
         <li class="post" data-reveal>
           <a href="https://medservice.kz/novosti/tpost/okg13uv7u1-sostoyanie-i-razvitie-farmproizvodstva-v">
             <img src="assets/img/news-1.jpg" alt="" loading="lazy" width="900" height="900">
@@ -331,6 +337,14 @@
           </a>
         </li>
         <li class="post" data-reveal>
+          <a href="https://medservice.kz/novosti/tpost/0lfx9mmbg1-dostup-k-lekarstvam-finansirovanie-i-zas">
+            <img src="assets/img/news-5.jpg" alt="" loading="lazy" width="900" height="507">
+            <time datetime="2026-11-17">17 ноября 2026</time>
+            <h3>Доступ к&nbsp;лекарствам, финансирование и&nbsp;защита интеллектуальной собственности: фармбизнес озвучил ключевые проблемы</h3>
+            <span class="post__go" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li class="post" data-reveal>
           <a href="https://medservice.kz/novosti/tpost/2g9erluix1-medservice-plus-obladatel-zolota-konkurs">
             <img src="assets/img/news-3.jpg" alt="" loading="lazy" width="900" height="634">
             <time datetime="2026-11-13">13 ноября 2026</time>
@@ -343,6 +357,14 @@
             <img src="assets/img/news-4.jpg" alt="" loading="lazy" width="900" height="675">
             <time datetime="2026-11-04">4 ноября 2026</time>
             <h3>Gedeon Richter провела GMP-аудит производственной площадки «КФК «МЕДСЕРВИС ПЛЮС»</h3>
+            <span class="post__go" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li class="post" data-reveal>
+          <a href="https://medservice.kz/novosti/tpost/ug4yxv0zj1-v-almati-otmetili-70-letie-tsentra-mikro">
+            <img src="assets/img/news-6.jpg" alt="" loading="lazy" width="900" height="772">
+            <time datetime="2026-11-03">3 ноября 2026</time>
+            <h3>В&nbsp;Алматы отметили 70-летие Центра микробиологии и&nbsp;вирусологии и&nbsp;75-летие академика Аманкелди Саданова</h3>
             <span class="post__go" aria-hidden="true"></span>
           </a>
         </li>

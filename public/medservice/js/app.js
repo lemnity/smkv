@@ -276,6 +276,27 @@
     });
   });
 
+  /* ---------- news rail: arrow buttons scroll one card, disabled at the ends ---------- */
+  const track = $('#newsTrack');
+  if (track) {
+    const prev = $('.news__btn--prev'), next = $('.news__btn--next');
+    const step = () => { const c = track.querySelector('.post'); return c ? c.getBoundingClientRect().width + 16 : 320; };
+    // snap to the page grid: scroll-padding = the rail's own side padding (a % there would resolve against the rail)
+    const pad = () => { const p = getComputedStyle(track).paddingLeft; track.style.scrollPaddingInline = p; };
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', () => { pad(); sync(); });
+    pad();
+    track.scrollLeft = 0;
+    sync();
+  }
+
   /* ---------- reveal on scroll: one quiet entrance per block ---------- */
   const revealEls = $$('[data-reveal]');
   if (!reduced && 'IntersectionObserver' in window) {
