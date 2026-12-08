@@ -144,6 +144,42 @@
   document.addEventListener('visibilitychange', play);
   play();
 
+  /* ---------- scroll-driven intro ---------- */
+  // p runs 0 → 1 while the pinned first screen is scrolled through
+  const parts = [...hero.querySelectorAll('[data-h]')].map((el) => {
+    const [a, b] = el.dataset.h.split(',').map(Number);
+    return { el, a, b };
+  });
+  const heroRow = hero.querySelector('.hero__row');
+  const span = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  let ticking = false;
+
+  const paint = () => {
+    ticking = false;
+    const total = hero.offsetHeight - window.innerHeight;
+    const p = total > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total)) : 1;
+    const sh = span(p, 0.02, 0.58);
+    hero.style.setProperty('--shade', (sh * sh * (3 - 2 * sh)).toFixed(4)); // smoothstep: the dark visibly rises
+    hero.style.setProperty('--hint', (1 - span(p, 0, 0.12)).toFixed(3));
+    parts.forEach(({ el, a, b }) => {
+      const o = easeOut(span(p, a, b));
+      el.style.setProperty('--o', o.toFixed(4));
+      if (el === heroRow) heroRow.style.pointerEvents = o > 0.6 ? '' : 'none';
+    });
+  };
+  if (!reduceMotion) {
+    paint();
+    const onScrollPaint = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+    window.addEventListener('scroll', onScrollPaint, { passive: true });
+    window.addEventListener('resize', onScrollPaint);
+    // a keyboard user tabbing into the hidden text gets it scrolled into view
+    hero.addEventListener('focusin', () => {
+      const end = hero.offsetTop + (hero.offsetHeight - window.innerHeight) * 0.8;
+      if (window.scrollY < end) window.scrollTo({ top: end, behavior: 'auto' });
+    });
+  }
+
   // swipe between photos on touch screens
   let tx0 = null, ty0 = 0;
   hero.addEventListener('touchstart', (e) => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
@@ -193,6 +229,4 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   document.querySelectorAll('[data-r]').forEach((el) => reveal.observe(el));
 
-  // hero intro: photo settles, title lines rise
-  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
 })();

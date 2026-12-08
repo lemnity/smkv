@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-m.webp 1280w, assets/img/hero.webp 2560w" imagesizes="100vw">
-  <link rel="stylesheet" href="css/styles.css?v=41f1e40c">
+  <link rel="stylesheet" href="css/styles.css?v=59e3a796">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -42,31 +42,33 @@
   <main>
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__media" aria-hidden="true">
-        <img class="hero__slide is-active" src="assets/img/hero.webp" srcset="assets/img/hero-m.webp 1280w, assets/img/hero.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" fetchpriority="high">
-        <img class="hero__slide" src="assets/img/hero-2.webp" srcset="assets/img/hero-2-m.webp 1280w, assets/img/hero-2.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
-        <img class="hero__slide hero__slide--light" src="assets/img/hero-3.webp" srcset="assets/img/hero-3-m.webp 1280w, assets/img/hero-3.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
-        <img class="hero__slide" src="assets/img/hero-4.webp" srcset="assets/img/hero-4-m.webp 1280w, assets/img/hero-4.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
-      </div>
-      <div class="wrap hero__in">
-        <div class="hero__top">
-          <p class="hero__kicker" data-r>Управление делами Президента Российской Федерации</p>
+      <div class="hero__stage">
+        <div class="hero__media" aria-hidden="true">
+          <img class="hero__slide is-active" src="assets/img/hero.webp" srcset="assets/img/hero-m.webp 1280w, assets/img/hero.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" fetchpriority="high">
+          <img class="hero__slide" src="assets/img/hero-2.webp" srcset="assets/img/hero-2-m.webp 1280w, assets/img/hero-2.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
+          <img class="hero__slide hero__slide--light" src="assets/img/hero-3.webp" srcset="assets/img/hero-3-m.webp 1280w, assets/img/hero-3.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
+          <img class="hero__slide" src="assets/img/hero-4.webp" srcset="assets/img/hero-4-m.webp 1280w, assets/img/hero-4.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
         </div>
-        <h1 id="hero-title" class="hero__title">
-          <span class="ln"><span>Государственный</span></span>
-          <span class="ln"><span>Кремлёвский оркестр</span></span>
-        </h1>
-        <div class="hero__row">
-          <p class="hero__lead" data-r>Симфонический и духовой оркестры, ансамбль солистов. Художественный руководитель и главный дирижёр&nbsp;— Константин Чудовский.</p>
-          <a class="next" id="next" href="#afisha" data-r>
-            <img class="next__img" id="next-img" src="assets/img/p-13-12.jpg" alt="" width="72" height="102">
-            <span class="next__body">
-              <span class="next__label">Ближайший концерт</span>
-              <span class="next__date" id="next-date">13 декабря, 19:00</span>
-              <span class="next__title" id="next-title">Шехеразада</span>
-            </span>
-            <svg class="next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__hint" aria-hidden="true"><span>Листайте</span><i></i></div>
+        <div class="wrap hero__in">
+          <p class="hero__kicker" data-h="0.30,0.50">Управление делами Президента Российской Федерации</p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="ln"><span data-h="0.34,0.60">Государственный</span></span>
+            <span class="ln"><span data-h="0.40,0.66">Кремлёвский оркестр</span></span>
+          </h1>
+          <div class="hero__row" data-h="0.50,0.76">
+            <p class="hero__lead">Симфонический и духовой оркестры, ансамбль солистов. Художественный руководитель и главный дирижёр&nbsp;— Константин Чудовский.</p>
+            <a class="next" id="next" href="#afisha">
+              <img class="next__img" id="next-img" src="assets/img/p-13-12.jpg" alt="" width="72" height="102">
+              <span class="next__body">
+                <span class="next__label">Ближайший концерт</span>
+                <span class="next__date" id="next-date">13 декабря, 19:00</span>
+                <span class="next__title" id="next-title">Шехеразада</span>
+              </span>
+              <svg class="next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -263,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=41f1e40c" defer></script>
+  <script src="js/app.js?v=59e3a796" defer></script>
 </body>
 </html>
