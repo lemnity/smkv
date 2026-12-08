@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клубная Карта Мужского Клуба (концепт редизайна kkmk.ru)</title>
+<meta name="description" content="Концепт главной страницы kkmk.ru: клубная карта со скидками и привилегиями у 150 партнёров, приложение для iOS и Android.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2B1E17">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/gilroy-heavy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/gilroy-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- Yandex.Metrika counter (same counter as simakoov.ru) -->
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106950026', 'ym');
+  ym(106950026, 'init', {ssr:true, webvisor:false, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/106950026" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top" id="top">
+  <div class="wrap top__row">
+    <a class="brand" href="#main" aria-label="ККМК, в начало">
+      <img src="assets/logo.svg" width="36" height="36" alt="">
+      <span class="brand__name">ККМК</span>
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#app">Приложение</a>
+      <a href="#partners">Партнёры</a>
+      <a href="#about">О компании</a>
+      <a href="#subs">Подписка</a>
+    </nav>
+    <a class="top__mail" href="mailto:info@kkmk.ru">info@kkmk.ru</a>
+    <a class="btn btn--line btn--sm top__cta" href="#activate">Активировать карту</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Меню" hidden>
+    <a href="#app">Приложение</a>
+    <a href="#partners">Партнёры</a>
+    <a href="#about">О компании</a>
+    <a href="#subs">Подписка</a>
+    <a href="#activate">Активировать карту</a>
+    <a href="mailto:info@kkmk.ru">info@kkmk.ru</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO: the club card itself is the hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="hero__kicker">Для подписчиков Клубной Карты</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Карта</span></span>
+          <span class="line"><span>Мужского</span></span>
+          <span class="line"><span>Клуба</span></span>
+        </h1>
+        <p class="hero__lead">Скидки и закрытые предложения 150&nbsp;партнёров: рестораны, одежда, спорт, путешествия. Всё в&nbsp;одном приложении, на&nbsp;сайте и&nbsp;в&nbsp;телефоне.</p>
+        <div class="actions">
+          <a class="btn btn--rust" href="#subs">Оформить подписку</a>
+          <a class="btn btn--line" href="#activate">У меня есть карта</a>
+        </div>
+        <ul class="stores" aria-label="Где работает приложение">
+          <li><a href="https://apps.apple.com/ge/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">App Store</a></li>
+          <li><a href="https://www.rustore.ru/catalog/app/com.kkmk.app" target="_blank" rel="noopener">RuStore</a></li>
+          <li><span>Веб-версия</span></li>
+        </ul>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="card" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Клубная карта. Нажмите, чтобы перевернуть">
+          <div class="card__inner">
+            <div class="card__face card__front">
+              <svg class="card__mark" viewBox="0 0 1080 1080" aria-hidden="true"><use href="#mark" width="1080" height="1080"/></svg>
+              <span class="card__chip" aria-hidden="true"></span>
+              <div class="card__top">
+                <span class="card__label">Клубная карта</span>
+              </div>
+              <div class="card__bottom">
+                <span class="card__num">0150 2026 ККМК</span>
+                <span class="card__holder">Мужской клуб</span>
+              </div>
+              <span class="card__sheen" aria-hidden="true"></span>
+            </div>
+            <div class="card__face card__back">
+              <span class="card__stripe" aria-hidden="true"></span>
+              <div class="card__code">
+                <span>Код карты</span>
+                <b>KK-0150-M7</b>
+              </div>
+              <p class="card__note">Введите код в&nbsp;разделе «Активация», и&nbsp;привилегии откроются в&nbsp;приложении.</p>
+              <span class="card__sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <span class="stage__shadow" aria-hidden="true"></span>
+        <p class="stage__hint">Нажмите на&nbsp;карту, чтобы перевернуть</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners" id="partners" aria-labelledby="partners-h">
+    <div class="wrap partners__head">
+      <h2 id="partners-h" class="h2">150 партнёров, и&nbsp;новые появляются каждый день</h2>
+      <p class="muted">World Class, Verba Mayr, КАНТ, Inventive Retail Group, Праймбиф и&nbsp;ещё полторы сотни мест, где карта даёт скидку или особые условия.</p>
+    </div>
+    <div class="marquee" id="marquee">
+      <button class="marquee__toggle" type="button" aria-pressed="false">Остановить ленту</button>
+      <ul class="marquee__track" aria-label="Логотипы партнёров">
+        <li><img src="assets/partners/72.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/zavod.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/93086796.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/doors.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/dnk.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/marso.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/jar.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/mon.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/uno.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/vilag.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/saviv.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/amf.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/chayka.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/tennis.png" alt="" loading="lazy" width="96" height="96"></li>
+        <li><img src="assets/partners/wrf.png" alt="" loading="lazy" width="96" height="96"></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <ul class="cats" aria-label="Категории партнёров">
+        <li>Рестораны</li><li>Одежда и&nbsp;аксессуары</li><li>Здоровье и&nbsp;спорт</li><li>Путешествия и&nbsp;отдых</li><li>Продукты и&nbsp;алкоголь</li><li>Дом и&nbsp;интерьер</li><li>Техника и&nbsp;электроника</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section class="app" id="app" aria-labelledby="app-h">
+    <div class="wrap app__grid">
+      <div class="app__shot">
+        <img src="assets/mockup-small.png" alt="Экраны приложения: события клуба, ввод кода, каталог партнёров по категориям, карточка партнёра" loading="lazy" width="1200" height="900">
+      </div>
+      <div class="app__copy">
+        <h2 id="app-h" class="h2">Всё, что даёт карта, лежит в&nbsp;телефоне</h2>
+        <dl class="tabs">
+          <div><dt>Лента</dt><dd>Новые предложения партнёров, как только они появляются.</dd></div>
+          <div><dt>Партнёры</dt><dd>Каталог по категориям с&nbsp;адресами и&nbsp;условиями скидки.</dd></div>
+          <div><dt>Моя карта</dt><dd>Покажите её на&nbsp;кассе или администратору, и&nbsp;скидка применится.</dd></div>
+          <div><dt>События</dt><dd>Поездки и&nbsp;встречи клуба: MK Travel Club в&nbsp;Патагонию и&nbsp;на&nbsp;Алтай.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn--rust" href="https://apps.apple.com/ge/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">Скачать для iOS</a>
+          <a class="btn btn--line" href="https://www.rustore.ru/catalog/app/com.kkmk.app" target="_blank" rel="noopener">Скачать для Android</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIPTION: a price list set like a club menu -->
+  <section class="subs" id="subs" aria-labelledby="subs-h">
+    <div class="wrap subs__grid">
+      <div class="subs__intro">
+        <h2 id="subs-h" class="h2">Подписка на&nbsp;год</h2>
+        <p class="muted">Доступ на&nbsp;365&nbsp;дней с&nbsp;момента оформления. Карта приходит в&nbsp;пластике или открывается онлайн.</p>
+      </div>
+      <ul class="menu">
+        <li class="menu__item">
+          <button class="menu__pick" type="button" data-plan="individual">
+            <span class="menu__row"><span class="menu__name">Индивидуальная</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">110&nbsp;000&nbsp;₽</span></span>
+            <span class="menu__desc">Персональный доступ для одного участника.</span>
+          </button>
+        </li>
+        <li class="menu__item">
+          <button class="menu__pick" type="button" data-plan="family">
+            <span class="menu__row"><span class="menu__name">Семейная, 1&nbsp;+&nbsp;1</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">130&nbsp;000&nbsp;₽</span></span>
+            <span class="menu__desc">Две карты: для вас и&nbsp;близкого человека.</span>
+          </button>
+        </li>
+        <li class="menu__item">
+          <button class="menu__pick" type="button" data-plan="upgrade">
+            <span class="menu__row"><span class="menu__name">С&nbsp;индивидуальной на&nbsp;семейную</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">75&nbsp;000&nbsp;₽</span></span>
+            <span class="menu__desc">Для тех, у&nbsp;кого уже есть индивидуальная подписка.</span>
+          </button>
+        </li>
+        <li class="menu__item">
+          <button class="menu__pick" type="button" data-plan="extra">
+            <span class="menu__row"><span class="menu__name">Ещё один участник</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">70&nbsp;000&nbsp;₽</span></span>
+            <span class="menu__desc">Третий и&nbsp;следующие участники семейной подписки.</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="wrap">
+      <form class="order" id="order" novalidate aria-labelledby="order-h">
+        <div class="order__head">
+          <h3 id="order-h" class="h3">Оформление подписки</h3>
+          <p class="order__total" aria-live="polite">К&nbsp;оплате <b id="total">110&nbsp;000&nbsp;₽</b></p>
+        </div>
+        <fieldset class="seg">
+          <legend class="sr">Тариф</legend>
+          <label><input type="radio" name="plan" value="individual" checked><span>Индивидуальная</span></label>
+          <label><input type="radio" name="plan" value="family"><span>Семейная</span></label>
+          <label><input type="radio" name="plan" value="upgrade"><span>Переход на&nbsp;семейную</span></label>
+          <label><input type="radio" name="plan" value="extra"><span>Ещё участник</span></label>
+        </fieldset>
+
+        <fieldset class="person">
+          <legend>Владелец карты</legend>
+          <div class="fields">
+            <label class="field"><span>Фамилия</span><input name="last" autocomplete="family-name" required></label>
+            <label class="field"><span>Имя</span><input name="first" autocomplete="given-name" required></label>
+            <label class="field"><span>Отчество</span><input name="middle" autocomplete="additional-name"></label>
+            <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+          </div>
+        </fieldset>
+
+        <div class="person2" id="person2" hidden>
+          <fieldset class="person">
+            <legend>Второй участник</legend>
+            <div class="fields">
+              <label class="field"><span>Фамилия</span><input name="last2" data-family required></label>
+              <label class="field"><span>Имя</span><input name="first2" data-family required></label>
+              <label class="field"><span>Отчество</span><input name="middle2"></label>
+              <label class="field"><span>Телефон</span><input name="phone2" type="tel" inputmode="tel" placeholder="+7" data-family required></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <p class="order__warn">Указывайте настоящие данные: часть партнёров даёт скидку только по&nbsp;имени и&nbsp;телефону. Данные видят только сотрудники ООО&nbsp;«ККМК», а&nbsp;партнёру они уходят лишь с&nbsp;вашего согласия.</p>
+
+        <label class="check"><input type="checkbox" name="agree" required><span>Согласен на&nbsp;обработку персональных данных и&nbsp;принимаю <a href="https://kkmk.ru/agreement" target="_blank" rel="noopener">договор-оферту</a></span></label>
+
+        <div class="form__foot">
+          <button class="btn btn--rust" type="submit">Оформить подписку</button>
+          <p class="form__msg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h" class="about__title">ККМК&nbsp;— российская IT-компания. Мы&nbsp;собираем предложения премиальных партнёров в&nbsp;одно приложение и&nbsp;делаем такие приложения для других брендов.</h2>
+      <ul class="facts">
+        <li><b data-count="150">150</b><span>партнёров в&nbsp;экосистеме</span></li>
+        <li><b data-count="110">110</b><span>клиентов пользуются приложением</span></li>
+        <li><b data-count="120">120</b><span>дней ушло на&nbsp;первую версию</span></li>
+        <li><b data-count="7">7</b><span>человек в&nbsp;команде, Москва</span></li>
+      </ul>
+      <div class="pillars">
+        <div>
+          <h3 class="h3">Отечественная платформа</h3>
+          <p>Flutter, JavaScript, Vue.js, Nuxt.js, Docker, Apache Kafka. Серверы в&nbsp;России, в&nbsp;облаке Reg.ru.</p>
+        </div>
+        <div>
+          <h3 class="h3">Готовые интеграции</h3>
+          <p>World Class, Verba Mayr, КАНТ, Inventive Retail Group, Праймбиф и&nbsp;другие партнёры уже подключены.</p>
+        </div>
+        <div>
+          <h3 class="h3">Приложение под ваш бренд</h3>
+          <p>Соберём такое&nbsp;же приложение в&nbsp;вашем фирменном стиле. За&nbsp;плечами годы в&nbsp;IT, ритейле и&nbsp;сервисе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVATE -->
+  <section class="activate" id="activate" aria-labelledby="act-h">
+    <div class="wrap activate__grid">
+      <div>
+        <h2 id="act-h" class="h2">Активация пластиковой карты</h2>
+        <p class="muted">Спасибо, что поддерживаете Мужской клуб. Код напечатан на&nbsp;лицевой стороне карты. После активации все предложения партнёров откроются в&nbsp;приложении.</p>
+      </div>
+      <form class="act" id="act-form" novalidate aria-labelledby="act-h">
+        <label class="field field--code"><span>Код пластиковой карты</span><input name="code" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="KK-0000-00" required></label>
+        <div class="fields">
+          <label class="field"><span>Фамилия</span><input name="last" autocomplete="family-name" required></label>
+          <label class="field"><span>Имя</span><input name="first" autocomplete="given-name" required></label>
+          <label class="field"><span>Отчество</span><input name="middle" autocomplete="additional-name"></label>
+          <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+        </div>
+        <label class="check"><input type="checkbox" name="agree" required><span>Согласен на&nbsp;обработку персональных данных</span></label>
+        <div class="form__foot">
+          <button class="btn btn--rust" type="submit">Активировать карту</button>
+          <p class="form__msg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PARTNER WITH US -->
+  <section class="join" aria-labelledby="join-h">
+    <div class="wrap join__row">
+      <h2 id="join-h" class="h2">Хотите стать партнёром клуба?</h2>
+      <div>
+        <a class="join__phone" href="tel:+79257776611">+7 (925) 777-66-11</a>
+        <p class="muted">Подключение партнёров и&nbsp;поддержка. По&nbsp;остальным вопросам пишите на&nbsp;<a href="mailto:info@kkmk.ru">info@kkmk.ru</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <p>ООО «ККМК», 129515, Москва, ул.&nbsp;Цандера, д.&nbsp;8<br>ИНН 9717141964, ОГРН 1237700575122</p>
+    <p><a href="https://kkmk.ru/policy" target="_blank" rel="noopener">Политика обработки персональных данных</a><br>Концепт редизайна kkmk.ru. Формы на&nbsp;этой странице данные не&nbsp;отправляют.</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 1080 1080">
+    <path d="M542.48 237.923L387.018 128V370.089H441.314V230.94L542.48 301.29L643.646 230.94V370.089H697.942V128L542.48 237.923ZM243.849 539.5L135 696.496H374.724V641.664H236.934L306.597 539.5L236.934 437.336H374.724L374.724 382.504H135L243.849 539.5ZM643.646 848.06L542.48 777.71L441.314 848.06V708.911H387.018V951L542.48 841.077L697.942 951V708.911H643.646V848.06ZM948.423 370.348L847.77 343.19C843.416 341.897 839.062 341.38 834.708 341.38C812.426 341.38 791.681 356.381 785.79 379.4L783.997 386.384H748.909C720.993 386.384 698.198 409.403 698.198 437.595V645.026C698.198 673.218 720.993 696.237 748.909 696.237H832.915C851.612 696.237 867.747 686.150 876.455 671.149C878.248 671.149 880.297 671.408 882.089 671.408C904.371 671.408 925.117 656.406 931.007 633.387L984.279 432.939C991.451 405.523 975.572 377.59 948.423 370.089V370.348ZM833.684 627.956L776.314 612.437C771.191 611.144 766.837 607.782 764.276 603.126C761.715 598.47 760.947 593.039 762.227 587.866L815.499 387.418C817.804 378.624 825.744 372.417 834.708 372.417C836.501 372.417 838.294 372.417 839.83 373.193L897.2 388.712L833.684 627.956ZM954.57 424.921L901.298 625.369C898.993 634.163 891.053 640.371 882.089 640.371C880.297 640.371 878.504 640.371 876.967 639.595L870.82 638.043L934.337 398.799L940.484 400.35C951.241 403.195 957.387 414.317 954.57 425.18V424.921Z"/>
+  </symbol>
+</svg>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
