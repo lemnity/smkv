@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero.webp">
+  <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-m.webp 1280w, assets/img/hero.webp 2560w" imagesizes="100vw">
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -43,7 +43,7 @@
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
-        <img src="assets/img/hero.webp" alt="" width="1410" height="1067" fetchpriority="high">
+        <img src="assets/img/hero.webp" srcset="assets/img/hero-m.webp 1280w, assets/img/hero.webp 2560w" sizes="100vw" alt="" width="2560" height="1937" fetchpriority="high">
       </div>
       <div class="wrap hero__in">
         <p class="hero__kicker" data-r>Управление делами Президента Российской Федерации</p>
