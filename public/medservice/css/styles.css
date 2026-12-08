@@ -332,7 +332,12 @@ section { position: relative; }
   background: var(--chev) center / 12px no-repeat; box-shadow: inset 0 0 0 1px var(--ring);
   transition: background-color .25s, box-shadow .25s, transform .3s var(--ease);
 }
-.dir__links a:hover, .dir__links a:focus-visible, .dir__prizes a:hover, .dir__prizes a:focus-visible { background-color: var(--row-hover); padding-left: 20px; }
+.dir__links a:hover, .dir__links a:focus-visible, .dir__prizes a:hover, .dir__prizes a:focus-visible { background-color: var(--row-hover); }
+/* the pill replaces the hairlines around the active row instead of crossing them */
+.dir__links li, .dir__prizes li { transition: border-color .2s; }
+.dir__links li:has(> a:hover, > a:focus-visible), .dir__prizes li:has(> a:hover, > a:focus-visible),
+.dir__links li:has(+ li > a:hover, + li > a:focus-visible), .dir__prizes li:has(+ li > a:hover, + li > a:focus-visible) { border-bottom-color: transparent; }
+.dir__links:has(> li:first-child > a:hover, > li:first-child > a:focus-visible), .dir__prizes:has(> li:first-child > a:hover, > li:first-child > a:focus-visible) { border-top-color: transparent; }
 .dir__links a:hover::after, .dir__links a:focus-visible::after, .dir__prizes a:hover::after, .dir__prizes a:focus-visible::after { background-color: var(--chip); background-image: var(--chev-on); box-shadow: inset 0 0 0 1px var(--chip); transform: translateX(-2px); }
 .dir--deep .dir__links a, .dir--night .dir__prizes a { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); --ring: rgba(255, 255, 255, .32); --row-hover: rgba(255, 255, 255, .1); --chip: #fff; --chev-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%230B1D26' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .bento--dirs .dir.is-in { transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .8s var(--ease); }
