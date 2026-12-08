@@ -346,12 +346,20 @@
 
   <!-- 4. VALUES -->
   <section class="values" aria-label="Наши принципы">
-    <div class="wrap values__row">
-      <article class="value" data-reveal>
+    <div class="wrap values__grid">
+      <article class="values__card values__card--people" data-reveal>
+        <div class="values__strip">
+          <span class="values__shot" style="--x:0%"><img src="assets/img/team.webp" width="1680" height="839" loading="lazy" decoding="async" alt="Сотрудник склада в сигнальном жилете"></span>
+          <span class="values__shot" style="--x:25%"><img src="assets/img/team.webp" width="1680" height="839" loading="lazy" decoding="async" alt="Сотрудница склада в защитной каске"></span>
+          <span class="values__shot" style="--x:50%"><img src="assets/img/team.webp" width="1680" height="839" loading="lazy" decoding="async" alt="Сотрудник офиса MSP на рабочей встрече"></span>
+        </div>
+        <span class="values__chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
         <h2>Экспертность в&nbsp;своём деле</h2>
         <p>Большой опыт, накопленный за&nbsp;многие годы, позволяет передавать знания коллегам и&nbsp;отрасли.</p>
       </article>
-      <article class="value" data-reveal>
+      <article class="values__card values__card--lab" data-reveal>
+        <figure class="values__media"><img src="assets/img/lab.webp" width="1280" height="640" loading="lazy" decoding="async" alt="Специалист лаборатории MSP работает с тестером растворения"></figure>
+        <span class="values__chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
         <h2>Прогрессивные технологии</h2>
         <p>Предъявляем высокие требования к&nbsp;себе и&nbsp;обществу.</p>
       </article>
@@ -391,18 +399,24 @@
     </div>
   </section>
 
-    <!-- 7. WE CARE -->
+  <!-- 7. WE CARE -->
   <section class="care" aria-labelledby="care-title">
     <div class="wrap">
-      <div class="care__panel" data-reveal>
-        <div class="care__intro">
-          <h2 id="care-title">Мы заботимся</h2>
-          <p>Мы заботимся о&nbsp;людях и&nbsp;обществе в&nbsp;целом. Мы уверены, что только так можно достичь большего.</p>
+      <div class="care__sheet" data-reveal>
+        <h2 id="care-title" class="care__title">Мы <span>заботимся</span></h2>
+        <div class="care__lead">
+          <p>Мы заботимся о&nbsp;людях и&nbsp;обществе в&nbsp;целом. <span>Мы уверены, что только так можно достичь большего.</span></p>
           <a class="pill pill--dark" href="https://medservice.kz/o-kompanii/sotsialnaya-otvetstvennost">Как мы помогаем <span class="pill__arrow" aria-hidden="true"></span></a>
         </div>
         <ul class="care__list">
-          <li><b>Special Olympics Kazakhstan</b><span>Партнёрство со&nbsp;Специальной Олимпиадой Казахстана</span></li>
-          <li><b>Фармацевтическое образование</b><span>Содействие развитию фармацевтического образования среди студентов медицинских вузов Казахстана</span></li>
+          <li class="care__item">
+            <h3>Special Olympics Kazakhstan</h3>
+            <p>Партнёрство со&nbsp;Специальной Олимпиадой Казахстана</p>
+          </li>
+          <li class="care__item">
+            <h3>Фармацевтическое образование</h3>
+            <p>Содействие развитию фармацевтического образования среди студентов медицинских вузов Казахстана</p>
+          </li>
         </ul>
       </div>
     </div>
