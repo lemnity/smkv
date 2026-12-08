@@ -304,7 +304,7 @@ p { text-wrap: pretty; }
 
 /* ---------- section heads ---------- */
 section { position: relative; }
-.dirs, .news, .awards, .products { padding-top: var(--sec); }
+.dirs, .news, .products { padding-top: var(--sec); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: clamp(28px, 4vw, 48px); }
 .sec-head h1, .sec-head h2 { max-width: 22ch; }
 .sec-head__lead { margin-top: 12px; color: var(--ink-2); max-width: 46ch; }
@@ -417,40 +417,9 @@ section { position: relative; }
 .fact__l { font-weight: 500; }
 .fact__d { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-night); color: var(--on-night-2); font-size: var(--fs-0); }
 
-/* ---------- 6. awards ---------- */
-/* the picture breaks out above the card, as on medservice.kz */
-/* like medservice.kz: one pale panel, title on the right, two collages (event photo + the prize)
-   that break out of the panel top and bottom; first caption sits high, second low */
-.awards { padding-bottom: clamp(48px, 6vw, 80px); }
-.awards__panel {
-  display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(200px, .8fr); align-items: center; gap: clamp(24px, 3vw, 40px);
-  min-height: clamp(360px, 30vw, 430px); margin-top: clamp(56px, 6vw, 90px); padding: 0 clamp(24px, 4vw, 56px);
-  border-radius: var(--r-xl); background: linear-gradient(160deg, #E6F1F8, #D8E9F2);
-}
-.awards__row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); align-self: stretch; }
-.award { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); }
-.award--top { align-items: start; }
-.award--bottom { align-items: end; }
-.award__collage { position: relative; aspect-ratio: 5 / 6; }
-.award--top .award__collage { margin-top: calc(-1 * clamp(48px, 5vw, 80px)); }
-.award--bottom .award__collage { margin-top: clamp(40px, 5vw, 80px); margin-bottom: calc(-1 * clamp(48px, 5vw, 80px)); }
-.award__photo {
-  position: absolute; top: 0; left: 0; width: 88%; height: 74%; object-fit: cover; border-radius: 22px;
-  box-shadow: 0 24px 40px -20px rgba(11, 29, 38, .45); transform: rotate(-4deg); transition: transform .6s var(--ease);
-}
-.award__item { position: absolute; right: 0; bottom: 0; height: auto; transition: transform .6s var(--ease); }
-.award__item--medal { width: 62%; transform: rotate(6deg); filter: drop-shadow(0 20px 26px rgba(11, 29, 38, .3)); }
-.award__item--plate { width: 80%; border-radius: 12px; transform: rotate(3deg); box-shadow: 0 24px 40px -18px rgba(11, 29, 38, .55); }
-.award:hover .award__photo { transform: rotate(-2deg) translateY(-4px); }
-.award:hover .award__item { transform: rotate(0deg) translateY(-6px); }
-.award__body { display: grid; gap: 12px; padding-block: clamp(28px, 4vw, 56px); }
-.award__tag { justify-self: start; padding: 6px 12px; border-radius: 999px; font-size: .8125rem; font-weight: 500; color: var(--deep-teal); background: rgba(255, 255, 255, .75); }
-.award p { font-size: clamp(1rem, .9rem + .3vw, 1.1875rem); line-height: 1.4; letter-spacing: -.008em; max-width: 26ch; }
-.awards__head { display: grid; gap: 24px; justify-items: start; }
-.awards__head h2 { font-size: clamp(1.9rem, 1.2rem + 1.4vw, 2.75rem); white-space: nowrap; }
 
 /* ---------- 7. we care ---------- */
-.care { padding-top: clamp(16px, 2vw, 24px); }
+.care { padding-top: clamp(48px, 6vw, 88px); }
 .care__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); padding: clamp(28px, 5vw, 64px); border-radius: var(--r-xl);
   background: radial-gradient(60% 80% at 100% 0%, rgba(91, 209, 194, .35), transparent 70%), var(--bg-2); }
 .care__intro p { margin: 18px 0 28px; color: var(--ink-2); max-width: 38ch; }
@@ -556,9 +525,6 @@ section { position: relative; }
   .news__grid .post:nth-child(4) time, .news__grid .post:nth-child(4) h3 { padding-inline: 10px; }
   .adv__grid { grid-template-columns: 1fr 1fr; }
   .care__panel, .sub__panel { grid-template-columns: 1fr; }
-  .awards__panel { grid-template-columns: 1fr; padding-top: 40px; }
-  .awards__head { order: -1; grid-auto-flow: column; justify-content: space-between; align-items: end; }
-  .award--top .award__collage { margin-top: 0; }
   .foot__cols { grid-template-columns: 1fr 1fr; }
   .foot__brand { grid-column: 1 / -1; }
 }
@@ -567,13 +533,7 @@ section { position: relative; }
   .bento--dirs { grid-template-columns: 1fr; }
   .dir:nth-child(n), .mini { grid-column: 1; }
   .dir { min-height: 0 !important; }
-  .news__grid, .values__row, .awards__row, .shelf, .adv__grid { grid-template-columns: 1fr; }
-  .awards__panel { grid-template-columns: 1fr; padding: 36px 20px 48px; }
-  .awards__head { order: -1; }
-  .awards__row { grid-template-columns: 1fr; gap: 48px; }
-  .award, .award--top, .award--bottom { grid-template-columns: 1fr; align-items: start; }
-  .award__collage, .award--top .award__collage, .award--bottom .award__collage { width: min(78%, 320px); margin: 0 auto; aspect-ratio: 1 / 1; }
-  .award__body { padding-block: 0; }
+  .news__grid, .values__row, .shelf, .adv__grid { grid-template-columns: 1fr; }
   .stage, .slide__media { margin-inline: calc(var(--gut) * -1 + 8px); border-radius: var(--r-l); }
   .stage { padding: 16px; min-height: 0; }
   .slide__media { height: 360px; }
