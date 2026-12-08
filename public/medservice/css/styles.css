@@ -419,7 +419,7 @@ section { position: relative; }
 
 
 /* ---------- 7. we care ---------- */
-.care { padding-top: clamp(48px, 6vw, 88px); }
+.care { padding-top: var(--sec); }
 .care__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); padding: clamp(28px, 5vw, 64px); border-radius: var(--r-xl);
   background: radial-gradient(60% 80% at 100% 0%, rgba(91, 209, 194, .35), transparent 70%), var(--bg-2); }
 .care__intro p { margin: 18px 0 28px; color: var(--ink-2); max-width: 38ch; }
@@ -440,7 +440,7 @@ section { position: relative; }
 .prd__d { color: rgba(11, 29, 38, .78); font-size: var(--fs-0); }
 
 /* ---------- 9. subscribe ---------- */
-.sub { padding: var(--sec) 0 clamp(16px, 2vw, 24px); }
+.sub { padding: var(--sec) 0 0; }
 .sub__panel {
   position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 24px 64px;
   padding: clamp(28px, 5vw, 64px); border-radius: var(--r-xl); background: linear-gradient(160deg, var(--night-2), var(--night)); color: #fff;
@@ -462,7 +462,7 @@ section { position: relative; }
 .sub__status { flex-basis: 100%; font-size: var(--fs-0); color: var(--teal); }
 
 /* ---------- footer ---------- */
-.foot { padding: clamp(48px, 6vw, 80px) 0 32px; font-size: var(--fs-0); color: var(--ink-2); }
+.foot { padding: var(--sec) 0 32px; font-size: var(--fs-0); color: var(--ink-2); }
 .foot__cols { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 32px; }
 .foot__brand { display: grid; gap: 2px; align-content: start; justify-items: start; }
 .foot__brand img { height: 30px; width: auto; margin-bottom: 8px; }
