@@ -315,6 +315,7 @@ button, input { font: inherit; color: inherit; }
 .app { background: var(--bone); color: var(--ink); padding: clamp(72px, 10vw, 140px) 0; }
 .app dd { color: #6B5D50; }
 .app__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.feat { margin: 28px 0 36px; }
 .app__shot img { width: 100%; height: auto; }
 .tabs { display: grid; margin: 36px 0 40px; }
 .tabs > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(31, 22, 17, .14); }
@@ -520,14 +521,10 @@ button, input { font: inherit; color: inherit; }
 }
 .feat__tab:last-child { border-bottom: 1px solid rgba(31, 22, 17, .12); }
 .feat__name { font: 700 clamp(20px, 2vw, 26px)/1.2 var(--display); letter-spacing: -.015em; color: rgba(31, 22, 17, .38); transition: color .35s; }
-.feat__desc {
-  display: block; max-height: 0; overflow: hidden; color: #6B5D50; font-size: 16px; max-width: 42ch;
-  opacity: 0; transition: max-height .5s var(--ease), opacity .4s;
-}
-.feat__tab[aria-selected="true"] .feat__desc { max-height: 5em; opacity: 1; }
-.feat__tab { gap: 0; }
-.feat__tab[aria-selected="true"] .feat__name { margin-bottom: 6px; }
-.feat__name { transition: color .35s, margin .4s var(--ease); }
+/* every description stays in the flow, so switching tabs never changes the block height */
+.feat__desc { display: block; color: rgba(107, 93, 80, .55); font-size: 16px; max-width: 42ch; transition: color .35s; }
+.feat__tab[aria-selected="true"] .feat__desc { color: #6B5D50; }
+.feat__tab { gap: 6px; padding: 20px 0; }
 .feat__tab[aria-selected="true"] .feat__name, .feat__tab:hover .feat__name { color: var(--ink); }
 .feat__bar { position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--rust); }
 .feat__tab[aria-selected="true"] .feat__bar { width: 100%; }
