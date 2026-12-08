@@ -225,6 +225,26 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
 
+  /* ---------- odometer numbers ---------- */
+  // each digit rolls through a full 0–9 loop and stops on its value when the number scrolls into view
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nums = [...document.querySelectorAll('.facts dt, .bento__year')];
+    nums.forEach((el) => {
+      const text = el.textContent.trim();
+      if (!/^\d+$/.test(text)) return;
+      const digits = [...text].map((d, k) => {
+        const rows = Array.from({ length: 20 }, (_, n) => `<span>${n % 10}</span>`).join('') + `<span>${d}</span>`;
+        // later digits travel further and start a little later, like a mechanical counter
+        return `<span class="odo__d"><span class="odo__col" style="--idx:${20};--dd:${k * 90}ms">${rows}</span></span>`;
+      }).join('');
+      el.innerHTML = `<span class="visually-hidden">${text}</span><span class="odo" aria-hidden="true">${digits}</span>`;
+    });
+    const counter = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-counted'); counter.unobserve(en.target); } });
+    }, { threshold: .6 });
+    nums.forEach((el) => counter.observe(el));
+  }
+
   /* ---------- reveal ---------- */
   // siblings revealed together get a short stagger
   document.querySelectorAll('[data-r]').forEach((el) => {

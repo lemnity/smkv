@@ -306,6 +306,16 @@ address { font-style: normal; }
 .bento__item--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11, 11, 12, .95) 0%, rgba(11, 11, 12, .4) 45%, rgba(11, 11, 12, .05) 75%); }
 .bento__body { display: grid; gap: 20px; }
 .bento__item--photo .bento__year { font-size: clamp(3.5rem, 7vw, 6.5rem); }
+
+/* ---------- odometer numbers ---------- */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo__d { display: inline-block; height: 1em; line-height: 1; overflow: hidden; }
+.odo__col {
+  display: block; transform: translate3d(0, 0, 0);
+  transition: transform 1.8s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--dd, 0ms);
+}
+.odo__col > span { display: block; height: 1em; }
+.is-counted .odo__col { transform: translate3d(0, calc(var(--idx) * -1em), 0); }
 .bento__item--photo ul li { font-size: 17px; color: var(--text); }
 
 /* ---------- news ---------- */
