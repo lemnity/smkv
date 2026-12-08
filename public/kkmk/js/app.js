@@ -69,6 +69,11 @@
       });
     }
 
+    // autoscale: the phone wall is sized to the ribbon's height, so it fills any screen the same way
+    const fit = () => ribbon.style.setProperty('--rs', (ribbon.offsetHeight / (innerWidth <= 900 ? 790 : 1120)).toFixed(3));
+    fit();
+    addEventListener('resize', fit);
+
     const cols = [...ribbon.querySelectorAll('.ribbon__col')];
     if (!reduce) {
       let ticking = false;
@@ -255,6 +260,129 @@
       if (e.target.type === 'checkbox') e.target.closest('.check').removeAttribute('data-invalid');
     });
   });
+
+
+  /* Activation: a live card that fills in as the visitor types */
+  const actForm = document.getElementById('act-form');
+  const acard = document.getElementById('acard');
+  if (actForm && acard) {
+    const slot = n => acard.querySelector(`[data-slot="${n}"]`);
+    const prev = {};
+    const paint = (name, text, placeholder) => {
+      const el = slot(name), was = prev[name] || '';
+      el.textContent = '';
+      const full = text || '';
+      const shown = Math.max(full.length, placeholder.length);
+      for (let i = 0; i < shown; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'ch';
+        if (i < full.length) {
+          sp.textContent = full[i];
+          if (i >= was.length && full.length > was.length && i === full.length - 1) sp.classList.add('is-new');
+        } else {
+          sp.textContent = placeholder[i];
+          sp.classList.add('ph');
+        }
+        el.appendChild(sp);
+      }
+      prev[name] = full;
+    };
+    const f = n => actForm.querySelector(`[name="${n}"]`);
+    const fmtCode = v => {
+      const c = v.toUpperCase().replace(/[^0-9A-ZА-Я]/g, '').slice(0, 8);
+      return [c.slice(0, 2), c.slice(2, 6), c.slice(6, 8)].filter(Boolean).join('-');
+    };
+    const fmtPhone = v => {
+      let d = v.replace(/\D/g, '');
+      if (d.startsWith('8')) d = '7' + d.slice(1);
+      if (d && !d.startsWith('7')) d = '7' + d;
+      d = d.slice(0, 11);
+      if (!d) return '';
+      const p = d.slice(1);
+      let out = '+7';
+      if (p.length) out += ' (' + p.slice(0, 3);
+      if (p.length >= 3) out += ')';
+      if (p.length > 3) out += ' ' + p.slice(3, 6);
+      if (p.length > 6) out += '-' + p.slice(6, 8);
+      if (p.length > 8) out += '-' + p.slice(8, 10);
+      return out;
+    };
+    const render = () => {
+      paint('code', f('code').value, 'KK-0000-00');
+      const holder = [f('last').value, f('first').value].map(x => x.trim()).filter(Boolean).join(' ').toUpperCase();
+      paint('holder', holder, 'ФАМИЛИЯ ИМЯ');
+      paint('phone', f('phone').value, '+7 (000) 000-00-00');
+      const sign = [f('first').value.trim(), f('last').value.trim()].filter(Boolean).join(' ');
+      paint('sign', sign, '');
+    };
+
+    // the focus frame slides to the part of the card being filled
+    const within = (el, face) => {
+      let x = 0, y = 0, n = el;
+      while (n && n !== face) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { x, y };
+    };
+    const targets = { code: 'code', last: 'holder', first: 'holder', middle: 'holder', phone: 'phone' };
+    let flippedBack = false;
+    const setFlip = back => {
+      flippedBack = back;
+      acard.style.setProperty('--flip', back ? '180deg' : '0deg');
+    };
+    const frameTo = name => {
+      acard.querySelectorAll('.acard__focus').forEach(fr => fr.classList.remove('is-on'));
+      if (!name) return;
+      const el = slot(targets[name]);
+      const face = el.closest('.card__face');
+      const fr = face.querySelector('.acard__focus');
+      const target = name === 'phone' ? el.parentElement : el;
+      const p = within(target, face);
+      fr.style.left = `${p.x - 8}px`; fr.style.top = `${p.y - 6}px`;
+      fr.style.width = `${Math.max(target.offsetWidth, 60) + 16}px`; fr.style.height = `${target.offsetHeight + 12}px`;
+      fr.classList.add('is-on');
+    };
+    actForm.addEventListener('input', e => {
+      const t = e.target;
+      if (t.name === 'code') { const v = fmtCode(t.value); if (v !== t.value) t.value = v; }
+      if (t.name === 'phone') { const v = fmtPhone(t.value); if (v !== t.value) t.value = v; }
+      acard.classList.remove('is-activated');
+      render();
+      if (targets[t.name]) frameTo(t.name);
+    });
+    actForm.addEventListener('focusin', e => {
+      const n = e.target.name;
+      if (!targets[n]) { frameTo(null); return; }
+      setFlip(n === 'phone');
+      frameTo(n);
+    });
+    actForm.addEventListener('focusout', () => setTimeout(() => {
+      if (!actForm.contains(document.activeElement)) { frameTo(null); setFlip(false); }
+    }, 0));
+    actForm.addEventListener('submit', () => setTimeout(() => {
+      if (actForm.querySelector('.form__msg').classList.contains('is-ok')) {
+        frameTo(null); setFlip(false);
+        acard.classList.remove('is-activated'); void acard.offsetWidth; acard.classList.add('is-activated');
+      }
+    }, 0));
+    render();
+
+    // gentle tilt with the pointer
+    const astage = document.getElementById('acard-stage');
+    if (finePointer && !reduce) {
+      astage.addEventListener('pointermove', e => {
+        const r = astage.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        acard.classList.add('is-tracking');
+        acard.style.setProperty('--ry', `${(px - 0.5) * 16}deg`);
+        acard.style.setProperty('--rx', `${(0.5 - py) * 12}deg`);
+        acard.style.setProperty('--mx', `${(flippedBack ? 1 - px : px) * 100}%`);
+        acard.style.setProperty('--my', `${py * 100}%`);
+      });
+      astage.addEventListener('pointerleave', () => {
+        acard.classList.remove('is-tracking');
+        ['--rx', '--ry'].forEach(v => acard.style.setProperty(v, '0deg'));
+      });
+    }
+  }
 
   /* Facts: count up once when the row comes into view */
   const facts = document.querySelector('.facts');

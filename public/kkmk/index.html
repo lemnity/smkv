@@ -342,6 +342,34 @@
       <div data-reveal>
         <h2 id="act-h" class="h2">Активация пластиковой карты</h2>
         <p class="muted">Спасибо, что поддерживаете Мужской клуб. Код напечатан на&nbsp;лицевой стороне карты. После активации все предложения партнёров откроются в&nbsp;приложении.</p>
+        <!-- Live card: fills in as the form is typed (decorative, the form holds the real fields) -->
+        <div class="acard-stage" id="acard-stage" aria-hidden="true">
+          <div class="card acard" id="acard">
+            <div class="card__inner">
+              <div class="card__face card__front">
+                <svg class="card__mark" viewBox="0 0 1080 1080"><use href="#mark" width="1080" height="1080"/></svg>
+                <span class="card__chip"></span>
+                <div class="card__top"><span class="card__label">Клубная карта</span><span class="acard__brand">ККМК</span></div>
+                <div class="acard__code" data-slot="code"></div>
+                <div class="acard__row">
+                  <div class="acard__field"><small>Владелец</small><span class="acard__holder" data-slot="holder"></span></div>
+                  <div class="acard__field acard__field--r"><small>Действует до</small><span>12/26</span></div>
+                </div>
+                <span class="acard__stamp">Активирована</span>
+                <span class="acard__focus"></span>
+                <span class="card__sheen"></span>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__stripe"></span>
+                <div class="acard__sign"><small>Подпись владельца</small><span data-slot="sign"></span></div>
+                <div class="acard__field"><small>Телефон</small><span class="acard__phone" data-slot="phone"></span></div>
+                <span class="acard__focus"></span>
+                <span class="card__sheen"></span>
+              </div>
+            </div>
+          </div>
+          <span class="acard__shadow"></span>
+        </div>
       </div>
       <form class="act" data-reveal style="--d:.1s" id="act-form" novalidate aria-labelledby="act-h">
         <label class="field field--code"><span>Код пластиковой карты</span><input name="code" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="KK-0000-00" required></label>
