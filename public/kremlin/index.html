@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Государственный Кремлёвский оркестр — концепт главной страницы</title>
+  <meta name="description" content="Концепт редизайна главной страницы Государственного Кремлёвского оркестра Управления делами Президента Российской Федерации.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#6E1423">
+  <link rel="icon" href="assets/img/mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#afisha">Перейти к афише</a>
+
+  <header class="hdr" id="top">
+    <div class="wrap hdr__in">
+      <a class="brand" href="#top" aria-label="Государственный Кремлёвский оркестр, на главную">
+        <img src="assets/img/mark.png" alt="" width="22" height="34">
+        <span>Государственный<br>Кремлёвский оркестр</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Разделы">
+        <a href="#afisha">Афиша</a>
+        <a href="#orchestra">Оркестр</a>
+        <a href="#conductor">Дирижёр</a>
+        <a href="#history">Проекты</a>
+        <a href="#news">Новости</a>
+        <a href="#contacts">Контакты</a>
+        <a class="nav__tel" href="tel:+74956639922">+7 495 663-99-22</a>
+      </nav>
+      <a class="hdr__tel" href="tel:+74956639922">+7 495 663-99-22</a>
+      <a class="btn btn--line hdr__cta" href="#afisha">Купить билет</a>
+      <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="staff" viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 4H1600M0 22H1600M0 40H1600M0 58H1600M0 76H1600"/>
+      </svg>
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <p class="hero__kicker">Управление делами Президента Российской&nbsp;Федерации</p>
+          <h1 id="hero-title" class="hero__title">
+            <span>Государственный</span>
+            <span>Кремлёвский</span>
+            <span>оркестр</span>
+          </h1>
+          <p class="hero__lead">Симфонический и духовой оркестры, которые играют на государственных церемониях и в лучших залах Москвы. Художественный руководитель и главный дирижёр&nbsp;— Константин Чудовский.</p>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="#afisha">Смотреть афишу</a>
+            <a class="link link--light" href="#orchestra">Об оркестре</a>
+          </div>
+        </div>
+
+        <a class="next" id="next" href="#afisha">
+          <figure class="next__poster"><img id="next-img" src="assets/img/p-13-12.jpg" alt="" width="509" height="720"></figure>
+          <div class="next__meta">
+            <p class="next__label">Ближайший концерт</p>
+            <p class="next__date" id="next-date">13 декабря, 19:00</p>
+            <p class="next__title" id="next-title">Шехеразада. Половецкие пляски. Ночь на Лысой горе</p>
+            <p class="next__venue" id="next-venue">Большой зал консерватории</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- AFISHA -->
+    <section class="afisha" id="afisha" aria-labelledby="afisha-title">
+      <div class="wrap">
+        <div class="afisha__head">
+          <h2 id="afisha-title" class="h2">Афиша на&nbsp;декабрь</h2>
+          <div class="filters" role="group" aria-label="Площадка">
+            <button type="button" class="chip is-on" data-f="all" aria-pressed="true">Все залы</button>
+            <button type="button" class="chip" data-f="mgk" aria-pressed="false">Консерватория</button>
+            <button type="button" class="chip" data-f="dom" aria-pressed="false">Дом Союзов</button>
+            <button type="button" class="chip" data-f="sobor" aria-pressed="false">Собор Петра и&nbsp;Павла</button>
+            <button type="button" class="chip" data-f="tver" aria-pressed="false">Тверь</button>
+          </div>
+        </div>
+        <ol class="prog" id="prog"></ol>
+        <p class="afisha__foot">Билеты продаются в кассах площадок и на сайтах залов. Справки по телефону <a href="tel:+74956639922">+7 495 663-99-22</a>.</p>
+      </div>
+      <figure class="peek" id="peek" aria-hidden="true"><img alt="" id="peek-img"></figure>
+    </section>
+
+    <!-- ORCHESTRA -->
+    <section class="orch" id="orchestra" aria-labelledby="orch-title">
+      <div class="wrap"><div class="orch__grid">
+        <div class="orch__intro">
+          <h2 id="orch-title" class="h2">Оркестр</h2>
+          <p class="big">Оркестр создан в&nbsp;2019 году на&nbsp;основе творческого состава Государственного духового оркестра России и&nbsp;передан в&nbsp;ведение Управления делами Президента.</p>
+          <p>Он играет на официальных государственных и общественно-политических мероприятиях и знакомит слушателей с русской классической музыкой. Постоянные площадки&nbsp;— Большой зал Московской консерватории, Московский международный Дом музыки и «Зарядье».</p>
+        </div>
+        <div class="ens">
+          <article class="ens__item">
+            <h3>Симфонический оркестр</h3>
+            <p>Русская и европейская симфоническая классика, оперные гала, балетная музыка Чайковского и программы с солистами.</p>
+          </article>
+          <article class="ens__item">
+            <h3>Духовой оркестр</h3>
+            <p>Государственные церемонии, праздники городов и гастроли по регионам. Лауреат специальной премии «Хрустальная Вера».</p>
+          </article>
+          <article class="ens__item">
+            <h3>Ансамбль солистов</h3>
+            <p>Камерный состав из музыкантов оркестра. Представлен публике 28&nbsp;августа 2026&nbsp;года.</p>
+          </article>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- CONDUCTOR -->
+    <section class="cond" id="conductor" aria-labelledby="cond-title">
+      <div class="wrap cond__grid">
+        <figure class="cond__photo">
+          <img src="assets/img/chudovsky.jpg" alt="Константин Чудовский" width="267" height="400" loading="lazy">
+        </figure>
+        <div class="cond__text">
+          <p class="cond__role">Художественный руководитель и главный дирижёр</p>
+          <h2 id="cond-title" class="cond__name">Константин Чудовский</h2>
+          <p class="big">Окончил Московскую консерваторию по классу оперно-симфонического дирижирования Геннадия Рождественского. Лауреат молодёжной премии «Триумф» и премии «Браво», в репертуаре больше тридцати оперных и балетных постановок.</p>
+          <dl class="career">
+            <div><dt>2007–2014</dt><dd>Первый приглашённый дирижёр «Геликон-оперы»</dd></div>
+            <div><dt>2013–2019</dt><dd>Главный дирижёр Муниципального театра Сантьяго, Чили</dd></div>
+            <div><dt>с 2019</dt><dd>Главный дирижёр «Урал Оперы Балета», Екатеринбург</dd></div>
+            <div><dt>с 2020</dt><dd>Художественный руководитель и главный дирижёр Кремлёвского оркестра</dd></div>
+            <div><dt>с 2022</dt><dd>Приглашённый дирижёр Большого театра</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="hist" id="history" aria-labelledby="hist-title">
+      <div class="wrap">
+        <h2 id="hist-title" class="h2">Главные проекты</h2>
+        <ol class="years">
+          <li>
+            <h3>2021</h3>
+            <ul>
+              <li>«Россия&nbsp;— народу Сирии» на авиабазе Хмеймим</li>
+              <li>80-летие битвы за Москву, Подольск</li>
+              <li>Концерт ко Дню Победы на Сахалине</li>
+            </ul>
+          </li>
+          <li>
+            <h3>2022</h3>
+            <ul>
+              <li>«Россия&nbsp;— народу Сирии» в Дамаске</li>
+              <li>«Во имя жизни&nbsp;— Мариуполь»</li>
+              <li>День Победы на ВДНХ</li>
+              <li>Дни освобождения Твери и Рязани</li>
+            </ul>
+          </li>
+          <li>
+            <h3>2023</h3>
+            <ul>
+              <li>Концерт ко Дню Победы в Луганске</li>
+            </ul>
+          </li>
+          <li>
+            <h3>2026</h3>
+            <ul>
+              <li>Проект оркестра вошёл в лучшие практики Минкультуры России</li>
+              <li>Гастроли духового оркестра по Тверской области</li>
+              <li>Первое выступление в «Сириусе»</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="news" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="news__head">
+          <h2 id="news-title" class="h2">Новости</h2>
+          <a class="link" href="https://kremlinorchestra.ru/news/">Все новости</a>
+        </div>
+        <ul class="news__list">
+          <li><a href="https://kremlinorchestra.ru/zhemchuzhinyi-russkoj-muzyiki-gosudarstvennyij-kremlyovskij-orkestr-vpervyie-vyistupil-v-siriuse.html"><time datetime="2026-11-27">27 ноября</time><span>«Жемчужины русской музыки»: оркестр впервые выступил в «Сириусе»</span></a></li>
+          <li><a href="https://kremlinorchestra.ru/125-let-vtoromu-fortepiannomu-konczertu-sergeya-raxmaninova.html"><time datetime="2026-11-23">23 ноября</time><span>125 лет Второму фортепианному концерту Рахманинова</span></a></li>
+          <li><a href="https://kremlinorchestra.ru/gosudarstvennyij-kremlyovskij-duxovoj-orkestr-provel-gastrolnyij-tur-po-tverskoj-oblasti.html"><time datetime="2026-11-02">2 ноября</time><span>Духовой оркестр провёл гастрольный тур по Тверской области</span></a></li>
+          <li><a href="https://kremlinorchestra.ru/bal-vivaldi-gosudarstvennyij-kremlyovskij-duxovoj-orkestr-vpervyie-vyistupil-v-kolonnom-zale-doma-soyuzov.html"><time datetime="2026-10-26">26 октября</time><span>«Бал Вивальди»: духовой оркестр впервые выступил в Колонном зале Дома Союзов</span></a></li>
+          <li><a href="https://kremlinorchestra.ru/proekt-gosudarstvennogo-kremlyovskogo-orkestra-voshyol-v-chislo-luchshix-praktik-minkulturyi-rossii.html"><time datetime="2026-10-15">15 октября</time><span>Проект оркестра вошёл в число лучших практик Минкультуры России</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACTS / FOOTER -->
+  <footer class="ftr" id="contacts">
+    <svg class="staff staff--ftr" viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 4H1600M0 22H1600M0 40H1600M0 58H1600M0 76H1600"/>
+    </svg>
+    <div class="wrap ftr__grid">
+      <div class="ftr__main">
+        <h2 class="ftr__title">Контакты</h2>
+        <a class="ftr__tel" href="tel:+74956639922">+7 495 663-99-22</a>
+        <a class="ftr__mail" href="mailto:info@kremlinorchestra.ru">info@kremlinorchestra.ru</a>
+        <address>Москва, Малая Никитская улица, 24, строение 1–2</address>
+      </div>
+      <dl class="ftr__people">
+        <div><dt>Пресс-служба</dt><dd><a href="mailto:press@kremlinorchestra.ru">press@kremlinorchestra.ru</a></dd></div>
+        <div><dt>Концертная деятельность</dt><dd><a href="mailto:concert@kremlinorchestra.ru">concert@kremlinorchestra.ru</a></dd></div>
+        <div><dt>Социальные сети</dt><dd><a href="https://vk.com/kremlinorchestra">ВКонтакте</a> <a href="https://t.me/kremlinorchestra">Телеграм</a></dd></div>
+      </dl>
+    </div>
+    <div class="wrap ftr__legal">
+      <p>Федеральное государственное бюджетное учреждение культуры «Государственный Кремлёвский оркестр»</p>
+      <p>Концепт редизайна главной страницы. Тексты, фотографии и афиши&nbsp;— с сайта <a href="https://kremlinorchestra.ru">kremlinorchestra.ru</a>.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
