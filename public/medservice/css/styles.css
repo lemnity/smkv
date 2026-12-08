@@ -332,14 +332,19 @@ section { position: relative; }
 .dir--white { background: var(--surface); box-shadow: var(--shadow); }
 .dir--mint { background: linear-gradient(180deg, #DDF3EF, #C9E1FB); }
 .dir--mint .dir__links, .dir--mint .dir__links a { border-color: rgba(11, 29, 38, .14); }
-.dir--gold { background: linear-gradient(160deg, #FFF4DC, #F6DDA6); }
-.dir--gold p { color: rgba(11, 29, 38, .8); margin-top: 0; }
-.dir__awards { display: flex; justify-content: center; align-items: center; margin-block: auto; padding: 6px 0 4px; pointer-events: none; }
-.dir__awards img { width: clamp(84px, 7.4vw, 112px); height: auto; filter: drop-shadow(0 16px 22px rgba(90, 67, 16, .25)); transition: transform .6s var(--ease); }
-.dir__awards img:first-child { width: clamp(78px, 6.6vw, 100px); transform: rotate(-9deg); margin-right: -16px; position: relative; z-index: 1; }
-.dir__awards img:last-child { width: clamp(104px, 9.4vw, 142px); transform: rotate(6deg); margin-top: 18px; border-radius: 6px; }
-.dir--gold:hover .dir__awards img:first-child { transform: rotate(-12deg) translateY(-6px); }
-.dir--gold:hover .dir__awards img:last-child { transform: rotate(10deg) translateY(-6px); }
+/* Awards tile: night panel with a list of prizes, same rhythm as the link lists of the other tiles */
+.dir--night { color: #fff; background: radial-gradient(70% 80% at 100% 0%, rgba(91, 209, 194, .28), transparent 65%), radial-gradient(60% 70% at 0% 100%, rgba(61, 139, 242, .25), transparent 70%), linear-gradient(160deg, var(--night-2), var(--night)); }
+.dir--night :focus-visible { box-shadow: 0 0 0 2px var(--night), 0 0 0 4px var(--teal); }
+.dir__prizes { display: grid; margin-top: auto; border-top: 1px solid var(--line-night); }
+.dir__prizes a { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-night); text-decoration: none; }
+.dir__prizes a::after { content: ""; width: 8px; height: 8px; border-top: 1.6px solid currentColor; border-right: 1.6px solid currentColor; transform: rotate(45deg); opacity: .55; transition: transform .25s var(--ease), opacity .2s; }
+.dir__prizes a:hover::after { transform: translateX(3px) rotate(45deg); opacity: 1; }
+.dir__prizes img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); transition: transform .5s var(--ease); }
+.dir__prizes img.is-plate { height: 48px; border-radius: 6px; transform: rotate(-4deg); }
+.dir__prizes a:hover img { transform: scale(1.08) rotate(-6deg); }
+.dir__prizes span { display: grid; gap: 2px; }
+.dir__prizes b { font-weight: 500; line-height: 1.25; }
+.dir__prizes small { font-size: .8125rem; color: var(--on-night-2); }
 .mini {
   grid-column: span 3; display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: var(--r-m);
   background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; transition: background-color .2s;
