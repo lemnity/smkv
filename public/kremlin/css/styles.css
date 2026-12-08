@@ -273,6 +273,18 @@ address { font-style: normal; }
 .career li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; color: #D4D4D8; }
 .career li:last-child { border-bottom: 1px solid var(--line); }
 .career span { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.career li { position: relative; transition: padding-left .35s var(--ease), color .25s, opacity .3s, background-color .3s; }
+.career span { transition: color .25s; }
+.career li::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
+  background: var(--accent); transform: scaleY(0); transition: transform .35s var(--ease);
+}
+@media (hover: hover) {
+  .career:hover li:not(:hover) { opacity: .45; }
+  .career li:hover { padding-left: 18px; color: var(--text); background: linear-gradient(90deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 70%); }
+  .career li:hover::before { transform: scaleY(1); }
+  .career li:hover span { color: var(--accent-hover); }
+}
 
 /* ---------- projects (bento) ---------- */
 .bento {
