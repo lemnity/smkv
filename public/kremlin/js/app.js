@@ -127,42 +127,22 @@
   }
 
   /* ---------- hero slider ---------- */
-  // a slide advances when its progress bar finishes, so timing always matches what is on screen
   const hero = document.querySelector('.hero');
   const slides = [...hero.querySelectorAll('.hero__slide')];
-  const dots = [...hero.querySelectorAll('.dot')];
-  const pauseBtn = hero.querySelector('.pause');
+  const SLIDE_MS = 7000;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const capNum = document.getElementById('slide-num');
-  const capText = document.getElementById('slide-cap');
-  let cur = 0;
+  let cur = 0, timer = 0;
 
-  const restart = (el) => { el.classList.remove('is-active'); void el.offsetWidth; el.classList.add('is-active'); };
   const go = (i) => {
+    const prevSlide = slides[cur];
     cur = (i + slides.length) % slides.length;
-    slides.forEach((sl, k) => { if (k !== cur) sl.classList.remove('is-active'); });
-    dots.forEach((d, k) => {
-      d.classList.toggle('is-done', k < cur);
-      if (k !== cur) { d.classList.remove('is-active'); d.removeAttribute('aria-current'); }
-    });
-    restart(slides[cur]);
-    restart(dots[cur]);
-    dots[cur].setAttribute('aria-current', 'true');
-    capNum.textContent = `${cur + 1} / ${slides.length}`;
-    capText.textContent = dots[cur].querySelector('.dot__cap').textContent;
+    prevSlide.classList.remove('is-active');
+    void slides[cur].offsetWidth; // restart the slow zoom
+    slides[cur].classList.add('is-active');
   };
-  const setPaused = (on) => {
-    hero.classList.toggle('is-paused', on);
-    pauseBtn.setAttribute('aria-pressed', String(on));
-    pauseBtn.setAttribute('aria-label', on ? 'Запустить смену фотографий' : 'Остановить смену фотографий');
-  };
-
-  dots.forEach((d) => {
-    d.addEventListener('click', () => go(Number(d.dataset.i)));
-    d.querySelector('.dot__bar i').addEventListener('animationend', () => { if (d.classList.contains('is-active')) go(cur + 1); });
-  });
-  pauseBtn.addEventListener('click', () => setPaused(!hero.classList.contains('is-paused')));
-  if (reduceMotion) setPaused(true);
+  const play = () => { clearInterval(timer); if (!reduceMotion && !document.hidden) timer = setInterval(() => go(cur + 1), SLIDE_MS); };
+  document.addEventListener('visibilitychange', play);
+  play();
 
   // swipe between photos on touch screens
   let tx0 = null, ty0 = 0;
@@ -170,7 +150,7 @@
   hero.addEventListener('touchend', (e) => {
     if (tx0 === null) return;
     const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { go(cur + (dx < 0 ? 1 : -1)); play(); }
     tx0 = null;
   }, { passive: true });
 
