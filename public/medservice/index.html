@@ -403,17 +403,21 @@
   <section class="care" aria-labelledby="care-title">
     <div class="wrap">
       <div class="care__sheet" data-reveal>
-        <h2 id="care-title" class="care__title">Мы <span>заботимся</span></h2>
-        <div class="care__lead">
-          <p>Мы заботимся о&nbsp;людях и&nbsp;обществе в&nbsp;целом. <span>Мы уверены, что только так можно достичь большего.</span></p>
+        <div class="care__intro">
+          <h2 id="care-title">Мы заботимся</h2>
+          <p>Мы заботимся о&nbsp;людях и&nbsp;обществе в&nbsp;целом. Мы уверены, что только так можно достичь большего.</p>
           <a class="pill pill--dark" href="https://medservice.kz/o-kompanii/sotsialnaya-otvetstvennost">Как мы помогаем <span class="pill__arrow" aria-hidden="true"></span></a>
         </div>
-        <ul class="care__list">
-          <li class="care__item">
+        <ul class="care__cards">
+          <li class="care__card care__card--deep">
+            <span class="care__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+            <span class="care__chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
             <h3>Special Olympics Kazakhstan</h3>
             <p>Партнёрство со&nbsp;Специальной Олимпиадой Казахстана</p>
           </li>
-          <li class="care__item">
+          <li class="care__card care__card--light">
+            <span class="care__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+            <span class="care__chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
             <h3>Фармацевтическое образование</h3>
             <p>Содействие развитию фармацевтического образования среди студентов медицинских вузов Казахстана</p>
           </li>
@@ -433,28 +437,37 @@
         <a class="pill pill--glass" href="https://medservice.kz/eksklyuzivnaya-produktsiya">Смотреть каталог <span class="pill__arrow" aria-hidden="true"></span></a>
       </div>
       <ul class="shelf">
-        <li class="prd" style="--p1:#E3F6E4; --p2:#B9E7C4" data-reveal>
+        <li class="prd prd--feature" style="--p1:#E3F6E4; --p2:#B9E7C4" data-reveal>
           <a href="https://medservice.kz/eksklyuzivnaya-produktsiya/gedelix">
-            <span class="prd__img"><img src="assets/img/gedeliks.jpg" alt="" loading="lazy" width="540" height="540"></span>
-            <span class="prd__cat">Простуда и&nbsp;грипп</span>
-            <span class="prd__t">Геделикс</span>
-            <span class="prd__d">Сироп, 100&nbsp;мл</span>
+            <span class="prd__img"><img src="assets/img/gedeliks.jpg" alt="Упаковка и флакон сиропа Геделикс" loading="lazy" width="540" height="540"></span>
+            <span class="prd__txt">
+              <span class="prd__cat">Простуда и&nbsp;грипп</span>
+              <span class="prd__t">Геделикс</span>
+              <span class="prd__d">Сироп, 100&nbsp;мл</span>
+            </span>
+            <span class="prd__go" aria-hidden="true"></span>
           </a>
         </li>
-        <li class="prd" style="--p1:#FFF2D9; --p2:#FFD9A0" data-reveal>
+        <li class="prd " style="--p1:#FFF2D9; --p2:#FFD9A0" data-reveal>
           <a href="https://medservice.kz/eksklyuzivnaya-produktsiya/devit-50-000">
-            <span class="prd__img"><img src="assets/img/devit.jpg" alt="" loading="lazy" width="600" height="600"></span>
-            <span class="prd__cat">Витамины и&nbsp;БАД</span>
-            <span class="prd__t">Девит 50&nbsp;000</span>
-            <span class="prd__d">Таблетки, покрытые плёночной оболочкой, 50&nbsp;000&nbsp;МЕ</span>
+            <span class="prd__img"><img src="assets/img/devit.jpg" alt="Упаковка Девит 50 000" loading="lazy" width="600" height="600"></span>
+            <span class="prd__txt">
+              <span class="prd__cat">Витамины и&nbsp;БАД</span>
+              <span class="prd__t">Девит 50&nbsp;000</span>
+              <span class="prd__d">Таблетки, покрытые плёночной оболочкой, 50&nbsp;000&nbsp;МЕ</span>
+            </span>
+            <span class="prd__go" aria-hidden="true"></span>
           </a>
         </li>
-        <li class="prd" style="--p1:#E4EEFF; --p2:#BCD3FF" data-reveal>
+        <li class="prd " style="--p1:#E4EEFF; --p2:#BCD3FF" data-reveal>
           <a href="https://medservice.kz/eksklyuzivnaya-produktsiya/polioksidoniy6">
-            <span class="prd__img"><img src="assets/img/polioksidoniy.png" alt="" loading="lazy" width="305" height="240"></span>
-            <span class="prd__cat">Иммуностимуляторы</span>
-            <span class="prd__t">Полиоксидоний</span>
-            <span class="prd__d">Суппозитории вагинальные и&nbsp;ректальные, 6 и&nbsp;12&nbsp;мг</span>
+            <span class="prd__img"><img src="assets/img/polioksidoniy.png" alt="Упаковка Полиоксидоний" loading="lazy" width="305" height="240"></span>
+            <span class="prd__txt">
+              <span class="prd__cat">Иммуностимуляторы</span>
+              <span class="prd__t">Полиоксидоний</span>
+              <span class="prd__d">Суппозитории вагинальные и&nbsp;ректальные, 6 и&nbsp;12&nbsp;мг</span>
+            </span>
+            <span class="prd__go" aria-hidden="true"></span>
           </a>
         </li>
       </ul>
