@@ -77,6 +77,7 @@
     const [hx, hy] = XY.almaty;
     const dots = el('g', { class: 'dots', fill: 'url(#dotGrad)' });
     const STEP = 12;
+    const DOTS = new Map(); // "col,row" → dot, for the cursor spotlight
     for (let y = STEP / 2; y < 560; y += STEP) {
       for (let x = STEP / 2; x < 1000; x += STEP) {
         if (!inside(unproj(x, y), BORDER)) continue;
@@ -90,6 +91,7 @@
         });
         d.style.setProperty('--d', Math.round(Math.hypot(x - hx, y - hy) * 1.3) + 'ms');
         dots.appendChild(d);
+        DOTS.set(`${(x - STEP / 2) / STEP},${(y - STEP / 2) / STEP}`, { el: d, x, y, r: 1.5 + glow * 1.7, o: 0.2 + glow * 0.8 });
       }
     }
     svg.appendChild(dots);
@@ -185,6 +187,72 @@
       citySel.addEventListener('change', () => select(citySel.value, false, true));
     }
     select('almaty');
+
+    /* ---------- map cursor: a ring that eases after the pointer, lights the dots under it
+       and snaps to the nearest city; a click selects the snapped city ---------- */
+    const stageMap = $('#mapStage');
+    if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const ring = document.createElement('div');
+      ring.className = 'cursor';
+      ring.setAttribute('aria-hidden', 'true');
+      ring.innerHTML = '<span class="cursor__dot"></span><span class="cursor__label"></span>';
+      stageMap.appendChild(ring);
+      stageMap.classList.add('has-cursor');
+      const label = $('.cursor__label', ring);
+      const R = 84, SNAP = 34; // map units
+      let tx = 0, ty = 0, cx = 0, cy = 0, ux = -999, uy = -999, raf = 0, snap = null, lit = [];
+
+      const light = () => {
+        lit.forEach((p) => { p.el.setAttribute('r', p.r.toFixed(2)); p.el.setAttribute('fill-opacity', p.o.toFixed(2)); });
+        lit = [];
+        if (ux < -500) return;
+        const c0 = Math.round((ux - STEP / 2) / STEP), r0 = Math.round((uy - STEP / 2) / STEP), span = Math.ceil(R / STEP);
+        for (let r = r0 - span; r <= r0 + span; r++) {
+          for (let c = c0 - span; c <= c0 + span; c++) {
+            const p = DOTS.get(`${c},${r}`);
+            if (!p) continue;
+            const f = 1 - Math.hypot(p.x - ux, p.y - uy) / R;
+            if (f <= 0) continue;
+            p.el.setAttribute('r', (p.r + f * f * 2.6).toFixed(2));
+            p.el.setAttribute('fill-opacity', Math.min(1, p.o + f).toFixed(2));
+            lit.push(p);
+          }
+        }
+      };
+      const tick = () => {
+        cx += (tx - cx) * 0.2;
+        cy += (ty - cy) * 0.2;
+        ring.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
+        raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(tick) : 0;
+      };
+      stageMap.addEventListener('pointermove', (e) => {
+        const rect = stageMap.getBoundingClientRect();
+        const px = e.clientX - rect.left, py = e.clientY - rect.top;
+        ux = px / rect.width * 1000;
+        uy = py / rect.height * 560;
+        let best = null, bd = SNAP;
+        CITIES.forEach((c) => { const d = Math.hypot(XY[c.id][0] - ux, XY[c.id][1] - uy); if (d < bd) { bd = d; best = c; } });
+        snap = best;
+        if (best) {
+          tx = XY[best.id][0] / 1000 * rect.width;
+          ty = XY[best.id][1] / 560 * rect.height;
+          label.textContent = best.name;
+        } else { tx = px; ty = py; }
+        if (!ring.classList.contains('is-on')) { cx = tx; cy = ty; ring.classList.add('is-on'); }
+        ring.classList.toggle('is-snap', !!best);
+        ring.classList.toggle('is-current', !!best && current === best.id);
+        light();
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      stageMap.addEventListener('pointerleave', () => {
+        ring.classList.remove('is-on', 'is-snap');
+        ux = uy = -999; snap = null;
+        light();
+      });
+      stageMap.addEventListener('click', (e) => {
+        if (snap && !e.target.closest('.pin')) { select(snap.id, false, true); ring.classList.add('is-current'); }
+      });
+    }
   }
 
   /* ---------- hero slider: tabs, no autoplay ---------- */
