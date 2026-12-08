@@ -47,7 +47,7 @@
       }
       const p = panel.cloneNode(true);
       p.hidden = false;
-      ['id', 'role', 'aria-labelledby'].forEach(at => p.removeAttribute(at));
+      ['id', 'role', 'aria-labelledby', 'tabindex'].forEach(at => p.removeAttribute(at));
       p.classList.add('scr--static');
       if (!title) p.classList.add('scr--full');
       screen.appendChild(p);
@@ -136,7 +136,18 @@
       feat.dispatchEvent(new CustomEvent('featchange', { detail: id }));
       if (focus) tabs[current].focus();
     };
-    const stopAuto = () => { auto = false; feat.classList.remove('is-auto'); };
+    const toggle = document.getElementById('feat-toggle');
+    let inView = false;
+    const setToggle = () => {
+      toggle.setAttribute('aria-pressed', String(!auto));
+      toggle.textContent = auto ? 'Остановить показ' : 'Запустить показ';
+    };
+    const stopAuto = () => { auto = false; feat.classList.remove('is-auto'); setToggle(); };
+    if (reduce) toggle.hidden = true;
+    toggle.addEventListener('click', () => {
+      if (auto) { stopAuto(); return; }
+      auto = true; setToggle(); feat.classList.toggle('is-auto', inView);
+    });
 
     // Lock the list to its tallest state (the longest open description) so switching never shifts layout
     const lockHeight = () => {
@@ -144,10 +155,10 @@
       feat.classList.add('is-measuring');
       let max = 0;
       tabs.forEach((_, i) => {
-        tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+        feat.dataset.measure = i;
         max = Math.max(max, feat.offsetHeight);
       });
-      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === current)));
+      delete feat.dataset.measure;
       feat.offsetHeight; // apply the real state before transitions come back
       feat.classList.remove('is-measuring');
       feat.style.minHeight = `${max}px`;
@@ -175,118 +186,112 @@
       feat.addEventListener('focusin', () => pause(true));
       feat.addEventListener('focusout', () => pause(false));
       new IntersectionObserver(([en]) => {
+        inView = en.isIntersecting;
         if (!auto) return;
         feat.classList.toggle('is-auto', en.isIntersecting);
       }, { threshold: 0.35 }).observe(showcase);
     }
   }
 
-  /* Neural mesh: nodes and links behind the phone, pulses flow from the club's services into the app */
-  const net = document.getElementById('net');
-  const hubsEl = document.getElementById('hubs');
-  if (net && hubsEl) {
+  /* Orbit: the club's partner categories circle the one app; data flows from them into the phone */
+  const stage = document.getElementById('stage-orbit');
+  if (stage) {
+    const device = stage.parentElement;
+    const net = document.getElementById('net');
     const ctx = net.getContext('2d');
-    const hubLis = [...hubsEl.children];
-    hubLis.forEach(li => { li.style.setProperty('--x', li.dataset.x); li.style.setProperty('--y', li.dataset.y); });
-    let W = 0, H = 0, nodes = [], links = [], hubs = [], pulses = [], running = false, last = 0;
-    let rnd = 7;
-    const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647; // seeded: same mesh every visit
-    const build = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      W = net.clientWidth; H = net.clientHeight;
-      net.width = W * dpr; net.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rnd = 7; nodes = [];
-      const count = W < 600 ? 34 : 58;
-      for (let i = 0; i < count; i++) {
-        const x = rand() * W, y = rand() * H;
-        nodes.push({ x, y, bx: x, by: y, ph: rand() * Math.PI * 2, r: 1.5 + rand() * 1.8 });
-      }
-      hubs = hubLis.map(li => {
-        const n = { x: li.dataset.x / 100 * W, y: li.dataset.y / 100 * H, ph: rand() * 6, r: 4, hub: li };
-        n.bx = n.x; n.by = n.y; nodes.push(n); return n;
-      });
-      const center = { x: W / 2, y: H / 2, bx: W / 2, by: H / 2, ph: 0, r: 0, center: true };
-      nodes.push(center);
-      // links: each node to its 3 nearest neighbours, every hub straight into the app
-      const seen = new Set(); links = [];
-      nodes.forEach((n, i) => {
-        if (n.center) return;
-        nodes.map((m, k) => [k, (m.bx - n.bx) ** 2 + (m.by - n.by) ** 2])
-          .filter(([k]) => k !== i && !nodes[k].center)
-          .sort((p, q) => p[1] - q[1]).slice(0, 3)
-          .forEach(([k]) => { const key = i < k ? `${i}-${k}` : `${k}-${i}`; if (!seen.has(key)) { seen.add(key); links.push({ a: n, b: nodes[k] }); } });
-      });
-      hubs.forEach(h => links.push({ a: h, b: center, main: true }));
-      pulses = [];
-    };
-    let active = 's-feed';
-    const isHot = h => h.hub.dataset.tabs.split(' ').includes(active);
-    const setActive = id => { active = id; hubLis.forEach(li => li.classList.toggle('is-hot', li.dataset.tabs.split(' ').includes(id))); };
-    feat && feat.addEventListener('featchange', e => setActive(e.detail));
-    setActive('s-feed');
+    const S = 680, C = S / 2, R1 = C * 0.6, R2 = C * 0.86;
+    const nodeEls = [...document.querySelectorAll('#orbit-nodes .node')];
+    const phone = stage.querySelector('.phone');
+    const nodes = nodeEls.map((el, i) => {
+      const a = +el.dataset.angle * Math.PI / 180;
+      const n = { el, bx: C + Math.cos(a) * R2, by: C - Math.sin(a) * R2, x: 0, y: 0, ph: i * 1.7, tabs: el.dataset.tabs.split(' ') };
+      el.style.setProperty('--x', `${n.bx}px`); el.style.setProperty('--y', `${n.by}px`);
+      el.style.setProperty('--fx', `${C - n.bx}px`); el.style.setProperty('--fy', `${C - n.by}px`);
+      el.style.setProperty('--i', i);
+      return n;
+    });
 
-    const spawn = () => {
-      // most pulses run from a hub into the app; hot hubs fire more often
-      if (rand() < 0.75) {
-        const pool = hubs.filter(h => isHot(h) || rand() < 0.35);
-        const h = pool[Math.floor(rand() * pool.length)] || hubs[0];
-        const link = links.find(l => l.main && l.a === h);
-        pulses.push({ link, t: 0, v: 0.35 + rand() * 0.25, hot: isHot(h) });
-      } else {
-        const link = links[Math.floor(rand() * links.length)];
-        if (!link.main) pulses.push({ link, t: 0, v: 0.5 + rand() * 0.4, hot: false });
-      }
+    // the stage is drawn at 680px and zoomed to fit its column
+    const fit = () => stage.style.setProperty('--z', Math.min(device.clientWidth / S, 1).toFixed(4));
+    fit(); new ResizeObserver(fit).observe(device);
+    const dpr = Math.min(devicePixelRatio || 1, 2) * 1.5;
+    net.width = S * dpr; net.height = S * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    let active = 's-feed', feedIdx = 0, feedT = 0, pulses = [], scan = -1, draw0 = 0, running = false, last = 0, spawnT = 0;
+    const isOn = n => active === 's-feed' ? n === nodes[feedIdx] : active === 's-card' ? false : n.tabs.includes(active);
+    const setActive = id => {
+      active = id; pulses = []; spawnT = 0;
+      if (id === 's-card') scan = 0;
+      stage.dataset.mode = id;
+      nodes.forEach(n => n.el.classList.toggle('is-on', isOn(n)));
+      if (!running) frame(performance.now());
     };
-    const draw = (time = 0) => {
+    const flash = () => { phone.classList.remove('is-hit'); void phone.offsetWidth; phone.classList.add('is-hit'); };
+
+    const frame = time => {
       const dt = Math.min((time - last) / 1000, 0.05) || 0; last = time;
       const k = time / 1000;
-      ctx.clearRect(0, 0, W, H);
+      if (running && draw0 < 1) draw0 = Math.min(1, draw0 + dt / 0.9);
+      if (!running && reduce) draw0 = 1;
+      ctx.clearRect(0, 0, S, S);
+      // rings
+      ctx.setLineDash([]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(201,164,106,.35)';
+      [R1, R2].forEach(r => { ctx.beginPath(); ctx.arc(C, C, r, 0, Math.PI * 2); ctx.stroke(); });
+      // nodes drift a little, lines run from each to the phone
+      const dim = active === 's-card';
       nodes.forEach(n => {
-        if (n.center) return;
-        const amp = n.hub ? 2 : 6;
-        n.x = n.bx + Math.sin(k * 0.6 + n.ph) * amp;
-        n.y = n.by + Math.cos(k * 0.5 + n.ph) * amp;
-      });
-      links.forEach(l => {
-        ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(l.b.x, l.b.y);
-        if (l.main) {
-          const g = ctx.createLinearGradient(l.a.x, l.a.y, l.b.x, l.b.y);
-          const hot = isHot(l.a);
-          g.addColorStop(0, hot ? 'rgba(179,60,23,.55)' : 'rgba(179,60,23,.22)');
-          g.addColorStop(1, 'rgba(179,60,23,0.04)');
-          ctx.strokeStyle = g; ctx.lineWidth = hot ? 1.6 : 1;
-        } else { ctx.strokeStyle = 'rgba(120,80,50,.13)'; ctx.lineWidth = 1; }
+        n.x = n.bx + (reduce ? 0 : Math.sin(k * 0.6 + n.ph) * 3);
+        n.y = n.by + (reduce ? 0 : Math.cos(k * 0.5 + n.ph) * 3);
+        if (!reduce) n.el.style.translate = `${(n.x - n.bx).toFixed(1)}px ${(n.y - n.by).toFixed(1)}px`;
+        const on = isOn(n);
+        const ex = n.x + (C - n.x) * draw0, ey = n.y + (C - n.y) * draw0;
+        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(ex, ey);
+        if (on) { ctx.setLineDash([]); ctx.strokeStyle = 'rgba(179,60,23,.85)'; ctx.lineWidth = 1.5; }
+        else { ctx.setLineDash([4, 6]); ctx.strokeStyle = dim ? 'rgba(43,30,23,.06)' : 'rgba(43,30,23,.14)'; ctx.lineWidth = 1; }
         ctx.stroke();
       });
-      nodes.forEach(n => {
-        if (n.center || n.hub) return;
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(179,60,23,.35)'; ctx.fill();
-      });
-      if (running) {
-        if (rand() < dt * 9) spawn();
-        pulses = pulses.filter(p => (p.t += p.v * dt) < 1);
+      ctx.setLineDash([]);
+      if (running && draw0 >= 1) {
+        // feed: one category at a time sends an update
+        if (active === 's-feed' && (feedT += dt) > 1.6) {
+          feedT = 0; feedIdx = (feedIdx + 1) % nodes.length;
+          nodes.forEach(n => n.el.classList.toggle('is-on', isOn(n)));
+        }
+        if (active !== 's-card' && (spawnT -= dt) <= 0) {
+          const pool = nodes.filter(isOn);
+          if (pool.length) pulses.push({ n: pool[Math.floor(Math.random() * pool.length)], t: 0 });
+          spawnT = active === 's-feed' ? 0.5 : active === 's-partners' ? 0.22 : 0.45;
+        }
+        pulses = pulses.filter(p => { p.t += dt / 1.4; if (p.t >= 1) { flash(); return false; } return true; });
+        if (active === 's-card') { scan += dt / 2.2; if (scan > 1) scan = 0; }
       }
       pulses.forEach(p => {
-        const { a, b } = p.link;
-        const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
-        const r = p.hot ? 3.4 : 2.4;
-        const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
-        glow.addColorStop(0, p.hot ? 'rgba(214,82,38,.55)' : 'rgba(201,164,106,.45)');
-        glow.addColorStop(1, 'rgba(201,164,106,0)');
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, r * 5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = p.hot ? '#B33C17' : '#C9A46A'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        const e = p.t * p.t * (3 - 2 * p.t);
+        const x = p.n.x + (C - p.n.x) * e, y = p.n.y + (C - p.n.y) * e;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 16);
+        g.addColorStop(0, 'rgba(179,60,23,.55)'); g.addColorStop(1, 'rgba(179,60,23,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#EFE6D8'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
       });
-      if (running) requestAnimationFrame(draw);
+      if (active === 's-card' && scan >= 0) {
+        // the card is read: a ring opens out from the phone
+        const r = 150 + scan * (R2 - 150);
+        ctx.strokeStyle = `rgba(179,60,23,${(0.6 * (1 - scan)).toFixed(3)})`; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(C, C, r, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (running) requestAnimationFrame(frame);
     };
-    build(); draw();
-    new ResizeObserver(() => { build(); if (!running) draw(); }).observe(net);
-    if (!reduce && 'IntersectionObserver' in window) {
+
+    feat && feat.addEventListener('featchange', e => setActive(e.detail));
+    if (reduce || !('IntersectionObserver' in window)) {
+      stage.classList.add('is-out'); draw0 = 1; setActive('s-feed');
+    } else {
+      setActive('s-feed');
       new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) stage.classList.add('is-out'); // nodes fly out once
         const was = running; running = en.isIntersecting;
-        if (running && !was) { last = performance.now(); requestAnimationFrame(draw); }
-      }, { threshold: 0.1 }).observe(net);
+        if (running && !was) { last = performance.now(); requestAnimationFrame(frame); }
+      }, { threshold: 0.25 }).observe(stage);
     }
   }
 

@@ -127,6 +127,7 @@
     <div class="wrap app__grid">
       <div class="app__copy" data-reveal>
         <h2 id="app-h" class="h2">Всё, что даёт карта, лежит в&nbsp;телефоне</h2>
+        <button class="feat__toggle" type="button" id="feat-toggle" aria-pressed="false">Остановить показ</button>
         <div class="feat" role="tablist" aria-label="Разделы приложения" id="feat">
           <button class="feat__tab" role="tab" id="t-feed" aria-controls="s-feed" aria-selected="true">
             <span class="feat__name">Лента</span>
@@ -153,20 +154,20 @@
           <a class="btn btn--rust" href="https://apps.apple.com/ge/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">Скачать для iOS</a>
           <a class="btn btn--dark" href="https://www.rustore.ru/catalog/app/com.kkmk.app" target="_blank" rel="noopener">Скачать в RuStore</a>
         </div>
+        <p class="app__note">Есть версия для iPhone, Android и&nbsp;браузера.</p>
       </div>
 
+      <!-- Orbit: partner categories on a ring, data flows from them into the one app (decorative stage) -->
       <div class="device" data-reveal style="--d:.12s">
-        <!-- Neural mesh: club services flow into the one app (decorative) -->
+        <div class="device__stage" id="stage-orbit">
         <canvas class="device__net" id="net" aria-hidden="true"></canvas>
-        <ul class="device__hubs" id="hubs" aria-hidden="true">
-          <li data-x="12" data-y="16" data-tabs="s-partners">Рестораны</li>
-          <li data-x="5" data-y="40" data-tabs="s-partners">Спорт</li>
-          <li data-x="9" data-y="64" data-tabs="s-partners">Одежда</li>
-          <li data-x="17" data-y="87" data-tabs="s-partners s-events">Путешествия</li>
-          <li data-x="88" data-y="13" data-tabs="s-feed">Новые предложения</li>
-          <li data-x="95" data-y="37" data-tabs="s-feed s-card">Скидки</li>
-          <li data-x="91" data-y="62" data-tabs="s-card">Карта клуба</li>
-          <li data-x="84" data-y="86" data-tabs="s-events">События</li>
+        <ul class="orbit" id="orbit-nodes" aria-hidden="true">
+          <li class="node" data-angle="220" data-tabs="s-partners s-feed"><span class="node__dot"><svg><use href="#ic-food"/></svg></span><span class="node__label">Рестораны</span><b class="node__count">50</b></li>
+          <li class="node" data-angle="180" data-tabs="s-partners s-feed"><span class="node__dot"><svg><use href="#ic-sport"/></svg></span><span class="node__label">Спорт</span><b class="node__count">20</b></li>
+          <li class="node" data-angle="140" data-tabs="s-partners s-feed"><span class="node__dot"><svg><use href="#ic-wear"/></svg></span><span class="node__label">Одежда</span><b class="node__count">13</b></li>
+          <li class="node" data-angle="-40" data-tabs="s-partners s-events s-feed"><span class="node__dot"><svg><use href="#ic-trip"/></svg></span><span class="node__label">Путешествия</span><b class="node__count">11</b></li>
+          <li class="node" data-angle="0" data-tabs="s-partners s-feed"><span class="node__dot"><svg><use href="#ic-wine"/></svg></span><span class="node__label">Продукты</span><b class="node__count">9</b></li>
+          <li class="node" data-angle="40" data-tabs="s-partners s-feed"><span class="node__dot"><svg><use href="#ic-tech"/></svg></span><span class="node__label">Техника</span><b class="node__count">1</b></li>
         </ul>
         <div class="phone">
           <span class="phone__island" aria-hidden="true"></span>
@@ -177,7 +178,7 @@
               <svg class="scr__icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
             </div>
 
-            <div class="scr" role="tabpanel" id="s-feed" aria-labelledby="t-feed">
+            <div class="scr" role="tabpanel" tabindex="0" id="s-feed" aria-labelledby="t-feed">
               <article class="offer">
                 <div class="offer__img offer__img--bar"><span class="offer__tag">Рестораны</span><svg class="offer__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></div>
                 <h3>Touch Place &amp; Bar</h3>
@@ -190,18 +191,18 @@
               </article>
             </div>
 
-            <div class="scr" role="tabpanel" id="s-partners" aria-labelledby="t-partners" hidden>
+            <div class="scr" role="tabpanel" tabindex="0" id="s-partners" aria-labelledby="t-partners" hidden>
               <ul class="catgrid">
-                <li class="cg cg--food"><b>50</b><span>Рестораны</span></li>
-                <li class="cg cg--sport"><b>20</b><span>Здоровье и&nbsp;спорт</span></li>
-                <li class="cg cg--wear"><b>13</b><span>Одежда и&nbsp;аксессуары</span></li>
-                <li class="cg cg--trip"><b>11</b><span>Путешествия и&nbsp;отдых</span></li>
-                <li class="cg cg--wine"><b>9</b><span>Продукты и&nbsp;алкоголь</span></li>
-                <li class="cg cg--tech"><b>1</b><span>Техника и&nbsp;электроника</span></li>
+                <li class="cg cg--food"><svg class="cg__ic"><use href="#ic-food"/></svg><b>50</b><span>Рестораны</span></li>
+                <li class="cg cg--sport"><svg class="cg__ic"><use href="#ic-sport"/></svg><b>20</b><span>Здоровье и&nbsp;спорт</span></li>
+                <li class="cg cg--wear"><svg class="cg__ic"><use href="#ic-wear"/></svg><b>13</b><span>Одежда и&nbsp;аксессуары</span></li>
+                <li class="cg cg--trip"><svg class="cg__ic"><use href="#ic-trip"/></svg><b>11</b><span>Путешествия и&nbsp;отдых</span></li>
+                <li class="cg cg--wine"><svg class="cg__ic"><use href="#ic-wine"/></svg><b>9</b><span>Продукты и&nbsp;алкоголь</span></li>
+                <li class="cg cg--tech"><svg class="cg__ic"><use href="#ic-tech"/></svg><b>1</b><span>Техника и&nbsp;электроника</span></li>
               </ul>
             </div>
 
-            <div class="scr scr--card" role="tabpanel" id="s-card" aria-labelledby="t-card" hidden>
+            <div class="scr scr--card" role="tabpanel" tabindex="0" id="s-card" aria-labelledby="t-card" hidden>
               <div class="mini">
                 <svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#mark" width="1080" height="1080"/></svg>
                 <span class="mini__label">Клубная карта</span>
@@ -213,7 +214,7 @@
               <p class="mini__valid">Действует до&nbsp;12.2026</p>
             </div>
 
-            <div class="scr" role="tabpanel" id="s-events" aria-labelledby="t-events" hidden>
+            <div class="scr" role="tabpanel" tabindex="0" id="s-events" aria-labelledby="t-events" hidden>
               <ul class="months" aria-hidden="true"><li class="is-on">Все</li><li>Ноябрь</li><li>Декабрь</li><li>Март</li></ul>
               <ul class="events">
                 <li class="ev"><span class="ev__img ev__img--snow"><i>13.12</i></span><span><b>Детская ёлка МК&nbsp;2025</b><small>Встреча клуба</small></span></li>
@@ -230,6 +231,7 @@
               <span><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19.5c1.2-3 3.7-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/></svg>Профиль</span>
             </nav>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -418,6 +420,12 @@
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-food" viewBox="0 0 24 24"><path d="M7 3v7M5 3v4a2 2 0 0 0 4 0V3M7 10v11M17 21V3c-2.2 1.2-3.5 3.6-3.5 6.5V13H17"/></symbol>
+  <symbol id="ic-sport" viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="ic-wear" viewBox="0 0 24 24"><path d="M9 4 4 6.5l1.8 4L8 9.6V20h8V9.6l2.2.9 1.8-4L15 4c-.6 1.6-1.6 2.4-3 2.4S9.6 5.6 9 4Z"/></symbol>
+  <symbol id="ic-trip" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/></symbol>
+  <symbol id="ic-wine" viewBox="0 0 24 24"><path d="M8 3h8l-.6 5.5a3.4 3.4 0 0 1-6.8 0Z M12 12v8.5M8.5 20.5h7"/></symbol>
+  <symbol id="ic-tech" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="11.5" rx="2"/><path d="M9 20h6M12 16v4"/></symbol>
   <symbol id="mark" viewBox="0 0 1080 1080">
     <path d="M542.48 237.923L387.018 128V370.089H441.314V230.94L542.48 301.29L643.646 230.94V370.089H697.942V128L542.48 237.923ZM243.849 539.5L135 696.496H374.724V641.664H236.934L306.597 539.5L236.934 437.336H374.724L374.724 382.504H135L243.849 539.5ZM643.646 848.06L542.48 777.71L441.314 848.06V708.911H387.018V951L542.48 841.077L697.942 951V708.911H643.646V848.06ZM948.423 370.348L847.77 343.19C843.416 341.897 839.062 341.38 834.708 341.38C812.426 341.38 791.681 356.381 785.79 379.4L783.997 386.384H748.909C720.993 386.384 698.198 409.403 698.198 437.595V645.026C698.198 673.218 720.993 696.237 748.909 696.237H832.915C851.612 696.237 867.747 686.150 876.455 671.149C878.248 671.149 880.297 671.408 882.089 671.408C904.371 671.408 925.117 656.406 931.007 633.387L984.279 432.939C991.451 405.523 975.572 377.59 948.423 370.089V370.348ZM833.684 627.956L776.314 612.437C771.191 611.144 766.837 607.782 764.276 603.126C761.715 598.47 760.947 593.039 762.227 587.866L815.499 387.418C817.804 378.624 825.744 372.417 834.708 372.417C836.501 372.417 838.294 372.417 839.83 373.193L897.2 388.712L833.684 627.956ZM954.57 424.921L901.298 625.369C898.993 634.163 891.053 640.371 882.089 640.371C880.297 640.371 878.504 640.371 876.967 639.595L870.82 638.043L934.337 398.799L940.484 400.35C951.241 403.195 957.387 414.317 954.57 425.18V424.921Z"/>
   </symbol>

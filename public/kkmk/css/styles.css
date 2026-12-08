@@ -789,30 +789,74 @@ button, input { font: inherit; color: inherit; }
 .acard__shadow { position: absolute; left: 12%; right: 12%; bottom: -10%; height: 22%; z-index: -1; background: radial-gradient(closest-side, rgba(60, 22, 8, .45), transparent); filter: blur(16px); }
 @media (prefers-reduced-motion: reduce) { .acard .is-new { animation: none; } }
 
-/* ---------- NEURAL MESH behind the phone ---------- */
-.device { min-height: 720px; }
-.device__net {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
-  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 55%, transparent 100%);
+/* ---------- ORBIT: partner categories around the one app ---------- */
+@media (min-width: 901px) { .app__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.app__copy { max-width: 520px; }
+.feat__name { color: #6B5D50; }
+.tabbar span { color: #7A6B5D; }
+.feat[data-measure] .feat__tab .feat__desc { max-height: 0; margin-top: 0; }
+.feat[data-measure="0"] .feat__tab:nth-child(1) .feat__desc,
+.feat[data-measure="1"] .feat__tab:nth-child(2) .feat__desc,
+.feat[data-measure="2"] .feat__tab:nth-child(3) .feat__desc,
+.feat[data-measure="3"] .feat__tab:nth-child(4) .feat__desc { max-height: 5em; margin-top: 8px; }
+.feat__toggle {
+  margin: 28px 0 -20px; padding: 8px 0; border: 0; background: none; cursor: pointer;
+  font: 600 14px/1.2 var(--body, inherit); color: #6B5D50; text-decoration: underline; text-underline-offset: 4px;
 }
-.device__hubs { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.device__hubs li {
-  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
-  transform: translate(-50%, -50%);
-  padding: 8px 14px 8px 26px; border-radius: 99px; white-space: nowrap;
-  font-size: 13px; font-weight: 600; color: #6B5D50;
-  background: rgba(255, 252, 247, .78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  box-shadow: inset 0 0 0 1px rgba(179, 60, 23, .14), 0 10px 24px -14px rgba(60, 22, 8, .5);
-  transition: color .4s, box-shadow .4s, background-color .4s;
+.feat__toggle:hover { color: var(--ink); }
+.app__note { margin-top: 16px; color: #6B5D50; font-size: 15px; }
+.scr:focus-visible { outline: 2px solid var(--rust); outline-offset: -4px; border-radius: 12px; }
+
+.device { width: 100%; max-width: 680px; aspect-ratio: 1; margin-inline: auto; padding: 0; min-height: 0; display: block; overflow: visible; }
+.device__stage {
+  position: absolute; left: 0; top: 0; width: 680px; height: 680px;
+  transform: scale(var(--z, 1)); transform-origin: 0 0;
 }
-.device__hubs li::before {
-  content: ""; position: absolute; left: 11px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
-  background: #C9A46A; box-shadow: 0 0 0 3px rgba(201, 164, 106, .25);
-  transition: background-color .4s, box-shadow .4s;
+.device__net { position: absolute; inset: 0; width: 680px; height: 680px; z-index: 0; }
+.device .phone {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: 270px; margin: -279px 0 0 -135px;
+  transform: none; transition: box-shadow .3s;
 }
-.device__hubs li.is-hot { color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px rgba(179, 60, 23, .45), 0 12px 30px -12px rgba(179, 60, 23, .55); }
-.device__hubs li.is-hot::before { background: var(--rust); box-shadow: 0 0 0 4px rgba(179, 60, 23, .22), 0 0 14px rgba(179, 60, 23, .7); animation: hubPulse 1.6s ease-in-out infinite; }
-@keyframes hubPulse { 50% { box-shadow: 0 0 0 7px rgba(179, 60, 23, .12), 0 0 18px rgba(179, 60, 23, .8); } }
-@media (max-width: 700px) { .device__hubs { display: none; } .device { min-height: 600px; } }
-@media (prefers-reduced-motion: reduce) { .device__hubs li.is-hot::before { animation: none; } }
+.device .phone.is-hit { animation: phoneHit .5s ease-out; }
+@keyframes phoneHit { 30% { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), inset 0 0 0 5px #0B0807, 0 0 0 6px rgba(179,60,23,.18), 0 50px 90px -30px rgba(40,14,4,.75); } }
+
+.orbit { position: absolute; inset: 0; z-index: 1; }
+.node {
+  position: absolute; left: var(--x); top: var(--y); width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  display: grid; justify-items: center;
+}
+.node__dot {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--leather); color: var(--brass);
+  box-shadow: 0 0 0 6px var(--bone), 0 14px 30px -14px rgba(43, 30, 23, .7);
+  transition: background-color .4s, color .4s, box-shadow .4s;
+}
+.node__dot svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.node__label { position: absolute; top: 74px; white-space: nowrap; font-weight: 600; font-size: 14px; color: var(--ink); }
+.node__count {
+  position: absolute; top: -6px; right: -10px; min-width: 26px; padding: 3px 6px; border-radius: 99px; text-align: center;
+  background: var(--rust); color: #fff; font-size: 11px; font-weight: 800; line-height: 1.2;
+  box-shadow: 0 0 0 3px var(--bone);
+}
+.node.is-on .node__dot { background: var(--rust); color: var(--bone); box-shadow: 0 0 0 6px var(--bone), 0 0 0 10px rgba(179, 60, 23, .18), 0 16px 34px -12px rgba(179, 60, 23, .7); }
+.node.is-on .node__count { background: var(--leather); }
+.device__stage[data-mode="s-card"] .node { opacity: .45; }
+.node { transition: opacity .4s; }
+
+/* entry: categories fly out of the phone onto the orbit */
+.js .node { transform: translate(var(--fx), var(--fy)) scale(.3); opacity: 0; }
+.js .device__stage.is-out .node {
+  transform: none; opacity: 1;
+  transition: transform .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 60ms), opacity .5s calc(var(--i) * 60ms);
+}
+.js .device__stage.is-out[data-mode="s-card"] .node { opacity: .45; }
+
+.cg::before { content: none; }
+.cg__ic { position: absolute; right: 10px; top: 10px; width: 22px; height: 22px; fill: none; stroke: var(--rust); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 900px) { .device { order: -1; } }
+@media (max-width: 560px) { .node__label { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .node { transform: none; opacity: 1; transition: none; }
+  .device .phone.is-hit { animation: none; }
+}
