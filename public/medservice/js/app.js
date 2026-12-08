@@ -1,4 +1,4 @@
-/* Медсервис Плюс — concept «фарма-тех». Behaviour without dependencies. */
+/* Медсервис Плюс — concept «фарма-тех», structure of medservice.kz. Behaviour without dependencies. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -187,67 +187,25 @@
     select('almaty');
   }
 
-  /* ---------- network: city chips with a detail card ---------- */
-  const chips = $('#netChips');
-  if (chips) {
-    const det = { kind: $('#netKind'), city: $('#netCity'), addr: $('#netAddr'), tel: $('#netTel') };
-    const netLive = $('#netLive');
-    const show = (id, announce) => {
-      const c = byId[id];
-      $$('button', chips).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
-      det.kind.textContent = c.id === HUB.id ? KIND[c.kind] : `${KIND[c.kind]}, ${dist(c)}`;
-      det.city.textContent = c.name;
-      det.addr.textContent = c.addr;
-      det.tel.innerHTML = `${c.tel} <span class="pill__arrow" aria-hidden="true"></span>`;
-      det.tel.href = telHref(c.tel);
-      if (announce) netLive.textContent = `${c.name}, ${KIND[c.kind].toLowerCase()}, ${c.addr}, телефон ${c.tel}`;
-    };
-    CITIES.forEach((c) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip-btn' + (c.kind === 'hq' ? ' chip-btn--hq' : '');
-      b.dataset.id = c.id;
-      b.textContent = c.name;
-      b.addEventListener('click', () => show(c.id, true));
-      chips.appendChild(b);
+  /* ---------- hero slider: tabs, no autoplay ---------- */
+  const tabs = $$('.tab');
+  const showSlide = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
     });
-    show('almaty');
-  }
-
-  /* ---------- temperature lanes: schematic corridor with a gradient trace ---------- */
-  $$('.lane').forEach((li, k) => {
-    const plot = $('.lane__plot', li);
-    const min = +li.dataset.min, max = +li.dataset.max, span = max - min;
-    const lo = min - span * 0.3, hi = max + span * 0.3;
-    const W = 800, H = 80, y = (t) => H - ((t - lo) / (hi - lo)) * H;
-    const gid = 'lg' + k;
-    const defs = el('defs', {});
-    const g = el('linearGradient', { id: gid, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: W, y2: 0 });
-    const s1 = el('stop', { offset: 0 }); s1.style.stopColor = 'var(--c1)';
-    const s2 = el('stop', { offset: 1 }); s2.style.stopColor = 'var(--c2)';
-    g.append(s1, s2); defs.appendChild(g); plot.appendChild(defs);
-    plot.appendChild(el('rect', { class: 'band', x: 0, y: y(max), width: W, height: y(min) - y(max), fill: `url(#${gid})` }));
-    plot.appendChild(el('line', { class: 'edge', x1: 0, x2: W, y1: y(max), y2: y(max) }));
-    plot.appendChild(el('line', { class: 'edge', x1: 0, x2: W, y1: y(min), y2: y(min) }));
-    let seed = 11 + k * 17;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const mid = (min + max) / 2, pts = [];
-    for (let i = 0; i <= 120; i++) {
-      const t = mid + Math.sin(i / 14 + k * 2) * span * 0.26 + Math.sin(i / 4 + k) * span * 0.06 + (rnd() - 0.5) * span * 0.08;
-      pts.push(`${(i * W / 120).toFixed(1)},${y(Math.min(max - span * 0.1, Math.max(min + span * 0.1, t))).toFixed(1)}`);
-    }
-    const trace = el('polyline', { class: 'trace', points: pts.join(' '), stroke: `url(#${gid})` });
-    plot.appendChild(trace);
-    if (!reduced && 'IntersectionObserver' in window && trace.animate) {
-      const len = trace.getTotalLength ? trace.getTotalLength() : 2000;
-      trace.style.strokeDasharray = len;
-      trace.style.strokeDashoffset = len;
-      new IntersectionObserver((entries, obs) => {
-        if (!entries[0].isIntersecting) return;
-        trace.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1600, delay: k * 180, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-        obs.disconnect();
-      }, { threshold: 0.4 }).observe(li);
-    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showSlide(t));
+    t.addEventListener('keydown', (e) => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      showSlide(tabs[(n + tabs.length) % tabs.length], true);
+    });
   });
 
   /* ---------- reveal on scroll: one quiet entrance per block ---------- */
@@ -261,26 +219,11 @@
     revealEls.forEach((n) => n.classList.add('is-in'));
   }
 
-  /* ---------- ticker: pause / play (WCAG 2.2.2) ---------- */
-  const tick = $('#tickerToggle');
-  if (tick) tick.addEventListener('click', () => {
-    const on = tick.getAttribute('aria-pressed') !== 'true';
-    tick.setAttribute('aria-pressed', String(on));
-    tick.closest('.ticker').classList.toggle('is-paused', on);
-    $('.sr-only', tick).textContent = on ? 'Запустить бегущую строку' : 'Остановить бегущую строку';
-  });
-
   /* ---------- header: solid once the page scrolls ---------- */
   const top = $('#top');
   const onScroll = () => top.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* ---------- CTAs preselect the role in the form ---------- */
-  $$('[data-role]').forEach((a) => a.addEventListener('click', () => {
-    const r = $(`input[name="role"][value="${a.dataset.role}"]`);
-    if (r) r.checked = true;
-  }));
 
   /* ---------- mobile menu ---------- */
   const burger = $('#burger'), nav = $('#nav');
@@ -295,34 +238,22 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true); });
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false, false); });
 
-  /* ---------- lead form → mailto ---------- */
-  const form = $('#leadForm'), status = $('#formStatus'), fCity = $('#f-city');
-  [...CITIES].sort((a, b) => a.name.localeCompare(b.name, 'ru')).forEach((c) => fCity.add(new Option(c.name, c.name, false, c.id === 'almaty')));
-  const fieldErr = (inp, msg) => {
-    inp.setAttribute('aria-invalid', String(!!msg));
-    $('#err-' + inp.id.slice(2)).textContent = msg;
-  };
-  ['f-name', 'f-phone'].forEach((id) => $('#' + id).addEventListener('input', (e) => {
-    if (e.target.getAttribute('aria-invalid') === 'true') fieldErr(e.target, '');
-  }));
-  const ROLE = { pharmacy: 'Аптека или клиника', supplier: 'Производитель', service: 'Нужна услуга' };
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fName = form.elements.name, fPhone = form.elements.phone;
-    const name = fName.value.trim(), phone = fPhone.value.trim();
-    const phoneOk = phone.replace(/\D/g, '').length >= 10;
-    fieldErr(fName, name ? '' : 'Укажите имя, чтобы мы знали, как к вам обращаться.');
-    fieldErr(fPhone, phoneOk ? '' : 'Укажите телефон полностью: не меньше 10 цифр, с кодом города или оператора.');
-    if (!name || !phoneOk) { status.textContent = ''; (!name ? fName : fPhone).focus(); return; }
-    const role = ROLE[form.elements.role.value];
-    const body = [
-      `Кто: ${role}`, `Имя: ${name}`, `Компания: ${form.elements.org.value.trim() || 'не указана'}`,
-      `Город: ${fCity.value}`, `Телефон: ${phone}`, '', form.elements.msg.value.trim(),
-    ].join('\n');
-    location.href = `mailto:info@medservice.kz?subject=${encodeURIComponent('Заявка с сайта: ' + role)}&body=${encodeURIComponent(body)}`;
-    status.textContent = 'Письмо открыто в почтовой программе. Отправьте его, и менеджер свяжется с вами.';
-    goal('ms_lead');
-  });
+  /* ---------- news subscription -> mailto (no backend in the concept) ---------- */
+  const sub = $('#subForm');
+  if (sub) {
+    const mail = $('#f-email'), err = $('#err-email'), st = $('#subStatus');
+    const setErr = (msg) => { mail.setAttribute('aria-invalid', String(!!msg)); err.textContent = msg; };
+    mail.addEventListener('input', () => { if (mail.getAttribute('aria-invalid') === 'true') setErr(''); });
+    sub.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = mail.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { setErr('Укажите e-mail полностью, например name@company.kz.'); st.textContent = ''; mail.focus(); return; }
+      setErr('');
+      location.href = `mailto:info@medservice.kz?subject=${encodeURIComponent('Подписка на новости')}&body=${encodeURIComponent('Прошу подписать на новости адрес ' + v)}`;
+      st.textContent = 'Письмо с заявкой на подписку открыто в почтовой программе. Отправьте его.';
+      goal('ms_lead');
+    });
+  }
 
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-goal]');
