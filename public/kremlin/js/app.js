@@ -133,13 +133,20 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, timer = 0;
 
+  // the new photo fades in on top; the previous one stays fully visible underneath until covered
   const go = (i) => {
-    const prevSlide = slides[cur];
-    cur = (i + slides.length) % slides.length;
-    prevSlide.classList.remove('is-active');
-    void slides[cur].offsetWidth; // restart the slow zoom
+    const next = (i + slides.length) % slides.length;
+    if (next === cur) return;
+    slides.forEach((sl) => sl.classList.remove('is-prev'));
+    slides[cur].classList.add('is-prev');
+    slides[cur].classList.remove('is-active');
+    cur = next;
     slides[cur].classList.add('is-active');
+    clearTimeout(go.t);
+    go.t = setTimeout(() => slides.forEach((sl, k) => { if (k !== cur) sl.classList.remove('is-prev'); }), 1700);
   };
+  // first photo also gets the slow zoom: it starts enlarged until the hero goes live
+  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-live')));
   const play = () => { clearInterval(timer); if (!reduceMotion && !document.hidden) timer = setInterval(() => go(cur + 1), SLIDE_MS); };
   document.addEventListener('visibilitychange', play);
   play();

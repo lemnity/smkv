@@ -106,12 +106,17 @@ address { font-style: normal; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 40%;
   filter: contrast(1.08) saturate(1.06);
-  opacity: 0; transform: scale(1.06);
-  transition: opacity 1.4s ease, transform 1.4s ease;
+  z-index: 0; opacity: 0; transform: scale(1.06);
+  /* hidden slides reset only after the next one has fully covered them */
+  transition: opacity 0s linear 1.8s, transform 0s linear 1.8s;
 }
-.hero__slide.is-active { opacity: 1; animation: kenburns var(--slide, 7s) linear forwards; }
+.hero__slide.is-prev { z-index: 1; opacity: 1; transform: scale(1); }
+.hero__slide.is-active {
+  z-index: 2; opacity: 1; transform: scale(1);
+  transition: opacity 1.6s cubic-bezier(.4, 0, .2, 1), transform 9s cubic-bezier(.25, .1, .25, 1);
+}
+.js .hero:not(.is-live) .hero__slide.is-active { transform: scale(1.06); transition: none; }
 .hero__slide--light { filter: contrast(1.05) saturate(1.05) brightness(.66); }
-@keyframes kenburns { from { transform: scale(1.06); } to { transform: scale(1); } }
 .hero__media::after {
   content: ""; position: absolute; inset: 0;
   background:
