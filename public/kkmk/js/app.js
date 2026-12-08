@@ -29,6 +29,7 @@
   /* The card: tilt and light follow the pointer, click flips it */
   const hero = document.querySelector('.hero');
   const card = document.getElementById('card');
+  const stage = document.getElementById('stage');
   let flipped = false;
   let flipLock = 0;
   const flip = () => {
@@ -53,6 +54,9 @@
         hero.style.setProperty('--sx', `${e.clientX - hr.left}px`);
         hero.style.setProperty('--sy', `${e.clientY - hr.top}px`);
 
+        stage.style.setProperty('--px', ((e.clientX - hr.left) / hr.width - 0.5).toFixed(3));
+        stage.style.setProperty('--py', ((e.clientY - hr.top) / hr.height - 0.5).toFixed(3));
+
         const r = card.getBoundingClientRect();
         const px = Math.min(Math.max((e.clientX - r.left) / r.width, -0.3), 1.3);
         const py = Math.min(Math.max((e.clientY - r.top) / r.height, -0.3), 1.3);
@@ -73,6 +77,28 @@
     });
   }
 
+  /* Scroll: the card sinks back as the hero leaves the screen */
+  if (!reduce) {
+    let ticking = false;
+    const onHeroScroll = () => {
+      ticking = false;
+      const k = Math.min(Math.max(scrollY / (hero.offsetHeight * 0.9), 0), 1);
+      stage.style.setProperty('--sp', k.toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onHeroScroll); } }, { passive: true });
+  }
+
+  /* Reveals: blocks sharpen into place once */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduce) {
+    const rio = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(el => rio.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  }
+
   /* Marquee: duplicate the logos so the loop is seamless */
   const track = document.querySelector('.marquee__track');
   [...track.children].forEach(li => {
@@ -89,6 +115,52 @@
     mToggle.setAttribute('aria-pressed', String(paused));
     mToggle.textContent = paused ? 'Запустить ленту' : 'Остановить ленту';
   });
+
+  /* App showcase: tabs drive the phone screen, auto-advancing until the visitor takes over */
+  const feat = document.getElementById('feat');
+  if (feat) {
+    const tabs = [...feat.querySelectorAll('[role="tab"]')];
+    const tabbar = document.querySelectorAll('.tabbar [data-for]');
+    const title = document.getElementById('scr-title');
+    let current = 0, auto = !reduce;
+    const select = (i, focus) => {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {
+        const on = k === current;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      const id = tabs[current].getAttribute('aria-controls');
+      tabbar.forEach(b => b.classList.toggle('is-on', b.dataset.for === id));
+      title.textContent = tabs[current].querySelector('.feat__name').textContent;
+      if (focus) tabs[current].focus();
+    };
+    const stopAuto = () => { auto = false; feat.classList.remove('is-auto'); };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { stopAuto(); select(i); }));
+    feat.addEventListener('keydown', e => {
+      const map = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+      if (e.key in map) { e.preventDefault(); stopAuto(); select(current + map[e.key], true); }
+      else if (e.key === 'Home') { e.preventDefault(); stopAuto(); select(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); stopAuto(); select(tabs.length - 1, true); }
+    });
+    if (auto) {
+      // the progress bar's animationend advances to the next tab; it only runs while the block is on screen
+      feat.addEventListener('animationend', e => {
+        if (auto && e.animationName === 'featbar') select(current + 1);
+      });
+      const pause = on => feat.classList.toggle('is-paused', on);
+      const showcase = feat.closest('.app');
+      showcase.addEventListener('pointerenter', () => pause(true));
+      showcase.addEventListener('pointerleave', () => pause(false));
+      feat.addEventListener('focusin', () => pause(true));
+      feat.addEventListener('focusout', () => pause(false));
+      new IntersectionObserver(([en]) => {
+        if (!auto) return;
+        feat.classList.toggle('is-auto', en.isIntersecting);
+      }, { threshold: 0.35 }).observe(showcase);
+    }
+  }
 
   /* Plans: the price list and the form stay in sync */
   const PLANS = {

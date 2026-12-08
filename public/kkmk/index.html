@@ -81,6 +81,8 @@
       <div class="stage" id="stage">
         <div class="card" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Клубная карта. Нажмите, чтобы перевернуть">
           <div class="card__inner">
+            <span class="ghost ghost--black" aria-hidden="true"><svg viewBox="0 0 1080 1080"><use href="#mark" width="1080" height="1080"/></svg></span>
+            <span class="ghost ghost--brass" aria-hidden="true"><svg viewBox="0 0 1080 1080"><use href="#mark" width="1080" height="1080"/></svg></span>
             <div class="card__face card__front">
               <svg class="card__mark" viewBox="0 0 1080 1080" aria-hidden="true"><use href="#mark" width="1080" height="1080"/></svg>
               <span class="card__chip" aria-hidden="true"></span>
@@ -105,6 +107,9 @@
           </div>
         </div>
         <span class="stage__shadow" aria-hidden="true"></span>
+        <span class="chip chip--a" aria-hidden="true"><b>150</b> партнёров</span>
+        <span class="chip chip--b" aria-hidden="true"><b>1+1</b> семейная карта</span>
+        <span class="chip chip--c" aria-hidden="true"><b>iOS</b> и Android</span>
         <p class="stage__hint">Нажмите на&nbsp;карту, чтобы перевернуть</p>
       </div>
     </div>
@@ -112,7 +117,7 @@
 
   <!-- PARTNERS -->
   <section class="partners" id="partners" aria-labelledby="partners-h">
-    <div class="wrap partners__head">
+    <div class="wrap partners__head" data-reveal>
       <h2 id="partners-h" class="h2">150 партнёров, и&nbsp;новые появляются каждый день</h2>
       <p class="muted">World Class, Verba Mayr, КАНТ, Inventive Retail Group, Праймбиф и&nbsp;ещё полторы сотни мест, где карта даёт скидку или особые условия.</p>
     </div>
@@ -137,29 +142,110 @@
       </ul>
     </div>
     <div class="wrap">
-      <ul class="cats" aria-label="Категории партнёров">
+      <ul class="cats" data-reveal aria-label="Категории партнёров">
         <li>Рестораны</li><li>Одежда и&nbsp;аксессуары</li><li>Здоровье и&nbsp;спорт</li><li>Путешествия и&nbsp;отдых</li><li>Продукты и&nbsp;алкоголь</li><li>Дом и&nbsp;интерьер</li><li>Техника и&nbsp;электроника</li>
       </ul>
     </div>
   </section>
 
-  <!-- APP -->
+  <!-- APP: live phone showcase, tabs drive the screen -->
   <section class="app" id="app" aria-labelledby="app-h">
     <div class="wrap app__grid">
-      <div class="app__shot">
-        <img src="assets/mockup-small.png" alt="Экраны приложения: события клуба, ввод кода, каталог партнёров по категориям, карточка партнёра" loading="lazy" width="1200" height="900">
-      </div>
-      <div class="app__copy">
+      <div class="app__copy" data-reveal>
         <h2 id="app-h" class="h2">Всё, что даёт карта, лежит в&nbsp;телефоне</h2>
-        <dl class="tabs">
-          <div><dt>Лента</dt><dd>Новые предложения партнёров, как только они появляются.</dd></div>
-          <div><dt>Партнёры</dt><dd>Каталог по категориям с&nbsp;адресами и&nbsp;условиями скидки.</dd></div>
-          <div><dt>Моя карта</dt><dd>Покажите её на&nbsp;кассе или администратору, и&nbsp;скидка применится.</dd></div>
-          <div><dt>События</dt><dd>Поездки и&nbsp;встречи клуба: MK Travel Club в&nbsp;Патагонию и&nbsp;на&nbsp;Алтай.</dd></div>
-        </dl>
+        <div class="feat" role="tablist" aria-label="Разделы приложения" id="feat">
+          <button class="feat__tab" role="tab" id="t-feed" aria-controls="s-feed" aria-selected="true">
+            <span class="feat__name">Лента</span>
+            <span class="feat__desc">Новые предложения партнёров, как только они появляются.</span>
+            <span class="feat__bar" aria-hidden="true"></span>
+          </button>
+          <button class="feat__tab" role="tab" id="t-partners" aria-controls="s-partners" aria-selected="false" tabindex="-1">
+            <span class="feat__name">Партнёры</span>
+            <span class="feat__desc">Каталог по категориям с&nbsp;адресами и&nbsp;условиями скидки.</span>
+            <span class="feat__bar" aria-hidden="true"></span>
+          </button>
+          <button class="feat__tab" role="tab" id="t-card" aria-controls="s-card" aria-selected="false" tabindex="-1">
+            <span class="feat__name">Моя карта</span>
+            <span class="feat__desc">Покажите её на&nbsp;кассе или администратору, и&nbsp;скидка применится.</span>
+            <span class="feat__bar" aria-hidden="true"></span>
+          </button>
+          <button class="feat__tab" role="tab" id="t-events" aria-controls="s-events" aria-selected="false" tabindex="-1">
+            <span class="feat__name">События</span>
+            <span class="feat__desc">Поездки и&nbsp;встречи клуба: MK Travel Club в&nbsp;Патагонию и&nbsp;на&nbsp;Алтай.</span>
+            <span class="feat__bar" aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="actions">
           <a class="btn btn--rust" href="https://apps.apple.com/ge/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">Скачать для iOS</a>
-          <a class="btn btn--line" href="https://www.rustore.ru/catalog/app/com.kkmk.app" target="_blank" rel="noopener">Скачать для Android</a>
+          <a class="btn btn--dark" href="https://www.rustore.ru/catalog/app/com.kkmk.app" target="_blank" rel="noopener">Скачать в RuStore</a>
+        </div>
+      </div>
+
+      <div class="device" data-reveal style="--d:.12s">
+        <span class="device__disc" aria-hidden="true"></span>
+        <span class="device__ring" aria-hidden="true"></span>
+        <div class="phone">
+          <span class="phone__island" aria-hidden="true"></span>
+          <div class="phone__screen">
+            <div class="scr__top" aria-hidden="true">
+              <svg class="scr__logo" viewBox="0 0 1080 1080"><use href="#mark" width="1080" height="1080"/></svg>
+              <span class="scr__title" id="scr-title">Лента</span>
+              <svg class="scr__icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            </div>
+
+            <div class="scr" role="tabpanel" id="s-feed" aria-labelledby="t-feed">
+              <article class="offer">
+                <div class="offer__img offer__img--bar"><span class="offer__tag">Рестораны</span><svg class="offer__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></div>
+                <h3>Touch Place &amp; Bar</h3>
+                <p>Мир вкусов для вас. Скидка по&nbsp;карте клуба</p>
+              </article>
+              <article class="offer">
+                <div class="offer__img offer__img--shop"><span class="offer__tag">Одежда</span><svg class="offer__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></div>
+                <h3>Street Beat</h3>
+                <p>Москва, Малый Козихинский пер., 16/3</p>
+              </article>
+            </div>
+
+            <div class="scr" role="tabpanel" id="s-partners" aria-labelledby="t-partners" hidden>
+              <ul class="catgrid">
+                <li class="cg cg--food"><b>50</b><span>Рестораны</span></li>
+                <li class="cg cg--sport"><b>20</b><span>Здоровье и&nbsp;спорт</span></li>
+                <li class="cg cg--wear"><b>13</b><span>Одежда и&nbsp;аксессуары</span></li>
+                <li class="cg cg--trip"><b>11</b><span>Путешествия и&nbsp;отдых</span></li>
+                <li class="cg cg--wine"><b>9</b><span>Продукты и&nbsp;алкоголь</span></li>
+                <li class="cg cg--tech"><b>1</b><span>Техника и&nbsp;электроника</span></li>
+              </ul>
+            </div>
+
+            <div class="scr scr--card" role="tabpanel" id="s-card" aria-labelledby="t-card" hidden>
+              <div class="mini">
+                <svg viewBox="0 0 1080 1080" aria-hidden="true"><use href="#mark" width="1080" height="1080"/></svg>
+                <span class="mini__label">Клубная карта</span>
+                <span class="mini__num">0150 2026 ККМК</span>
+              </div>
+              <p class="mini__hint">Покажите карту на&nbsp;кассе</p>
+              <span class="barcode" aria-hidden="true"></span>
+              <p class="mini__code">KK-0150-M7</p>
+              <p class="mini__valid">Действует до&nbsp;12.2026</p>
+            </div>
+
+            <div class="scr" role="tabpanel" id="s-events" aria-labelledby="t-events" hidden>
+              <ul class="months" aria-hidden="true"><li class="is-on">Все</li><li>Ноябрь</li><li>Декабрь</li><li>Март</li></ul>
+              <ul class="events">
+                <li class="ev"><span class="ev__img ev__img--snow"><i>13.12</i></span><span><b>Детская ёлка МК&nbsp;2025</b><small>Встреча клуба</small></span></li>
+                <li class="ev"><span class="ev__img ev__img--lake"><i>01.11</i></span><span><b>Патагония</b><small>MK Travel Club</small></span></li>
+                <li class="ev"><span class="ev__img ev__img--alt"><i>23.09</i></span><span><b>МК Алтай 2025</b><small>23.09–28.09</small></span></li>
+              </ul>
+            </div>
+
+            <nav class="tabbar" aria-hidden="true">
+              <span data-for="s-feed" class="is-on"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Лента</span>
+              <span data-for="s-partners"><svg viewBox="0 0 24 24"><path d="M7 12c-2-2-2-5 0-7s5-1 5 1c0-2 3-3 5-1s2 5 0 7l-5 6Z"/></svg>Партнёры</span>
+              <span data-for="s-card"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/></svg>Карта</span>
+              <span data-for="s-events"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg>События</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19.5c1.2-3 3.7-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/></svg>Профиль</span>
+            </nav>
+          </div>
         </div>
       </div>
     </div>
@@ -168,11 +254,11 @@
   <!-- SUBSCRIPTION: a price list set like a club menu -->
   <section class="subs" id="subs" aria-labelledby="subs-h">
     <div class="wrap subs__grid">
-      <div class="subs__intro">
+      <div class="subs__intro" data-reveal>
         <h2 id="subs-h" class="h2">Подписка на&nbsp;год</h2>
         <p class="muted">Доступ на&nbsp;365&nbsp;дней с&nbsp;момента оформления. Карта приходит в&nbsp;пластике или открывается онлайн.</p>
       </div>
-      <ul class="menu">
+      <ul class="menu" data-reveal style="--d:.1s">
         <li class="menu__item">
           <button class="menu__pick" type="button" data-plan="individual">
             <span class="menu__row"><span class="menu__name">Индивидуальная</span><span class="menu__dots" aria-hidden="true"></span><span class="menu__price">110&nbsp;000&nbsp;₽</span></span>
@@ -201,7 +287,7 @@
     </div>
 
     <div class="wrap">
-      <form class="order" id="order" novalidate aria-labelledby="order-h">
+      <form class="order" data-reveal id="order" novalidate aria-labelledby="order-h">
         <div class="order__head">
           <h3 id="order-h" class="h3">Оформление подписки</h3>
           <p class="order__total" aria-live="polite">К&nbsp;оплате <b id="total">110&nbsp;000&nbsp;₽</b></p>
@@ -250,15 +336,16 @@
 
   <!-- ABOUT -->
   <section class="about" id="about" aria-labelledby="about-h">
+    <svg class="about__mark" viewBox="0 0 1080 1080" aria-hidden="true"><use href="#mark" width="1080" height="1080"/></svg>
     <div class="wrap">
-      <h2 id="about-h" class="about__title">ККМК&nbsp;— российская IT-компания. Мы&nbsp;собираем предложения премиальных партнёров в&nbsp;одно приложение и&nbsp;делаем такие приложения для других брендов.</h2>
-      <ul class="facts">
+      <h2 id="about-h" class="about__title" data-reveal>ККМК&nbsp;— российская IT-компания. Мы&nbsp;собираем предложения премиальных партнёров в&nbsp;одно приложение и&nbsp;делаем такие приложения для других брендов.</h2>
+      <ul class="facts" data-reveal>
         <li><b data-count="150">150</b><span>партнёров в&nbsp;экосистеме</span></li>
         <li><b data-count="110">110</b><span>клиентов пользуются приложением</span></li>
         <li><b data-count="120">120</b><span>дней ушло на&nbsp;первую версию</span></li>
         <li><b data-count="7">7</b><span>человек в&nbsp;команде, Москва</span></li>
       </ul>
-      <div class="pillars">
+      <div class="pillars" data-reveal>
         <div>
           <h3 class="h3">Отечественная платформа</h3>
           <p>Flutter, JavaScript, Vue.js, Nuxt.js, Docker, Apache Kafka. Серверы в&nbsp;России, в&nbsp;облаке Reg.ru.</p>
@@ -278,11 +365,11 @@
   <!-- ACTIVATE -->
   <section class="activate" id="activate" aria-labelledby="act-h">
     <div class="wrap activate__grid">
-      <div>
+      <div data-reveal>
         <h2 id="act-h" class="h2">Активация пластиковой карты</h2>
         <p class="muted">Спасибо, что поддерживаете Мужской клуб. Код напечатан на&nbsp;лицевой стороне карты. После активации все предложения партнёров откроются в&nbsp;приложении.</p>
       </div>
-      <form class="act" id="act-form" novalidate aria-labelledby="act-h">
+      <form class="act" data-reveal style="--d:.1s" id="act-form" novalidate aria-labelledby="act-h">
         <label class="field field--code"><span>Код пластиковой карты</span><input name="code" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="KK-0000-00" required></label>
         <div class="fields">
           <label class="field"><span>Фамилия</span><input name="last" autocomplete="family-name" required></label>
@@ -301,7 +388,7 @@
 
   <!-- PARTNER WITH US -->
   <section class="join" aria-labelledby="join-h">
-    <div class="wrap join__row">
+    <div class="wrap join__row" data-reveal>
       <h2 id="join-h" class="h2">Хотите стать партнёром клуба?</h2>
       <div>
         <a class="join__phone" href="tel:+79257776611">+7 (925) 777-66-11</a>
