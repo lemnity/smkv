@@ -225,18 +225,62 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- mobile menu ---------- */
+  /* ---------- mega menu: disclosure buttons, one panel open at a time ---------- */
   const burger = $('#burger'), nav = $('#nav');
+  const megaBtns = $$('.nav__btn', nav);
+  const desktop = matchMedia('(min-width: 1041px)');
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  let hoverTimer = 0;
+  const setMega = (btn, open) => {
+    megaBtns.forEach((b) => {
+      const on = open && b === btn;
+      b.setAttribute('aria-expanded', String(on));
+      $('#' + b.getAttribute('aria-controls')).hidden = !on;
+    });
+    top.classList.toggle('is-mega', !!open && desktop.matches);
+  };
+  const openBtn = () => megaBtns.find((b) => b.getAttribute('aria-expanded') === 'true');
+  megaBtns.forEach((b) => {
+    b.addEventListener('click', () => setMega(b, b.getAttribute('aria-expanded') !== 'true'));
+    const item = b.closest('.nav__item');
+    item.addEventListener('mouseenter', () => {
+      if (!desktop.matches || !canHover.matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => setMega(b, true), openBtn() ? 0 : 120);
+    });
+  });
+  $('.top__row').addEventListener('mouseleave', () => {
+    if (!desktop.matches || !canHover.matches) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => setMega(null, false), 220);
+  });
+  $('.top__row').addEventListener('mouseenter', () => clearTimeout(hoverTimer));
+  $$('.nav__link', nav).forEach((a) => a.addEventListener('mouseenter', () => { if (desktop.matches && canHover.matches) setMega(null, false); }));
+  document.addEventListener('click', (e) => { if (openBtn() && !e.target.closest('.top__row')) setMega(null, false); });
+  nav.addEventListener('focusout', (e) => { if (desktop.matches && openBtn() && !nav.contains(e.relatedTarget)) setMega(null, false); });
+  desktop.addEventListener('change', () => setMega(null, false));
+
+  /* ---------- mobile menu (burger) ---------- */
   const setMenu = (open, back) => {
     burger.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
     top.classList.toggle('is-menu', open);
-    if (open) nav.querySelector('a').focus();
+    if (!open) setMega(null, false);
+    if (open) $('.nav__btn, .nav__link', nav).focus();
     else if (back) burger.focus();
   };
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true', true));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true); });
-  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false, false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const b = openBtn();
+    if (b) { setMega(null, false); b.focus(); return; }
+    if (nav.classList.contains('is-open')) setMenu(false, true);
+  });
+  nav.addEventListener('click', (e) => {
+    if (!e.target.closest('a')) return;
+    setMega(null, false);
+    if (nav.classList.contains('is-open')) setMenu(false, false);
+  });
 
   /* ---------- news subscription -> mailto (no backend in the concept) ---------- */
   const sub = $('#subForm');

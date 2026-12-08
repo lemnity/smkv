@@ -36,18 +36,104 @@
       <img src="assets/msp-logo.svg" width="78" height="33" alt="MSP — Медсервис Плюс">
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="https://medservice.kz/aptekam">Аптекам и ЛПУ</a>
-      <a href="https://medservice.kz/postavschikam">Поставщикам</a>
-      <a href="#exclusive">Эксклюзивная продукция</a>
-      <a href="https://medservice.kz/apteki-msp">Аптеки MSP</a>
-      <a href="#footer">Контакты</a>
-      <span class="nav__more">
-        <a href="https://medservice.kz/o-kompanii">О компании</a>
-        <a href="https://medservice.kz/uslugi">Услуги</a>
-        <a href="#news">Новости</a>
-        <a href="https://medservice.kz/shkola-msp">Школа MSP</a>
-        <a href="https://production.medservice.kz/">Производственная площадка</a>
-      </span>
+      <ul class="nav__list">
+        <li class="nav__item">
+          <button class="nav__btn" type="button" aria-expanded="false" aria-controls="mm-pharm">Аптекам и ЛПУ</button>
+          <div class="mega" id="mm-pharm" hidden>
+            <div class="mega__intro">
+              <p class="mega__t">Аптекам и ЛПУ</p>
+              <p>Более 7&nbsp;000 наименований у&nbsp;одного поставщика и&nbsp;доставка из&nbsp;ближайшего филиала.</p>
+              <a class="mega__all" href="https://medservice.kz/aptekam">Весь раздел</a>
+            </div>
+            <ul class="mega__links">
+              <li><a href="https://medservice.kz/o-kompanii#filialy-14-gorodov">Наша география<span>14 филиалов и&nbsp;2 представительства</span></a></li>
+              <li><a href="https://medservice.kz/aptekam/#rec416567140">Логистика аптекам<span>Доставка в&nbsp;трёх температурных режимах</span></a></li>
+              <li><a href="https://medservice.kz/aptekam/aktsii">Маркетинговые акции<span>Предложения для аптек и&nbsp;сетей</span></a></li>
+              <li><a href="https://medservice.kz/aptekam#postavschiki-partnyory">Поставщики-партнёры<span>Производители в&nbsp;нашем портфеле</span></a></li>
+              <li><a href="https://medservice.kz/apteki-msp">Аптеки MSP<span>Собственная аптечная сеть</span></a></li>
+              <li><a href="https://b2b.medservice.kz/login">B2B-кабинет<span>Заказы и&nbsp;документы онлайн</span></a></li>
+            </ul>
+            <a class="mega__card mega__card--deep" href="https://medservice.kz/aptekam#proydite-registratsiyu">
+              <span class="mega__card-t">Заявка на&nbsp;регистрацию</span>
+              <span class="mega__card-s">Станьте клиентом MSP: менеджер свяжется с&nbsp;вами и&nbsp;подключит филиал вашего города.</span>
+              <span class="mega__card-cta">Стать клиентом <span class="pill__arrow" aria-hidden="true"></span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav__item">
+          <button class="nav__btn" type="button" aria-expanded="false" aria-controls="mm-supp">Поставщикам</button>
+          <div class="mega" id="mm-supp" hidden>
+            <div class="mega__intro">
+              <p class="mega__t">Поставщикам</p>
+              <p>Выводим препараты на&nbsp;рынок Казахстана: регистрация, продвижение и&nbsp;дистрибуция по&nbsp;всей стране.</p>
+              <a class="mega__all" href="https://medservice.kz/postavschikam">Весь раздел</a>
+            </div>
+            <ul class="mega__links">
+              <li><a href="https://medservice.kz/uslugi#!/tab/421435188-7">Продвижение<span>Маркетинг и&nbsp;лонч препарата</span></a></li>
+              <li><a href="https://medservice.kz/postavschikam#vozmozhnosti">Маркетинговые возможности<span>Каналы и&nbsp;инструменты MSP</span></a></li>
+              <li><a href="https://medservice.kz/postavschikam/#predlozhit-produktsiyu">Предложения о&nbsp;сотрудничестве<span>Как начать работу с&nbsp;нами</span></a></li>
+              <li><a href="https://medservice.kz/eksklyuzivnaya-produktsiya">Эксклюзивная продукция<span>Препараты, доступные только у&nbsp;MSP</span></a></li>
+              <li><a href="https://drive.google.com/file/d/1KSSau69fW3iYH04zrjksgjpYzwLGO6rO/view">Кодекс поведения поставщиков<span>Документ, PDF</span></a></li>
+            </ul>
+            <a class="mega__card" href="https://medservice.kz/postavschikam#predlozhit-produktsiyu">
+              <span class="mega__card-t">Предложить продукцию</span>
+              <span class="mega__card-s">4&nbsp;500 аптек и&nbsp;сетей в&nbsp;каждом регионе Казахстана.</span>
+              <span class="mega__card-cta">Отправить предложение <span class="pill__arrow" aria-hidden="true"></span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav__item">
+          <button class="nav__btn" type="button" aria-expanded="false" aria-controls="mm-serv">Услуги</button>
+          <div class="mega" id="mm-serv" hidden>
+            <div class="mega__intro">
+              <p class="mega__t">Услуги</p>
+              <p>Инфраструктуру дистрибьютора можно заказать отдельно от&nbsp;поставок.</p>
+              <a class="mega__all" href="https://medservice.kz/uslugi">Все услуги</a>
+            </div>
+            <ul class="mega__links">
+              <li><a href="https://medservice.kz/uslugi#!/tab/421435188-1">Лаборатория<span>Контрольно-аналитическая и&nbsp;микробиологическая</span></a></li>
+              <li><a href="https://medservice.kz/uslugi#!/tab/421435188-2">Складская и&nbsp;транспортная логистика<span>Склады GDP и&nbsp;доставка по&nbsp;стране</span></a></li>
+              <li><a href="https://medservice.kz/uslugi#!/tab/421435188-5">Контроль качества<span>Проверка каждой серии</span></a></li>
+              <li><a href="https://medservice.kz/uslugi#!/tab/421435188-4">Юридические услуги<span>Регистрация, ценообразование, комплаенс</span></a></li>
+              <li><a href="https://medservice.kz/shkola-msp">Школа MSP<span>Профессиональные знания и&nbsp;навыки</span></a></li>
+            </ul>
+            <a class="mega__card mega__card--photo" href="https://production.medservice.kz/">
+              <img src="assets/img/lab.jpg" alt="" width="1280" height="640" loading="lazy">
+              <span class="mega__card-t">Производственная площадка</span>
+              <span class="mega__card-cta">production.medservice.kz <span class="pill__arrow" aria-hidden="true"></span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav__item">
+          <button class="nav__btn" type="button" aria-expanded="false" aria-controls="mm-about">О компании</button>
+          <div class="mega" id="mm-about" hidden>
+            <div class="mega__intro">
+              <p class="mega__t">О компании</p>
+              <p>Казахская фармацевтическая компания «Медсервис Плюс» работает с&nbsp;1997 года.</p>
+              <a class="mega__all" href="https://medservice.kz/o-kompanii">О компании</a>
+            </div>
+            <ul class="mega__links mega__links--compact">
+              <li><a href="https://medservice.kz/o-kompanii/#rec414751830">Миссия и&nbsp;ценности</a></li>
+              <li><a href="https://medservice.kz/o-kompanii/#history">История</a></li>
+              <li><a href="https://medservice.kz/o-kompanii/#sovet">Наблюдательный совет</a></li>
+              <li><a href="https://medservice.kz/o-kompanii/#rec416466815">Правление</a></li>
+              <li><a href="https://www.medservice.kz/esg">Устойчивое развитие и&nbsp;ESG</a></li>
+              <li><a href="https://medservice.kz/o-kompanii/#rec414953963">Социальная ответственность</a></li>
+              <li><a href="https://medservice.kz/o-kompanii/#rec429953092">Комплаенс</a></li>
+              <li><a href="#news">Новости</a></li>
+              <li><a href="https://medservice.kz/smi">СМИ о&nbsp;нас</a></li>
+              <li><a href="https://medservice.kz/kontakty">Контакты</a></li>
+            </ul>
+            <a class="mega__card mega__card--award" href="#awards">
+              <img src="assets/img/award-eurasian.webp" alt="" width="644" height="760" loading="lazy">
+              <span class="mega__card-t">«Дистрибьютор года»</span>
+              <span class="mega__card-s">Eurasian Pharma Awards, 2023</span>
+            </a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="#exclusive">Эксклюзивная продукция</a></li>
+        <li class="nav__item"><a class="nav__link" href="#footer">Контакты</a></li>
+      </ul>
     </nav>
     <div class="top__tools">
       <span class="langs"><a href="https://kz.medservice.kz/" lang="kk" hreflang="kk" aria-label="Қазақша">КЗ</a><a href="https://en.medservice.kz/" lang="en" hreflang="en" aria-label="English">EN</a></span>
