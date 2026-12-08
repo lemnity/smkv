@@ -26,66 +26,60 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { setDrawer(false); burger.focus(); } });
   matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setDrawer(false); });
 
-  /* The card: tilt and light follow the pointer, click flips it */
+  /* Hero ribbon: tilted columns of app screens that slide like tape as the page scrolls */
   const hero = document.querySelector('.hero');
-  const card = document.getElementById('card');
-  const stage = document.getElementById('stage');
-  let flipped = false;
-  let flipLock = 0;
-  const flip = () => {
-    flipped = !flipped;
-    flipLock = performance.now() + 950; // let the 0.9s flip finish before tracking resumes
-    card.classList.remove('is-tracking');
-    card.style.setProperty('--flip', flipped ? '180deg' : '0deg');
-    card.setAttribute('aria-pressed', String(flipped));
-  };
-  card.addEventListener('click', flip);
-  card.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
-  });
-
-  if (finePointer && !reduce) {
-    let raf = 0;
-    hero.addEventListener('pointermove', e => {
-      if (performance.now() < flipLock) return;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const hr = hero.getBoundingClientRect();
-        hero.style.setProperty('--sx', `${e.clientX - hr.left}px`);
-        hero.style.setProperty('--sy', `${e.clientY - hr.top}px`);
-
-        stage.style.setProperty('--px', ((e.clientX - hr.left) / hr.width - 0.5).toFixed(3));
-        stage.style.setProperty('--py', ((e.clientY - hr.top) / hr.height - 0.5).toFixed(3));
-
-        const r = card.getBoundingClientRect();
-        const px = Math.min(Math.max((e.clientX - r.left) / r.width, -0.3), 1.3);
-        const py = Math.min(Math.max((e.clientY - r.top) / r.height, -0.3), 1.3);
-        card.classList.add('is-tracking');
-        card.style.setProperty('--ry', `${(px - 0.5) * 22}deg`);
-        card.style.setProperty('--rx', `${(0.5 - py) * 18}deg`);
-        card.style.setProperty('--mx', `${(flipped ? 1 - px : px) * 100}%`);
-        card.style.setProperty('--my', `${py * 100}%`);
-      });
-    });
-    hero.addEventListener('pointerleave', () => {
-      cancelAnimationFrame(raf);
-      card.classList.remove('is-tracking');
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-      card.style.setProperty('--mx', '50%');
-      card.style.setProperty('--my', '30%');
-    });
-  }
-
-  /* Scroll: the card sinks back as the hero leaves the screen */
-  if (!reduce) {
-    let ticking = false;
-    const onHeroScroll = () => {
-      ticking = false;
-      const k = Math.min(Math.max(scrollY / (hero.offsetHeight * 0.9), 0), 1);
-      stage.style.setProperty('--sp', k.toFixed(3));
+  const ribbon = document.getElementById('ribbon');
+  if (ribbon) {
+    const src = document.querySelector('.app .phone__screen');
+    const screens = [];
+    const titles = { 's-feed': 'Лента', 's-partners': 'Партнёры', 's-card': 'Моя карта', 's-events': 'События' };
+    const makePhone = (panel, title, tabFor) => {
+      const phone = document.createElement('div');
+      phone.className = 'phone phone--white';
+      phone.innerHTML = '<span class="phone__island"></span>';
+      const screen = document.createElement('div');
+      screen.className = 'phone__screen';
+      if (title) {
+        const top = src.querySelector('.scr__top').cloneNode(true);
+        top.querySelector('.scr__title').removeAttribute('id');
+        top.querySelector('.scr__title').textContent = title;
+        screen.appendChild(top);
+      }
+      const p = panel.cloneNode(true);
+      p.hidden = false;
+      ['id', 'role', 'aria-labelledby'].forEach(at => p.removeAttribute(at));
+      p.classList.add('scr--static');
+      if (!title) p.classList.add('scr--full');
+      screen.appendChild(p);
+      const bar = src.querySelector('.tabbar').cloneNode(true);
+      bar.querySelectorAll('span').forEach(sp => sp.classList.toggle('is-on', sp.dataset.for === tabFor));
+      screen.appendChild(bar);
+      phone.appendChild(screen);
+      return phone;
     };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onHeroScroll); } }, { passive: true });
+    if (src) {
+      src.querySelectorAll('.scr').forEach(panel => screens.push(() => makePhone(panel, titles[panel.id], panel.id)));
+      const tpl = id => document.getElementById(id).content.firstElementChild;
+      screens.push(() => makePhone(tpl('tpl-code'), '', ''));
+      screens.push(() => makePhone(tpl('tpl-partner'), '', 's-partners'));
+      // feed, partners, card, events, code, partner: a different order in every column
+      const orders = [[0, 4, 2, 5, 3, 1], [3, 1, 5, 0, 2, 4], [2, 5, 0, 3, 4, 1]];
+      ribbon.querySelectorAll('.ribbon__col').forEach((col, c) => {
+        for (let rep = 0; rep < 2; rep++) orders[c].forEach(i => col.appendChild(screens[i]()));
+      });
+    }
+
+    const cols = [...ribbon.querySelectorAll('.ribbon__col')];
+    if (!reduce) {
+      let ticking = false;
+      const move = () => {
+        ticking = false;
+        const y = Math.min(scrollY, hero.offsetHeight * 1.5);
+        cols.forEach(col => { col.style.transform = `translate3d(0, ${(-y * +col.dataset.speed).toFixed(1)}px, 0)`; });
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+      move();
+    }
   }
 
   /* Reveals: blocks sharpen into place once */

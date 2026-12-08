@@ -56,7 +56,7 @@
 
 <main id="main">
 
-  <!-- HERO: the club card itself is the hero -->
+  <!-- HERO: copy on the left, a ribbon of real app screens on the right -->
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
@@ -78,39 +78,13 @@
         </ul>
       </div>
 
-      <div class="stage" id="stage">
-        <div class="card" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Клубная карта. Нажмите, чтобы перевернуть">
-          <div class="card__inner">
-            <span class="ghost ghost--black" aria-hidden="true"><svg viewBox="0 0 1080 1080"><use href="#mark" width="1080" height="1080"/></svg></span>
-            <span class="ghost ghost--brass" aria-hidden="true"><svg viewBox="0 0 1080 1080"><use href="#mark" width="1080" height="1080"/></svg></span>
-            <div class="card__face card__front">
-              <svg class="card__mark" viewBox="0 0 1080 1080" aria-hidden="true"><use href="#mark" width="1080" height="1080"/></svg>
-              <span class="card__chip" aria-hidden="true"></span>
-              <div class="card__top">
-                <span class="card__label">Клубная карта</span>
-              </div>
-              <div class="card__bottom">
-                <span class="card__num">0150 2026 ККМК</span>
-                <span class="card__holder">Мужской клуб</span>
-              </div>
-              <span class="card__sheen" aria-hidden="true"></span>
-            </div>
-            <div class="card__face card__back">
-              <span class="card__stripe" aria-hidden="true"></span>
-              <div class="card__code">
-                <span>Код карты</span>
-                <b>KK-0150-M7</b>
-              </div>
-              <p class="card__note">Введите код в&nbsp;разделе «Активация», и&nbsp;привилегии откроются в&nbsp;приложении.</p>
-              <span class="card__sheen" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
-        <span class="stage__shadow" aria-hidden="true"></span>
-        <span class="chip chip--a" aria-hidden="true"><b>150</b> партнёров</span>
-        <span class="chip chip--b" aria-hidden="true"><b>1+1</b> семейная карта</span>
-        <span class="chip chip--c" aria-hidden="true"><b>iOS</b> и Android</span>
-        <p class="stage__hint">Нажмите на&nbsp;карту, чтобы перевернуть</p>
+    </div>
+    <!-- Ribbon of app screens (built from the app showcase below), drifts with scroll -->
+    <div class="ribbon" id="ribbon" aria-hidden="true">
+      <div class="ribbon__wall">
+        <div class="ribbon__col" data-speed=".45"></div>
+        <div class="ribbon__col" data-speed="-.55"></div>
+        <div class="ribbon__col" data-speed=".35"></div>
       </div>
     </div>
   </section>
@@ -410,6 +384,27 @@
     <path d="M542.48 237.923L387.018 128V370.089H441.314V230.94L542.48 301.29L643.646 230.94V370.089H697.942V128L542.48 237.923ZM243.849 539.5L135 696.496H374.724V641.664H236.934L306.597 539.5L236.934 437.336H374.724L374.724 382.504H135L243.849 539.5ZM643.646 848.06L542.48 777.71L441.314 848.06V708.911H387.018V951L542.48 841.077L697.942 951V708.911H643.646V848.06ZM948.423 370.348L847.77 343.19C843.416 341.897 839.062 341.38 834.708 341.38C812.426 341.38 791.681 356.381 785.79 379.4L783.997 386.384H748.909C720.993 386.384 698.198 409.403 698.198 437.595V645.026C698.198 673.218 720.993 696.237 748.909 696.237H832.915C851.612 696.237 867.747 686.150 876.455 671.149C878.248 671.149 880.297 671.408 882.089 671.408C904.371 671.408 925.117 656.406 931.007 633.387L984.279 432.939C991.451 405.523 975.572 377.59 948.423 370.089V370.348ZM833.684 627.956L776.314 612.437C771.191 611.144 766.837 607.782 764.276 603.126C761.715 598.47 760.947 593.039 762.227 587.866L815.499 387.418C817.804 378.624 825.744 372.417 834.708 372.417C836.501 372.417 838.294 372.417 839.83 373.193L897.2 388.712L833.684 627.956ZM954.57 424.921L901.298 625.369C898.993 634.163 891.053 640.371 882.089 640.371C880.297 640.371 878.504 640.371 876.967 639.595L870.82 638.043L934.337 398.799L940.484 400.35C951.241 403.195 957.387 414.317 954.57 425.18V424.921Z"/>
   </symbol>
 </svg>
+
+
+<template id="tpl-code">
+  <div class="scr scr--code">
+    <svg class="code__mark" viewBox="0 0 1080 1080"><use href="#mark" width="1080" height="1080"/></svg>
+    <p class="code__title">Введите код</p>
+    <div class="code__digits"><span>5</span><span>6</span><span class="is-cur"></span><span></span></div>
+    <span class="code__btn">Подтвердить</span>
+    <p class="code__again">Не пришёл код? <b>Отправить ещё раз</b></p>
+    <span class="code__timer">34 сек</span>
+  </div>
+</template>
+<template id="tpl-partner">
+  <div class="scr scr--partner">
+    <div class="partner__img"><span class="partner__back">Назад</span></div>
+    <h3 class="partner__name">STREET BEAT</h3>
+    <p class="partner__addr">г. Москва, Малый Козихинский пер., 16/3</p>
+    <div class="partner__offer"><b>Скидка по карте клуба</b><span>Покажите карту ККМК на кассе</span></div>
+    <span class="code__btn">Активировать</span>
+  </div>
+</template>
 
 <script src="js/app.js" defer></script>
 </body>
