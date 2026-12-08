@@ -3,13 +3,13 @@
 
   const SRC = 'https://kremlinorchestra.ru/';
   const VENUES = {
-    mgk:   'Большой зал Московской консерватории',
+    mgk:   'Большой зал консерватории',
     dom:   'Колонный зал Дома Союзов',
-    sobor: 'Кафедральный собор Святых Петра и Павла',
-    tver:  'Тверская академическая филармония'
+    sobor: 'Собор Святых Петра и Павла',
+    tver:  'Тверская филармония'
   };
 
-  // Moscow time, as listed on kremlinorchestra.ru/afisha/
+  // Moscow time (UTC+3), as listed on kremlinorchestra.ru/afisha/
   const CONCERTS = [
     ['2026-12-08T18:30', 'Времена года', 'tver', '6+', 'p-08-12', 'vremena-goda.html'],
     ['2026-12-11T21:00', 'Орган-оркестр. Симфонические хиты', 'sobor', '12+', 'p-11-12', 'organ-orkestr.-simfonicheskie-xityi.html'],
@@ -23,104 +23,112 @@
     ['2026-12-26T18:00', 'Рождество в соборе. Щелкунчик, Лебединое озеро, Спящая красавица', 'sobor', '12+', 'p-26-12', 'rozhdestvo-v-sobore.-shhelkunchik-lebedinoe-ozero-spyashhaya-krasavicza.html'],
     ['2026-12-26T19:00', 'Большая опера. Гала-концерт', 'mgk', '6+', 'p-26-12-2', 'gala-konczert-bolshaya-opera.-opera-deti.html']
   ].map(([iso, title, venue, age, poster, path]) => ({
-    date: new Date(iso + ':00+03:00'), iso, title, venue, age,
+    date: new Date(iso + ':00+03:00'), title, venue, age,
     poster: 'assets/img/' + poster + '.jpg',
     url: SRC + path
   }));
 
   const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   const WEEKDAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
-  const mskParts = (d) => {
-    const m = new Date(d.getTime() + 3 * 3600e3); // UTC+3, no DST
-    return { day: m.getUTCDate(), month: m.getUTCMonth(), wd: m.getUTCDay(), time: pad(m.getUTCHours()) + ':' + pad(m.getUTCMinutes()) };
-  };
   const pad = (n) => String(n).padStart(2, '0');
+  const msk = (d) => {
+    const m = new Date(d.getTime() + 3 * 3600e3);
+    return { day: m.getUTCDate(), month: MONTHS[m.getUTCMonth()], wd: WEEKDAYS[m.getUTCDay()], time: pad(m.getUTCHours()) + ':' + pad(m.getUTCMinutes()) };
+  };
+  const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
   // a concert counts as past once it has ended (about 2.5 hours after the start)
   const now = Date.now();
   const isPast = (c) => c.date.getTime() + 2.5 * 3600e3 < now;
 
-  /* ---------- programme ---------- */
-  const list = document.getElementById('prog');
-  const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-
-  list.innerHTML = CONCERTS.map((c) => {
-    const p = mskParts(c.date);
-    return `<li class="prog__row${isPast(c) ? ' is-past' : ''}" data-venue="${c.venue}" data-poster="${c.poster}">
-      <a class="prog__a" href="${c.url}">
-        <span class="prog__day">${p.day}<small>${MONTHS[p.month]}</small></span>
-        <span class="prog__when">${p.time}<span>${WEEKDAYS[p.wd]}</span></span>
-        <span class="prog__title">${esc(c.title)}</span>
-        <span class="prog__venue">${VENUES[c.venue]}</span>
-        <span class="prog__age" aria-label="Возраст ${c.age}">${c.age}</span>
+  /* ---------- afisha rail ---------- */
+  const rail = document.getElementById('rail');
+  rail.innerHTML = CONCERTS.map((c) => {
+    const p = msk(c.date);
+    return `<article class="card${isPast(c) ? ' is-past' : ''}" data-venue="${c.venue}">
+      <a class="card__link" href="${c.url}" draggable="false">
+        <span class="card__poster">
+          <img src="${c.poster}" alt="" width="509" height="720" loading="lazy" draggable="false">
+          <span class="card__date"><b>${p.day}</b><small>${p.month.slice(0, 3)}</small></span>
+          <span class="card__age">${c.age}</span>
+        </span>
+        <div class="card__meta">
+          <span class="card__when">${p.wd}, ${p.time}${isPast(c) ? ', прошёл' : ''}</span>
+          <h3 class="card__title">${esc(c.title)}</h3>
+          <span class="card__venue">${VENUES[c.venue]}</span>
+        </div>
       </a>
-    </li>`;
-  }).join('') + '<li class="prog__empty" hidden>В этом зале концертов в декабре нет. Выберите другую площадку.</li>';
+    </article>`;
+  }).join('');
 
-  /* filters */
-  const chips = document.querySelectorAll('.chip');
-  const rows = list.querySelectorAll('.prog__row');
-  const empty = list.querySelector('.prog__empty');
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    const f = chip.dataset.f;
-    chips.forEach((c) => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', String(on)); });
+  const cards = [...rail.querySelectorAll('.card')];
+  const empty = document.getElementById('afisha-empty');
+  const tabs = document.querySelectorAll('.tab');
+  const [prev, next] = document.querySelectorAll('.arrow');
+
+  const updateArrows = () => {
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max;
+  };
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    const f = tab.dataset.f;
+    tabs.forEach((t) => { const on = t === tab; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', String(on)); });
     let shown = 0;
-    rows.forEach((r) => { const ok = f === 'all' || r.dataset.venue === f; r.hidden = !ok; shown += ok; });
+    cards.forEach((c) => { const ok = f === 'all' || c.dataset.venue === f; c.hidden = !ok; shown += ok; });
     empty.hidden = shown > 0;
+    rail.scrollTo({ left: 0, behavior: 'auto' });
+    updateArrows();
   }));
 
+  const step = () => {
+    const card = cards.find((c) => !c.hidden);
+    return card ? (card.getBoundingClientRect().width + 20) * Math.max(1, Math.floor(rail.clientWidth / (card.getBoundingClientRect().width + 20)) - 1) : rail.clientWidth * .8;
+  };
+  [prev, next].forEach((btn) => btn.addEventListener('click', () => rail.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: 'smooth' })));
+  rail.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+
+  // drag to scroll with a mouse; a drag never fires the link click
+  let dragX = 0, startLeft = 0, dragging = false, moved = false;
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragging = true; moved = false; dragX = e.clientX; startLeft = rail.scrollLeft;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragX;
+    if (!moved && Math.abs(dx) > 6) { moved = true; rail.style.scrollSnapType = 'none'; rail.style.cursor = 'grabbing'; }
+    if (moved) rail.scrollLeft = startLeft - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false; rail.style.cursor = '';
+    if (moved) {
+      const keep = rail.scrollLeft;
+      rail.style.scrollSnapType = '';
+      rail.scrollLeft = keep;
+    }
+  });
+  rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
   /* ---------- next concert in hero ---------- */
-  const next = CONCERTS.find((c) => !isPast(c)) || CONCERTS[CONCERTS.length - 1];
-  if (next) {
-    const p = mskParts(next.date);
-    const nextLink = document.getElementById('next');
-    nextLink.href = next.url;
-    document.getElementById('next-img').src = next.poster;
-    document.getElementById('next-img').alt = 'Афиша концерта «' + next.title + '»';
-    document.getElementById('next-date').textContent = `${p.day} ${MONTHS[p.month]}, ${p.time}`;
-    document.getElementById('next-title').textContent = next.title;
-    document.getElementById('next-venue').textContent = VENUES[next.venue];
+  const upcoming = CONCERTS.find((c) => !isPast(c)) || CONCERTS[CONCERTS.length - 1];
+  if (upcoming) {
+    const p = msk(upcoming.date);
+    document.getElementById('next').href = upcoming.url;
+    const img = document.getElementById('next-img');
+    img.src = upcoming.poster;
+    img.alt = 'Афиша концерта «' + upcoming.title + '»';
+    document.getElementById('next-date').textContent = `${p.day} ${p.month}, ${p.time}`;
+    document.getElementById('next-title').textContent = upcoming.title;
   }
 
-  /* ---------- poster that follows the cursor ---------- */
-  const peek = document.getElementById('peek');
-  const peekImg = document.getElementById('peek-img');
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px)');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let tx = 0, ty = 0, x = 0, y = 0, raf = 0, active = false;
-
-  const loop = () => {
-    const k = still.matches ? 1 : 0.18;
-    x += (tx - x) * k; y += (ty - y) * k;
-    peek.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    raf = (active || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) ? requestAnimationFrame(loop) : 0;
-  };
-  const place = (e) => {
-    const w = 200, h = w * 1080 / 764;
-    tx = Math.min(e.clientX + 32, window.innerWidth - w - 16);
-    ty = Math.max(16, Math.min(e.clientY - h / 2, window.innerHeight - h - 16));
-  };
-
-  list.addEventListener('pointerover', (e) => {
-    if (!fine.matches) return;
-    const row = e.target.closest('.prog__row');
-    if (!row) return;
-    if (peekImg.getAttribute('src') !== row.dataset.poster) peekImg.src = row.dataset.poster;
-    if (!active) { place(e); x = tx; y = ty; }
-    active = true;
-    peek.classList.add('is-on');
-    if (!raf) raf = requestAnimationFrame(loop);
-  });
-  list.addEventListener('pointermove', (e) => { if (active) place(e); });
-  list.addEventListener('pointerleave', () => { active = false; peek.classList.remove('is-on'); });
-
-  // preload posters once idle
-  const preload = () => CONCERTS.forEach((c) => { const i = new Image(); i.src = c.poster; });
-  ('requestIdleCallback' in window) ? requestIdleCallback(preload) : setTimeout(preload, 1500);
-
-  /* ---------- header ---------- */
+  /* ---------- header & menu ---------- */
   const hdr = document.querySelector('.hdr');
-  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 24);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -130,18 +138,33 @@
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     nav.classList.toggle('is-open', open);
+    hdr.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   };
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
 
-  /* current section in nav */
-  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
-  const io = new IntersectionObserver((entries) => {
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id));
+      if (en.isIntersecting) links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + en.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+  /* ---------- reveal ---------- */
+  // siblings revealed together get a short stagger
+  document.querySelectorAll('[data-r]').forEach((el) => {
+    const group = [...el.parentElement.children].filter((c) => c.hasAttribute('data-r'));
+    el.style.setProperty('--d', Math.min(group.indexOf(el), 5) * 80 + 'ms');
+  });
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); reveal.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  document.querySelectorAll('[data-r]').forEach((el) => reveal.observe(el));
+
+  // hero intro: photo settles, title lines rise
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
 })();
