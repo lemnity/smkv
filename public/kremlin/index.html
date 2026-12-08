@@ -43,10 +43,28 @@
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
-        <img src="assets/img/hero.webp" srcset="assets/img/hero-m.webp 1280w, assets/img/hero.webp 2560w" sizes="100vw" alt="" width="2560" height="1937" fetchpriority="high">
+        <img class="hero__slide is-active" src="assets/img/hero.webp" srcset="assets/img/hero-m.webp 1280w, assets/img/hero.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" fetchpriority="high">
+        <img class="hero__slide" src="assets/img/hero-2.webp" srcset="assets/img/hero-2-m.webp 1280w, assets/img/hero-2.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
+        <img class="hero__slide hero__slide--light" src="assets/img/hero-3.webp" srcset="assets/img/hero-3-m.webp 1280w, assets/img/hero-3.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
+        <img class="hero__slide" src="assets/img/hero-4.webp" srcset="assets/img/hero-4-m.webp 1280w, assets/img/hero-4.webp 2560w" sizes="100vw" alt="" width="2560" height="1707" decoding="async">
       </div>
       <div class="wrap hero__in">
-        <p class="hero__kicker" data-r>Управление делами Президента Российской Федерации</p>
+        <div class="hero__top">
+          <p class="hero__kicker" data-r>Управление делами Президента Российской Федерации</p>
+          <div class="hero__ctrl" role="group" aria-label="Фотографии с концертов" data-r>
+            <p class="hero__cap"><span class="hero__num" id="slide-num">1 / 4</span><span id="slide-cap">«Жемчужины русской музыки», Сириус</span></p>
+            <ol class="dots">
+              <li><button type="button" class="dot is-active" data-i="0" aria-label="Фото 1 из 4: «Жемчужины русской музыки», Сириус" aria-current="true"><span class="dot__bar"><i></i></span><span class="dot__cap">«Жемчужины русской музыки», Сириус</span></button></li>
+              <li><button type="button" class="dot" data-i="1" aria-label="Фото 2 из 4: Хор и оркестр, Сириус"><span class="dot__bar"><i></i></span><span class="dot__cap">Хор и оркестр, Сириус</span></button></li>
+              <li><button type="button" class="dot" data-i="2" aria-label="Фото 3 из 4: «Бал Вивальди», Колонный зал"><span class="dot__bar"><i></i></span><span class="dot__cap">«Бал Вивальди», Колонный зал</span></button></li>
+              <li><button type="button" class="dot" data-i="3" aria-label="Фото 4 из 4: Финал концерта, Сириус"><span class="dot__bar"><i></i></span><span class="dot__cap">Финал концерта, Сириус</span></button></li>
+            </ol>
+            <button type="button" class="pause" aria-pressed="false" aria-label="Остановить смену фотографий">
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
+          </div>
+        </div>
         <h1 id="hero-title" class="hero__title">
           <span class="ln"><span>Государственный</span></span>
           <span class="ln"><span>Кремлёвский оркестр</span></span>

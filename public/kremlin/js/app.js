@@ -126,6 +126,54 @@
     document.getElementById('next-title').textContent = upcoming.title;
   }
 
+  /* ---------- hero slider ---------- */
+  // a slide advances when its progress bar finishes, so timing always matches what is on screen
+  const hero = document.querySelector('.hero');
+  const slides = [...hero.querySelectorAll('.hero__slide')];
+  const dots = [...hero.querySelectorAll('.dot')];
+  const pauseBtn = hero.querySelector('.pause');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const capNum = document.getElementById('slide-num');
+  const capText = document.getElementById('slide-cap');
+  let cur = 0;
+
+  const restart = (el) => { el.classList.remove('is-active'); void el.offsetWidth; el.classList.add('is-active'); };
+  const go = (i) => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((sl, k) => { if (k !== cur) sl.classList.remove('is-active'); });
+    dots.forEach((d, k) => {
+      d.classList.toggle('is-done', k < cur);
+      if (k !== cur) { d.classList.remove('is-active'); d.removeAttribute('aria-current'); }
+    });
+    restart(slides[cur]);
+    restart(dots[cur]);
+    dots[cur].setAttribute('aria-current', 'true');
+    capNum.textContent = `${cur + 1} / ${slides.length}`;
+    capText.textContent = dots[cur].querySelector('.dot__cap').textContent;
+  };
+  const setPaused = (on) => {
+    hero.classList.toggle('is-paused', on);
+    pauseBtn.setAttribute('aria-pressed', String(on));
+    pauseBtn.setAttribute('aria-label', on ? 'Запустить смену фотографий' : 'Остановить смену фотографий');
+  };
+
+  dots.forEach((d) => {
+    d.addEventListener('click', () => go(Number(d.dataset.i)));
+    d.querySelector('.dot__bar i').addEventListener('animationend', () => { if (d.classList.contains('is-active')) go(cur + 1); });
+  });
+  pauseBtn.addEventListener('click', () => setPaused(!hero.classList.contains('is-paused')));
+  if (reduceMotion) setPaused(true);
+
+  // swipe between photos on touch screens
+  let tx0 = null, ty0 = 0;
+  hero.addEventListener('touchstart', (e) => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (tx0 === null) return;
+    const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    tx0 = null;
+  }, { passive: true });
+
   /* ---------- header & menu ---------- */
   const hdr = document.querySelector('.hdr');
   const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 24);
