@@ -137,6 +137,25 @@
       if (focus) tabs[current].focus();
     };
     const stopAuto = () => { auto = false; feat.classList.remove('is-auto'); };
+
+    // Lock the list to its tallest state (the longest open description) so switching never shifts layout
+    const lockHeight = () => {
+      feat.style.minHeight = '';
+      feat.classList.add('is-measuring');
+      let max = 0;
+      tabs.forEach((_, i) => {
+        tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+        max = Math.max(max, feat.offsetHeight);
+      });
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === current)));
+      feat.offsetHeight; // apply the real state before transitions come back
+      feat.classList.remove('is-measuring');
+      feat.style.minHeight = `${max}px`;
+    };
+    lockHeight();
+    if (document.fonts) document.fonts.ready.then(lockHeight);
+    let rT = 0;
+    addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(lockHeight, 150); });
     tabs.forEach((t, i) => t.addEventListener('click', () => { stopAuto(); select(i); }));
     feat.addEventListener('keydown', e => {
       const map = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };

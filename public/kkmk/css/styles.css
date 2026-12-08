@@ -521,10 +521,16 @@ button, input { font: inherit; color: inherit; }
 }
 .feat__tab:last-child { border-bottom: 1px solid rgba(31, 22, 17, .12); }
 .feat__name { font: 700 clamp(20px, 2vw, 26px)/1.2 var(--display); letter-spacing: -.015em; color: rgba(31, 22, 17, .38); transition: color .35s; }
-/* every description stays in the flow, so switching tabs never changes the block height */
-.feat__desc { display: block; color: rgba(107, 93, 80, .55); font-size: 16px; max-width: 42ch; transition: color .35s; }
-.feat__tab[aria-selected="true"] .feat__desc { color: #6B5D50; }
-.feat__tab { gap: 6px; padding: 20px 0; }
+/* titles only; the selected tab opens its description. The list's min-height is locked by JS
+   to its tallest state, so opening a description never moves the buttons or the phone. */
+.feat { align-content: start; }
+.feat__tab { gap: 0; padding: 20px 0; }
+.feat__desc {
+  display: block; max-height: 0; overflow: hidden; color: #6B5D50; font-size: 16px; max-width: 42ch;
+  opacity: 0; transition: max-height .45s var(--ease), opacity .35s, margin .45s var(--ease);
+}
+.feat__tab[aria-selected="true"] .feat__desc { max-height: 5em; opacity: 1; margin-top: 8px; }
+.feat.is-measuring .feat__desc { transition: none; }
 .feat__tab[aria-selected="true"] .feat__name, .feat__tab:hover .feat__name { color: var(--ink); }
 .feat__bar { position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--rust); }
 .feat__tab[aria-selected="true"] .feat__bar { width: 100%; }
@@ -570,6 +576,7 @@ button, input { font: inherit; color: inherit; }
 .phone__island { position: absolute; z-index: 3; left: 50%; top: 22px; width: 92px; height: 26px; border-radius: 20px; background: #000; transform: translateX(-50%); }
 .phone__screen {
   position: relative; height: 100%; border-radius: 40px; overflow: hidden;
+  clip-path: inset(0 round 40px);
   background: #FBF8F3; color: var(--ink); font-size: 12px; line-height: 1.35;
 }
 .scr__top { display: flex; align-items: center; gap: 8px; padding: 50px 18px 10px; }
@@ -644,7 +651,7 @@ button, input { font: inherit; color: inherit; }
 .tabbar {
   position: absolute; left: 0; right: 0; bottom: 0; height: 76px; padding: 10px 10px 18px;
   display: grid; grid-template-columns: repeat(5, 1fr);
-  background: rgba(251, 248, 243, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: #FBF8F3; border-radius: 0 0 40px 40px;
   border-top: 1px solid rgba(31, 22, 17, .07);
 }
 .tabbar span { display: grid; justify-items: center; gap: 3px; font-size: 9px; color: #9A8B7D; transition: color .3s; }
