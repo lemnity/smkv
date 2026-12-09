@@ -188,6 +188,7 @@ slides.push(`<section class="slide">
     <div>
       <h2 class="h2">Первый шаг<br>уже сделан</h2>
       <p class="lead dim">Главная страница нового сайта готова. Её можно открыть и посмотреть прямо сейчас — до подписания договора.</p>
+      <p class="note-card"><b>Это черновой вариант.</b> Внешний вид не финальный: после подписания договора мы вместе доработаем и изменим его под ваши пожелания.</p>
       <p class="link-pill">simakoov.ru/medservice</p>
     </div>
     <div class="done-shots">
@@ -370,7 +371,9 @@ body{font-family:Gilroy,system-ui,sans-serif;color:var(--ink);-webkit-print-colo
 
 /* done */
 .done{display:grid;grid-template-columns:560px 1fr;gap:70px;align-items:center;height:100%}
-.link-pill{display:inline-block;margin-top:44px;font-size:28px;font-weight:600;color:#fff;background:var(--teal);padding:18px 32px;border-radius:999px}
+.note-card{margin-top:32px;font-size:24px;line-height:1.45;color:var(--ink);background:rgba(91,209,194,.22);border-left:6px solid var(--teal);border-radius:20px;padding:22px 26px}
+.note-card b{font-weight:600}
+.link-pill{display:inline-block;margin-top:32px;font-size:28px;font-weight:600;color:#fff;background:var(--teal);padding:18px 32px;border-radius:999px}
 .done-shots{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:330px 330px;gap:20px}
 .shot{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(11,29,38,.35)}
 .shot.big{grid-row:1/3}
