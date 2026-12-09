@@ -378,6 +378,16 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 @media (max-width:720px){.rtabs button{font-size:22px}.rq{height:54px}.rbar{margin-top:-36px}.rfb{height:56px;font-size:15px}.rc{padding:20px}.rcl{grid-template-columns:84px minmax(0,1fr)}.rph{width:84px;height:84px}.rinf h3{font-size:19px}}
 .rvt button{align-self:stretch}
 
+/* doctor rating column */
+.rpc{display:flex;flex-direction:column;align-items:center;gap:10px}
+.rstars{display:flex;gap:3px;color:#F5A623;margin-top:6px}
+.rstars svg{width:20px;height:20px}
+.rrev{font-size:15px;color:var(--grey);text-decoration:underline dotted;text-underline-offset:4px;transition:color .2s}
+.rrev:hover{color:var(--red)}
+@media (max-width:720px){.rstars svg{width:14px;height:14px}.rstars{gap:1px}.rrev{font-size:13px}}
+.rcl>.rpc{grid-row:1/span 3;align-self:start}
+@media (max-width:720px){.rcl>.rpc{grid-row:auto}}
+
 /* booking */
 
 /* doctors */
@@ -1293,6 +1303,7 @@ function items(){
 }
 const CHEV='<svg class="chev" width="14" height="8" viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M12 10v6M9 13h6" stroke-linecap="round"/></svg>';
+const STAR='<svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></svg>';
 const VT=[['Первичный приём','Консультация и осмотр'],['Повторный приём','После обследования']];
 const brShort=c=>c.st.replace(/^ул\. (Евгения |Иосифа |Игоря )?/,'');
 function card(x){
@@ -1300,7 +1311,7 @@ function card(x){
   let left;
   if(x.doc){const d=x.doc,sv=docSvcs(d);
     const tags=d.m.map(m=>`<span${/ПроДокторов/.test(m)?' class="a"':''}>${esc(m)}</span>`).concat(d.kid?['<span class="k">Детский приём</span>']:[]).join('');
-    left=`<div class="rph"><img src="${photo(d)}" alt="${esc(d.n)}" loading="lazy"></div>
+    left=`<div class="rpc"><div class="rph"><img src="${photo(d)}" alt="${esc(d.n)}" loading="lazy"></div><span class="rstars" aria-hidden="true">${STAR.repeat(5)}</span><a class="rrev" href="#reviews">Отзывы</a></div>
       <div class="rinf"><small>${esc(d.s.join(', '))}</small><h3>${esc(d.n)}</h3><p class="rrole">${esc(d.r)}</p>${tags?`<div class="rtags">${tags}</div>`:''}</div>
       <div class="rvt" role="group" aria-label="Тип приёма">${VT.map((t,i)=>`<button type="button" data-act="vt" data-v="${i}" aria-pressed="${c.vt===i}"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}</div>
       ${sv.length?`<div class="rsvc${sv.length<2?' one':''}"><button type="button" class="rsvb" data-act="svcopen" aria-haspopup="listbox" aria-expanded="false"${sv.length<2?' disabled':''}>${CLIP}<span>${esc((sv.find(s=>s.id===c.svc)||sv[0]).t)}</span>${sv.length>1?CHEV:''}</button>${sv.length>1?`<div class="rsvp" role="listbox" aria-label="Услуга" hidden>${sv.map(s=>`<button type="button" role="option" data-act="svcpick" data-v="${s.id}" aria-selected="${s.id===c.svc}">${esc(s.t)}</button>`).join('')}</div>`:''}</div>`:''}`;
