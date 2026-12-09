@@ -313,6 +313,7 @@
       else if (i.required) {
         bad = !i.value.trim()
           || (i.type === 'tel' && !phoneOk(i.value))
+          || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()))
           || (i.name === 'code' && i.value.replace(/[^0-9a-zа-я]/gi, '').length < 6);
       }
       if (i.type === 'checkbox') i.closest('.check')?.toggleAttribute('data-invalid', bad);
@@ -321,7 +322,7 @@
     });
     return first;
   };
-  document.querySelectorAll('#order, #act-form').forEach(form => {
+  document.querySelectorAll('#order, #act-form, #corp-form').forEach(form => {
     const msg = form.querySelector('.form__msg');
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -331,6 +332,7 @@
         msg.classList.add('is-err');
         msg.textContent = bad.type === 'checkbox' ? 'Отметьте согласие на обработку данных.'
           : bad.type === 'tel' ? 'Введите телефон полностью, 11 цифр.'
+          : bad.type === 'email' ? 'Проверьте адрес почты.'
           : bad.name === 'code' ? 'Введите код с лицевой стороны карты.'
           : 'Заполните отмеченные поля.';
         bad.focus();
@@ -339,6 +341,8 @@
       msg.classList.add('is-ok');
       msg.textContent = form.id === 'order'
         ? 'Заявка принята. Менеджер позвонит, чтобы подтвердить оплату. В концепте данные не отправляются.'
+        : form.id === 'corp-form'
+        ? 'Заявка отправлена. Менеджер свяжется, чтобы обсудить пакет. В концепте данные не отправляются.'
         : 'Карта активирована. Войдите в приложение по этому номеру телефона. В концепте данные не отправляются.';
     });
     form.addEventListener('input', e => {
@@ -688,5 +692,38 @@
       const mio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { mio.disconnect(); loadLeaflet(); } }, { rootMargin: '400px 0px' });
       mio.observe(pmap);
     } else loadLeaflet();
+  }
+
+  /* Corporate: «Запросить предложение» swaps the personal form for the company request; any plan swaps it back */
+  const corpBtn = document.getElementById('corp-btn');
+  if (corpBtn) {
+    const corpForm = document.getElementById('corp-form'), corpCard = document.getElementById('corp');
+    const orderForm = document.getElementById('order'), planList = document.querySelector('.plans');
+    const cards = document.getElementById('corp-cards'), n = document.getElementById('corp-n'), tot = document.getElementById('corp-total');
+    const word = k => k % 10 === 1 && k % 100 !== 11 ? 'карта' : [2, 3, 4].includes(k % 10) && ![12, 13, 14].includes(k % 100) ? 'карты' : 'карт';
+    const paintCards = () => {
+      const k = +cards.value;
+      n.textContent = tot.textContent = `${k} ${word(k)}`;
+      cards.style.setProperty('--k', `${(k - cards.min) / (cards.max - cards.min) * 100}%`);
+    };
+    cards.addEventListener('input', paintCards); paintCards();
+    const showCorp = on => {
+      corpForm.hidden = !on; orderForm.hidden = on;
+      corpCard.classList.toggle('is-on', on);
+      corpBtn.setAttribute('aria-pressed', String(on));
+      corpBtn.textContent = on ? 'Заполните заявку справа' : 'Запросить предложение';
+      if (on) {
+        planList.querySelectorAll('input[name="plan"]').forEach(r => { r.checked = false; });
+        corpForm.classList.remove('is-swap'); void corpForm.offsetWidth; corpForm.classList.add('is-swap');
+      } else {
+        orderForm.classList.remove('is-swap'); void orderForm.offsetWidth; orderForm.classList.add('is-swap');
+      }
+    };
+    corpBtn.addEventListener('click', () => {
+      showCorp(true);
+      if (matchMedia('(max-width: 900px)').matches) corpForm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      else if (finePointer) corpForm.querySelector('input[name="company"]').focus({ preventScroll: true });
+    });
+    planList.addEventListener('change', () => { if (!corpForm.hidden) showCorp(false); });
   }
 })();

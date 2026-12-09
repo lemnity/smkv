@@ -500,12 +500,12 @@
             <span class="plan__desc">Третий и&nbsp;следующие участники семейной подписки.</span>
           </label>
         </fieldset>
-        <div class="corp">
+        <div class="corp" id="corp">
           <div>
             <h3 class="corp__name">Для компаний</h3>
             <p class="corp__txt">Пакеты от&nbsp;3 до&nbsp;25&nbsp;карт для сотрудников и&nbsp;клиентов, кабинет для HR и&nbsp;закрывающие документы.</p>
           </div>
-          <a class="btn btn--outline corp__btn" href="mailto:info@kkmk.ru?subject=%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B0%D1%80%D0%B8%D1%84">Запросить предложение</a>
+          <button class="btn btn--outline corp__btn" type="button" id="corp-btn" aria-controls="corp-form" aria-pressed="false">Запросить предложение</button>
         </div>
       </div>
 
@@ -561,6 +561,45 @@
 
         <div class="form__foot">
           <button class="btn btn--rust" type="submit">Оформить подписку</button>
+          <p class="form__msg" role="status"></p>
+        </div>
+      </form>
+      <form class="order order--corp" id="corp-form" novalidate aria-labelledby="corp-h" hidden>
+        <div class="order__head">
+          <h3 id="corp-h" class="sr">Заявка для компании</h3>
+          <p class="order__plan" aria-live="polite"><span>Для компаний</span><b id="corp-total">10 карт</b></p>
+        </div>
+
+        <fieldset class="person">
+          <legend class="sr">Компания и&nbsp;контакт</legend>
+          <div class="fields">
+            <label class="field field--float field--wide"><span class="field__hint">Название компании</span><input name="company" placeholder=" " autocomplete="organization" required></label>
+            <label class="field field--float"><span class="field__hint">Ваше имя</span><input name="contact" placeholder=" " autocomplete="name" required></label>
+            <label class="field field--float"><span class="field__hint">Телефон</span><input name="corp_phone" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__" autocomplete="tel" required></label>
+            <label class="field field--float field--wide"><span class="field__hint">Рабочая почта</span><input name="corp_email" type="email" inputmode="email" placeholder=" " autocomplete="email" required></label>
+          </div>
+        </fieldset>
+
+        <label class="range corp__range"><span class="range__row"><span>Сколько карт нужно</span><output id="corp-n">10 карт</output></span>
+          <input type="range" name="cards" id="corp-cards" min="3" max="25" step="1" value="10"></label>
+
+        <fieldset class="corp__for">
+          <legend>Для кого карты</legend>
+          <div class="corp__opts">
+            <label><input type="radio" name="corp_for" value="staff" checked><span>Сотрудникам</span></label>
+            <label><input type="radio" name="corp_for" value="clients"><span>Клиентам и&nbsp;партнёрам</span></label>
+            <label><input type="radio" name="corp_for" value="both"><span>И&nbsp;тем и&nbsp;другим</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field field--float field--area"><span class="field__hint">Комментарий, если есть</span><textarea name="note" rows="3" placeholder=" "></textarea></label>
+
+        <p class="order__warn">Менеджер свяжется, чтобы обсудить пакет, стоимость и&nbsp;договор. В&nbsp;каждый пакет входят кабинет для HR и&nbsp;закрывающие документы.</p>
+
+        <label class="check"><input type="checkbox" name="agree" required><span>Согласен на&nbsp;обработку персональных данных</span></label>
+
+        <div class="form__foot">
+          <button class="btn btn--rust" type="submit">Отправить заявку</button>
           <p class="form__msg" role="status"></p>
         </div>
       </form>
