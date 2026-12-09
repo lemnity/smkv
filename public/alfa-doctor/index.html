@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
 .wrap{max-width:1288px;margin:0 auto;padding:0 36px}
-section{padding:40px 0;scroll-margin-top:150px}
+section{padding:40px 0;scroll-margin-top:110px}
 .stitle{font-size:36px;font-weight:400;line-height:1.33;letter-spacing:-.01em;color:var(--ink)}
 .ssub{margin-top:14px;color:var(--ink);font-size:16px}
 .ssub.g{color:var(--grey)}
@@ -59,22 +59,84 @@ section{padding:40px 0;scroll-margin-top:150px}
 .concept b{color:#fff;font-weight:600}
 
 /* header */
-header.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.hwrap{position:relative;height:141px;z-index:40}
+header.top{position:absolute;left:0;right:0;top:0;background:#fff;border-bottom:1px solid rgba(0,0,0,.05)}
 .hrow{display:flex;align-items:center;gap:40px;height:80px}
 .logo img{height:52px;width:auto}
-.hphone{font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:12em}
+.hphone{font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:12.5em}
 .hphone small{display:block;font-size:13px;color:var(--grey);font-weight:400}
-.hright{margin-left:auto;display:flex;align-items:center;gap:32px}
-.city{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px}
-.city button{border:0;background:none;padding:8px 14px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;color:var(--grey)}
-.city button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.hlink{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--grey);white-space:nowrap}
-.hlink svg{width:26px;height:26px;color:var(--ink)}
-.hlink:hover{color:var(--red)}
-nav.main{display:flex;justify-content:space-between;align-items:center;height:60px}
-nav.main a{font-size:16px;display:flex;align-items:center;gap:8px}
-nav.main a svg{width:12px;height:12px;opacity:.6}
-nav.main a:hover{color:var(--red)}
+.hphone:hover span{color:var(--red)}
+.hright{margin-left:auto;display:flex;align-items:center;gap:36px;height:100%}
+.hlink{display:flex;align-items:center;gap:10px;font:inherit;font-size:16px;color:var(--grey);white-space:nowrap;border:0;background:none;cursor:pointer;padding:0;transition:color .15s}
+.hlink svg{flex:none;color:var(--ink)}
+.hlink:hover,.hlink[aria-pressed=true]{color:var(--red)}
+.hlink[aria-pressed=true] svg{color:var(--red)}
+#cityName{display:inline-block;min-width:4.6em}
+.hcall,.burger{display:none}
+.hmain{display:flex;align-items:center;gap:40px;height:60px}
+.logo.mini{display:none}
+nav.main{flex:1;display:flex;justify-content:space-between;align-items:stretch;height:100%}
+.mi{position:relative;display:flex;align-items:center;height:100%}
+.mt{display:flex;align-items:center;gap:12px;font-size:16px;height:100%;border:0;background:none;cursor:pointer;color:var(--ink);transition:color .15s}
+.mt svg{width:13px;height:7px;transition:transform .25s}
+.mi:hover>.mt,.mi:focus-within>.mt{color:var(--red)}
+.mi:hover>.mt svg,.mi:focus-within>.mt svg{transform:rotate(180deg)}
+.hdd{position:absolute;top:calc(100% - 8px);left:-28px;min-width:230px;background:#fff;border-radius:16px;box-shadow:0 3px 12px rgba(0,0,0,.12);padding:8px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s;z-index:5}
+.mi:hover>.hdd,.mi:focus-within>.hdd{opacity:1;visibility:visible;transform:none}
+.hdd a{display:block;padding:12px 28px;font-size:14px;line-height:1.15;white-space:nowrap;transition:color .15s,background .15s}
+.hdd a:hover{color:var(--red);background:var(--soft)}
+.citydd>.hdd{left:auto;right:-16px;top:calc(100% - 14px);min-width:250px;padding:8px}
+.city{display:grid;gap:4px}
+.city button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;border:0;background:none;padding:12px 16px;border-radius:10px;font-size:15px;cursor:pointer;text-align:left;color:var(--ink)}
+.city button small{color:var(--grey);font-size:13px}
+.city button:hover{background:var(--soft)}
+.city button[aria-pressed=true]{color:var(--red);background:var(--red-l)}
+.hsearch{border:0;background:none;width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;cursor:pointer;color:var(--ink);border-radius:50%;transition:color .15s,background .15s}
+.hsearch:hover,.hsearch[aria-expanded=true]{color:var(--red);background:var(--soft)}
+.spanel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(30,40,60,.25);padding:28px 0 36px;animation:spIn .25s ease-out}
+.spanel[hidden]{display:none}
+@keyframes spIn{from{opacity:0;transform:translateY(-8px)}}
+.sbox{display:flex;align-items:center;gap:16px;border-bottom:1.5px solid var(--ink);padding:6px 0 12px}
+.sbox svg{flex:none;color:var(--grey)}
+.sbox input{flex:1;border:0;outline:0;background:none;font-size:24px;font-weight:300;color:var(--ink);min-width:0}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox button{border:0;background:none;cursor:pointer;font-size:20px;color:var(--grey);width:40px;height:40px;border-radius:50%}
+.sbox button:hover{color:var(--red);background:var(--soft)}
+.slabel{color:var(--grey);font-size:14px;margin:22px 0 14px}
+.sres{display:flex;flex-wrap:wrap;gap:10px}
+.sres a{background:var(--soft);border-radius:12px;padding:11px 16px;font-size:15px;transition:color .15s,background .15s}
+.sres a small{color:var(--grey);margin-left:8px;font-size:13px}
+.sres a:hover,.sres a:focus-visible{color:var(--red);background:var(--red-l)}
+.sres .none{color:var(--grey);font-size:15px}
+@media (min-width:901px){
+  header.top.fixed{position:fixed;animation:hdrIn .3s ease-out}
+  header.top.fixed .hrow{display:none}
+  header.top.fixed .hmain{height:80px}
+  header.top.fixed .logo.mini{display:block}
+  header.top.fixed .logo.mini img{height:44px}
+}
+@keyframes hdrIn{from{transform:translateY(-100%)}}
+.mnav{position:fixed;left:0;right:0;bottom:0;top:66px;z-index:39;background:#fff;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 40px;animation:spIn .2s ease-out}
+.mnav[hidden]{display:none}
+.mnav details{border-bottom:1px solid var(--line)}
+.mnav summary,.mnav>a.ml{display:flex;justify-content:space-between;align-items:center;font-size:18px;padding:16px 4px;cursor:pointer;list-style:none}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary svg{width:13px;height:7px;transition:transform .2s}
+.mnav details[open] summary svg{transform:rotate(180deg)}
+.mnav details a{display:block;padding:10px 4px 10px 16px;color:var(--grey);font-size:16px}
+.mnav details[open]{padding-bottom:8px}
+.mnav>a.ml{border-bottom:1px solid var(--line)}
+.mnav .mcity{grid-template-columns:1fr 1fr;margin:24px 0 16px;background:var(--soft);border-radius:12px;padding:4px}
+.mnav .mcity button{justify-content:center;flex-direction:column;gap:2px;text-align:center}
+.mnav .mcity button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mnav .mtel{display:block;font-size:22px;font-weight:500;margin:8px 4px 16px}
+.mnav .mtel small{display:block;font-size:13px;color:var(--grey);font-weight:400}
+.mnav .btn{width:100%}
+html.mopen{overflow:hidden}
+html.vi{--grey:#3A3946}
+html.vi main img,html.vi .stories img,html.vi footer img{filter:grayscale(1) contrast(1.1)}
+html.vi main a:not(.btn):not(.sl):not(.sc):not(.cm):not(.st),html.vi .hdd a{text-decoration:underline;text-underline-offset:3px}
+html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 
 /* hero mosaic */
 .hero{padding:36px 0 0}
@@ -327,7 +389,9 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 
 @media (max-width:1180px){
   :root{--gap:20px}
-  .hlink.hdms{display:none}
+  .hlink.vib span{display:none}
+  .hright{gap:24px}
+  .hmain,.hrow{gap:24px}
   .hero-rail{grid-auto-columns:calc((100% - var(--gap))/2)}
   .svc1{grid-template-columns:1fr 1fr}
   .svc2{grid-template-columns:1fr 1fr}
@@ -344,7 +408,18 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 }
 @media (max-width:1080px){.finder{grid-template-columns:1fr 1fr}.fres{grid-column:1/-1}}
 @media (max-width:900px){
-  nav.main{display:none}
+  .hwrap{height:66px}
+  header.top.fixed{position:fixed}
+  .hrow{height:66px;gap:12px}
+  .logo img{height:40px}
+  .hright,.hmain{display:none}
+  .hcall{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red-l);color:var(--red);margin-left:auto}
+  .burger{display:grid;align-content:center;gap:5px;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0 10px}
+  .burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+  .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .spanel{display:none}
   .stories{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
   .stories::-webkit-scrollbar{display:none}
   .st{flex:none}
@@ -355,12 +430,9 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 @media (max-width:720px){
   body{padding-bottom:80px}
   .wrap{padding:0 16px}
-  section{padding:28px 0}
+  section{padding:28px 0;scroll-margin-top:80px}
   .stitle{font-size:28px}
   .shead{margin-bottom:24px}
-  .hrow{height:66px;gap:12px}
-  .logo img{height:40px}
-  .hphone,.hrow .btn{display:none}
   .hero-rail,.doc-rail,.br-rail,.rev-rail{grid-auto-columns:86%}
   .sl.tall,.stack{height:540px}
   .sl.short{height:260px}
@@ -384,6 +456,7 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px}
   .mbar .btn{height:50px}
 }
+@media (max-width:480px){.hphone{display:none}}
 </style>
 </head>
 <body>
@@ -396,32 +469,62 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 
 <div class="concept">Концепт редизайна сайта <b>альфа-доктор.рф</b> от SIMAKOOV. Это не официальный сайт клиники: запись через эту страницу не работает.</div>
 
-<header class="top">
+<div class="hwrap" id="hwrap">
+<header class="top" id="hdr">
   <div class="wrap">
     <div class="hrow">
       <a class="logo" href="#top" aria-label="Альфа-Доктор, наверх"><img src="logo.png" alt="Сеть клиник Альфа-Доктор, работаем с 2014" width="168" height="52"></a>
-      <a class="hphone" id="hdrPhone" href="tel:+73452922239"><span>+7 (3452) 92-22-39</span><small id="hdrAddr">ул. Евгения Богдановича, 8</small></a>
+      <a class="hphone" id="hdrPhone" data-phone href="tel:+73452922239"><span>+7 (3452) 92-22-39</span><small id="hdrAddr">ул. Евгения Богдановича, 8</small></a>
       <div class="hright">
-        <div class="city" role="group" aria-label="Город">
-          <button type="button" data-city="tmn" aria-pressed="true">Тюмень</button>
-          <button type="button" data-city="sgt" aria-pressed="false">Сургут</button>
+        <button type="button" class="hlink vib" id="viBtn" aria-pressed="false"><svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="9" r="5.5"/><circle cx="23" cy="9" r="5.5"/><path d="M12.5 8.5c1.5-1.2 3.5-1.2 5 0M1.5 9L1 4M28.5 9l.5-5" stroke-linecap="round"/></svg><span>Для слабовидящих</span></button>
+        <div class="mi citydd">
+          <button type="button" class="hlink" aria-haspopup="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 23s7.5-6.6 7.5-12.5a7.5 7.5 0 00-15 0C5.5 16.4 13 23 13 23z"/><circle cx="13" cy="10.5" r="2.7"/></svg><span id="cityName">Тюмень</span><svg width="13" height="7" viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="hdd"><div class="city" role="group" aria-label="Город">
+            <button type="button" data-city="tmn" aria-pressed="true">Тюмень<small>2 клиники</small></button>
+            <button type="button" data-city="sgt" aria-pressed="false">Сургут<small>2 клиники</small></button>
+          </div></div>
         </div>
-        <a class="hlink hdms" href="#dms"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/><path d="M9.5 13l2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Работаем по ДМС</a>
         <a class="btn" href="#finder">Записаться</a>
       </div>
+      <a class="hcall" data-phone href="tel:+73452922239" aria-label="Позвонить в клинику"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3l4 1 1.5 4.5-2.3 1.6a11 11 0 005.7 5.7l1.6-2.3L20 15l1 4c-1 1.5-2.6 2-4 2C10 21 3 14 3 7c0-1.4.5-3 2-4z"/></svg></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button>
     </div>
-    <nav class="main" aria-label="Разделы">
-      <a href="#services">Услуги<svg><use href="#i-dn"/></svg></a>
-      <a href="#doctors">Врачи и награды</a>
-      <a href="#about">О клинике<svg><use href="#i-dn"/></svg></a>
-      <a href="#spa">Санаторий</a>
-      <a href="#business">Компаниям</a>
-      <a href="#dms">ДМС</a>
-      <a href="#docs">Лицензии</a>
-      <a href="#branches">Контакты</a>
-    </nav>
+    <div class="hmain">
+      <a class="logo mini" href="#top" aria-label="Альфа-Доктор, наверх" tabindex="-1"><img src="logo.png" alt="" width="143" height="44"></a>
+      <nav class="main" aria-label="Разделы">
+        <div class="mi"><a class="mt" href="#services">Услуги<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="hdd"><a href="#services">Все услуги</a><a href="#finder">Медосмотры и справки</a><a href="#services">Диагностика и УЗИ</a><a href="#services">Детское отделение</a><a href="#services">Анализы и чек-ап</a><a href="#services">Косметология</a><a href="#spa">Стационар и капельницы</a></div></div>
+        <div class="mi"><a class="mt" href="#doctors">Врачи</a></div>
+        <div class="mi"><a class="mt" href="#about">О клинике<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="hdd"><a href="#about">О нас</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></div></div>
+        <div class="mi"><a class="mt" href="#finder">Пациентам<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="hdd"><a href="#finder">Запись за минуту</a><a href="#dms">Работаем по ДМС</a><a href="#spa">Санаторий</a><a href="#business">Компаниям</a></div></div>
+        <div class="mi"><a class="mt" href="#top">Акции</a></div>
+        <div class="mi"><a class="mt" href="#branches">Контакты</a></div>
+      </nav>
+      <button type="button" class="hsearch" id="sBtn" aria-expanded="false" aria-controls="sPanel" aria-label="Поиск по сайту"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5"/></svg></button>
+    </div>
+  </div>
+  <div class="spanel" id="sPanel" hidden>
+    <div class="wrap">
+      <div class="sbox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5"/></svg><input id="sIn" type="search" placeholder="Поиск по услугам и разделам" autocomplete="off" aria-label="Поиск по сайту"><button type="button" id="sClose" aria-label="Закрыть поиск">✕</button></div>
+      <p class="slabel" id="sLabel">Популярные запросы</p>
+      <div class="sres" id="sRes"></div>
+    </div>
   </div>
 </header>
+</div>
+
+<div class="mnav" id="mnav" hidden>
+  <details><summary>Услуги<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#services">Все услуги</a><a href="#finder">Медосмотры и справки</a><a href="#services">Диагностика и УЗИ</a><a href="#services">Детское отделение</a><a href="#services">Косметология</a><a href="#spa">Стационар и капельницы</a></details>
+  <a class="ml" href="#doctors">Врачи и награды</a>
+  <details><summary>О клинике<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#about">О нас</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></details>
+  <details><summary>Пациентам<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#finder">Запись за минуту</a><a href="#dms">Работаем по ДМС</a><a href="#spa">Санаторий</a><a href="#business">Компаниям</a></details>
+  <a class="ml" href="#branches">Контакты</a>
+  <div class="city mcity" role="group" aria-label="Город"><button type="button" data-city="tmn" aria-pressed="true">Тюмень<small>2 клиники</small></button><button type="button" data-city="sgt" aria-pressed="false">Сургут<small>2 клиники</small></button></div>
+  <a class="mtel" data-phone href="tel:+73452922239"><span class="mtelnum">+7 (3452) 92-22-39</span><small class="mteladdr">ул. Евгения Богдановича, 8</small></a>
+  <a class="btn" href="#finder">Записаться</a>
+</div>
 
 <main id="top">
 <section class="hero" aria-label="Главное">
@@ -792,10 +895,59 @@ const CITIES={
 function setCity(id){
   const c=CITIES[id];
   document.querySelectorAll('.city button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===id));
-  const hp=document.getElementById('hdrPhone');hp.href='tel:'+c.href;hp.querySelector('span').textContent=c.tel;document.getElementById('hdrAddr').textContent=c.addr;
+  document.getElementById('hdrPhone').querySelector('span').textContent=c.tel;document.getElementById('hdrAddr').textContent=c.addr;
+  document.querySelector('.mtelnum').textContent=c.tel;document.querySelector('.mteladdr').textContent=c.addr;
+  document.getElementById('cityName').textContent=id==='tmn'?'Тюмень':'Сургут';
   document.querySelectorAll('[data-phone]').forEach(a=>a.href='tel:'+c.href);
 }
-document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>setCity(b.dataset.city)));
+document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>{setCity(b.dataset.city);if(document.activeElement)document.activeElement.blur()}));
+
+/* header: compact on scroll, no layout shift (the wrapper keeps the height) */
+const hdr=document.getElementById('hdr'),hwrap=document.getElementById('hwrap'),desk=matchMedia('(min-width:901px)');
+let hFixed=false;
+function hdrScroll(){
+  const top=hwrap.getBoundingClientRect().top+scrollY;
+  const f=desk.matches?scrollY>top+hwrap.offsetHeight+60:scrollY>top;
+  if(f!==hFixed){hFixed=f;hdr.classList.toggle('fixed',f)}
+}
+addEventListener('scroll',hdrScroll,{passive:true});desk.addEventListener('change',hdrScroll);hdrScroll();
+
+/* low-vision mode */
+const viBtn=document.getElementById('viBtn');
+viBtn.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('vi');viBtn.setAttribute('aria-pressed',on);viBtn.querySelector('span').textContent=on?'Обычная версия':'Для слабовидящих'});
+
+/* search */
+const SIDX=[
+ ['Медосмотр на работу','#finder','медкомиссия профосмотр'],['Водительская справка','#finder','права водитель'],['Санитарная книжка','#finder','санкнижка медкнижка'],
+ ['Углублённый медосмотр','#finder','29н'],['УЗИ','#services','узи сердца сосудов брюшной'],['Анализы','#services','кровь лаборатория'],['Рентген и флюорография','#services','флюра'],
+ ['ЭКГ и ЭЭГ','#services','кардиограмма'],['Педиатр','#services','детский ребёнок дети'],['ЛОР-врач','#services','отоларинголог ухо горло нос'],['Ночные линзы','#services','офтальмолог глаза зрение'],
+ ['Справки в школу и сад','#services','детский сад'],['Чек-ап программы','#services','обследование checkup'],['Лазерная эпиляция','#services','косметология'],['Дерматолог','#services','кожа бородавки'],
+ ['Капельницы','#spa','витамины'],['Дневной стационар','#spa','стационар'],['Санаторий','#spa','спа программы детокс'],['Работаем по ДМС','#dms','страховка полис согаз ренессанс bestdoctor вск'],
+ ['Профосмотры для компаний','#business','юрлица договор сотрудники'],['Врачи и награды','#doctors','продокторов рейтинг'],['Лицензии и документы','#docs','лицензия огрн'],
+ ['Отзывы','#reviews','яндекс 2гис'],['Филиалы и контакты','#branches','адрес телефон тюмень сургут'],['Запись за минуту','#finder','записаться приём']];
+const POP=[0,1,4,10,15,18];
+const sBtn=document.getElementById('sBtn'),sPanel=document.getElementById('sPanel'),sIn=document.getElementById('sIn'),sRes=document.getElementById('sRes'),sLabel=document.getElementById('sLabel');
+function sRender(){
+  const q=sIn.value.trim().toLowerCase();
+  const list=q?SIDX.filter(([t,,k])=>(t+' '+k).toLowerCase().includes(q)).slice(0,10):POP.map(i=>SIDX[i]);
+  sLabel.textContent=q?(list.length?'Найдено':'Ничего не нашлось'):'Популярные запросы';
+  sRes.innerHTML=list.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')||'<span class="none">Попробуйте «УЗИ», «справка» или «ДМС»</span>';
+}
+function sOpen(on){sPanel.hidden=!on;sBtn.setAttribute('aria-expanded',on);if(on){sRender();sIn.focus()}else{sIn.value=''}}
+sBtn.addEventListener('click',()=>sOpen(sPanel.hidden));
+document.getElementById('sClose').addEventListener('click',()=>{sOpen(false);sBtn.focus()});
+sIn.addEventListener('input',sRender);
+sIn.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=sRes.querySelector('a');if(a){a.click()}}});
+sRes.addEventListener('click',e=>{if(e.target.closest('a'))sOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sPanel.hidden){sOpen(false);sBtn.focus()}});
+document.addEventListener('click',e=>{if(!sPanel.hidden&&!e.target.closest('#sPanel,#sBtn'))sOpen(false)});
+
+/* mobile menu */
+const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
+function mOpen(on){mnav.hidden=!on;burger.setAttribute('aria-expanded',on);document.documentElement.classList.toggle('mopen',on);if(on)mnav.style.top=hdr.getBoundingClientRect().bottom+'px'}
+burger.addEventListener('click',()=>mOpen(mnav.hidden));
+mnav.addEventListener('click',e=>{if(e.target.closest('a'))mOpen(false)});
+desk.addEventListener('change',()=>{if(desk.matches)mOpen(false)});
 
 document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>{
   const r=document.getElementById(b.dataset.rail);const card=r.firstElementChild.getBoundingClientRect().width;
