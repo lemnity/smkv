@@ -695,8 +695,9 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .hb-h span+span{color:#8E959B}
 .hb-side{position:relative;z-index:2;margin-bottom:-170px}
 .hb-card{position:relative;background:var(--soft);padding:40px 40px 36px;min-height:270px;display:flex;flex-direction:column}
-.hb-f{display:none;animation:hbIn .5s ease}
-.hb-f.on{display:block}
+.hb-fs{display:grid}
+.hb-f{grid-area:1/1;visibility:hidden;opacity:0}
+.hb-f.on{visibility:visible;opacity:1;animation:hbIn .5s ease}
 .hb-f b{display:block;font-size:34px;line-height:1.15;font-weight:500;letter-spacing:-.02em}
 .hb-f p{margin-top:14px;color:var(--grey)}
 @keyframes hbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -707,13 +708,14 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .hb-cta svg{width:56px;height:56px;flex:none;transition:transform .25s}
 .hb-cta:hover{background:#B81A15}
 .hb-cta:hover svg{transform:translate(4px,4px)}
-.hb-photo{height:clamp(320px,42vw,620px);overflow:hidden}
-.hb-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hb-photo{position:relative;height:clamp(320px,42vw,620px);overflow:hidden;background:var(--soft)}
+.hb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 6s ease}
+.hb-photo img.on{opacity:1;transform:none}
 .hb .stories{margin-top:40px}
 @media (max-width:1180px){.hb-top{grid-template-columns:minmax(0,1fr) 360px;padding-top:80px}.hb-f b{font-size:28px}}
 @media (max-width:900px){.hb-top{grid-template-columns:1fr;gap:0;padding-top:48px}.hb-h{padding-bottom:32px;white-space:normal}.hb-side{margin-bottom:0;display:grid;grid-template-columns:1fr 1fr}.hb-card,.hb-cta{min-height:200px;padding:28px}.hb-photo{height:300px}}
 @media (max-width:600px){.hb-side{grid-template-columns:1fr}.hb-card{min-height:190px}.hb-cta{min-height:120px}}
-@media (prefers-reduced-motion:reduce){.hb-f{animation:none}}
+@media (prefers-reduced-motion:reduce){.hb-f{animation:none}.hb-photo img{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -787,11 +789,11 @@ html.rv [data-rv].in{opacity:1;transform:none}
   <div class="wrap hb-top">
     <h1 class="hb-h"><span>Здоровье всей семьи</span><span>в одной клинике</span></h1>
     <div class="hb-side">
-      <div class="hb-card" id="hbCard" aria-live="polite"><div class="hb-f on" role="group" aria-roledescription="слайд" aria-label="1 из 3"><b>Медкомиссия<br>за два часа</b><p>Все врачи и анализы в одной клинике</p></div><div class="hb-f" role="group" aria-roledescription="слайд" aria-label="2 из 3"><b>Санаторий<br>дневного пребывания</b><p>Программы на 3, 7, 10 и 12 дней</p></div><div class="hb-f" role="group" aria-roledescription="слайд" aria-label="3 из 3"><b>Детское<br>отделение</b><p>Справки в школу и сад</p></div><div class="hb-dots"><button type="button" aria-label="Слайд 1" aria-current="true"></button><button type="button" aria-label="Слайд 2"></button><button type="button" aria-label="Слайд 3"></button></div></div>
+      <div class="hb-card" id="hbCard" aria-live="polite"><div class="hb-fs"><div class="hb-f on" role="group" aria-roledescription="слайд" aria-label="1 из 3"><b>Медкомиссия<br>за два часа</b><p>Все врачи и анализы в одной клинике</p></div><div class="hb-f" role="group" aria-roledescription="слайд" aria-label="2 из 3"><b>Санаторий<br>дневного пребывания</b><p>Программы на 3, 7, 10 и 12 дней</p></div><div class="hb-f" role="group" aria-roledescription="слайд" aria-label="3 из 3"><b>Рентген<br>и флюорография</b><p>Для медкомиссий и справок</p></div></div><div class="hb-dots"><button type="button" aria-label="Слайд 1" aria-current="true"></button><button type="button" aria-label="Слайд 2"></button><button type="button" aria-label="Слайд 3"></button></div></div>
       <a class="hb-cta" href="#finder"><span>Записаться<br>на приём</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 12l24 24M36 14v22H14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/></svg></a>
     </div>
   </div>
-  <div class="hb-photo"><img src="img/consult.webp" alt="Приём в клинике «Альфа-Доктор»"></div>
+  <div class="hb-photo" id="hbPhoto"><img class="on" src="img/consult.webp" alt="Приём в клинике «Альфа-Доктор»" style="object-position:50% 22%"><img class="" src="img/spa.webp" alt="Массаж в санатории дневного пребывания" style="object-position:50% 40%" loading="lazy"><img class="" src="img/xray.webp" alt="Рентген-кабинет клиники" style="object-position:50% 45%" loading="lazy"></div>
   <div class="wrap"><nav class="stories" aria-label="Популярное">
       <a class="st" href="#finder"><span class="c"><img src="img/consult.webp" alt="" loading="lazy"></span>Медицинские комиссии</a>
       <a class="st" href="#services"><span class="c"><img src="img/uzi.webp" alt="" loading="lazy"></span>УЗИ экспертного класса</a>
@@ -1567,8 +1569,8 @@ setCity('tmn');
 })();
 </script>
 <script>/* hero B fact card */
-(()=>{const c=document.getElementById('hbCard');if(!c)return;const F=[...c.querySelectorAll('.hb-f')],B=[...c.querySelectorAll('.hb-dots button')];let n=0,t;
-const go=k=>{n=(k+F.length)%F.length;F.forEach((f,i)=>f.classList.toggle('on',i===n));B.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+(()=>{const c=document.getElementById('hbCard');if(!c)return;const F=[...c.querySelectorAll('.hb-f')],B=[...c.querySelectorAll('.hb-dots button')],P=[...document.querySelectorAll('#hbPhoto img')];let n=0,t;
+const go=k=>{n=(k+F.length)%F.length;F.forEach((f,i)=>f.classList.toggle('on',i===n));P.forEach((p,i)=>p.classList.toggle('on',i===n));B.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
 const play=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>go(n+1),5000)};
 B.forEach((b,i)=>b.addEventListener('click',()=>{go(i);play()}));c.addEventListener('mouseenter',()=>clearInterval(t));c.addEventListener('mouseleave',play);play()})();
 </script>
