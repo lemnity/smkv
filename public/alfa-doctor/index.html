@@ -151,7 +151,9 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 .sl .cut.r{left:auto;right:0;transform:none}
 .sl .cut.fade{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%)}
 .sl:hover .cut.r{transform:translateY(-6px)}
-.sl.tall .arch{height:86%;bottom:-40%;left:-2%}
+.sl.tall .arch{top:auto;bottom:7%;height:40%;border-radius:999px 0 0 999px;left:7%;right:0}
+.sl.tall .arch.rr{left:0;right:7%;border-radius:0 999px 999px 0}
+.sl.tall .arch img{filter:saturate(.85) brightness(1.04)}
 .stack{display:grid;grid-template-rows:1fr 1fr;gap:20px;height:620px}
 .sl.short{height:300px}
 .sl.short b{font-size:22px;max-width:9em;margin-top:22px}
@@ -712,12 +714,12 @@ html.rv [data-rv].in{opacity:1;transform:none}
     <div class="rail hero-rail bleed" id="heroRail">
       <a class="sl tall" href="#finder" style="--c:var(--blue)">
         <div class="ct"><span class="tg">Медосмотры</span><b>Медкомиссия за два часа</b><p>Все врачи и анализы в одной клинике, без очередей</p></div>
-        <span class="arch"><img src="img/cut/bg-steth.webp" alt=""></span>
+        <span class="arch l"><img src="img/xray.webp" alt="" style="object-position:20% 40%"></span>
         <img class="cut r fade" src="img/cut/steth.webp" alt="Врач клиники со стетоскопом" style="height:66%">
       </a>
       <a class="sl tall" href="#finder" style="--c:var(--mint)">
         <div class="ct"><span class="tg">Диагностика</span><b>УЗИ экспертного класса</b><p>Сердце, сосуды, брюшная полость. Результат в день обследования</p></div>
-        <span class="arch"><img src="img/cut/bg-uzi.webp" alt=""></span>
+        <span class="arch rr"><img src="img/xray.webp" alt="" style="object-position:85% 60%"></span>
         <img class="cut r" src="img/cut/uzi-man.webp" alt="Врач УЗИ за аппаратом" style="height:60%">
       </a>
       <div class="stack">
@@ -732,21 +734,21 @@ html.rv [data-rv].in{opacity:1;transform:none}
       </div>
       <a class="sl tall" href="#spa" style="--c:var(--mint)">
         <div class="ct"><span class="tg">Санаторий</span><b>Санаторий, из которого вечером едешь домой</b><p>Программы на 3, 7, 10 и 12 дней. Капельницы под наблюдением врача</p></div>
-        <span class="arch"><img src="img/spa.webp" alt=""></span>
-        <img class="cut" src="img/cut/drip.webp" alt="Капельница" style="height:44%;left:30%">
+        <span class="arch l"><img src="img/spa.webp" alt=""></span>
+        <img class="cut" src="img/cut/drip.webp" alt="Капельница" style="height:50%;left:32%">
       </a>
       <a class="sl tall" href="#business" style="--c:var(--lav)">
         <div class="ct"><span class="tg">Компаниям</span><b>Профосмотры сотрудников</b><p>Предварительные и периодические, со скидкой по договору</p></div>
-        <span class="arch"><img src="img/cut/bg-office.webp" alt=""></span>
-        <img class="cut" src="img/cut/oldoc.webp" alt="Врач-профпатолог" style="height:44%">
+        <span class="arch rr"><img src="img/branch/respubliki.webp" alt="" style="object-position:50% 62%"></span>
+        <img class="cut" src="img/cut/oldoc.webp" alt="Врач-профпатолог" style="height:54%">
       </a>
       <div class="stack">
         <a class="sl short" href="#dms" style="--c:var(--rose)">
           <div class="ct"><span class="tg">ДМС</span><b>Принимаем полисы ДМС</b><p>СОГАЗ-Мед, Ренессанс, BestDoctor, ВСК</p></div>
         </a>
         <a class="sl short" href="#services" style="--c:var(--blue)">
-          <div class="ct"><span class="tg">Детям</span><b>Детское отделение</b><p>Справки в школу и сад</p></div>
-          <img class="obj" src="img/cut/ent-kid.webp" alt="" style="right:-30px;height:56%">
+          <div class="ct"><span class="tg">Детям</span><b>Детское отделение</b><p style="max-width:8em">Справки в школу и сад</p></div>
+          <img class="obj" src="img/cut/ent-kid.webp" alt="" style="right:-24px;bottom:0;height:48%">
         </a>
       </div>
     </div>
