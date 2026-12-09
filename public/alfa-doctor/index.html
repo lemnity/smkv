@@ -84,27 +84,42 @@ nav.main a:hover{color:var(--ink)}
 .chip:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line)}
 .chip small{display:block;font-size:12.5px;opacity:.75;font-weight:400}
 .city-label{font-size:13px;color:var(--steel);margin:6px 0 2px}
+/* what-lists for all three audiences share one grid cell: the area is always as tall as the longest list */
+.wstack{display:grid}
+.wstack>.chips{grid-area:1/1;align-content:start;transition:opacity .18s ease,visibility 0s linear .18s}
+.wstack>.chips:not(.on){opacity:0;visibility:hidden}
+.wstack>.chips.on{transition:opacity .22s ease .06s,visibility 0s}
+/* slot: every possible text is laid out invisibly in the same cell, so the slot keeps the height of its longest variant */
+.slot{display:grid}
+.slot>.ghost,.slot>.live{grid-area:1/1;min-width:0}
+.slot>.ghost{visibility:hidden}
 .fres{background:var(--white);border-radius:var(--r-m);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.fres::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
-.fres h3{font-size:22px;margin-bottom:4px;transition:opacity .2s}
+.fres::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red);z-index:2}
+.fres h3{font-size:22px;margin-bottom:6px}
 .fres .meta{color:var(--steel);font-size:14.5px}
 .fres .meta a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
-.fres .bring{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px}
-.fres .bring b{display:block;margin-bottom:6px}
-.fres .bring ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.fres .fnote{margin-top:12px;color:var(--ink);font-size:14px;line-height:1.5}
+.fres .fnote>*{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fres .bring{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px}
+.fres .bring b{display:block;margin-bottom:8px;font-size:14.5px;color:var(--ink);font-weight:700}
+.fres .bring ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-content:start}
 .fres .bring li{background:var(--blush);color:var(--red-deep);border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600}
 .fres .bring p{color:var(--steel)}
-.fres .acts{display:flex;gap:10px;margin-top:14px}
+.fres .acts{display:flex;gap:10px}
 .fform{margin-top:18px;display:grid;gap:10px}
-.fform input{width:100%;border:1.5px solid var(--line);border-radius:var(--r-s);padding:13px 14px;font-size:15.5px;background:var(--paper)}
+.fform input{width:100%;border:1.5px solid var(--line);border-radius:var(--r-s);padding:13px 14px;font-size:15.5px;background:var(--paper);transition:border-color .15s,background .15s}
 .fform input:focus{outline:none;border-color:var(--ink);background:#fff}
-.ferr{color:var(--red-deep);font-size:13.5px;min-height:0}
-.ferr:empty{display:none}
-.fres .ok{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;margin-bottom:16px}
-.cnote{margin-top:14px;font-size:12.5px;color:var(--steel)}
+.fform input[aria-invalid=true]{border-color:var(--red)}
+.ferr{color:var(--red-deep);font-size:13.5px;line-height:20px;height:20px;margin:-4px 0 -2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s}
+.ferr.show{opacity:1}
 .fres .acts .btn{flex:1;padding:14px 16px;font-size:15px}
-.fres.pulse h3{animation:pulse .35s ease}
-@keyframes pulse{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* confirmation covers the card without changing its size */
+.fdone{position:absolute;inset:0;background:var(--white);padding:30px 26px 26px;display:flex;flex-direction:column;overflow:auto;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;z-index:1}
+.fres.sent .fdone{opacity:1;visibility:visible;transition:opacity .22s ease,visibility 0s}
+.fdone .ok{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;margin-bottom:16px;flex:none}
+.fdone .meta+.meta{margin-top:10px}
+.fdone .btn{width:100%;margin-top:auto}
+.cnote{margin:14px 0 18px;font-size:12.5px;color:var(--steel)}
 
 /* clinics bar */
 .clinics{background:var(--ink);color:#fff}
@@ -347,13 +362,36 @@ footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
       </div>
       <div class="fstep">
         <h3><i>2</i>Что нужно</h3>
-        <div class="chips" data-group="what" id="fWhat"></div>
+        <div class="wstack" id="fWhat"></div>
       </div>
       <div class="fstep col">
         <h3><i>3</i>Клиника</h3>
         <div class="chips" data-group="clinic" id="fClinic"></div>
       </div>
-      <div class="fres" id="fRes" aria-live="polite"></div>
+      <div class="fres" id="fRes">
+        <div class="fmain" id="fMain">
+          <div aria-live="polite">
+            <h3 class="slot" id="fTitle"></h3>
+            <p class="meta slot" id="fPlace"></p>
+          </div>
+          <p class="fnote slot" id="fNote"></p>
+          <div class="bring"><b>Что взять</b><div class="slot" id="fDocs"></div></div>
+          <form class="fform" id="fForm" novalidate>
+            <input id="fName" name="fName" autocomplete="name" placeholder="Ваше имя" aria-label="Имя">
+            <input id="fTel" name="fTel" type="tel" autocomplete="tel" placeholder="Телефон" aria-label="Телефон" aria-describedby="fErr">
+            <p class="ferr" id="fErr" role="alert"></p>
+            <div class="acts"><button class="btn" type="submit">Записаться</button><a class="btn ghost" id="fCall" href="tel:+73452922239">Позвонить</a></div>
+          </form>
+        </div>
+        <div class="fdone" id="fDone" role="status" inert>
+          <div class="ok" aria-hidden="true">✓</div>
+          <h3>Заявка принята</h3>
+          <p class="meta" id="fDoneWhat"></p>
+          <p class="meta" id="fDoneTel"></p>
+          <p class="cnote">Концепт: на рабочем сайте заявка уйдёт в клинику. Здесь она никуда не отправляется.</p>
+          <button type="button" class="btn ghost" id="fAgain">Записаться ещё</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -625,52 +663,89 @@ const WHAT={
   kid:[{t:'Справка или медосмотр'},{t:'Педиатр'},{t:'Ночные линзы',note:'Подбор у офтальмолога, коррекция зрения во время сна.'},{t:'ЛОР с эндоскопом'}],
   org:[{t:'Предварительный медосмотр',docs:PROF,note:'Профосмотр проходит в течение двух часов. Для юрлиц по договору действуют скидки.'},{t:'Периодический медосмотр',docs:PROF,note:'По приказу Минздрава № 29н, результаты загружаем в Центр профпатологии.'},{t:'Предрейсовые осмотры'},{t:'Санкнижки для персонала',note:'Оформляем прямо в клинике.'}]
 };
-const st={who:'self',what:0,clinic:'b8',name:'',tel:'',sent:false};
-const cityNow=()=>document.querySelector('.city button[aria-pressed=true]').dataset.city;
-function chip(v,label,on,dis,sub){return `<button type="button" class="chip" data-v="${v}" aria-pressed="${on}"${dis?' disabled title="Санаторий есть только на Богдановича, 8"':''}>${label}${sub?`<small>${sub}</small>`:''}</button>`}
-function renderFinder(){
-  const items=WHAT[st.who],w=items[st.what];
-  document.querySelectorAll('[data-group=who] .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.who));
-  document.getElementById('fWhat').innerHTML=items.map((x,i)=>chip(i,x.t,i===st.what)).join('');
-  if(w.spa&&!CLINICS.find(c=>c.id===st.clinic).spa)st.clinic='b8';
-  const ordered=[...CLINICS].sort((a,b)=>(a.city===cityNow()?0:1)-(b.city===cityNow()?0:1));
-  document.getElementById('fClinic').innerHTML=ordered.map(c=>chip(c.id,c.street,c.id===st.clinic,w.spa&&!c.spa,c.city==='tmn'?'Тюмень':'Сургут')).join('');
-  const c=CLINICS.find(x=>x.id===st.clinic);
-  const bring=w.docs?`<b>Что взять</b><ul>${w.docs.map(d=>`<li>${d}</li>`).join('')}</ul>`:`<p>Что взять с собой, подскажет администратор при записи.</p>`;
-  const r=document.getElementById('fRes');
-  const place=`${c.city==='tmn'?'Тюмень':'Сургут'}, ${c.street}`;
-  if(st.sent){
-    r.innerHTML=`<div class="ok" aria-hidden="true">✓</div><h3>Заявка принята</h3><p class="meta">${w.t}. ${place}.</p><p class="meta" style="margin-top:10px">Администратор перезвонит по номеру <b>${esc(st.tel)}</b>, чтобы согласовать дату и время.</p><p class="cnote">Концепт: на рабочем сайте заявка уйдёт в клинику. Здесь она никуда не отправляется.</p><button type="button" class="btn ghost" id="fAgain" style="width:100%;margin-top:18px">Записаться ещё</button>`;
-    document.getElementById('fAgain').addEventListener('click',()=>{st.sent=false;renderFinder()});
-  }else{
-    r.innerHTML=`<h3>${w.t}</h3><p class="meta">${place}<br><a href="tel:${c.href}">${c.tel}</a></p>${w.note?`<p class="meta" style="margin-top:10px">${w.note}</p>`:''}<div class="bring">${bring}</div>
-    <form class="fform" id="fForm" novalidate>
-      <input id="fName" autocomplete="off" placeholder="${st.who==='org'?'Компания и контактное лицо':st.who==='kid'?'Имя ребёнка и родителя':'Ваше имя'}" aria-label="Имя" value="${esc(st.name)}">
-      <input id="fTel" type="tel" autocomplete="off" placeholder="Телефон" aria-label="Телефон" value="${esc(st.tel)}">
-      <p class="ferr" id="fErr" role="alert"></p>
-      <div class="acts"><button class="btn" type="submit">Записаться</button><a class="btn ghost" href="tel:${c.href}">Позвонить</a></div>
-    </form>`;
-    const f=document.getElementById('fForm');
-    f.fName.addEventListener('input',e=>st.name=e.target.value);
-    f.fTel.addEventListener('input',e=>st.tel=e.target.value);
-    f.addEventListener('submit',e=>{
-      e.preventDefault();
-      if((st.tel.match(/\d/g)||[]).length<10){document.getElementById('fErr').textContent='Укажите телефон, чтобы администратор мог перезвонить.';f.fTel.focus();return}
-      st.sent=true;renderFinder();
-    });
-  }
-  r.classList.remove('pulse');void r.offsetWidth;r.classList.add('pulse');
-}
+const DEF_NOTE='Перезвоним, уточним детали и подберём удобные дату и время.';
+const NAME_PH={self:'Ваше имя',kid:'Имя ребёнка и родителя',org:'Компания и контактное лицо'};
+const CITY_NAME={tmn:'Тюмень',sgt:'Сургут'};
+const st={who:'self',what:0,clinic:'b8'};
+const $=id=>document.getElementById(id);
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function esc(v){return String(v||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
-document.getElementById('finder').addEventListener('click',e=>{
+function chip(v,label,on,sub){return `<button type="button" class="chip" data-v="${v}" aria-pressed="${on}">${label}${sub?`<small>${sub}</small>`:''}</button>`}
+const placeHtml=c=>`${CITY_NAME[c.city]}, ${c.street}<br><a href="tel:${c.href}">${c.tel}</a>`;
+const docsHtml=w=>w.docs?`<ul>${w.docs.map(d=>`<li>${d}</li>`).join('')}</ul>`:'<p>Подскажет администратор, когда перезвонит.</p>';
+/* a slot holds every variant invisibly (sizing) plus one live layer on top */
+function initSlot(el,variants){
+  el.innerHTML=[...new Set(variants)].map(v=>`<span class="ghost" aria-hidden="true">${v}</span>`).join('')+'<span class="live"></span>';
+}
+function put(el,html){
+  const l=el.querySelector('.live');if(l.dataset.k===html)return;
+  const first=l.dataset.k===undefined;l.dataset.k=html;l.innerHTML=html;
+  if(!first&&!reduceMotion.matches)l.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
+}
+/* build once */
+$('fWhat').innerHTML=Object.keys(WHAT).map(k=>`<div class="chips" data-group="what" data-who="${k}">${WHAT[k].map((x,i)=>chip(i,x.t,false)).join('')}</div>`).join('');
+$('fClinic').innerHTML=CLINICS.map(c=>chip(c.id,c.street,false,CITY_NAME[c.city])).join('');
+const allWhat=Object.values(WHAT).flat();
+initSlot($('fTitle'),allWhat.map(w=>w.t));
+initSlot($('fPlace'),CLINICS.map(placeHtml));
+initSlot($('fNote'),allWhat.map(w=>w.note||DEF_NOTE));
+initSlot($('fDocs'),allWhat.map(docsHtml));
+const fForm=$('fForm'),fName=$('fName'),fTel=$('fTel'),fErr=$('fErr'),fRes=$('fRes');
+function setSent(on){
+  fRes.classList.toggle('sent',on);
+  $('fDone').inert=!on;$('fMain').inert=on;
+}
+function clearErr(){fErr.classList.remove('show');fTel.removeAttribute('aria-invalid')}
+function renderFinder(){
+  const w=WHAT[st.who][st.what];
+  if(w.spa&&!CLINICS.find(c=>c.id===st.clinic).spa)st.clinic='b8';
+  const c=CLINICS.find(x=>x.id===st.clinic);
+  document.querySelectorAll('[data-group=who] .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.who));
+  document.querySelectorAll('#fWhat .chips').forEach(g=>{
+    const on=g.dataset.who===st.who;g.classList.toggle('on',on);
+    g.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',on&&+b.dataset.v===st.what));
+  });
+  document.querySelectorAll('#fClinic .chip').forEach(b=>{
+    const k=CLINICS.find(x=>x.id===b.dataset.v),dis=!!w.spa&&!k.spa;
+    b.setAttribute('aria-pressed',b.dataset.v===st.clinic);b.disabled=dis;
+    if(dis)b.title='Санаторий есть только на Богдановича, 8';else b.removeAttribute('title');
+  });
+  put($('fTitle'),w.t);
+  put($('fPlace'),placeHtml(c));
+  put($('fNote'),w.note||DEF_NOTE);
+  put($('fDocs'),docsHtml(w));
+  fName.placeholder=NAME_PH[st.who];
+  $('fCall').href='tel:'+c.href;
+}
+fTel.addEventListener('input',clearErr);
+fForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  if((fTel.value.match(/\d/g)||[]).length<10){
+    fErr.textContent='Укажите телефон: не меньше 10 цифр';fErr.classList.add('show');
+    fTel.setAttribute('aria-invalid','true');fTel.focus({preventScroll:true});return;
+  }
+  clearErr();
+  const w=WHAT[st.who][st.what],c=CLINICS.find(x=>x.id===st.clinic);
+  $('fDoneWhat').textContent=`${w.t}. ${CITY_NAME[c.city]}, ${c.street}.`;
+  $('fDoneTel').innerHTML=`Администратор перезвонит по номеру <b>${esc(fTel.value)}</b>, чтобы согласовать дату и время.`;
+  setSent(true);$('fAgain').focus({preventScroll:true});
+});
+$('fAgain').addEventListener('click',()=>{setSent(false);fName.focus({preventScroll:true})});
+$('finder').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b||b.disabled)return;
   const g=b.parentElement.dataset.group;
-  st.sent=false;
-  if(g==='who'){st.who=b.dataset.v;st.what=0}else if(g==='what'){st.what=+b.dataset.v}else{st.clinic=b.dataset.v}
-  renderFinder();
+  if(g==='who'){if(st.who!==b.dataset.v){st.who=b.dataset.v;st.what=0}}
+  else if(g==='what')st.what=+b.dataset.v;
+  else if(g==='clinic')st.clinic=b.dataset.v;
+  else return;
+  setSent(false);renderFinder();
 });
-document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>{const c=CLINICS.find(x=>x.id===st.clinic);if(c.city!==b.dataset.city&&!WHAT[st.who][st.what].spa)st.clinic=CLINICS.find(x=>x.city===b.dataset.city).id;renderFinder()}));
-renderFinder();
+document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>{
+  const c=CLINICS.find(x=>x.id===st.clinic);
+  if(c.city!==b.dataset.city&&!WHAT[st.who][st.what].spa)st.clinic=CLINICS.find(x=>x.city===b.dataset.city).id;
+  renderFinder();
+}));
+setSent(false);renderFinder();
 
 document.getElementById('bk').addEventListener('submit',e=>{e.preventDefault();document.getElementById('done').classList.add('show')});
 </script>
