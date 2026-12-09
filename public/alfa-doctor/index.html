@@ -189,8 +189,8 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 .svc2 .sc.wide .cut{height:96%;max-width:44%}
 
 /* record (booking) */
-.recs{padding:40px 0}
-.rec{--dk:#3B3E58;--dk2:#474A64;--dk3:#535670;background:var(--dk);border-radius:32px;padding:56px 56px 40px;color:#fff}
+.recs{--dk:#3B3E58;--dk2:#474A64;--dk3:#535670;background:var(--dk);border-radius:40px;padding:80px 0 56px;margin:40px 0}
+.rec{color:#fff}
 .rhead h2{font-size:36px;font-weight:400;line-height:1.3;color:#fff}
 .rhead p{margin-top:10px;color:#C4C7D6;font-size:16px}
 .rbar{margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--dk2);border-radius:20px;padding:12px}
@@ -287,12 +287,12 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 .rdone .cnote{color:var(--grey);font-size:13px}
 .rdone .btn{margin-top:20px}
 @media (max-width:1180px){
-  .rec{padding:44px 32px 32px}
+  .recs{padding:64px 0 44px}
   .rbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rc{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 @media (max-width:720px){
-  .rec{border-radius:24px;padding:28px 16px 24px;margin:0 -8px}
+  .recs{border-radius:28px;padding:44px 0 32px;margin:28px 0}
   .rhead h2{font-size:28px}
   .rbar{grid-template-columns:1fr;gap:8px;padding:8px}
   .rfb{height:60px;font-size:16px}
