@@ -388,6 +388,13 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 .rcl>.rpc{grid-row:1/span 3;align-self:start}
 @media (max-width:720px){.rcl>.rpc{grid-row:auto}}
 
+.rvdlg{width:min(640px,calc(100vw - 32px))}
+.rvsub{margin-top:8px;color:var(--grey);font-size:15px;line-height:1.5}
+.rvlist{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.rvlist .review{padding:20px 24px;gap:10px}
+.rvlist .review q{quotes:none;line-height:1.5}
+.rvbook{margin-top:24px;width:100%;justify-content:center}
+
 /* booking */
 
 /* doctors */
@@ -862,6 +869,13 @@ html.rv [data-rv].in{opacity:1;transform:none}
   </div>
 </section>
 
+<dialog class="rdlg rvdlg" id="rvDlg" aria-labelledby="rvTitle">
+  <button type="button" class="rx" id="rvClose" aria-label="Закрыть">✕</button>
+  <h3 id="rvTitle">Отзывы пациентов</h3>
+  <p class="rvsub" id="rvSub"></p>
+  <div class="rvlist" id="rvList"></div>
+  <button type="button" class="btn rvbook" id="rvBook">Записаться</button>
+</dialog>
 <dialog class="rdlg" id="rDlg" aria-labelledby="rDlgTitle">
   <button type="button" class="rx" id="rDlgClose" aria-label="Закрыть">✕</button>
   <div class="rdmain" id="rDlgMain">
@@ -1454,6 +1468,18 @@ document.querySelectorAll('[data-org]').forEach(b=>b.addEventListener('click',()
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{st.branch=b.dataset.pick;st.branchPicked=true;cs.clear();go({})}));
 document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>{if(clin(st.branch).city!==b.dataset.city){st.branch=CLIN.find(c=>c.city===b.dataset.city).id;cs.clear();render()}}));
 render();
+})();
+
+/* reviews popup */
+(()=>{const d=document.getElementById('rvDlg');if(!d)return;let card=null;
+document.getElementById('rList').addEventListener('click',e=>{const a=e.target.closest('.rrev');if(!a)return;e.preventDefault();
+  card=a.closest('.rc');const n=card.querySelector('h3').textContent;
+  document.getElementById('rvSub').textContent='Врач: '+n+'. Ниже — отзывы о клинике «Альфа-Доктор» из Яндекса и 2ГИС.';
+  const L=document.getElementById('rvList');L.replaceChildren(...[...document.querySelectorAll('#revRail .review')].map(r=>{const c=r.cloneNode(true);c.removeAttribute('data-rv');c.classList.remove('in');c.removeAttribute('style');return c}));
+  d.showModal();d.scrollTop=0});
+document.getElementById('rvClose').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+document.getElementById('rvBook').addEventListener('click',()=>{d.close();const t=card&&card.querySelector('.rtimes button:not([disabled])');if(t)t.focus()});
 })();
 
 
