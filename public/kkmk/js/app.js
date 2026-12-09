@@ -579,4 +579,114 @@
       submit.textContent = on ? 'Оформить в подарок' : label;
     });
   }
+
+  /* Partner map: list + filters + Leaflet map, loaded only when the block comes near the screen */
+  const pmap = document.getElementById('map');
+  if (pmap) {
+    const HOW = { card: 'Покажите карту', qr: 'QR в приложении', code: 'Промокод', book: 'По записи', web: 'Онлайн' };
+    const CAT = { food: 'Рестораны', sport: 'Здоровье и спорт', wear: 'Одежда', gift: 'Подарки', out: 'За городом' };
+    const ICON = { food: 'ic-food', sport: 'ic-sport', wear: 'ic-wear', gift: 'ic-gift', out: 'ic-home' };
+    const PLACES = [
+      ['food', 'Ресторан авторской кухни', 'Патриаршие пруды', 55.7636, 37.5916, '−20% на меню', 'card'],
+      ['food', 'Гастробар', 'Покровка', 55.7590, 37.6440, 'Комплимент от шефа', 'card'],
+      ['food', 'Стейк-хаус', 'Остоженка', 55.7395, 37.5985, '−15% по будням', 'card'],
+      ['food', 'Кофейня', 'Чистые пруды', 55.7652, 37.6385, 'Кофе в подарок', 'qr'],
+      ['food', 'Винный бар', 'Хамовники', 55.7305, 37.5770, '−10% на вина', 'card'],
+      ['sport', 'Фитнес-клуб', 'Москва-Сити', 55.7490, 37.5390, 'Гостевой визит', 'qr'],
+      ['sport', 'Медицинская лаборатория', 'Таганка', 55.7405, 37.6560, '−15% на check-up', 'book'],
+      ['sport', 'Теннисный магазин', 'Лужники', 55.7160, 37.5560, '−10% на экипировку', 'card'],
+      ['sport', 'Семейный парк развлечений', 'ВДНХ', 55.8290, 37.6330, '−20% на детские билеты', 'qr'],
+      ['wear', 'Ателье мужского костюма', 'Петровка', 55.7650, 37.6150, '−15% на пошив', 'book'],
+      ['wear', 'Бутик одежды', 'Кутузовский проспект', 55.7420, 37.5350, '−10% на коллекцию', 'card'],
+      ['gift', 'Ювелирный салон', 'Кузнецкий Мост', 55.7612, 37.6232, '−10% на украшения', 'card'],
+      ['gift', 'Доставка цветов', 'Арбат', 55.7502, 37.5935, '−10% на букеты', 'code'],
+      ['gift', 'Салон мебели', 'Ленинский проспект', 55.7000, 37.5800, '−12% на проект', 'book'],
+      ['out', 'Банный курорт', 'Рублёво-Успенское шоссе', 55.7380, 37.2900, '−15% в будни', 'qr'],
+      ['out', 'Загородный клуб', 'Новорижское шоссе', 55.7720, 37.1500, '+1 ночь в подарок', 'code'],
+    ].map(([cat, name, area, lat, lng, offer, how], id) => ({ id, cat, name, area, lat, lng, offer, how }));
+
+    const list = document.getElementById('pmap-list'), count = document.getElementById('pmap-count');
+    const q = document.getElementById('pmap-q'), chips = [...pmap.querySelectorAll('.fchip')];
+    let cat = 'all', map = null, markers = {}, active = null;
+    const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const icon = c => `<svg aria-hidden="true"><use href="#${ICON[c]}"/></svg>`;
+    const visible = () => {
+      const t = q.value.trim().toLowerCase();
+      return PLACES.filter(p => (cat === 'all' || p.cat === cat) && (!t || `${p.name} ${p.area} ${CAT[p.cat]} ${p.offer}`.toLowerCase().includes(t)));
+    };
+    const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'место' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'места' : 'мест';
+    const focusPlace = (id, fromMap) => {
+      active = id;
+      list.querySelectorAll('.place').forEach(el => el.setAttribute('aria-current', String(+el.dataset.id === id)));
+      Object.entries(markers).forEach(([k, m]) => m.getElement()?.classList.toggle('is-on', +k === id));
+      const p = PLACES[id];
+      if (map) {
+        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 13), { duration: reduce ? 0 : .6 });
+        markers[id].openPopup();
+      }
+      if (fromMap) list.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const render = () => {
+      const items = visible();
+      count.textContent = items.length ? `${items.length} ${plural(items.length)}` : 'Ничего не нашли. Попробуйте другой район или категорию.';
+      list.innerHTML = items.map(p => `<li><button type="button" class="place" data-id="${p.id}" aria-current="${p.id === active}">
+        <span class="place__ic place__ic--${p.cat}">${icon(p.cat)}</span>
+        <span class="place__main"><b>${esc(p.name)}</b><span>${esc(p.area)}</span></span>
+        <span class="place__offer">${esc(p.offer)}<small>${HOW[p.how]}</small></span></button></li>`).join('');
+      if (map) {
+        const ids = new Set(items.map(p => p.id));
+        Object.entries(markers).forEach(([k, m]) => { if (ids.has(+k)) m.addTo(map); else m.remove(); });
+        if (items.length) map.flyToBounds(L.latLngBounds(items.map(p => [p.lat, p.lng])).pad(0.15), { duration: reduce ? 0 : .6, maxZoom: 13 });
+      }
+    };
+    list.addEventListener('click', e => { const b = e.target.closest('.place'); if (b) focusPlace(+b.dataset.id); });
+    chips.forEach(c => c.addEventListener('click', () => {
+      cat = c.dataset.cat; chips.forEach(x => x.setAttribute('aria-pressed', String(x === c))); render();
+    }));
+    q.addEventListener('input', render);
+    render();
+
+    const initMap = () => {
+      const el = document.getElementById('pmap-map');
+      el.innerHTML = '';
+      map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([55.75, 37.55], 10);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      // the block may still be animating in when the map starts: re-measure whenever its box changes
+      if ('ResizeObserver' in window) new ResizeObserver(() => map.invalidateSize()).observe(el);
+      pmap.addEventListener('transitionend', () => map.invalidateSize());
+      setTimeout(() => map.invalidateSize(), 900);
+      PLACES.forEach(p => {
+        const m = L.marker([p.lat, p.lng], {
+          title: p.name, keyboard: true,
+          icon: L.divIcon({ className: 'pin', html: `<span class="pin__dot">${icon(p.cat)}</span>`, iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -38] })
+        });
+        m.bindPopup(`<div class="pop"><span class="pop__cat">${CAT[p.cat]}</span><b>${esc(p.name)}</b><span class="pop__area">${esc(p.area)}</span><span class="pop__offer">${esc(p.offer)}</span><span class="pop__how">${HOW[p.how]}</span></div>`, { closeButton: false, offset: [0, 0] });
+        m.on('click', () => focusPlace(p.id, true));
+        markers[p.id] = m;
+      });
+      map.on('focus', () => map.scrollWheelZoom.enable());
+      map.on('blur', () => map.scrollWheelZoom.disable());
+      render();
+    };
+    const loadLeaflet = () => {
+      if (window.L) { initMap(); return; }
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = '';
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = '';
+      js.onload = initMap;
+      js.onerror = () => { document.getElementById('pmap-map').innerHTML = '<p class="pmap__loading">Карта не загрузилась. Список слева работает.</p>'; };
+      document.head.appendChild(js);
+    };
+    if ('IntersectionObserver' in window) {
+      const mio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { mio.disconnect(); loadLeaflet(); } }, { rootMargin: '400px 0px' });
+      mio.observe(pmap);
+    } else loadLeaflet();
+  }
 })();

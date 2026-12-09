@@ -121,6 +121,36 @@
     </div>
   </section>
 
+  <!-- PARTNER MAP: the catalogue as a list and on the map -->
+  <section class="pmap" id="map" aria-labelledby="pmap-h">
+    <div class="wrap">
+      <div class="pmap__head" data-reveal>
+        <h2 id="pmap-h" class="h2">Партнёры на&nbsp;карте</h2>
+        <p class="muted">Найдите, что рядом: рестораны, спорт, ателье и&nbsp;магазины. У&nbsp;каждого места видно, как получить скидку.</p>
+      </div>
+      <div class="pmap__grid" data-reveal style="--d:.1s">
+        <div class="pmap__side">
+          <label class="pmap__search"><span class="sr">Поиск по&nbsp;партнёрам</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+            <input type="search" id="pmap-q" placeholder="Ресторан, спорт, район" autocomplete="off">
+          </label>
+          <div class="pmap__chips" role="group" aria-label="Категории">
+            <button type="button" class="fchip" aria-pressed="true" data-cat="all">Все</button>
+            <button type="button" class="fchip" aria-pressed="false" data-cat="food">Рестораны</button>
+            <button type="button" class="fchip" aria-pressed="false" data-cat="sport">Здоровье и&nbsp;спорт</button>
+            <button type="button" class="fchip" aria-pressed="false" data-cat="wear">Одежда</button>
+            <button type="button" class="fchip" aria-pressed="false" data-cat="gift">Подарки</button>
+            <button type="button" class="fchip" aria-pressed="false" data-cat="out">За&nbsp;городом</button>
+          </div>
+          <p class="pmap__count" id="pmap-count" aria-live="polite"></p>
+          <ul class="pmap__list" id="pmap-list"></ul>
+        </div>
+        <div class="pmap__map" id="pmap-map" role="region" aria-label="Карта партнёров"><p class="pmap__loading">Загружаем карту…</p></div>
+      </div>
+      <p class="week__note">Точки на&nbsp;карте показаны для примера. В&nbsp;рабочей версии адреса и&nbsp;условия берутся из&nbsp;каталога ККМК.</p>
+    </div>
+  </section>
+
   <!-- APP: live phone showcase, tabs drive the screen -->
   <section class="app" id="app" aria-labelledby="app-h">
     <div class="wrap">
