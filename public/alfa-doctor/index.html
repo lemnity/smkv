@@ -257,13 +257,19 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 .rvt button span{display:block;margin-top:4px;font-size:14px;color:var(--grey)}
 .rvt button:hover{border-color:#F3B9B6}
 .rvt button[aria-pressed=true]{background:#fff;border-color:var(--red)}
-.rsvc{position:relative;display:flex;align-items:center;gap:12px;margin-top:16px;max-width:520px;height:56px;border:1.5px solid var(--line);border-radius:14px;padding:0 18px;transition:border-color .2s}
-.rsvc:hover,.rsvc:focus-within{border-color:#C9CDD8}
-.rsvc>svg:first-child{flex:none;width:20px;height:20px;color:var(--grey)}
-.rsvc select{flex:1;min-width:0;appearance:none;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;outline:0;padding-right:24px;text-overflow:ellipsis}
-.rsvc .chev{position:absolute;right:18px;pointer-events:none;color:var(--ink);transform:rotate(-90deg)}
-.rsvc.one select{pointer-events:none}
-.rsvc.one .chev{display:none}
+.rsvc{position:relative;margin-top:16px;max-width:520px}
+.rsvb{width:100%;display:flex;align-items:center;gap:12px;height:56px;border:1.5px solid var(--line);border-radius:14px;padding:0 18px;background:#fff;font:inherit;font-size:16px;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s}
+.rsvb:hover,.rsvb[aria-expanded=true]{border-color:#C9CDD8}
+.rsvb:disabled{cursor:default;color:var(--ink)}
+.rsvb:disabled:hover{border-color:var(--line)}
+.rsvb>svg:first-child{flex:none;width:20px;height:20px;color:var(--grey)}
+.rsvb span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsvb .chev{flex:none;color:var(--ink);transition:transform .2s}
+.rsvb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.rsvp{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:15;background:#fff;border-radius:14px;box-shadow:0 24px 48px -16px rgba(30,40,60,.28);padding:8px}
+.rsvp button{display:block;width:100%;border:0;background:none;padding:11px 14px;border-radius:10px;font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+.rsvp button:hover,.rsvp button:focus-visible{background:var(--soft);outline:0}
+.rsvp button[aria-selected=true]{background:var(--red-l);color:var(--red)}
 .rcr{min-width:0}
 .rdays{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px;scroll-behavior:smooth}
 .rdays::-webkit-scrollbar{display:none}
@@ -1285,7 +1291,7 @@ function card(x){
     left=`<div class="rph"><img src="${photo(d)}" alt="${esc(d.n)}" loading="lazy"></div>
       <div class="rinf"><small>${esc(d.s.join(', '))}</small><h3>${esc(d.n)}</h3><p class="rrole">${esc(d.r)}</p>${tags?`<div class="rtags">${tags}</div>`:''}</div>
       <div class="rvt" role="group" aria-label="Тип приёма">${VT.map((t,i)=>`<button type="button" data-act="vt" data-v="${i}" aria-pressed="${c.vt===i}"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}</div>
-      ${sv.length?`<label class="rsvc${sv.length<2?' one':''}">${CLIP}<select data-act="svc" aria-label="Услуга">${sv.map(s=>`<option value="${s.id}"${s.id===c.svc?' selected':''}>${esc(s.t)}</option>`).join('')}</select>${CHEV}</label>`:''}`;
+      ${sv.length?`<div class="rsvc${sv.length<2?' one':''}"><button type="button" class="rsvb" data-act="svcopen" aria-haspopup="listbox" aria-expanded="false"${sv.length<2?' disabled':''}>${CLIP}<span>${esc((sv.find(s=>s.id===c.svc)||sv[0]).t)}</span>${sv.length>1?CHEV:''}</button>${sv.length>1?`<div class="rsvp" role="listbox" aria-label="Услуга" hidden>${sv.map(s=>`<button type="button" role="option" data-act="svcpick" data-v="${s.id}" aria-selected="${s.id===c.svc}">${esc(s.t)}</button>`).join('')}</div>`:''}</div>`:''}`;
   }else{const s=x.svc;
     left=`<div class="rph svc" style="--c:var(${s.c})"><img src="img/${s.img}.webp" alt="" loading="lazy"></div>
       <div class="rinf"><small>Медосмотры и справки</small><h3>${esc(s.t)}</h3><p class="rrole">${esc(s.d)}</p></div>
@@ -1374,8 +1380,8 @@ qres.addEventListener('click',e=>{
   q.value='';qres.hidden=true;q.setAttribute('aria-expanded','false');
   list.scrollIntoView({behavior:'smooth',block:'start'});
 });
-document.addEventListener('click',e=>{if(!e.target.closest('#rBar'))closePops();if(!e.target.closest('.rq')){qres.hidden=true;q.setAttribute('aria-expanded','false')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();qres.hidden=true}});
+document.addEventListener('click',e=>{if(!e.target.closest('#rBar'))closePops();if(!e.target.closest('.rsvc'))closeSvc();if(!e.target.closest('.rq')){qres.hidden=true;q.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();closeSvc();qres.hidden=true}});
 more.addEventListener('click',()=>{
   const de=document.documentElement,y=scrollY;de.style.overflowAnchor='none';
   const L=items(),from=st.shown;st.shown+=PAGE;
@@ -1383,13 +1389,15 @@ more.addEventListener('click',()=>{
   [...tmp.children].forEach(el=>{list.appendChild(el);fill(el)});moreTxt(L.length);
   if(scrollY!==y)scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>requestAnimationFrame(()=>{de.style.overflowAnchor=''}));
 });
-list.addEventListener('change',e=>{const s=e.target.closest('[data-act=svc]');if(s)cs.get(s.closest('.rc').dataset.k).svc=s.value});
+function closeSvc(ex){list.querySelectorAll('.rsvp').forEach(p=>{if(p===ex)return;p.hidden=true;p.previousElementSibling.setAttribute('aria-expanded','false')})}
 list.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.act;
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='reset'){Object.assign(st,{doc:null,svc:null,dayPicked:false,shown:PAGE});cs.clear();render();return}
   const el=b.closest('.rc'),k=el.dataset.k,c=cs.get(k);
   if(a==='day'){c.day=+b.dataset.v;c.all=false;fill(el)}
   else if(a==='branch'){c.branch=b.dataset.v;c.all=false;fill(el)}
+  else if(a==='svcopen'){const p=b.nextElementSibling;closeSvc(p);p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);if(!p.hidden)p.querySelector('[aria-selected=true]')?.focus()}
+  else if(a==='svcpick'){c.svc=b.dataset.v;const w=b.closest('.rsvc');w.querySelector('.rsvb span').textContent=b.textContent;w.querySelectorAll('[data-act=svcpick]').forEach(x=>x.setAttribute('aria-selected',x===b));closeSvc();w.querySelector('.rsvb').focus()}
   else if(a==='all'){c.all=true;fill(el)}
   else if(a==='vt'){c.vt=+b.dataset.v;el.querySelectorAll('[data-act=vt]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===c.vt))}
   else if(a==='time')openDlg(k,b.dataset.v);
