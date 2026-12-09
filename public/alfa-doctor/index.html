@@ -380,7 +380,8 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 
 /* doctor rating column */
 .rpc{display:flex;flex-direction:column;align-items:center;gap:10px}
-.rstars{display:flex;gap:3px;color:#F5A623;margin-top:6px}
+.rstars{display:flex;gap:3px;color:#D9DDE3;margin-top:6px}
+.rstars.on{color:#F5A623}
 .rstars svg{width:20px;height:20px}
 .rrev{font-size:15px;color:var(--grey);text-decoration:underline dotted;text-underline-offset:4px;transition:color .2s}
 .rrev:hover{color:var(--red)}
@@ -393,7 +394,29 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 .rvlist{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .rvlist .review{padding:20px 24px;gap:10px}
 .rvlist .review q{quotes:none;line-height:1.5}
-.rvbook{margin-top:24px;width:100%;justify-content:center}
+
+.rvs{display:flex;gap:2px}.rvs i{width:14px;height:14px;background:#D9DDE3;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 100%,50% 78%,19% 100%,29% 61%,0 38%,37% 35%)}.rvs i.on{background:#F5A623}
+.rvempty{margin-top:24px;padding:24px;border-radius:20px;background:var(--soft);text-align:center}
+.rvempty b{display:block;font-size:19px;font-weight:500}
+.rvempty p{margin-top:8px;color:var(--grey);line-height:1.5}
+.rvform{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+.rvrate{border:0;padding:0;min-width:0}
+.rvrate legend{font-size:15px;color:var(--grey);margin-bottom:8px;padding:0}
+.rvstars{display:inline-flex;flex-direction:row-reverse;gap:4px}
+.rvstars input{position:absolute;opacity:0;pointer-events:none}
+.rvstars label{width:36px;height:36px;cursor:pointer;background:#D9DDE3;transition:background .15s,transform .15s;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 100%,50% 78%,19% 100%,29% 61%,0 38%,37% 35%)}
+.rvstars label:hover,.rvstars label:hover~label,.rvstars input:checked~label{background:#F5A623}
+.rvstars label:hover{transform:scale(1.1)}
+.rvstars input:focus-visible+label{outline:2px solid var(--red);outline-offset:3px}
+.rvf{display:flex;flex-direction:column;gap:6px}
+.rvf span{font-size:15px;color:var(--grey)}
+.rvf input,.rvf textarea{font:inherit;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;resize:vertical;transition:border-color .15s}
+.rvf input:focus,.rvf textarea:focus{outline:0;border-color:var(--red)}
+.rverr{color:var(--red);font-size:14px}
+.rvform .btn{width:100%}
+.rvnote{color:var(--grey);font-size:13px;text-align:center}
+.rvdone{margin-top:24px;padding:32px 24px;border-radius:20px;background:var(--red-l);text-align:center}
+.rvdone b{font-size:20px;font-weight:500}.rvdone p{margin-top:8px;color:var(--grey)}
 
 /* booking */
 
@@ -871,10 +894,24 @@ html.rv [data-rv].in{opacity:1;transform:none}
 
 <dialog class="rdlg rvdlg" id="rvDlg" aria-labelledby="rvTitle">
   <button type="button" class="rx" id="rvClose" aria-label="Закрыть">✕</button>
-  <h3 id="rvTitle">Отзывы пациентов</h3>
+  <h3 id="rvTitle">Отзывы о враче</h3>
   <p class="rvsub" id="rvSub"></p>
   <div class="rvlist" id="rvList"></div>
-  <button type="button" class="btn rvbook" id="rvBook">Записаться</button>
+  <div class="rvempty" id="rvEmpty" hidden>
+    <b>Отзывов пока нет</b>
+    <p>Мы будем рады вашему отзыву — оставьте свой, он поможет другим пациентам выбрать врача.</p>
+  </div>
+  <form class="rvform" id="rvForm" novalidate>
+    <fieldset class="rvrate"><legend>Ваша оценка</legend>
+      <div class="rvstars"><input type="radio" name="rvr" id="rvr5" value="5"><label for="rvr5" aria-label="5 из 5"></label><input type="radio" name="rvr" id="rvr4" value="4"><label for="rvr4" aria-label="4 из 5"></label><input type="radio" name="rvr" id="rvr3" value="3"><label for="rvr3" aria-label="3 из 5"></label><input type="radio" name="rvr" id="rvr2" value="2"><label for="rvr2" aria-label="2 из 5"></label><input type="radio" name="rvr" id="rvr1" value="1"><label for="rvr1" aria-label="1 из 5"></label></div>
+    </fieldset>
+    <label class="rvf"><span>Имя</span><input id="rvName" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+    <label class="rvf"><span>Отзыв</span><textarea id="rvText" rows="4" placeholder="Расскажите о приёме"></textarea></label>
+    <p class="rverr" id="rvErr" hidden>Поставьте оценку и напишите пару слов о приёме</p>
+    <button type="submit" class="btn">Оставить отзыв</button>
+    <small class="rvnote">Концепт: отзыв никуда не отправляется</small>
+  </form>
+  <div class="rvdone" id="rvDone" hidden><b>Спасибо за отзыв!</b><p>Он появится на странице врача после проверки.</p></div>
 </dialog>
 <dialog class="rdlg" id="rDlg" aria-labelledby="rDlgTitle">
   <button type="button" class="rx" id="rDlgClose" aria-label="Закрыть">✕</button>
@@ -1318,6 +1355,7 @@ function items(){
 const CHEV='<svg class="chev" width="14" height="8" viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M12 10v6M9 13h6" stroke-linecap="round"/></svg>';
 const STAR='<svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></svg>';
+const plRev=n=>n+' '+(n%10===1&&n%100!==11?'отзыв':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'отзыва':'отзывов');
 const VT=[['Первичный приём','Консультация и осмотр'],['Повторный приём','После обследования']];
 const brShort=c=>c.st.replace(/^ул\. (Евгения |Иосифа |Игоря )?/,'');
 function card(x){
@@ -1325,7 +1363,7 @@ function card(x){
   let left;
   if(x.doc){const d=x.doc,sv=docSvcs(d);
     const tags=d.m.map(m=>`<span${/ПроДокторов/.test(m)?' class="a"':''}>${esc(m)}</span>`).concat(d.kid?['<span class="k">Детский приём</span>']:[]).join('');
-    left=`<div class="rpc"><div class="rph"><img src="${photo(d)}" alt="${esc(d.n)}" loading="lazy"></div><span class="rstars" aria-hidden="true">${STAR.repeat(5)}</span><a class="rrev" href="#reviews">Отзывы</a></div>
+    left=`<div class="rpc"><div class="rph"><img src="${photo(d)}" alt="${esc(d.n)}" loading="lazy"></div><span class="rstars${(d.rv||[]).length?' on':''}" aria-hidden="true">${STAR.repeat(5)}</span><a class="rrev" href="#reviews">${(d.rv||[]).length?plRev(d.rv.length):'Нет отзывов'}</a></div>
       <div class="rinf"><small>${esc(d.s.join(', '))}</small><h3>${esc(d.n)}</h3><p class="rrole">${esc(d.r)}</p>${tags?`<div class="rtags">${tags}</div>`:''}</div>
       <div class="rvt" role="group" aria-label="Тип приёма">${VT.map((t,i)=>`<button type="button" data-act="vt" data-v="${i}" aria-pressed="${c.vt===i}"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}</div>
       ${sv.length?`<div class="rsvc${sv.length<2?' one':''}"><button type="button" class="rsvb" data-act="svcopen" aria-haspopup="listbox" aria-expanded="false"${sv.length<2?' disabled':''}>${CLIP}<span>${esc((sv.find(s=>s.id===c.svc)||sv[0]).t)}</span>${sv.length>1?CHEV:''}</button>${sv.length>1?`<div class="rsvp" role="listbox" aria-label="Услуга" hidden>${sv.map(s=>`<button type="button" role="option" data-act="svcpick" data-v="${s.id}" aria-selected="${s.id===c.svc}">${esc(s.t)}</button>`).join('')}</div>`:''}</div>`:''}`;
@@ -1468,18 +1506,22 @@ document.querySelectorAll('[data-org]').forEach(b=>b.addEventListener('click',()
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{st.branch=b.dataset.pick;st.branchPicked=true;cs.clear();go({})}));
 document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>{if(clin(st.branch).city!==b.dataset.city){st.branch=CLIN.find(c=>c.city===b.dataset.city).id;cs.clear();render()}}));
 render();
-})();
-
-/* reviews popup */
-(()=>{const d=document.getElementById('rvDlg');if(!d)return;let card=null;
-document.getElementById('rList').addEventListener('click',e=>{const a=e.target.closest('.rrev');if(!a)return;e.preventDefault();
-  card=a.closest('.rc');const n=card.querySelector('h3').textContent;
-  document.getElementById('rvSub').textContent='Врач: '+n+'. Ниже — отзывы о клинике «Альфа-Доктор» из Яндекса и 2ГИС.';
-  const L=document.getElementById('rvList');L.replaceChildren(...[...document.querySelectorAll('#revRail .review')].map(r=>{const c=r.cloneNode(true);c.removeAttribute('data-rv');c.classList.remove('in');c.removeAttribute('style');return c}));
+/* reviews popup: per-doctor reviews (DOCS[].rv), empty state with a form when none */
+(()=>{const d=$('rvDlg');if(!d)return;
+const STARS=n=>'<span class="rvs">'+[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</span>';
+$('rList').addEventListener('click',e=>{const a=e.target.closest('.rrev');if(!a)return;e.preventDefault();
+  const doc=DOCS.find(x=>'d'+x.id===a.closest('.rc').dataset.k),rv=doc.rv||[];
+  $('rvSub').textContent=doc.n+' · '+doc.r;
+  $('rvList').innerHTML=rv.map(r=>`<article class="review"><header><b>${esc(r.a)}</b>${STARS(r.s)}</header><q>${esc(r.t)}</q></article>`).join('');
+  $('rvList').hidden=!rv.length;$('rvEmpty').hidden=!!rv.length;
+  $('rvForm').reset();$('rvForm').hidden=false;$('rvDone').hidden=true;$('rvErr').hidden=true;
   d.showModal();d.scrollTop=0});
-document.getElementById('rvClose').addEventListener('click',()=>d.close());
+$('rvClose').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
-document.getElementById('rvBook').addEventListener('click',()=>{d.close();const t=card&&card.querySelector('.rtimes button:not([disabled])');if(t)t.focus()});
+$('rvForm').addEventListener('submit',e=>{e.preventDefault();
+  if(!d.querySelector('input[name=rvr]:checked')||$('rvText').value.trim().length<3){$('rvErr').hidden=false;return}
+  $('rvForm').hidden=true;$('rvEmpty').hidden=true;$('rvDone').hidden=false});
+})();
 })();
 
 
