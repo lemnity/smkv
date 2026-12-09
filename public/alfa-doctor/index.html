@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Альфа-Доктор — концепт редизайна</title>
+<meta name="description" content="Концепт редизайна сайта сети клиник «Альфа-Доктор» в Тюмени и Сургуте.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F6F8; --white:#FFFFFF; --ink:#1B1D23; --steel:#5E6572; --line:#E1E4EA;
+  --red:#DB221D; --red-deep:#B81814; --blush:#FBEAE8; --spa:#2E7A70; --spa-soft:#E3F1EE;
+  --r-s:10px; --r-m:18px; --r-l:28px;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.04}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
+.lead{color:var(--steel);font-size:19px;max-width:56ch}
+section{padding:120px 0}
+
+.concept{background:var(--ink);color:#C9CDD6;font-size:13px;text-align:center;padding:7px 16px}
+.concept b{color:#fff;font-weight:600}
+
+header{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.88);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:28px;height:76px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-style:normal;color:#fff;font-size:20px}
+nav.main{display:flex;gap:22px;font-size:15px;font-weight:500;white-space:nowrap}
+nav.main a{text-decoration:none;color:var(--steel)}
+nav.main a:hover{color:var(--ink)}
+.city{display:inline-flex;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px;margin-left:auto}
+.city button{border:0;background:none;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;color:var(--steel)}
+.city button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hdr-phone{font-weight:700;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:15px 26px;background:var(--red);color:#fff;transition:background .2s}
+.btn:hover{background:var(--red-deep)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:11px 20px;font-size:15px}
+
+.hero{padding:72px 0 0;background:var(--white);border-bottom:1px solid var(--line);overflow:hidden}
+.hero-top{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(46px,6.6vw,96px)}
+.hero h1 span{display:block;color:var(--steel);font-weight:600}
+.hero-side p{color:var(--steel);margin-bottom:26px}
+.hero-side .row{display:flex;gap:12px;flex-wrap:wrap}
+
+.corridor{margin-top:72px;position:relative;padding-bottom:56px}
+.corridor-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:22px;font-size:15px;color:var(--steel);flex-wrap:wrap}
+.corridor-head strong{color:var(--ink);font-size:17px}
+.clock{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;color:var(--red);font-size:17px}
+.doors{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;position:relative}
+.door{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 4px 4px;aspect-ratio:3/4.2;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,border-color .35s,color .35s}
+.door .num{font-size:13px;font-weight:600;color:var(--steel);font-variant-numeric:tabular-nums}
+.door .who{font-weight:700;font-size:15px;line-height:1.2;hyphens:auto}
+.door::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .35s}
+.door.done{background:var(--blush);border-color:#F2C6C2}
+.door.done::after{background:var(--red)}
+.door.here{background:var(--red);border-color:var(--red);color:#fff}
+.door.here .num{color:#FFD9D6}
+.door.here::after{background:#fff}
+.floor{height:6px;border-radius:6px;background:var(--line);margin-top:16px;position:relative;overflow:hidden}
+.floor i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);border-radius:6px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.corridor-note{margin-top:14px;font-size:14px;color:var(--steel)}
+
+.clinics{background:var(--ink);color:#fff;padding:0}
+.clinics .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+.clinic{padding:30px 28px 30px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.clinic+.clinic{padding-left:28px;border-left:1px solid #343843}
+.clinic small{color:#9CA2AE;font-size:14px;display:block}
+.clinic b{font-size:20px;font-weight:700}
+.clinic a{color:#fff;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}
+
+.dir-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.dir{padding:28px 28px 32px 0;border-bottom:1px solid var(--line);text-decoration:none;display:block}
+.dir.lead-dir{grid-column:span 2;background:var(--red);color:#fff;border-radius:0 0 var(--r-l) var(--r-l);padding:36px;border-bottom:0}
+.dir:not(.lead-dir):not(:nth-child(3n)){padding-left:28px;border-left:1px solid var(--line)}
+.dir h3{margin-bottom:8px}
+.dir p{color:var(--steel);font-size:15.5px;max-width:34ch}
+.dir:hover h3{color:var(--red)}
+.dir.lead-dir p{color:#FFE1DE;max-width:52ch}
+.dir.lead-dir h3{font-size:30px}
+.dir.lead-dir:hover h3{color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16)}
+.more-dirs{margin-top:34px;color:var(--steel);font-size:15.5px;max-width:90ch}
+.more-dirs b{color:var(--ink);font-weight:600}
+
+.promo{padding:0}
+.promo-box{background:var(--blush);border-radius:var(--r-l);padding:44px 48px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+.promo-box .free{font-size:clamp(40px,5vw,64px);font-weight:800;color:var(--red);letter-spacing:-.03em;line-height:1}
+.promo-box h3{font-size:24px;margin-bottom:6px}
+.promo-box p{color:var(--steel)}
+
+.spa{background:var(--spa);color:#fff;margin-top:120px;border-radius:var(--r-l) var(--r-l) 0 0}
+.spa .lead{color:#CFE6E1}
+.spa-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}
+.days{display:flex;gap:12px;margin:28px 0 14px}
+.days button{flex:1;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:var(--r-m);padding:18px 0 14px;cursor:pointer;text-align:center}
+.days button b{display:block;font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.days button small{font-size:14px;color:#CFE6E1}
+.days button[aria-pressed=true]{background:#fff;color:var(--spa);border-color:#fff}
+.days button[aria-pressed=true] small{color:var(--spa)}
+.day-note{color:#CFE6E1;font-size:15.5px;min-height:3.2em}
+.reasons{list-style:none;counter-reset:r}
+.reasons li{padding:18px 0;border-top:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:44px 1fr;font-size:17px}
+.reasons li::before{counter-increment:r;content:counter(r);font-weight:800;color:#9FD3C9}
+.spa-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.spa .btn{background:#fff;color:var(--spa)}
+.spa .btn:hover{background:var(--spa-soft)}
+.spa-cta a.tel{color:#fff;font-weight:700;text-decoration:none}
+.spa-cta small{display:block;color:#CFE6E1;font-weight:400;font-size:13px}
+
+.biz{background:var(--white)}
+.biz-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.docs{background:var(--paper);border-radius:var(--r-m);padding:28px;margin-top:32px}
+.docs h3{font-size:18px;margin-bottom:12px}
+.docs ul{list-style:none;display:grid;gap:8px}
+.docs li{display:flex;gap:10px;font-size:16px}
+.docs li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:5px;border:2px solid var(--red)}
+.docs .law{margin-top:14px;font-size:13.5px;color:var(--steel)}
+.why div{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr;gap:28px}
+.why div:last-child{border-bottom:1px solid var(--line)}
+.why b{font-size:19px;letter-spacing:-.01em}
+.why p{color:var(--steel);font-size:16px}
+
+.rev-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.rev-ctrl{display:flex;gap:10px}
+.rev-ctrl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:20px}
+.rev-ctrl button:hover{background:var(--ink);color:#fff}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(320px,calc((100% - 40px)/3));gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.review{scroll-snap-align:start;background:var(--white);border-radius:var(--r-m);padding:30px;display:flex;flex-direction:column;gap:22px;border:1px solid var(--line)}
+.review q{font-family:Literata,Georgia,serif;font-style:italic;font-size:18.5px;line-height:1.6;quotes:none;flex:1}
+.review footer{display:flex;justify-content:space-between;font-size:14.5px}
+.review footer span{color:var(--steel)}
+
+.book{background:var(--ink);color:#fff}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.book .lead{color:#A8AEBA}
+form.bk{background:#252832;border-radius:var(--r-l);padding:34px;display:grid;gap:16px;align-self:start}
+.field label{display:block;font-size:14px;color:#A8AEBA;margin-bottom:7px}
+.field input,.field select{width:100%;background:#1B1D23;border:1.5px solid #3A3E4A;border-radius:var(--r-s);padding:14px 16px;font-size:16px;color:#fff}
+.field input:focus,.field select:focus{outline:none;border-color:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{font-size:13px;color:#8C92A0}
+.form-done{display:none;background:#fff;color:var(--ink);border-radius:var(--r-m);padding:22px}
+.form-done.show{display:block}
+.addr{margin-top:44px}
+.addr div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid #343843}
+.addr span{color:#A8AEBA}
+.addr a{text-decoration:none;font-weight:700;white-space:nowrap}
+.dms{margin-top:28px;display:inline-block;border:1.5px solid #3A3E4A;border-radius:999px;padding:8px 16px;font-size:14px;color:#C9CDD6}
+
+footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
+footer.site .wrap{border-top:1px solid #343843;padding-top:32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.warn{color:#C9CDD6;font-weight:600}
+
+.mbar{display:none}
+
+@media (max-width:1180px){nav.main{display:none}}
+@media (max-width:1080px){
+  .hero-top,.spa-grid,.biz-grid,.book-grid{grid-template-columns:1fr;gap:40px}
+  .doors{grid-template-columns:repeat(9,128px);overflow-x:auto;padding-bottom:6px}
+  .dirs{grid-template-columns:1fr 1fr}
+  .dir.lead-dir{grid-column:span 2}
+  .dir:not(.lead-dir):nth-child(n){padding-left:0;border-left:0;padding-right:24px}
+  .dir:not(.lead-dir):nth-child(odd){padding-left:24px;border-left:1px solid var(--line)}
+  .promo-box{grid-template-columns:1fr;gap:16px}
+  .rail{grid-auto-columns:minmax(300px,46%)}
+}
+@media (max-width:720px){
+  body{font-size:16px;padding-bottom:84px}
+  section{padding:80px 0}
+  .wrap{padding:0 18px}
+  .hdr{height:64px;gap:12px}
+  .hdr-phone,.hdr .btn{display:none}
+  .logo span{display:none}
+  .hero{padding-top:48px}
+  .corridor{margin-top:48px}
+  .clinics .wrap{grid-template-columns:1fr}
+  .clinic{padding:22px 0}
+  .clinic+.clinic{padding-left:0;border-left:0;border-top:1px solid #343843}
+  .clinic b,.clinic a{font-size:17px}
+  .dir-head,.rev-head{flex-direction:column;align-items:start;gap:20px}
+  .dirs{grid-template-columns:1fr}
+  .dir.lead-dir{grid-column:auto;padding:28px}
+  .dir:not(.lead-dir):nth-child(n){padding-left:0;padding-right:0;border-left:0}
+  .why div{grid-template-columns:1fr;gap:6px}
+  .pair{grid-template-columns:1fr}
+  .promo-box{padding:30px}
+  .rail{grid-auto-columns:86%}
+  .spa{margin-top:80px}
+  .days button b{font-size:30px}
+  form.bk{padding:22px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+  .mbar a{flex:1;padding:15px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="concept">Концепт редизайна сайта <b>альфа-доктор.рф</b> от SIMAKOOV. Это не официальный сайт клиники: запись через эту страницу не работает.</div>
+
+<header>
+  <div class="wrap hdr">
+    <a class="logo" href="#top" aria-label="Альфа-Доктор, наверх"><i aria-hidden="true">α</i><span>Альфа-Доктор</span></a>
+    <nav class="main" aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#spa">Санаторий</a>
+      <a href="#business">Компаниям</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#book">Контакты</a>
+    </nav>
+    <div class="city" role="group" aria-label="Город">
+      <button type="button" data-city="tmn" aria-pressed="true">Тюмень</button>
+      <button type="button" data-city="sgt" aria-pressed="false">Сургут</button>
+    </div>
+    <a class="hdr-phone" data-phone href="tel:+73452922239">+7 (3452) 92-22-39</a>
+    <a class="btn sm" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Медкомиссия за два часа.<span>Все врачи на одном этаже.</span></h1>
+      <div class="hero-side">
+        <p>Сеть из четырёх клиник в <span data-city-name>Тюмени и Сургуте</span>. Медкомиссии на работу и для водителей, санкнижки, анализы, УЗИ, детское отделение и городской санаторий. Работаем по полисам ДМС.</p>
+        <div class="row">
+          <a class="btn" href="#book">Записаться на приём</a>
+          <a class="btn ghost" href="#business">Медосмотр для компании</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="corridor" aria-label="Маршрут медкомиссии">
+      <div class="corridor-head">
+        <strong>Маршрут стандартного профосмотра</strong>
+        <span>Сейчас: <b id="cur">терапевт</b>, прошло <span class="clock" id="clock">0 мин</span></span>
+      </div>
+      <div class="doors" id="doors">
+        <div class="door"><span class="num">каб. 1</span><span class="who">Терапевт</span></div>
+        <div class="door"><span class="num">каб. 2</span><span class="who">Хирург</span></div>
+        <div class="door"><span class="num">каб. 3</span><span class="who">Офтальмолог</span></div>
+        <div class="door"><span class="num">каб. 4</span><span class="who">ЛОР</span></div>
+        <div class="door"><span class="num">каб. 5</span><span class="who">Невролог</span></div>
+        <div class="door"><span class="num">каб. 6</span><span class="who">Дерматовенеролог</span></div>
+        <div class="door"><span class="num">каб. 7</span><span class="who">Психиатр-нарколог</span></div>
+        <div class="door"><span class="num">каб. 8</span><span class="who">Стоматолог</span></div>
+        <div class="door"><span class="num">каб. 9</span><span class="who">Гинеколог</span></div>
+      </div>
+      <div class="floor"><i id="floor"></i></div>
+      <p class="corridor-note">Плюс анализы крови и мочи, ЭКГ и флюорография в той же клинике. Состав врачей зависит от вида работы, по приказу Минздрава № 29н.</p>
+    </div>
+  </div>
+</section>
+
+<div class="clinics" aria-label="Клиники в выбранном городе">
+  <div class="wrap" id="clinics"></div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="dir-head">
+      <h2>С чем к нам приходят</h2>
+      <p class="lead">Самые частые причины визита. Полный список услуг и цены уточнит администратор выбранной клиники.</p>
+    </div>
+    <div class="dirs">
+      <a class="dir lead-dir" href="#business">
+        <h3>Медкомиссии и справки</h3>
+        <p>Комиссия на работу, водительская, санитарная книжка, психиатрическое освидетельствование, углублённый медосмотр. Без очередей, результаты в системе электронных медкнижек.</p>
+        <div class="tags"><span>на работу</span><span>водительские</span><span>санкнижки</span><span>предрейсовые осмотры</span><span>справки</span></div>
+      </a>
+      <a class="dir" href="#book"><h3>УЗИ экспертного класса</h3><p>Сердце, сосуды, органы брюшной полости.</p></a>
+      <a class="dir" href="#book"><h3>Ночные линзы</h3><p>Коррекция зрения во время сна, без очков днём и без операции. Подбор у офтальмолога, в том числе детям.</p></a>
+      <a class="dir" href="#book"><h3>Детское отделение</h3><p>Педиатр, детские медосмотры и справки для школы, секций и лагеря.</p></a>
+      <a class="dir" href="#book"><h3>Дерматология</h3><p>Удаление бородавок азотом, лазером и аппаратом «Фотек», лазерная эпиляция.</p></a>
+      <a class="dir" href="#book"><h3>ЛОР с эндоскопом</h3><p>Осмотр уха, горла и носа с эндоскопом.</p></a>
+      <a class="dir" href="#book"><h3>Анализы и рентген</h3><p>Все виды анализов, флюорография и рентгенография на месте.</p></a>
+      <a class="dir" href="#spa"><h3>Капельницы и дневной стационар</h3><p>Оздоровительные капельницы и лечение в дневном стационаре под наблюдением врача.</p></a>
+    </div>
+    <p class="more-dirs"><b>Ещё:</b> чек-ап программы, вакцинация, ДНК-тест на отцовство, лечение алкогольной зависимости, СПА.</p>
+  </div>
+</section>
+
+<div class="promo">
+  <div class="wrap">
+    <div class="promo-box">
+      <div class="free">0 ₽</div>
+      <div>
+        <h3>Приём терапевта бесплатно</h3>
+        <p>При консультации по капельницам и программам санатория.</p>
+      </div>
+      <a class="btn" href="#book">Записаться на консультацию</a>
+    </div>
+  </div>
+</div>
+
+<section class="spa" id="spa">
+  <div class="wrap">
+    <h2>Санаторий, из которого вечером едешь домой</h2>
+    <p class="lead" style="margin-top:20px">Санаторий дневного пребывания на Евгения Богдановича, 8 в Тюмени. Процедуры днём под наблюдением врачей, ночёвка и ужин дома.</p>
+    <div class="spa-grid">
+      <div>
+        <h3>Выберите длительность программы</h3>
+        <div class="days" role="group" aria-label="Длительность программы">
+          <button type="button" aria-pressed="false" data-d="3"><b>3</b><small>дня</small></button>
+          <button type="button" aria-pressed="true" data-d="7"><b>7</b><small>дней</small></button>
+          <button type="button" aria-pressed="false" data-d="10"><b>10</b><small>дней</small></button>
+          <button type="button" aria-pressed="false" data-d="12"><b>12</b><small>дней</small></button>
+        </div>
+        <p class="day-note" id="dayNote" aria-live="polite"></p>
+        <div class="spa-cta">
+          <a class="btn" href="#book">Подобрать программу</a>
+          <a class="tel" href="tel:+79199225022">+7 919 922-50-22<small>консультация, Telegram и MAX</small></a>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px">Почему дневной формат</h3>
+        <ol class="reasons">
+          <li>Санаторно-курортную карту оформим сами, тратиться на неё не нужно.</li>
+          <li>Не платите за проживание и питание.</li>
+          <li>Вечера остаются для семьи и друзей.</li>
+          <li>Не нужно ехать за город.</li>
+          <li>Можно совмещать с дневным стационаром и не уходить с работы.</li>
+        </ol>
+        <p style="color:#CFE6E1;margin-top:20px;font-size:15.5px">Есть подарочные сертификаты.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="biz" id="business">
+  <div class="wrap biz-grid">
+    <div>
+      <h2>Профосмотры сотрудников</h2>
+      <p class="lead" style="margin-top:20px">Предварительные и периодические осмотры для предприятий любых отраслей за два часа. Для компаний с договором на разовое или постоянное обслуживание действуют скидки.</p>
+      <div class="docs">
+        <h3>Что взять сотруднику</h3>
+        <ul>
+          <li>Паспорт</li>
+          <li>СНИЛС</li>
+          <li>Полис ОМС</li>
+          <li>Направление от работодателя</li>
+        </ul>
+        <p class="law">Порядок осмотров регулирует приказ Минздрава РФ от 28.01.2021 № 29н.</p>
+      </div>
+    </div>
+    <div class="why">
+      <div><b>Углублённые осмотры</b><p>Выявляем заболевания на самой ранней стадии, а не только ставим отметку о годности.</p></div>
+      <div><b>Центр профпатологии</b><p>Результаты загружаем в Центр профессиональной патологии, они надёжно хранятся.</p></div>
+      <div><b>Электронные медкнижки</b><p>Клиника интегрирована в систему электронных медицинских книжек.</p></div>
+      <div><b>Санкнижки на месте</b><p>Оформляем санитарные книжки для организаций прямо в клинике.</p></div>
+      <div><b>Проверка справки</b><p>Работодатель может проверить подлинность выданной справки через клинику.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="rev-head">
+      <h2>Что пишут пациенты</h2>
+      <div class="rev-ctrl">
+        <button type="button" aria-label="Предыдущие отзывы" data-dir="-1">←</button>
+        <button type="button" aria-label="Следующие отзывы" data-dir="1">→</button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Отзывы">
+      <article class="review"><q>Все врачи в одном месте, никуда ходить не надо. В помещениях чисто, уютно. Доктора хорошие, отзывчивые. Все прошёл очень быстро.</q><footer><b>Вячеслав Исаев</b><span>Яндекс</span></footer></article>
+      <article class="review"><q>Отличный медицинский центр на Богдановича, 8. Подобрали ребёнку корректирующие линзы. В клинике чисто, уютно, доброжелательный персонал.</q><footer><b>Екатерина Ревина</b><span>Яндекс</span></footer></article>
+      <article class="review"><q>Прекрасная клиника, чисто, нет очередей, вежливый персонал. После полного курса состояние улучшилось.</q><footer><b>Ольга Семёнова</b><span>2ГИС</span></footer></article>
+      <article class="review"><q>Отдельное спасибо администратору Анне: оставил документы на стойке, догнала и передала лично в руки.</q><footer><b>Сардар Джалилов</b><span>Яндекс</span></footer></article>
+      <article class="review"><q>Долго искала санаторий без проживания и питания. Купила программу «Здоровые суставы»: ноги так не болят, чувствую себя легко. Программу можно корректировать.</q><footer><b>Алина Твердохлеб</b><span>Яндекс</span></footer></article>
+      <article class="review"><q>Проходили с мужем комиссию на медкнижку. Вежливый персонал и доктора. Очень быстро и качественно. Отмечу необычный уютный интерьер.</q><footer><b>Татьяна Хмелевская</b><span>Яндекс</span></footer></article>
+      <article class="review"><q>Удобный способ записи, всё быстро и без очереди. Была на консультации у дерматолога, всё прошло отлично.</q><footer><b>Диана Романова</b><span>2ГИС</span></footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <h2>Запись на приём</h2>
+      <p class="lead" style="margin-top:20px">Выберите клинику, оставьте телефон, и администратор перезвонит, чтобы подобрать врача и время.</p>
+      <div class="addr" id="addr"></div>
+      <span class="dms">Работаем по полисам ДМС</span>
+    </div>
+    <form class="bk" id="bk" novalidate>
+      <div class="field">
+        <label for="f-clinic">Клиника</label>
+        <select id="f-clinic"></select>
+      </div>
+      <div class="field">
+        <label for="f-what">Что нужно</label>
+        <select id="f-what">
+          <option>Медкомиссия или справка</option><option>Приём врача</option><option>УЗИ</option><option>Анализы</option><option>Ночные линзы</option><option>Санаторий или капельницы</option><option>Медосмотр для компании</option>
+        </select>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="f-name">Имя</label><input id="f-name" autocomplete="off" placeholder="Как к вам обращаться"></div>
+        <div class="field"><label for="f-tel">Телефон</label><input id="f-tel" type="tel" autocomplete="off" placeholder="+7"></div>
+      </div>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="form-note">Концепт: форма ничего не отправляет и не сохраняет.</p>
+      <div class="form-done" id="done" role="status"><b>Так выглядит подтверждение.</b> На рабочем сайте заявка уйдёт администратору выбранной клиники.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="warn">Имеются противопоказания, необходима консультация специалиста.</span>
+    <span>Концепт редизайна, 2026. Контент взят с альфа-доктор.рф.</span>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn" href="#book">Записаться</a><a class="btn ghost" data-phone href="tel:+73452922239" style="background:#fff">Позвонить</a></div>
+
+<script>
+const CITIES={
+  tmn:{clinics:[
+    {street:'ул. Евгения Богдановича, 8',note:'Тюмень, клиника и санаторий',tel:'+7 (3452) 92-22-39',href:'+73452922239'},
+    {street:'ул. Республики, 146',note:'Тюмень, клиника',tel:'+7 (3452) 92-22-36',href:'+73452922236'}]},
+  sgt:{clinics:[
+    {street:'ул. Иосифа Каролинского, 14/2',note:'Сургут, клиника',tel:'+7 (3462) 296-222',href:'+73462296222'},
+    {street:'ул. Игоря Киртбая, 18',note:'Сургут, клиника',tel:'+7 (3462) 996-222',href:'+73462996222'}]}
+};
+function setCity(id){
+  const c=CITIES[id];
+  document.querySelectorAll('.city button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===id));
+  document.querySelectorAll('[data-phone]').forEach(a=>{a.href='tel:'+c.clinics[0].href;if(a.classList.contains('hdr-phone'))a.textContent=c.clinics[0].tel});
+  document.getElementById('clinics').innerHTML=c.clinics.map(k=>`<div class="clinic"><div><small>${k.note}</small><b>${k.street}</b></div><a href="tel:${k.href}">${k.tel}</a></div>`).join('');
+  document.getElementById('addr').innerHTML=c.clinics.map(k=>`<div><span>${k.street}</span><a href="tel:${k.href}">${k.tel}</a></div>`).join('');
+  document.getElementById('f-clinic').innerHTML=c.clinics.map(k=>`<option>${k.street}</option>`).join('');
+}
+document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>setCity(b.dataset.city)));
+setCity('tmn');
+
+(function(){
+  const doors=[...document.querySelectorAll('.door')],floor=document.getElementById('floor'),
+        cur=document.getElementById('cur'),clock=document.getElementById('clock');
+  const fmt=m=>m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'');
+  let i=0;
+  function step(){
+    doors.forEach((d,k)=>{d.classList.toggle('done',k<i);d.classList.toggle('here',k===i)});
+    floor.style.width=((i+1)/doors.length*100)+'%';
+    cur.textContent=doors[i].querySelector('.who').textContent.toLowerCase();
+    clock.textContent=fmt(Math.round((i+1)/doors.length*120));
+  }
+  function finish(){doors.forEach(d=>{d.classList.remove('here');d.classList.add('done')});floor.style.width='100%';cur.textContent='все кабинеты пройдены';clock.textContent='2 ч'}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+  step();
+  const t=setInterval(()=>{i++;if(i>=doors.length){clearInterval(t);finish();return}step()},850);
+})();
+
+const DAYS={3:'Короткий курс, чтобы восстановиться после болезни или напряжённой недели.',7:'Неделя процедур, чтобы почувствовать эффект и не брать отпуск.',10:'Полноценный курс лечения под наблюдением врача.',12:'Самая длинная программа. Её, как и любую другую, можно дополнить услугами из прайс-листа.'};
+document.querySelectorAll('.days button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.days button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('dayNote').textContent=DAYS[b.dataset.d];
+}));
+document.getElementById('dayNote').textContent=DAYS[7];
+
+const rail=document.getElementById('rail');
+document.querySelectorAll('.rev-ctrl button').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:b.dataset.dir*rail.clientWidth*.9,behavior:'smooth'})));
+
+document.getElementById('bk').addEventListener('submit',e=>{e.preventDefault();document.getElementById('done').classList.add('show')});
+</script>
+</body>
+</html>
