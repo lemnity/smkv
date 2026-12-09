@@ -321,6 +321,12 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 .rcl .rvt,.rcl .rbring{grid-column:2;margin-top:0}
 @media (max-width:720px){.rcl .rvt,.rcl .rbring{grid-column:1/-1;margin-top:4px}}
 
+.rfb .rstep{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);font:600 12px/1 inherit;color:#fff}
+.rf.on .rfb .rstep{display:none}
+.rf.dis .rfb{opacity:.45;cursor:not-allowed}
+.rf:not(.on) .ck{display:none}
+.rfb .rstep{width:26px;height:26px;font-size:13px}
+
 /* booking */
 
 /* doctors */
@@ -716,23 +722,23 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
     <div class="rec">
       <div class="rhead">
         <h2 id="recTitle">Запись на приём</h2>
-        <p>Выберите врача или услугу, филиал и удобное время</p>
+        <p>Сначала услуга, затем врач, филиал и удобное время</p>
       </div>
       <div class="rbar" id="rBar">
-        <div class="rf" data-f="doc">
-          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><span class="rl">Выбрать врача</span><em class="rn"></em></button>
-          <div class="rpop" hidden><input type="search" class="rsearch" placeholder="Фамилия или специальность" aria-label="Поиск врача" autocomplete="off"><div class="rplist"></div></div>
-        </div>
         <div class="rf" data-f="svc">
-          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><span class="rl">Выбрать услугу</span><em class="rn"></em></button>
+          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><b class="rstep">1</b><span class="rl">Выбрать услугу</span><em class="rn"></em></button>
           <div class="rpop" hidden><div class="rplist"></div></div>
         </div>
+        <div class="rf" data-f="doc">
+          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><b class="rstep">2</b><span class="rl">Выбрать врача</span><em class="rn"></em></button>
+          <div class="rpop" hidden><input type="search" class="rsearch" placeholder="Фамилия или специальность" aria-label="Поиск врача" autocomplete="off"><div class="rplist"></div></div>
+        </div>
         <div class="rf" data-f="branch">
-          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><span class="rl">Выбрать филиал</span><em class="rn"></em></button>
+          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><b class="rstep">3</b><span class="rl">Выбрать филиал</span><em class="rn"></em></button>
           <div class="rpop" hidden><div class="rplist"></div></div>
         </div>
         <div class="rf" data-f="date">
-          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><span class="rl">Дата и время</span><svg class="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5" stroke-linecap="round"/></svg></button>
+          <button type="button" class="rfb" aria-expanded="false" aria-haspopup="true"><i class="ck" aria-hidden="true"></i><b class="rstep">4</b><span class="rl">Дата и время</span><svg class="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5" stroke-linecap="round"/></svg></button>
           <div class="rpop rdates" hidden><div class="rplist"></div></div>
         </div>
       </div>
@@ -1173,12 +1179,12 @@ function cstate(k,x){
     cs.set(k,{branch:br,day,vt:0,all:false})}
   return cs.get(k);
 }
+function docsFor(id){const s=svcBy(id);if(!s)return DOCS;if(s.svc)return[];return DOCS.filter(d=>d.s.some(x=>s.s.includes(x)))}
 function items(){
   if(st.doc!=null)return[{doc:DOCS.find(d=>d.id===st.doc)}];
   const s=svcBy(st.svc);
   if(s&&s.svc)return[{svc:s}];
-  let L=DOCS;
-  if(s)L=L.filter(d=>d.s.some(x=>s.s.includes(x)));
+  let L=docsFor(st.svc);
   if(st.kid)L=L.filter(d=>d.kid);
   if(st.today)L=L.filter(d=>slots('d'+d.id,0,st.branch).length);
   return L.map(d=>({doc:d}));
@@ -1230,14 +1236,14 @@ function renderChips(){
 function setLbl(f,txt,on,n){const el=bar.querySelector(`[data-f=${f}]`);el.classList.toggle('on',on);el.querySelector('.rl').textContent=txt;const e=el.querySelector('.rn');if(e)e.textContent=n}
 function renderBar(){
   const d=DOCS.find(x=>x.id===st.doc),s=svcBy(st.svc),c=clin(st.branch);
-  setLbl('doc',d?short(d.n):'Выбрать врача',!!d,DOCS.length);
+  const sOnly=!!(s&&s.svc),ds=docsFor(st.svc);setLbl('doc',d?short(d.n):sOnly?'Врач не нужен':'Выбрать врача',!!d,ds.length);const db=bar.querySelector('[data-f=doc] .rfb');db.disabled=sOnly;db.parentElement.classList.toggle('dis',sOnly);
   setLbl('svc',s?s.t:'Выбрать услугу',!!s,SVCS.length);
   setLbl('branch',st.branchPicked?c.st.replace('ул. ',''):'Выбрать филиал',!!st.branchPicked,CLIN.length);
   setLbl('date',st.dayPicked?(st.day===0?'Сегодня':dayLbl(st.day)):'Дата и время',st.dayPicked);
 }
 function popList(f,q){
   if(f==='doc'){q=(q||'').toLowerCase();
-    return `<button type="button" data-v="" aria-pressed="${st.doc==null}">Все врачи<small>${DOCS.length}</small></button>`+DOCS.filter(d=>!q||(d.n+' '+d.r+' '+d.s.join(' ')).toLowerCase().includes(q)).map(d=>`<button type="button" data-v="${d.id}" aria-pressed="${st.doc===d.id}">${esc(d.n)}<small>${esc(d.s[0]||'')}</small></button>`).join('');}
+    const DS=docsFor(st.svc),sv=svcBy(st.svc);return `<button type="button" data-v="" aria-pressed="${st.doc==null}">${sv?'Все врачи по услуге':'Все врачи'}<small>${DS.length}</small></button>`+(sv?`<div class="grp">${esc(sv.t)}</div>`:'')+DS.filter(d=>!q||(d.n+' '+d.r+' '+d.s.join(' ')).toLowerCase().includes(q)).map(d=>`<button type="button" data-v="${d.id}" aria-pressed="${st.doc===d.id}">${esc(d.n)}<small>${esc(d.s[0]||'')}</small></button>`).join('');}
   if(f==='svc')return `<button type="button" data-v="" aria-pressed="${!st.svc}">Все услуги</button><div class="grp">Приём врача</div>`+SVCS.filter(s=>!s.svc).map(s=>`<button type="button" data-v="${s.id}" aria-pressed="${st.svc===s.id}">${s.t}</button>`).join('')+`<div class="grp">Медосмотры и справки</div>`+SVCS.filter(s=>s.svc).map(s=>`<button type="button" data-v="${s.id}" aria-pressed="${st.svc===s.id}">${s.t}</button>`).join('');
   if(f==='branch')return ['tmn','sgt'].map(ct=>`<div class="grp">${CITY[ct]}</div>`+CLIN.filter(c=>c.city===ct).map(c=>`<button type="button" data-v="${c.id}" aria-pressed="${st.branch===c.id}">${c.st}<small>${c.tel}</small></button>`).join('')).join('');
   if(f==='date')return `<div class="grp">Ближайшие две недели</div>`+DAYS.map((d,i)=>`<button type="button" data-v="${i}" aria-pressed="${st.dayPicked&&st.day===i}"><b>${i===0?'Сегодня':WD[d.getDay()]}</b>${d.getDate()} ${MON[d.getMonth()]}</button>`).join('');
@@ -1249,8 +1255,8 @@ bar.addEventListener('click',e=>{
     if(open){p.querySelector('.rplist').innerHTML=popList(f.dataset.f);const s=p.querySelector('.rsearch');if(s){s.value='';s.focus()}}return}
   const o=e.target.closest('.rplist button');if(!o)return;
   const f=o.closest('.rf').dataset.f,v=o.dataset.v;
-  if(f==='doc'){st.doc=v===''?null:+v;if(st.doc!=null){st.svc=null;st.kid=st.today=false}}
-  if(f==='svc'){st.svc=v||null;st.doc=null}
+  if(f==='doc'){st.doc=v===''?null:+v;if(st.doc!=null){if(!docsFor(st.svc).some(d=>d.id===st.doc))st.svc=null;st.kid=st.today=false}}
+  if(f==='svc'){st.svc=v||null;if(st.doc!=null&&!docsFor(st.svc).some(d=>d.id===st.doc))st.doc=null;if(st.svc&&st.doc==null){st.shown=3;closePops();render();const n=bar.querySelector('[data-f=doc] .rfb');if(!n.disabled)n.click();return}}
   if(f==='branch'){st.branch=v;st.branchPicked=true;cs.forEach(c=>{if(!c.fixed)c.branch=v});cs.clear()}
   if(f==='date'){st.day=+v;st.dayPicked=true;st.today=st.day===0&&st.today;cs.forEach(c=>{c.day=st.day;c.all=false})}
   st.shown=3;closePops();render();
@@ -1264,7 +1270,15 @@ chipsEl.addEventListener('click',e=>{
   else{st.svc=st.svc===c.s?null:c.s;st.doc=null}
   st.shown=3;render();
 });
-more.addEventListener('click',()=>{const y=more.getBoundingClientRect().top;st.shown+=3;render();scrollBy(0,more.hidden?0:more.getBoundingClientRect().top-y)});
+more.addEventListener('click',()=>{
+  const de=document.documentElement,y=scrollY;de.style.overflowAnchor='none';
+  const L=items(),from=st.shown;st.shown+=3;
+  const tmp=document.createElement('div');tmp.innerHTML=L.slice(from,st.shown).map(card).join('');
+  const add=[...tmp.children];add.forEach(el=>{list.appendChild(el);fill(el)});
+  const rest=L.length-Math.min(st.shown,L.length);more.hidden=rest<=0;more.textContent=`Показать ещё ${Math.min(rest,3)} из ${rest}`;
+  if(scrollY!==y)scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>requestAnimationFrame(()=>{de.style.overflowAnchor=''}));
+  if(more.hidden&&add[0])add[0].querySelector('.rtimes button,.rdays button')?.focus({preventScroll:true});
+});
 list.addEventListener('change',e=>{const s=e.target.closest('[data-act=branch]');if(!s)return;const el=s.closest('.rc'),k=el.dataset.k;cs.get(k).branch=s.value;cs.get(k).all=false;fill(el)});
 list.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
