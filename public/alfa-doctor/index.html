@@ -1068,6 +1068,21 @@ burger.addEventListener('click',()=>mOpen(mnav.hidden));
 mnav.addEventListener('click',e=>{if(e.target.closest('a'))mOpen(false)});
 desk.addEventListener('change',()=>{if(desk.matches)mOpen(false)});
 
+/* gallery: endless loop (clone the set on both sides, re-centre after scrolling settles) */
+(()=>{
+  const g=document.getElementById('galRail');if(!g)return;
+  const orig=[...g.children];
+  const copy=()=>orig.map(n=>{const c=n.cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;c.dataset.clone='';return c});
+  g.prepend(...copy());g.append(...copy());
+  let w=0,tm=0;
+  const measure=()=>{w=orig[0].offsetLeft-g.firstElementChild.offsetLeft};
+  const jump=d=>{g.style.scrollSnapType='none';g.scrollLeft+=d;requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.scrollSnapType=''}))};
+  const settle=()=>{if(!w)return;if(g.scrollLeft<w*.5)jump(w);else if(g.scrollLeft>w*1.5)jump(-w)};
+  measure();jump(w);
+  g.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(settle,140)},{passive:true});
+  addEventListener('resize',()=>{const off=g.scrollLeft-w;measure();jump(w+off-g.scrollLeft)});
+})();
+
 document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>{
   const r=document.getElementById(b.dataset.rail);const card=r.firstElementChild.getBoundingClientRect().width;
   r.scrollBy({left:b.dataset.dir*(card+parseFloat(getComputedStyle(r).columnGap||0)),behavior:'smooth'});
@@ -1082,7 +1097,7 @@ let lbList=[],lbI=0;
 function lbShow(){const x=lbList[lbI];lbImg.src=x.src;lbImg.alt=x.cap;lbCap.textContent=x.cap+(lbList.length>1?`  (${lbI+1} из ${lbList.length})`:'');document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=lbList.length<2}
 document.querySelectorAll('[data-lb]').forEach(b=>b.addEventListener('click',()=>{
   const g=b.dataset.lb;
-  lbList=[...document.querySelectorAll(`[data-lb="${g}"],[data-lb-extra="${g}"]`)].map(e=>({src:e.dataset.src,cap:e.dataset.cap}));
+  lbList=[...document.querySelectorAll(`[data-lb="${g}"]:not([data-clone]),[data-lb-extra="${g}"]`)].map(e=>({src:e.dataset.src,cap:e.dataset.cap}));
   lbI=lbList.findIndex(x=>x.src===b.dataset.src);lbShow();lb.showModal();
 }));
 document.getElementById('lbPrev').addEventListener('click',()=>{lbI=(lbI-1+lbList.length)%lbList.length;lbShow()});
