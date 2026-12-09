@@ -686,6 +686,26 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .promo b .odr{display:flex;flex-direction:column;transform:translateY(0);transition:transform 2s cubic-bezier(.16,.84,.24,1) calc(.25s + var(--i)*.15s)}
 .promo b .odr span{display:block;height:1.15em;text-align:center}
 .promo b .odx{display:inline-block;vertical-align:top}
+
+/* personal account */
+.btn.lkb{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.btn.lkb:hover{background:var(--red-l);color:var(--red)}
+.btn.lkb svg{flex:none}
+.hright .lkb{margin-right:-12px}
+.mnav .btn.lkb{width:100%}
+@media (max-width:1180px){.hright .lkb span{display:none}.hright .lkb{width:56px;padding:0}}
+.lkdlg{width:min(460px,calc(100vw - 32px))}
+.lksub{margin-top:8px;color:var(--grey);line-height:1.5}
+#lkForm{display:flex;flex-direction:column;gap:16px}
+#lkForm[hidden]{display:none}
+.lkf{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.lkf span{font-size:15px;color:var(--grey)}
+.lkf input{font:inherit;font-size:18px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .15s}
+.lkf input:focus{outline:0;border-color:var(--red)}
+.lkerr{color:var(--red);font-size:14px}
+#lkForm .btn{width:100%}
+.lknote{color:var(--grey);font-size:13px;text-align:center}
+.lkdone{padding:8px 0}.lkdone b{display:block;font-size:22px;font-weight:500}.lkdone p{margin-top:10px;color:var(--grey);line-height:1.5}
 </style>
 </head>
 <body>
@@ -712,6 +732,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
             <button type="button" data-city="sgt" aria-pressed="false">Сургут<small>2 клиники</small></button>
           </div></div>
         </div>
+        <button type="button" class="btn lkb" data-lk><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke-linecap="round"/></svg><span>Личный кабинет</span></button>
         <a class="btn" href="#finder">Записаться</a>
       </div>
       <a class="hcall" data-phone href="tel:+73452922239" aria-label="Позвонить в клинику"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3l4 1 1.5 4.5-2.3 1.6a11 11 0 005.7 5.7l1.6-2.3L20 15l1 4c-1 1.5-2.6 2-4 2C10 21 3 14 3 7c0-1.4.5-3 2-4z"/></svg></a>
@@ -751,6 +772,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
   <a class="ml" href="#branches">Контакты</a>
   <div class="city mcity" role="group" aria-label="Город"><button type="button" data-city="tmn" aria-pressed="true">Тюмень<small>2 клиники</small></button><button type="button" data-city="sgt" aria-pressed="false">Сургут<small>2 клиники</small></button></div>
   <a class="mtel" data-phone href="tel:+73452922239"><span class="mtelnum">+7 (3452) 92-22-39</span><small class="mteladdr">ул. Евгения Богдановича, 8</small></a>
+  <button type="button" class="btn lkb" data-lk><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke-linecap="round"/></svg><span>Личный кабинет</span></button>
   <a class="btn" href="#finder">Записаться</a>
 </div>
 
@@ -1574,6 +1596,24 @@ setCity('tmn');
   }),{threshold:.6});
   els.forEach(el=>io.observe(el));
 })();
+</script>
+<dialog class="rdlg lkdlg" id="lkDlg" aria-labelledby="lkTitle">
+  <button type="button" class="rx" id="lkClose" aria-label="Закрыть">✕</button>
+  <form id="lkForm" novalidate>
+    <h3 id="lkTitle">Личный кабинет</h3>
+    <p class="lksub">Записи на приём, результаты анализов и заключения врачей в одном месте</p>
+    <label class="lkf"><span>Номер телефона</span><input id="lkTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+    <p class="lkerr" id="lkErr" hidden>Введите номер телефона полностью</p>
+    <button type="submit" class="btn">Получить код по СМС</button>
+    <small class="lknote">Концепт: вход не подключён, номер никуда не отправляется</small>
+  </form>
+  <div class="lkdone" id="lkDone" hidden><b>Почти готово</b><p>В рабочей версии на этот номер придёт код из СМС — по нему вы войдёте в кабинет.</p></div>
+</dialog>
+<script>/* personal account dialog (concept) */
+(()=>{const d=document.getElementById('lkDlg'),f=document.getElementById('lkForm'),t=document.getElementById('lkTel'),e=document.getElementById('lkErr');
+document.querySelectorAll('[data-lk]').forEach(b=>b.addEventListener('click',()=>{const m=document.getElementById('mnav');if(m&&!m.hidden&&document.getElementById('burger'))document.getElementById('burger').click();f.reset();f.hidden=false;document.getElementById('lkDone').hidden=true;e.hidden=true;d.showModal();t.focus()}));
+document.getElementById('lkClose').addEventListener('click',()=>d.close());d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
+f.addEventListener('submit',ev=>{ev.preventDefault();if(t.value.replace(/\D/g,'').length<11){e.hidden=false;t.setAttribute('aria-invalid','true');t.focus();return}t.removeAttribute('aria-invalid');f.hidden=true;document.getElementById('lkDone').hidden=false})})();
 </script>
 </body>
 </html>
