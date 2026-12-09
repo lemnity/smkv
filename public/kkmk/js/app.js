@@ -109,23 +109,6 @@
     revealEls.forEach(el => el.classList.add('is-in'));
   }
 
-  /* Marquee: duplicate the logos so the loop is seamless */
-  const track = document.querySelector('.marquee__track');
-  [...track.children].forEach(li => {
-    const clone = li.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
-  });
-
-  /* Marquee pause button, for touch and keyboard users */
-  const marquee = document.getElementById('marquee');
-  const mToggle = marquee.querySelector('.marquee__toggle');
-  mToggle.addEventListener('click', () => {
-    const paused = marquee.classList.toggle('is-paused');
-    mToggle.setAttribute('aria-pressed', String(paused));
-    mToggle.textContent = paused ? 'Запустить ленту' : 'Остановить ленту';
-  });
-
   /* App showcase: tabs drive the phone screen, auto-advancing until the visitor takes over */
   const feat = document.getElementById('feat');
   if (feat) {
@@ -147,38 +130,18 @@
       feat.dispatchEvent(new CustomEvent('featchange', { detail: id }));
       if (focus) tabs[current].focus();
     };
-    const toggle = document.getElementById('feat-toggle');
     let inView = false;
-    const setToggle = () => {
-      toggle.setAttribute('aria-pressed', String(!auto));
-      toggle.textContent = auto ? 'Остановить показ' : 'Запустить показ';
-    };
-    const stopAuto = () => { auto = false; feat.classList.remove('is-auto'); setToggle(); };
-    if (reduce) toggle.hidden = true;
-    toggle.addEventListener('click', () => {
-      if (auto) { stopAuto(); return; }
-      auto = true; setToggle(); feat.classList.toggle('is-auto', inView);
-    });
+    const stopAuto = () => { auto = false; feat.classList.remove('is-auto'); };
 
-    // Lock the list to its tallest state (the longest open description) so switching never shifts layout
-    const lockHeight = () => {
-      feat.style.minHeight = '';
-      feat.classList.add('is-measuring');
-      let max = 0;
-      tabs.forEach((_, i) => {
-        feat.dataset.measure = i;
-        max = Math.max(max, feat.offsetHeight);
-      });
-      delete feat.dataset.measure;
-      feat.offsetHeight; // apply the real state before transitions come back
-      feat.classList.remove('is-measuring');
-      feat.style.minHeight = `${max}px`;
-    };
-    lockHeight();
-    if (document.fonts) document.fonts.ready.then(lockHeight);
-    let rT = 0;
-    addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(lockHeight, 150); });
     tabs.forEach((t, i) => t.addEventListener('click', () => { stopAuto(); select(i); }));
+    // ripple starts where the card was pressed
+    tabs.forEach(t => t.addEventListener('pointerdown', e => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--px', `${e.clientX - r.left}px`);
+      t.style.setProperty('--py', `${e.clientY - r.top}px`);
+      t.classList.remove('is-press'); void t.offsetWidth; t.classList.add('is-press');
+    }));
+    tabs.forEach(t => t.addEventListener('animationend', e => { if (e.animationName === 'featRipple') t.classList.remove('is-press'); }));
     feat.addEventListener('keydown', e => {
       const map = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
       if (e.key in map) { e.preventDefault(); stopAuto(); select(current + map[e.key], true); }
@@ -316,14 +279,16 @@
   const order = document.getElementById('order');
   const total = document.getElementById('total');
   const person2 = document.getElementById('person2');
-  const picks = document.querySelectorAll('.menu__pick');
+  const planName = document.getElementById('plan-name');
+  const plans = document.querySelector('.plans');
   let closeTimer = 0;
 
   const setPlan = plan => {
     const p = PLANS[plan];
+    const radio = plans.querySelector(`input[value="${plan}"]`);
+    radio.checked = true;
     total.textContent = p.price;
-    picks.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plan === plan)));
-    order.querySelector(`input[name="plan"][value="${plan}"]`).checked = true;
+    planName.textContent = radio.closest('.plan').querySelector('.plan__name').textContent;
     clearTimeout(closeTimer);
     if (p.family) {
       person2.hidden = false;
@@ -334,12 +299,7 @@
     }
     person2.querySelectorAll('[data-family]').forEach(i => { i.required = p.family; });
   };
-  picks.forEach(b => b.addEventListener('click', () => {
-    setPlan(b.dataset.plan);
-    order.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (finePointer) setTimeout(() => order.querySelector('input[name="last"]').focus({ preventScroll: true }), reduce ? 0 : 700);
-  }));
-  order.addEventListener('change', e => { if (e.target.name === 'plan') setPlan(e.target.value); });
+  plans.addEventListener('change', e => { if (e.target.name === 'plan') setPlan(e.target.value); });
   setPlan('individual');
 
   /* Forms: client-side check only (concept, nothing is sent) */
@@ -510,21 +470,21 @@
     }
   }
 
-  /* Facts: count up once when the row comes into view */
+  /* Facts: each digit rolls up like an odometer once the row comes into view */
   const facts = document.querySelector('.facts');
   if (facts && !reduce && 'IntersectionObserver' in window) {
-    const nums = facts.querySelectorAll('[data-count]');
-    nums.forEach(n => { n.textContent = '0'; });
+    facts.querySelectorAll('[data-count]').forEach((n, i) => {
+      const value = n.dataset.count;
+      const strip = '0123456789'.repeat(2).split('').map(d => `<span>${d}</span>`).join('');
+      n.style.setProperty('--i', i);
+      n.innerHTML = `<span class="sr">${value}</span><span class="odo" aria-hidden="true">${
+        value.split('').map((d, j) => `<span class="odo__d" style="--d:${d};--j:${j}"><span class="odo__s">${strip}</span></span>`).join('')
+      }</span>`;
+    });
     const io = new IntersectionObserver(entries => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
-      const t0 = performance.now(), dur = 1400;
-      const tick = t => {
-        const k = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - k, 3);
-        nums.forEach(n => { n.textContent = String(Math.round(+n.dataset.count * eased)); });
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+      requestAnimationFrame(() => requestAnimationFrame(() => facts.classList.add('is-run')));
     }, { threshold: 0.6 });
     io.observe(facts);
   }
