@@ -640,6 +640,12 @@ header.top .logo img{mix-blend-mode:multiply}
 html.rv [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
 html.rv [data-rv].in{opacity:1;transform:none}
 .promo b{font-variant-numeric:tabular-nums}
+.promo b{line-height:1.15}
+.promo b span{margin:0;font-size:inherit;line-height:1.15em}
+.promo b .od{display:inline-block;height:1.15em;overflow:hidden;vertical-align:top}
+.promo b .odr{display:flex;flex-direction:column;transform:translateY(0);transition:transform 2s cubic-bezier(.16,.84,.24,1) calc(.25s + var(--i)*.15s)}
+.promo b .odr span{display:block;height:1.15em;text-align:center}
+.promo b .odx{display:inline-block;vertical-align:top}
 </style>
 </head>
 <body>
@@ -1468,17 +1474,25 @@ setCity('tmn');
 })();
 </script>
 <script>
-/* count-up numbers */
+/* slot-machine numbers */
 (()=>{
   const els=[...document.querySelectorAll('[data-count]')];
   if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  const run=el=>{
-    const to=+el.dataset.count,from=+(el.dataset.from||0),suf=el.dataset.suf||'',t0=performance.now(),D=1600;
-    const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e)+suf;if(p<1)requestAnimationFrame(step)};
-    requestAnimationFrame(step);
-  };
-  els.forEach(el=>{el.textContent=(+(el.dataset.from||0))+(el.dataset.suf||'')});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);setTimeout(()=>run(e.target),250)}),{threshold:.6});
+  const LAPS=2;
+  els.forEach(el=>{
+    const txt=el.dataset.count+(el.dataset.suf||'');
+    el.setAttribute('aria-label',txt);
+    let di=0;
+    el.innerHTML=[...txt].map(ch=>{
+      if(!/\d/.test(ch))return `<span class="odx" aria-hidden="true">${ch}</span>`;
+      const cells=[];for(let l=0;l<=LAPS;l++)for(let d=0;d<10;d++)cells.push(`<span>${d}</span>`);
+      return `<span class="od" aria-hidden="true"><span class="odr" data-d="${ch}" style="--i:${di++}">${cells.join('')}</span></span>`;
+    }).join('');
+  });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    requestAnimationFrame(()=>e.target.querySelectorAll('.odr').forEach(r=>{r.style.transform=`translateY(${-(LAPS*10+ +r.dataset.d)*1.15}em)`}));
+  }),{threshold:.6});
   els.forEach(el=>io.observe(el));
 })();
 </script>
