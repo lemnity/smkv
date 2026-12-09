@@ -3,7 +3,8 @@
   const finePointer = matchMedia('(pointer: fine)').matches;
 
   /* Page-load sequence */
-  const ready = () => requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
+  // two frames: the start state must be painted once, or the entrance has nothing to animate from
+  const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
   setTimeout(ready, 1200);
 

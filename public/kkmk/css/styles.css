@@ -943,3 +943,32 @@ button, input { font: inherit; color: inherit; }
   .hero__more { margin-top: 14px; }
 }
 @media (max-width: 359px) { .hero .actions { grid-template-columns: 1fr; } }
+
+/* ---------- HERO copy: centred in its half, staged entrance ---------- */
+@media (min-width: 901px) {
+  .hero__grid { align-items: center; }
+  .hero__copy { justify-self: center; width: min(100%, 42vw, 760px); padding-left: 0; }
+}
+.js .hero__title .line > span { transform: translateY(110%); }
+.is-ready .hero__title .line > span { transform: none; transition: transform 1.1s var(--ease) .1s; }
+.is-ready .hero__title .line:nth-child(2) > span { transition-delay: .22s; }
+.js .hero__lead, .js .hero .actions, .js .hero__more { opacity: 0; transform: translateY(18px); }
+.is-ready .hero__lead, .is-ready .hero .actions, .is-ready .hero__more { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.is-ready .hero__lead { transition-delay: .5s; }
+.is-ready .hero__lead + .hero__lead { transition-delay: .62s; }
+.is-ready .hero .actions { transition-delay: .76s; }
+.is-ready .hero__more { transition-delay: .9s; }
+/* the primary button catches the light once the copy has landed */
+.btn--red { position: relative; overflow: hidden; isolation: isolate; }
+.btn--red::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .35) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.is-ready .btn--red::after { animation: sheen 1.2s var(--ease) 1.4s both; }
+.btn--red:hover::after { animation: sheen .9s var(--ease) both; }
+@keyframes sheen { to { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .hero__title .line > span, .js .hero__lead, .js .hero .actions, .js .hero__more { transform: none; }
+  .btn--red::after { display: none; }
+}
