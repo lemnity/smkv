@@ -63,27 +63,37 @@
       screens.push(() => makePhone(tpl('tpl-code'), '', ''));
       screens.push(() => makePhone(tpl('tpl-partner'), '', 's-partners'));
       // feed, partners, card, events, code, partner: a different order in every column
-      const orders = [[0, 4, 2, 5, 3, 1], [3, 1, 5, 0, 2, 4], [2, 5, 0, 3, 4, 1]];
+      const orders = [[0, 4, 2, 5, 3, 1], [3, 1, 5, 0, 2, 4], [5, 3, 1, 4, 0, 2]];
       ribbon.querySelectorAll('.ribbon__col').forEach((col, c) => {
-        for (let rep = 0; rep < 2; rep++) orders[c].forEach(i => col.appendChild(screens[i]()));
+        for (let rep = 0; rep < 3; rep++) orders[c].forEach(i => col.appendChild(screens[i]()));
       });
     }
 
     // autoscale: the phone wall is sized to the ribbon's height, so it fills any screen the same way
-    const fit = () => ribbon.style.setProperty('--rs', (ribbon.offsetHeight / (innerWidth <= 900 ? 790 : 1120)).toFixed(3));
+    const fit = () => ribbon.style.setProperty('--rs', (ribbon.offsetHeight / (innerWidth <= 900 ? 1000 : 1250)).toFixed(3));
     fit();
     addEventListener('resize', fit);
 
+    // the columns roll on their own like tape; page scroll adds to the run. Each column holds its screens three
+    // times, so the offset wraps over one set while the middle set always covers the window: the tape never ends.
     const cols = [...ribbon.querySelectorAll('.ribbon__col')];
     if (!reduce) {
-      let ticking = false;
-      const move = () => {
-        ticking = false;
+      let t = 0, last = performance.now(), held = false;
+      ribbon.addEventListener('pointerenter', () => { held = true; });
+      ribbon.addEventListener('pointerleave', () => { held = false; });
+      const tick = now => {
+        const dt = Math.min(now - last, 64); last = now;
+        if (!held && !document.hidden) t += dt * 0.03;
         const y = Math.min(scrollY, hero.offsetHeight * 1.5);
-        cols.forEach(col => { col.style.transform = `translate3d(0, ${(-y * +col.dataset.speed).toFixed(1)}px, 0)`; });
+        cols.forEach(col => {
+          const period = (col.scrollHeight + parseFloat(getComputedStyle(col).rowGap)) / 3;
+          const v = (t + y) * +col.dataset.speed + period * (+col.dataset.phase || 0);
+          const off = -(((v % period) + period) % period);
+          col.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+        });
+        requestAnimationFrame(tick);
       };
-      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
-      move();
+      requestAnimationFrame(tick);
     }
   }
 
