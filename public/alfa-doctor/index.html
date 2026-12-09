@@ -695,17 +695,51 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .mnav .btn.lkb{width:100%}
 @media (max-width:1180px){.hright .lkb span{display:none}.hright .lkb{width:56px;padding:0}}
 .lkdlg{width:min(460px,calc(100vw - 32px))}
+.lksub b{color:var(--ink);font-weight:500;word-break:break-all}
 .lksub{margin-top:8px;color:var(--grey);line-height:1.5}
-#lkForm{display:flex;flex-direction:column;gap:16px}
-#lkForm[hidden]{display:none}
+.lkstep{display:flex;flex-direction:column;gap:16px}
+.lkstep[hidden]{display:none}
 .lkf{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .lkf span{font-size:15px;color:var(--grey)}
 .lkf input{font:inherit;font-size:18px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .15s}
 .lkf input:focus{outline:0;border-color:var(--red)}
 .lkerr{color:var(--red);font-size:14px}
-#lkForm .btn{width:100%}
+.lkstep .btn{width:100%}
+.lkcode{letter-spacing:.5em;font-variant-numeric:tabular-nums;font-size:22px!important}
+.lkback{border:0;background:none;font:inherit;color:var(--grey);cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;align-self:center}
+.lkback:hover{color:var(--red)}
+.lknote{display:block;margin-top:16px}
 .lknote{color:var(--grey);font-size:13px;text-align:center}
 .lkdone{padding:8px 0}.lkdone b{display:block;font-size:22px;font-weight:500}.lkdone p{margin-top:10px;color:var(--grey);line-height:1.5}
+
+/* compact one-row header */
+.hwrap{height:80px}
+header.top,header.top.fixed{background:#fff}
+.hbar{display:flex;align-items:center;gap:28px;height:80px}
+.hbar .logo img{height:48px}
+.hbar nav.main{flex:none;justify-content:flex-start;gap:36px;height:100%;margin-left:20px}
+.hbar .hphone{margin-left:auto;min-width:0}
+.hbar .hsearch{margin-right:0}
+.hicon{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:color .15s,background .15s}
+.hicon:hover{color:var(--red);background:var(--soft)}
+.hbar .hbook{height:48px;padding:0 22px}
+.hbar .burger{display:grid;align-content:center;gap:5px;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0 10px;margin-right:-10px}
+.hbar .burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+.hbar .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbar .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.hbar .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 4px 8px;color:var(--grey);font-size:15px}
+.mhead b{color:var(--ink);font-weight:500}
+.mnav .mvi span{display:inline!important}
+.mnav .mcity{margin-top:8px}
+.mnav .btn.lkb{margin-bottom:12px}
+@media (min-width:901px){
+  .mnav{left:auto;width:440px;border-left:1px solid var(--line);box-shadow:-24px 0 48px -24px rgba(30,40,60,.25);padding:8px 28px 40px}
+  html.mopen{overflow:visible}
+}
+@media (max-width:1180px){.hbar nav.main{gap:24px;margin-left:0}.hbar{gap:18px}.hbar .hphone small{display:none}}
+@media (max-width:1040px){.hbar .hphone{display:none}.hbar .hsearch{margin-left:auto}}
+@media (max-width:900px){.hwrap{height:66px}.hbar{height:66px;gap:12px}.hbar .logo img{height:40px}.hbar nav.main,.hbar .hsearch,.hbar .hicon,.hbar .hbook{display:none}.hbar .hcall{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -720,38 +754,21 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <div class="hwrap" id="hwrap">
 <header class="top" id="hdr">
   <div class="wrap">
-    <div class="hrow">
+    <div class="hbar">
       <a class="logo" href="#top" aria-label="Альфа-Доктор, наверх"><img src="logo.png" alt="Сеть клиник Альфа-Доктор, работаем с 2014" width="168" height="52"></a>
-      <a class="hphone" id="hdrPhone" data-phone href="tel:+73452922239"><span>+7 (3452) 92-22-39</span><small id="hdrAddr">ул. Евгения Богдановича, 8</small></a>
-      <div class="hright">
-        <button type="button" class="hlink vib" id="viBtn" aria-pressed="false"><svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="9" r="5.5"/><circle cx="23" cy="9" r="5.5"/><path d="M12.5 8.5c1.5-1.2 3.5-1.2 5 0M1.5 9L1 4M28.5 9l.5-5" stroke-linecap="round"/></svg><span>Для слабовидящих</span></button>
-        <div class="mi citydd">
-          <button type="button" class="hlink" aria-haspopup="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 23s7.5-6.6 7.5-12.5a7.5 7.5 0 00-15 0C5.5 16.4 13 23 13 23z"/><circle cx="13" cy="10.5" r="2.7"/></svg><span id="cityName">Тюмень</span><svg width="13" height="7" viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="hdd"><div class="city" role="group" aria-label="Город">
-            <button type="button" data-city="tmn" aria-pressed="true">Тюмень<small>2 клиники</small></button>
-            <button type="button" data-city="sgt" aria-pressed="false">Сургут<small>2 клиники</small></button>
-          </div></div>
-        </div>
-        <button type="button" class="btn lkb" data-lk><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke-linecap="round"/></svg><span>Личный кабинет</span></button>
-        <a class="btn" href="#finder">Записаться</a>
-      </div>
-      <a class="hcall" data-phone href="tel:+73452922239" aria-label="Позвонить в клинику"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3l4 1 1.5 4.5-2.3 1.6a11 11 0 005.7 5.7l1.6-2.3L20 15l1 4c-1 1.5-2.6 2-4 2C10 21 3 14 3 7c0-1.4.5-3 2-4z"/></svg></a>
-      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button>
-    </div>
-    <div class="hmain">
-      <a class="logo mini" href="#top" aria-label="Альфа-Доктор, наверх" tabindex="-1"><img src="logo.png" alt="" width="143" height="44"></a>
       <nav class="main" aria-label="Разделы">
         <div class="mi"><a class="mt" href="#services">Услуги<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="hdd"><a href="#services">Все услуги</a><a href="#finder">Медосмотры и справки</a><a href="#services">Диагностика и УЗИ</a><a href="#services">Детское отделение</a><a href="#services">Анализы и чек-ап</a><a href="#services">Косметология</a><a href="#spa">Стационар и капельницы</a></div></div>
         <div class="mi"><a class="mt" href="#doctors">Врачи</a></div>
-        <div class="mi"><a class="mt" href="#about">О клинике<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <div class="hdd"><a href="#about">О нас</a><a href="#awards">Награды врачей</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></div></div>
-        <div class="mi"><a class="mt" href="#finder">Пациентам<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <div class="hdd"><a href="#finder">Запись на приём</a><a href="#dms">Работаем по ДМС</a><a href="#spa">Санаторий</a><a href="#business">Компаниям</a></div></div>
         <div class="mi"><a class="mt" href="#top">Акции</a></div>
         <div class="mi"><a class="mt" href="#branches">Контакты</a></div>
       </nav>
+      <a class="hphone" id="hdrPhone" data-phone href="tel:+73452922239"><span>+7 (3452) 92-22-39</span><small id="hdrAddr">ул. Евгения Богдановича, 8</small></a>
       <button type="button" class="hsearch" id="sBtn" aria-expanded="false" aria-controls="sPanel" aria-label="Поиск по сайту"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5"/></svg></button>
+      <button type="button" class="hicon" data-lk aria-label="Личный кабинет" title="Личный кабинет"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke-linecap="round"/></svg></button>
+      <a class="btn hbook" href="#finder">Записаться</a>
+      <a class="hcall" data-phone href="tel:+73452922239" aria-label="Позвонить в клинику"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3l4 1 1.5 4.5-2.3 1.6a11 11 0 005.7 5.7l1.6-2.3L20 15l1 4c-1 1.5-2.6 2-4 2C10 21 3 14 3 7c0-1.4.5-3 2-4z"/></svg></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="spanel" id="sPanel" hidden>
@@ -765,6 +782,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
 </div>
 
 <div class="mnav" id="mnav" hidden>
+  <div class="mhead"><span>Город: <b id="cityName">Тюмень</b></span><button type="button" class="hlink vib mvi" id="viBtn" aria-pressed="false"><svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="9" r="5.5"/><circle cx="23" cy="9" r="5.5"/><path d="M12.5 8.5c1.5-1.2 3.5-1.2 5 0M1.5 9L1 4M28.5 9l.5-5" stroke-linecap="round"/></svg><span>Для слабовидящих</span></button></div>
   <details><summary>Услуги<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#services">Все услуги</a><a href="#finder">Медосмотры и справки</a><a href="#services">Диагностика и УЗИ</a><a href="#services">Детское отделение</a><a href="#services">Косметология</a><a href="#spa">Стационар и капельницы</a></details>
   <a class="ml" href="#doctors">Врачи</a>
   <details><summary>О клинике<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#about">О нас</a><a href="#awards">Награды врачей</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></details>
@@ -1263,7 +1281,8 @@ const burger=document.getElementById('burger'),mnav=document.getElementById('mna
 function mOpen(on){mnav.hidden=!on;burger.setAttribute('aria-expanded',on);document.documentElement.classList.toggle('mopen',on);if(on)mnav.style.top=hdr.getBoundingClientRect().bottom+'px'}
 burger.addEventListener('click',()=>mOpen(mnav.hidden));
 mnav.addEventListener('click',e=>{if(e.target.closest('a'))mOpen(false)});
-desk.addEventListener('change',()=>{if(desk.matches)mOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mnav.hidden){mOpen(false);burger.focus()}});
+document.addEventListener('click',e=>{if(!mnav.hidden&&!e.target.closest('#mnav,#burger,dialog'))mOpen(false)});
 
 /* gallery: endless loop (clone the set on both sides, re-centre after scrolling settles) */
 (()=>{
@@ -1599,21 +1618,32 @@ setCity('tmn');
 </script>
 <dialog class="rdlg lkdlg" id="lkDlg" aria-labelledby="lkTitle">
   <button type="button" class="rx" id="lkClose" aria-label="Закрыть">✕</button>
-  <form id="lkForm" novalidate>
-    <h3 id="lkTitle">Личный кабинет</h3>
+  <h3 id="lkTitle">Личный кабинет</h3>
+  <form id="lkStep1" class="lkstep" novalidate>
     <p class="lksub">Записи на приём, результаты анализов и заключения врачей в одном месте</p>
-    <label class="lkf"><span>Номер телефона</span><input id="lkTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
-    <p class="lkerr" id="lkErr" hidden>Введите номер телефона полностью</p>
-    <button type="submit" class="btn">Получить код по СМС</button>
-    <small class="lknote">Концепт: вход не подключён, номер никуда не отправляется</small>
+    <label class="lkf"><span>Электронная почта</span><input id="lkMail" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru"></label>
+    <p class="lkerr" id="lkErr1" hidden>Проверьте адрес почты</p>
+    <button type="submit" class="btn">Получить одноразовый пароль</button>
   </form>
-  <div class="lkdone" id="lkDone" hidden><b>Почти готово</b><p>В рабочей версии на этот номер придёт код из СМС — по нему вы войдёте в кабинет.</p></div>
+  <form id="lkStep2" class="lkstep" novalidate hidden>
+    <p class="lksub">Отправили одноразовый пароль на <b id="lkTo"></b>. Он действует 10 минут.</p>
+    <label class="lkf"><span>Одноразовый пароль</span><input id="lkCode" class="lkcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label>
+    <p class="lkerr" id="lkErr2" hidden>Введите 6 цифр из письма</p>
+    <button type="submit" class="btn">Войти</button>
+    <button type="button" class="lkback" id="lkBack">Изменить почту</button>
+  </form>
+  <div class="lkdone" id="lkDone" hidden><b>Вы вошли бы в кабинет</b><p>В рабочей версии здесь откроются ваши записи, анализы и заключения.</p></div>
+  <small class="lknote">Концепт: вход не подключён, письма не отправляются</small>
 </dialog>
-<script>/* personal account dialog (concept) */
-(()=>{const d=document.getElementById('lkDlg'),f=document.getElementById('lkForm'),t=document.getElementById('lkTel'),e=document.getElementById('lkErr');
-document.querySelectorAll('[data-lk]').forEach(b=>b.addEventListener('click',()=>{const m=document.getElementById('mnav');if(m&&!m.hidden&&document.getElementById('burger'))document.getElementById('burger').click();f.reset();f.hidden=false;document.getElementById('lkDone').hidden=true;e.hidden=true;d.showModal();t.focus()}));
-document.getElementById('lkClose').addEventListener('click',()=>d.close());d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
-f.addEventListener('submit',ev=>{ev.preventDefault();if(t.value.replace(/\D/g,'').length<11){e.hidden=false;t.setAttribute('aria-invalid','true');t.focus();return}t.removeAttribute('aria-invalid');f.hidden=true;document.getElementById('lkDone').hidden=false})})();
+<script>/* personal account dialog (concept): email -> one-time password */
+(()=>{const $=id=>document.getElementById(id),d=$('lkDlg'),s1=$('lkStep1'),s2=$('lkStep2'),m=$('lkMail'),c=$('lkCode');
+const show=n=>{s1.hidden=n!==1;s2.hidden=n!==2;$('lkDone').hidden=n!==3;$('lkErr1').hidden=$('lkErr2').hidden=true;(n===1?m:n===2?c:$('lkClose')).focus()};
+document.querySelectorAll('[data-lk]').forEach(b=>b.addEventListener('click',()=>{const mn=$('mnav');if(mn&&!mn.hidden)$('burger').click();s1.reset();s2.reset();d.showModal();show(1)}));
+$('lkClose').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
+s1.addEventListener('submit',e=>{e.preventDefault();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())){$('lkErr1').hidden=false;m.setAttribute('aria-invalid','true');m.focus();return}m.removeAttribute('aria-invalid');$('lkTo').textContent=m.value.trim();show(2)});
+c.addEventListener('input',()=>{c.value=c.value.replace(/\D/g,'').slice(0,6)});
+s2.addEventListener('submit',e=>{e.preventDefault();if(c.value.length!==6){$('lkErr2').hidden=false;c.setAttribute('aria-invalid','true');c.focus();return}c.removeAttribute('aria-invalid');show(3)});
+$('lkBack').addEventListener('click',()=>show(1));})();
 </script>
 </body>
 </html>
