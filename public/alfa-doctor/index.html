@@ -241,7 +241,20 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 /* booking */
 .finder{margin:0!important;background:var(--sheen-top),var(--blue)!important;border-radius:var(--r)!important}
 
-/* doctors / awards */
+/* doctors by specialty */
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.sp{position:relative;display:flex;flex-direction:column;height:340px;border-radius:var(--r);overflow:hidden;background:var(--sheen),var(--c,var(--blue));isolation:isolate;transition:transform .3s}
+.sp:hover{transform:translateY(-4px)}
+.sp .ct{position:relative;z-index:2;padding:28px 28px 0}
+.sp b{display:block;font-size:22px;font-weight:500;line-height:1.2}
+.sp p{margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink);max-width:15em}
+.sp img{position:absolute;right:0;bottom:0;width:auto;max-width:96%;max-height:62%;object-fit:contain;object-position:right bottom;z-index:1;transition:transform .4s}
+.sp:hover img{transform:scale(1.03)}
+.sp .go{position:absolute;left:28px;bottom:24px;z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 14px rgba(30,40,60,.1);transition:background .2s,color .2s}
+.sp .go svg{width:18px;height:18px}
+.sp:hover .go{background:var(--red);color:#fff}
+.spnote{margin-top:24px;color:var(--grey);font-size:14px}
+/* awards */
 .doc-rail{grid-auto-columns:calc((100% - 3*var(--gap))/4)}
 .dc{border:0;background:none;padding:0;text-align:left;cursor:zoom-in;display:flex;flex-direction:column}
 .dc .im{height:300px;border-radius:var(--r);background:linear-gradient(180deg,#F3FAFF 0%,#E7F5FF 100%);display:grid;place-items:center;padding:28px;overflow:hidden}
@@ -386,6 +399,7 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 .mbar{display:none}
 
 @media (max-width:1180px){
+  .spec{grid-template-columns:repeat(2,1fr)}
   :root{--gap:20px}
   .hlink.vib span{display:none}
   .hright{gap:24px}
@@ -406,6 +420,7 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 }
 @media (max-width:1080px){.finder{grid-template-columns:1fr 1fr}.fres{grid-column:1/-1}}
 @media (max-width:900px){
+  .sp{height:300px}
   .hwrap{height:66px}
   header.top.fixed{position:fixed}
   .hrow{height:66px;gap:12px}
@@ -454,7 +469,7 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px}
   .mbar .btn{height:50px}
 }
-@media (max-width:480px){.hphone{display:none}}
+@media (max-width:480px){.hphone{display:none}.spec{grid-template-columns:1fr;gap:16px}.sp{height:260px}.sp img{max-height:70%;max-width:62%}}
 </style>
 </head>
 <body>
@@ -493,7 +508,7 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
           <div class="hdd"><a href="#services">Все услуги</a><a href="#finder">Медосмотры и справки</a><a href="#services">Диагностика и УЗИ</a><a href="#services">Детское отделение</a><a href="#services">Анализы и чек-ап</a><a href="#services">Косметология</a><a href="#spa">Стационар и капельницы</a></div></div>
         <div class="mi"><a class="mt" href="#doctors">Врачи</a></div>
         <div class="mi"><a class="mt" href="#about">О клинике<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <div class="hdd"><a href="#about">О нас</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></div></div>
+          <div class="hdd"><a href="#about">О нас</a><a href="#awards">Награды врачей</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></div></div>
         <div class="mi"><a class="mt" href="#finder">Пациентам<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="hdd"><a href="#finder">Запись за минуту</a><a href="#dms">Работаем по ДМС</a><a href="#spa">Санаторий</a><a href="#business">Компаниям</a></div></div>
         <div class="mi"><a class="mt" href="#top">Акции</a></div>
@@ -514,8 +529,8 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 
 <div class="mnav" id="mnav" hidden>
   <details><summary>Услуги<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#services">Все услуги</a><a href="#finder">Медосмотры и справки</a><a href="#services">Диагностика и УЗИ</a><a href="#services">Детское отделение</a><a href="#services">Косметология</a><a href="#spa">Стационар и капельницы</a></details>
-  <a class="ml" href="#doctors">Врачи и награды</a>
-  <details><summary>О клинике<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#about">О нас</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></details>
+  <a class="ml" href="#doctors">Врачи</a>
+  <details><summary>О клинике<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#about">О нас</a><a href="#awards">Награды врачей</a><a href="#docs">Лицензии и документы</a><a href="#gallery">Фотогалерея</a><a href="#reviews">Отзывы</a></details>
   <details><summary>Пациентам<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><a href="#finder">Запись за минуту</a><a href="#dms">Работаем по ДМС</a><a href="#spa">Санаторий</a><a href="#business">Компаниям</a></details>
   <a class="ml" href="#branches">Контакты</a>
   <div class="city mcity" role="group" aria-label="Город"><button type="button" data-city="tmn" aria-pressed="true">Тюмень<small>2 клиники</small></button><button type="button" data-city="sgt" aria-pressed="false">Сургут<small>2 клиники</small></button></div>
@@ -671,7 +686,26 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 <section id="doctors">
   <div class="wrap">
     <div class="shead">
-      <div><h2 class="stitle">Наши врачи и награды</h2><p class="ssub">Рейтинги врачей Тюменской области по мнению пациентов, Премия ПроДокторов</p></div>
+      <div><h2 class="stitle">Врачи</h2><p class="ssub">Все специалисты для медосмотров, диагностики и лечения — в одной клинике</p></div>
+      <a class="btn ghost" href="#finder">Записаться к врачу</a>
+    </div>
+    <div class="spec">
+      <a class="sp" href="#finder" style="--c:var(--blue)"><div class="ct"><b>Терапевт</b><p>Первичный приём, справки, направления на анализы</p></div><img src="img/cut/steth.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+      <a class="sp" href="#finder" style="--c:var(--mint)"><div class="ct"><b>Врач УЗИ</b><p>Сердце, сосуды, брюшная полость, щитовидная железа</p></div><img src="img/cut/uzi-woman.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+      <a class="sp" href="#finder" style="--c:var(--lav)"><div class="ct"><b>ЛОР-врач</b><p>Взрослый и детский приём, промывания</p></div><img src="img/cut/ent-kid.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+      <a class="sp" href="#finder" style="--c:var(--blue)"><div class="ct"><b>Офтальмолог</b><p>Проверка зрения, ночные линзы</p></div><img src="img/cut/eye.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+      <a class="sp" href="#finder" style="--c:var(--rose)"><div class="ct"><b>Гинеколог</b><p>Приём, УЗИ малого таза, анализы</p></div><img src="img/cut/consult.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+      <a class="sp" href="#finder" style="--c:var(--mint)"><div class="ct"><b>Дерматолог</b><p>Осмотр родинок, удаление новообразований</p></div><img src="img/cut/derm.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+      <a class="sp" href="#finder" style="--c:var(--lav)"><div class="ct"><b>Косметолог</b><p>Лазерная эпиляция, уходовые процедуры</p></div><img src="img/cut/cosmo.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+      <a class="sp" href="#finder" style="--c:var(--blue)"><div class="ct"><b>Профпатолог</b><p>Медкомиссии и профосмотры, заключения</p></div><img src="img/cut/oldoc.webp" alt="" loading="lazy"><span class="go" aria-hidden="true"><svg><use href="#i-go"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2 class="stitle">Награды врачей</h2><p class="ssub">Рейтинги врачей Тюменской области по мнению пациентов, Премия ПроДокторов</p></div>
       <div class="arrows"><button type="button" data-rail="docRail" data-dir="-1" aria-label="Назад"><svg><use href="#i-l"/></svg></button><button type="button" data-rail="docRail" data-dir="1" aria-label="Вперёд"><svg><use href="#i-r"/></svg></button></div>
     </div>
     <div class="rail doc-rail bleed" id="docRail">
@@ -865,7 +899,7 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
   <div class="wrap">
     <div class="ft">
       <div><img src="logo.png" alt="Альфа-Доктор" width="168" height="52" loading="lazy"><p style="margin-top:14px">Работаем с 2014 года.<br>Принимаем полисы ДМС.</p></div>
-      <div><h4>Пациентам</h4><ul><li><a href="#services">Услуги</a></li><li><a href="#doctors">Врачи и награды</a></li><li><a href="#spa">Санаторий</a></li><li><a href="#reviews">Отзывы</a></li></ul></div>
+      <div><h4>Пациентам</h4><ul><li><a href="#services">Услуги</a></li><li><a href="#doctors">Врачи</a></li><li><a href="#awards">Награды врачей</a></li><li><a href="#spa">Санаторий</a></li><li><a href="#reviews">Отзывы</a></li></ul></div>
       <div><h4>О клинике</h4><ul><li><a href="#about">О нас</a></li><li><a href="#docs">Лицензии</a></li><li><a href="#dms">ДМС</a></li><li><a href="#business">Компаниям</a></li></ul></div>
       <div><h4>Тюмень</h4><ul><li>ул. Евгения Богдановича, 8</li><li><a href="tel:+73452922239">+7 (3452) 92-22-39</a></li><li>ул. Республики, 146</li><li><a href="tel:+73452922236">+7 (3452) 92-22-36</a></li></ul></div>
       <div><h4>Сургут</h4><ul><li>ул. Иосифа Каролинского, 14/2</li><li><a href="tel:+73462296222">+7 (3462) 296-222</a></li><li>ул. Игоря Киртбая, 18</li><li><a href="tel:+73462996222">+7 (3462) 996-222</a></li></ul></div>
@@ -920,7 +954,7 @@ const SIDX=[
  ['ЭКГ и ЭЭГ','#services','кардиограмма'],['Педиатр','#services','детский ребёнок дети'],['ЛОР-врач','#services','отоларинголог ухо горло нос'],['Ночные линзы','#services','офтальмолог глаза зрение'],
  ['Справки в школу и сад','#services','детский сад'],['Чек-ап программы','#services','обследование checkup'],['Лазерная эпиляция','#services','косметология'],['Дерматолог','#services','кожа бородавки'],
  ['Капельницы','#spa','витамины'],['Дневной стационар','#spa','стационар'],['Санаторий','#spa','спа программы детокс'],['Работаем по ДМС','#dms','страховка полис согаз ренессанс bestdoctor вск'],
- ['Профосмотры для компаний','#business','юрлица договор сотрудники'],['Врачи и награды','#doctors','продокторов рейтинг'],['Лицензии и документы','#docs','лицензия огрн'],
+ ['Профосмотры для компаний','#business','юрлица договор сотрудники'],['Врачи','#doctors','терапевт гинеколог офтальмолог дерматолог косметолог профпатолог'],['Награды врачей','#awards','продокторов рейтинг дипломы'],['Лицензии и документы','#docs','лицензия огрн'],
  ['Отзывы','#reviews','яндекс 2гис'],['Филиалы и контакты','#branches','адрес телефон тюмень сургут'],['Запись за минуту','#finder','записаться приём']];
 const POP=[0,1,4,10,15,18];
 const sBtn=document.getElementById('sBtn'),sPanel=document.getElementById('sPanel'),sIn=document.getElementById('sIn'),sRes=document.getElementById('sRes'),sLabel=document.getElementById('sLabel');
