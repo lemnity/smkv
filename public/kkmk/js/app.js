@@ -315,7 +315,7 @@
           || (i.type === 'tel' && !phoneOk(i.value))
           || (i.name === 'code' && i.value.replace(/[^0-9a-zа-я]/gi, '').length < 6);
       }
-      if (i.type === 'checkbox') i.closest('.check').toggleAttribute('data-invalid', bad);
+      if (i.type === 'checkbox') i.closest('.check')?.toggleAttribute('data-invalid', bad);
       else i.setAttribute('aria-invalid', String(bad));
       if (bad && !first) first = i;
     });
@@ -343,7 +343,7 @@
     });
     form.addEventListener('input', e => {
       if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false');
-      if (e.target.type === 'checkbox') e.target.closest('.check').removeAttribute('data-invalid');
+      if (e.target.type === 'checkbox') e.target.closest('.check')?.removeAttribute('data-invalid');
     });
   });
 
@@ -487,5 +487,96 @@
       requestAnimationFrame(() => requestAnimationFrame(() => facts.classList.add('is-run')));
     }, { threshold: 0.6 });
     io.observe(facts);
+  }
+
+  /* Week: two picks (deals / new partners), each a scroll-snapped row with arrow buttons */
+  const week = document.getElementById('week');
+  if (week) {
+    const wtabs = [...week.querySelectorAll('[role="tab"]')];
+    const arrows = [...week.querySelectorAll('.week__arrow')];
+    const track = () => week.querySelector('.week__panel:not([hidden]) .week__track');
+    const sync = () => {
+      const t = track(); if (!t) return;
+      const max = t.scrollWidth - t.clientWidth - 2;
+      arrows[0].disabled = t.scrollLeft <= 2;
+      arrows[1].disabled = t.scrollLeft >= max;
+    };
+    const pick = (i, focus) => {
+      wtabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        panel.hidden = !on;
+        if (on) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); panel.querySelector('.week__track').scrollLeft = 0; }
+      });
+      if (focus) wtabs[i].focus();
+      sync();
+    };
+    wtabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+    week.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+      const cur = wtabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick((cur + (e.key === 'ArrowRight' ? 1 : -1) + wtabs.length) % wtabs.length, true); }
+    });
+    arrows.forEach(a => a.addEventListener('click', () => {
+      const t = track(), card = t.querySelector('.deal');
+      const step = card ? card.offsetWidth + parseFloat(getComputedStyle(t).columnGap || 16) : t.clientWidth * 0.8;
+      t.scrollBy({ left: step * +a.dataset.dir, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    week.querySelectorAll('.week__track').forEach(t => t.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true }));
+    addEventListener('resize', sync);
+    sync();
+  }
+
+  /* Calculator: restaurant savings per year against the individual card */
+  const rv = document.getElementById('r-visits');
+  if (rv) {
+    const rc = document.getElementById('r-check'), rd = document.getElementById('r-disc');
+    const PRICE = 110000;
+    const rub = n => `${Math.round(n).toLocaleString('ru-RU')}\u00a0₽`;
+    const sum = document.getElementById('c-sum'), verdict = document.getElementById('c-verdict');
+    const bar = document.getElementById('c-bar'), base = document.getElementById('c-base'), plus = document.getElementById('c-plus'), tick = document.getElementById('c-tick');
+    const pct = document.getElementById('c-pct'), price = document.getElementById('c-price'), extra = document.getElementById('c-extra');
+    const paint = el => { const k = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--k', `${k}%`); };
+    const calc = () => {
+      const v = +rv.value, c = +rc.value, d = +rd.value;
+      document.getElementById('c-visits').textContent = v;
+      document.getElementById('c-check').textContent = rub(c);
+      document.getElementById('c-disc').textContent = `${d}%`;
+      [rv, rc, rd].forEach(paint);
+      const year = v * c * d / 100 * 12;
+      sum.textContent = rub(year);
+      const over = year >= PRICE, scale = over ? year : PRICE, at = PRICE / scale * 100;
+      base.style.width = `${Math.min(year, PRICE) / scale * 100}%`;
+      plus.style.left = `${at}%`;
+      plus.style.width = over ? `${(year - PRICE) / scale * 100}%` : '0%';
+      tick.style.left = `${at}%`;
+      bar.classList.toggle('is-over', over);
+      pct.textContent = `${Math.round(year / PRICE * 100)}%`;
+      price.innerHTML = over ? `<i class="dot"></i>Цена карты ${rub(PRICE)}` : `<i class="dot"></i>Вернётся ${rub(year)}`;
+      extra.innerHTML = over ? (year > PRICE ? `<i class="dot dot--red"></i>+${rub(year - PRICE)} сверх цены` : '') : `Цена карты ${rub(PRICE)}`;
+      if (year >= PRICE) {
+        const months = Math.max(1, Math.ceil(PRICE / (year / 12)));
+        verdict.textContent = `Карта окупится примерно за ${months} ${months === 1 ? 'месяц' : months < 5 ? 'месяца' : 'месяцев'}, дальше выгода сверху.`;
+      } else {
+        verdict.textContent = `Чтобы карта окупилась только на ресторанах, нужно ещё ${rub(PRICE - year)} выгоды.`;
+      }
+    };
+    [rv, rc, rd].forEach(i => i.addEventListener('input', calc));
+    calc();
+  }
+
+  /* Gift: the switch opens the recipient fields and makes them required */
+  const giftToggle = document.getElementById('gift-toggle');
+  if (giftToggle) {
+    const box = document.getElementById('giftbox');
+    const submit = document.querySelector('#order [type="submit"]');
+    const label = submit.textContent;
+    giftToggle.addEventListener('change', () => {
+      const on = giftToggle.checked;
+      box.hidden = !on;
+      box.querySelectorAll('[data-gift]').forEach(i => { i.required = on; if (!on) i.removeAttribute('aria-invalid'); });
+      submit.textContent = on ? 'Оформить в подарок' : label;
+    });
   }
 })();

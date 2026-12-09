@@ -68,7 +68,7 @@
         <p class="hero__lead">Приложение ККМК, в&nbsp;котором собраны скидки и&nbsp;предложения 150&nbsp;партнёров.</p>
         <p class="hero__lead"><b>Веб-сервис, iOS и&nbsp;Android.</b> Только для подписчиков Клубной Карты.</p>
         <div class="actions">
-          <a class="btn btn--red" href="https://apps.apple.com/ge/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">Скачать для iOS</a>
+          <a class="btn btn--red" href="https://apps.apple.com/ru/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">Скачать для iOS</a>
           <a class="btn btn--outline" href="https://www.rustore.ru/catalog/app/com.kkmk.app" target="_blank" rel="noopener">Скачать в&nbsp;RuStore</a>
         </div>
         <p class="hero__more">Ещё нет карты? <a href="#subs">Оформить подписку</a></p>
@@ -224,10 +224,209 @@
       </div>
       <div class="app__foot">
         <div class="actions">
-          <a class="btn btn--rust" href="https://apps.apple.com/ge/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">Скачать для iOS</a>
+          <a class="btn btn--rust" href="https://apps.apple.com/ru/app/%D0%BA%D0%BA%D0%BC%D0%BA-3-0/id6670762802" target="_blank" rel="noopener">Скачать для iOS</a>
           <a class="btn btn--dark" href="https://www.rustore.ru/catalog/app/com.kkmk.app" target="_blank" rel="noopener">Скачать в&nbsp;RuStore</a>
         </div>
         <p class="app__note">Есть версия для iPhone, Android и&nbsp;браузера.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEK: this week's offers and new partners -->
+  <section class="week" id="week" aria-labelledby="week-h">
+    <div class="wrap">
+      <div class="week__head" data-reveal>
+        <div>
+          <h2 id="week-h" class="h2">Неделя в&nbsp;клубе</h2>
+          <p class="muted">Каждый понедельник собираем лучшие предложения партнёров и&nbsp;новых участников каталога.</p>
+        </div>
+        <div class="week__ctrl">
+          <div class="week__tabs" role="tablist" aria-label="Подборка недели">
+            <button role="tab" id="wt-deals" aria-controls="wp-deals" aria-selected="true">Скидки недели</button>
+            <button role="tab" id="wt-new" aria-controls="wp-new" aria-selected="false" tabindex="-1">Новинки недели</button>
+          </div>
+          <div class="week__arrows">
+            <button class="week__arrow" type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="week__arrow" type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="week__panel" role="tabpanel" id="wp-deals" aria-labelledby="wt-deals" data-reveal>
+        <ul class="week__track" tabindex="0" aria-label="Скидки недели">
+            <li class="deal deal--food" style="--i:0">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-food"/></svg>Рестораны</span>
+                <b class="deal__val">−20%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/chayka.png" alt="" loading="lazy" width="440" height="440"></span><h3 class="deal__name">«Чайка», ресторан и&nbsp;бар</h3></div>
+                <p class="deal__txt">на&nbsp;меню по&nbsp;будням</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/></svg>Покажите карту</span>
+              </div>
+            </li>
+            <li class="deal deal--sport" style="--i:1">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-sport"/></svg>Здоровье и&nbsp;спорт</span>
+                <b class="deal__val">−15%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/jar.png" alt="" loading="lazy" width="440" height="440"></span><h3 class="deal__name">«Жар-птица», банный курорт</h3></div>
+                <p class="deal__txt">на&nbsp;посещение в&nbsp;будние дни</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>QR в&nbsp;приложении</span>
+              </div>
+            </li>
+            <li class="deal deal--wear" style="--i:2">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-wear"/></svg>Одежда</span>
+                <b class="deal__val">−15%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/marso.png" alt="" loading="lazy" width="440" height="440"></span><h3 class="deal__name">Marso Polo</h3></div>
+                <p class="deal__txt">на&nbsp;новую коллекцию</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/></svg>Покажите карту</span>
+              </div>
+            </li>
+            <li class="deal deal--food" style="--i:3">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-food"/></svg>Рестораны</span>
+                <b class="deal__val deal__val--word">Сет шефа</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/72.png" alt="" loading="lazy" width="440" height="440"></span><h3 class="deal__name">72 Zhukovka</h3></div>
+                <p class="deal__txt">комплимент к&nbsp;ужину на&nbsp;двоих</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/></svg>Покажите карту</span>
+              </div>
+            </li>
+            <li class="deal deal--gift" style="--i:4">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-gift"/></svg>Цветы и&nbsp;подарки</span>
+                <b class="deal__val">−10%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/amf.png" alt="" loading="lazy" width="440" height="440"></span><h3 class="deal__name">AMF, доставка цветов</h3></div>
+                <p class="deal__txt">на&nbsp;букеты с&nbsp;доставкой</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4.5a2.5 2.5 0 0 0 0-5Z"/><path d="M10 9h4M10 15h4"/></svg>Промокод</span>
+              </div>
+            </li>
+            <li class="deal deal--sport" style="--i:5">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-sport"/></svg>Здоровье и&nbsp;спорт</span>
+                <b class="deal__val">−15%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/dnk.png" alt="" loading="lazy" width="440" height="440"></span><h3 class="deal__name">Лаборатория ДНКОМ</h3></div>
+                <p class="deal__txt">на&nbsp;комплексные check-up</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg>По&nbsp;записи</span>
+              </div>
+            </li>
+        </ul>
+      </div>
+      <div class="week__panel" role="tabpanel" id="wp-new" aria-labelledby="wt-new" hidden>
+        <ul class="week__track" tabindex="0" aria-label="Новинки недели">
+            <li class="deal deal--food" style="--i:0">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-food"/></svg>Кофейни</span>
+                <b class="deal__val deal__val--word">Кофе в&nbsp;подарок</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/zavod.png" alt="" loading="lazy" width="440" height="440"></span><span class="deal__new">Новый партнёр</span><h3 class="deal__name">Zavod Coffee</h3></div>
+                <p class="deal__txt">к&nbsp;первому заказу в&nbsp;кофейне</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>QR в&nbsp;приложении</span>
+              </div>
+            </li>
+            <li class="deal deal--sport" style="--i:1">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-sport"/></svg>Спорт</span>
+                <b class="deal__val">−10%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/tennis.png" alt="" loading="lazy" width="440" height="440"></span><span class="deal__new">Новый партнёр</span><h3 class="deal__name">Tennis Shop</h3></div>
+                <p class="deal__txt">на&nbsp;ракетки и&nbsp;экипировку</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/></svg>Покажите карту</span>
+              </div>
+            </li>
+            <li class="deal deal--home" style="--i:2">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-home"/></svg>Дом и&nbsp;интерьер</span>
+                <b class="deal__val">−12%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/doors.png" alt="" loading="lazy" width="440" height="440"></span><span class="deal__new">Новый партнёр</span><h3 class="deal__name">Mr.&nbsp;Doors</h3></div>
+                <p class="deal__txt">на&nbsp;мебель по&nbsp;индивидуальному проекту</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg>По&nbsp;записи</span>
+              </div>
+            </li>
+            <li class="deal deal--food" style="--i:3">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-food"/></svg>Рестораны</span>
+                <b class="deal__val">−15%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/mon.png" alt="" loading="lazy" width="440" height="440"></span><span class="deal__new">Новый партнёр</span><h3 class="deal__name">MonCotlette</h3></div>
+                <p class="deal__txt">на&nbsp;доставку</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>Онлайн</span>
+              </div>
+            </li>
+            <li class="deal deal--gift" style="--i:4">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-gift"/></svg>Украшения</span>
+                <b class="deal__val">−10%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/uno.png" alt="" loading="lazy" width="440" height="440"></span><span class="deal__new">Новый партнёр</span><h3 class="deal__name">UNO de&nbsp;50</h3></div>
+                <p class="deal__txt">на&nbsp;украшения из&nbsp;новой коллекции</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/></svg>Покажите карту</span>
+              </div>
+            </li>
+            <li class="deal deal--sport" style="--i:5">
+              <div class="deal__top">
+                <span class="deal__cat"><svg aria-hidden="true"><use href="#ic-sport"/></svg>Семья</span>
+                <b class="deal__val">−20%</b>
+              </div>
+              <div class="deal__body">
+                <div class="deal__head"><span class="deal__logo"><img src="assets/partners/93086796.png" alt="" loading="lazy" width="440" height="440"></span><span class="deal__new">Новый партнёр</span><h3 class="deal__name">Hello Park</h3></div>
+                <p class="deal__txt">на&nbsp;детские билеты в&nbsp;парк</p>
+                <span class="deal__how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>QR в&nbsp;приложении</span>
+              </div>
+            </li>
+        </ul>
+      </div>
+      <p class="week__note">Партнёры настоящие, размер и&nbsp;условия предложений показаны для примера. В&nbsp;рабочей версии витрина берёт их из&nbsp;приложения ККМК.</p>
+    </div>
+  </section>
+
+  <!-- CALC: what the card gives back in a year -->
+  <section class="calc" id="calc" aria-labelledby="calc-h">
+    <div class="wrap calc__grid">
+      <div class="calc__copy" data-reveal>
+        <h2 id="calc-h" class="h2">Сколько вернёт карта</h2>
+        <p class="muted">Подставьте свои привычки. Считаем только рестораны, остальные категории добавят к&nbsp;экономии.</p>
+        <div class="calc__inputs">
+          <label class="range"><span class="range__row"><span>Ужинов в&nbsp;ресторанах в&nbsp;месяц</span><output id="c-visits">4</output></span>
+            <input type="range" id="r-visits" min="1" max="20" step="1" value="4"></label>
+          <label class="range"><span class="range__row"><span>Средний чек</span><output id="c-check">12&nbsp;000&nbsp;₽</output></span>
+            <input type="range" id="r-check" min="3000" max="40000" step="1000" value="12000"></label>
+          <label class="range"><span class="range__row"><span>Средняя скидка партнёра</span><output id="c-disc">15%</output></span>
+            <input type="range" id="r-disc" min="5" max="30" step="1" value="15"></label>
+        </div>
+      </div>
+      <div class="calc__out" data-reveal style="--d:.1s" aria-live="polite">
+        <p class="calc__label">За год вы сохраните</p>
+        <p class="calc__sum" id="c-sum">86&nbsp;400&nbsp;₽</p>
+        <div class="payback">
+          <div class="payback__head"><span>Окупаемость карты</span><b id="c-pct">79%</b></div>
+          <div class="payback__bar" id="c-bar" aria-hidden="true">
+            <span class="payback__base" id="c-base"></span>
+            <span class="payback__plus" id="c-plus"></span>
+            <span class="payback__tick" id="c-tick"></span>
+          </div>
+          <div class="payback__legend" aria-hidden="true">
+            <span class="payback__price" id="c-price">Цена карты 110&nbsp;000&nbsp;₽</span>
+            <span class="payback__extra" id="c-extra"></span>
+          </div>
+        </div>
+        <p class="calc__verdict" id="c-verdict">Чтобы карта окупилась только на&nbsp;ресторанах, нужно ещё 23&nbsp;600&nbsp;₽ выгоды.</p>
+        <a class="btn btn--rust" href="#subs">Выбрать подписку</a>
       </div>
     </div>
   </section>
@@ -269,6 +468,13 @@
             <span class="plan__desc">Третий и&nbsp;следующие участники семейной подписки.</span>
           </label>
         </fieldset>
+        <div class="corp">
+          <div>
+            <h3 class="corp__name">Для компаний</h3>
+            <p class="corp__txt">Пакеты от&nbsp;3 до&nbsp;25&nbsp;карт для сотрудников и&nbsp;клиентов, кабинет для HR и&nbsp;закрывающие документы.</p>
+          </div>
+          <a class="btn btn--outline corp__btn" href="mailto:info@kkmk.ru?subject=%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B0%D1%80%D0%B8%D1%84">Запросить предложение</a>
+        </div>
       </div>
 
       <form class="order" data-reveal style="--d:.1s" id="order" novalidate aria-labelledby="order-h">
@@ -298,6 +504,24 @@
             </div>
           </fieldset>
         </div>
+
+        <label class="gift">
+          <input type="checkbox" id="gift-toggle" name="gift" role="switch">
+          <span class="gift__sw" aria-hidden="true"></span>
+          <span class="gift__txt"><b>Оформить в&nbsp;подарок</b><span>Получатель активирует карту, когда будет удобно</span></span>
+        </label>
+        <div class="giftbox" id="giftbox" hidden>
+          <fieldset class="person">
+            <legend class="sr">Получатель подарка</legend>
+            <div class="fields">
+              <label class="field field--float"><span class="field__hint">Имя получателя</span><input name="gift_name" placeholder=" " data-gift></label>
+              <label class="field field--float"><span class="field__hint">Телефон получателя</span><input name="gift_phone" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__" data-gift></label>
+              <label class="field field--float field--wide"><span class="field__hint">Дата вручения</span><input name="gift_date" type="date" placeholder=" " data-gift></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <label class="field field--float field--invite"><span class="field__hint">Код приглашения от&nbsp;участника, если есть</span><input name="invite" placeholder=" " autocomplete="off"></label>
 
         <p class="order__warn">Указывайте настоящие данные: часть партнёров даёт скидку только по&nbsp;имени и&nbsp;телефону. Данные видят только сотрудники ООО&nbsp;«ККМК», а&nbsp;партнёру они уходят лишь с&nbsp;вашего согласия.</p>
 
@@ -416,6 +640,8 @@
   <symbol id="ic-wear" viewBox="0 0 24 24"><path d="M9 4 4 6.5l1.8 4L8 9.6V20h8V9.6l2.2.9 1.8-4L15 4c-.6 1.6-1.6 2.4-3 2.4S9.6 5.6 9 4Z"/></symbol>
   <symbol id="ic-trip" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/></symbol>
   <symbol id="ic-wine" viewBox="0 0 24 24"><path d="M8 3h8l-.6 5.5a3.4 3.4 0 0 1-6.8 0Z M12 12v8.5M8.5 20.5h7"/></symbol>
+  <symbol id="ic-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="11.5" rx="2"/><path d="M3.5 12.5h17M12 8.5V20M12 8.5c-1.5-3.5-5.5-3.5-5.5-1 0 1 1 1 5.5 1Zm0 0c1.5-3.5 5.5-3.5 5.5-1 0 1-1 1-5.5 1Z"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5Z"/><path d="M10 21v-6h4v6"/></symbol>
   <symbol id="ic-tech" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="11.5" rx="2"/><path d="M9 20h6M12 16v4"/></symbol>
   <symbol id="mark" viewBox="0 0 1080 1080">
     <path d="M542.48 237.923L387.018 128V370.089H441.314V230.94L542.48 301.29L643.646 230.94V370.089H697.942V128L542.48 237.923ZM243.849 539.5L135 696.496H374.724V641.664H236.934L306.597 539.5L236.934 437.336H374.724L374.724 382.504H135L243.849 539.5ZM643.646 848.06L542.48 777.71L441.314 848.06V708.911H387.018V951L542.48 841.077L697.942 951V708.911H643.646V848.06ZM948.423 370.348L847.77 343.19C843.416 341.897 839.062 341.38 834.708 341.38C812.426 341.38 791.681 356.381 785.79 379.4L783.997 386.384H748.909C720.993 386.384 698.198 409.403 698.198 437.595V645.026C698.198 673.218 720.993 696.237 748.909 696.237H832.915C851.612 696.237 867.747 686.150 876.455 671.149C878.248 671.149 880.297 671.408 882.089 671.408C904.371 671.408 925.117 656.406 931.007 633.387L984.279 432.939C991.451 405.523 975.572 377.59 948.423 370.089V370.348ZM833.684 627.956L776.314 612.437C771.191 611.144 766.837 607.782 764.276 603.126C761.715 598.47 760.947 593.039 762.227 587.866L815.499 387.418C817.804 378.624 825.744 372.417 834.708 372.417C836.501 372.417 838.294 372.417 839.83 373.193L897.2 388.712L833.684 627.956ZM954.57 424.921L901.298 625.369C898.993 634.163 891.053 640.371 882.089 640.371C880.297 640.371 878.504 640.371 876.967 639.595L870.82 638.043L934.337 398.799L940.484 400.35C951.241 403.195 957.387 414.317 954.57 425.18V424.921Z"/>
