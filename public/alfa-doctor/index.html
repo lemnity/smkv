@@ -244,11 +244,12 @@ html.vi .ssub,html.vi .sc .d,html.vi .feat p{font-size:18px}
 /* doctors */
 .dr-rail{grid-auto-columns:calc((100% - 3*var(--gap))/4)}
 .dr{display:flex;flex-direction:column}
-.dr .im{display:block;aspect-ratio:527/420;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#F3FAFF 0%,#E3F2FF 100%)}
-.dr .im img{width:100%;height:100%;object-fit:cover;object-position:var(--p,center) bottom;transition:transform .5s}
-.dr:hover .im img{transform:scale(1.04)}
+.dr .im{position:relative;display:block;aspect-ratio:527/420;border-radius:var(--r);overflow:hidden;background:linear-gradient(180deg,#F3FAFF 0%,#DDEFFF 100%)}
+.dr .im img{position:absolute;left:50%;bottom:0;height:94%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .5s}
+.dr:hover .im img{transform:translateX(-50%) scale(1.03)}
 .dr small{display:block;margin:22px 16px 0;color:var(--grey);font-size:14px}
 .dr b{display:block;margin:8px 16px 0;font-size:24px;font-weight:500;line-height:1.3}
+.dr b{min-height:2.6em}
 .dr p{margin:12px 16px 0;color:var(--grey);font-size:14px;line-height:1.6;flex:1}
 .dr .btn{margin:24px 16px 0;height:52px}
 /* awards */
@@ -682,18 +683,28 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
 <section id="doctors">
   <div class="wrap">
     <div class="shead">
-      <div><h2 class="stitle">Наши врачи</h2><p class="ssub">Все специалисты для медосмотров, диагностики и лечения — в одной клинике</p></div>
+      <div><h2 class="stitle">Наши врачи</h2><p class="ssub">Специалисты клиник «Альфа-Доктор» в Тюмени и Сургуте</p></div>
       <div class="arrows"><button type="button" data-rail="drRail" data-dir="-1" aria-label="Назад"><svg><use href="#i-l"/></svg></button><button type="button" data-rail="drRail" data-dir="1" aria-label="Вперёд"><svg><use href="#i-r"/></svg></button></div>
     </div>
     <div class="rail dr-rail bleed" id="drRail">
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/steth.webp" alt="" loading="lazy" style="--p:70%"></a><small>Терапия</small><b>Терапевт</b><p>Первичный приём · справки · направления на анализы</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/uzi-woman.webp" alt="" loading="lazy" style="--p:80%"></a><small>Ультразвуковая диагностика</small><b>Врач УЗИ</b><p>Сердце, сосуды, брюшная полость, щитовидная железа</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/ent-kid.webp" alt="" loading="lazy" style="--p:85%"></a><small>Оториноларингология</small><b>ЛОР-врач</b><p>Взрослый и детский приём</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/eye.webp" alt="" loading="lazy" style="--p:45%"></a><small>Офтальмология</small><b>Офтальмолог</b><p>Проверка зрения · подбор ночных линз</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/consult.webp" alt="" loading="lazy" style="--p:35%"></a><small>Гинекология</small><b>Гинеколог</b><p>Приём · УЗИ малого таза · анализы</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/derm.webp" alt="" loading="lazy" style="--p:65%"></a><small>Дерматология</small><b>Дерматолог</b><p>Осмотр родинок · удаление новообразований</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/cosmo.webp" alt="" loading="lazy" style="--p:25%"></a><small>Косметология</small><b>Косметолог</b><p>Лазерная эпиляция · уходовые процедуры</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
-      <article class="dr"><a class="im" href="#finder" tabindex="-1" aria-hidden="true"><img src="img/cut/oldoc.webp" alt="" loading="lazy" style="--p:center"></a><small>Профпатология</small><b>Профпатолог</b><p>Медкомиссии, профосмотры, заключения</p><a class="btn ghost" href="#finder">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/08.webp" alt="Долгих Татьяна Васильевна" loading="lazy"></span><small>Офтальмология</small><b>Долгих Татьяна Васильевна</b><p>Врач-офтальмолог, главный врач</p><a class="btn ghost" href="#finder" data-doc="Долгих Татьяна Васильевна" data-role="Врач-офтальмолог, главный врач">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/00.webp" alt="Сохибова Саодат Хушназаровна" loading="lazy"></span><small>Терапия</small><b>Сохибова Саодат Хушназаровна</b><p>Врач-терапевт</p><a class="btn ghost" href="#finder" data-doc="Сохибова Саодат Хушназаровна" data-role="Врач-терапевт">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/01.webp" alt="Хайбуллова Лилия Рифкатовна" loading="lazy"></span><small>Ультразвуковая диагностика</small><b>Хайбуллова Лилия Рифкатовна</b><p>Врач-УЗИ</p><a class="btn ghost" href="#finder" data-doc="Хайбуллова Лилия Рифкатовна" data-role="Врач-УЗИ">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/02.webp" alt="Захарова Ирина Вениаминовна" loading="lazy"></span><small>Офтальмология, Педиатрия</small><b>Захарова Ирина Вениаминовна</b><p>Врач-офтальмолог, детский офтальмолог<br>Стаж 35 лет</p><a class="btn ghost" href="#finder" data-doc="Захарова Ирина Вениаминовна" data-role="Врач-офтальмолог, детский офтальмолог">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/03.webp" alt="Мазикова Алла Алексеевна" loading="lazy"></span><small>Офтальмология</small><b>Мазикова Алла Алексеевна</b><p>Врач-офтальмолог, детский офтальмолог</p><a class="btn ghost" href="#finder" data-doc="Мазикова Алла Алексеевна" data-role="Врач-офтальмолог, детский офтальмолог">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/04.webp" alt="Сулименко Юлия Валерьевна" loading="lazy"></span><small>Дерматология, Косметология</small><b>Сулименко Юлия Валерьевна</b><p>Врач-дерматовенеролог, врач-косметолог<br>Премия ПроДокторов</p><a class="btn ghost" href="#finder" data-doc="Сулименко Юлия Валерьевна" data-role="Врач-дерматовенеролог, врач-косметолог">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/05.webp" alt="Котлярова Ксения Викторовна" loading="lazy"></span><small>Ультразвуковая диагностика</small><b>Котлярова Ксения Викторовна</b><p>Врач-УЗИ</p><a class="btn ghost" href="#finder" data-doc="Котлярова Ксения Викторовна" data-role="Врач-УЗИ">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/06.webp" alt="Тищенко Сергей Борисович" loading="lazy"></span><small>Психиатрия</small><b>Тищенко Сергей Борисович</b><p>Врач-психиатр-нарколог<br>Стаж более 25 лет</p><a class="btn ghost" href="#finder" data-doc="Тищенко Сергей Борисович" data-role="Врач-психиатр-нарколог">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/07.webp" alt="Пронина Татьяна Михайловна" loading="lazy"></span><small>Психиатрия</small><b>Пронина Татьяна Михайловна</b><p>Врач-психиатр-нарколог</p><a class="btn ghost" href="#finder" data-doc="Пронина Татьяна Михайловна" data-role="Врач-психиатр-нарколог">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/09.webp" alt="Голтанов Александр Владимирович" loading="lazy"></span><small>Неврология</small><b>Голтанов Александр Владимирович</b><p>Врач-невролог, врач-мануальный терапевт, врач-остеопат</p><a class="btn ghost" href="#finder" data-doc="Голтанов Александр Владимирович" data-role="Врач-невролог, врач-мануальный терапевт, врач-остеопат">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/10.webp" alt="Вернигора Анна Анатольевна" loading="lazy"></span><small>Неврология, Педиатрия</small><b>Вернигора Анна Анатольевна</b><p>Врач-невролог детский</p><a class="btn ghost" href="#finder" data-doc="Вернигора Анна Анатольевна" data-role="Врач-невролог детский">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/11.webp" alt="Колмогорова Ольга Владимировна" loading="lazy"></span><small>Психиатрия, Педиатрия</small><b>Колмогорова Ольга Владимировна</b><p>Врач-психиатр-нарколог, психиатр-нарколог детский</p><a class="btn ghost" href="#finder" data-doc="Колмогорова Ольга Владимировна" data-role="Врач-психиатр-нарколог, психиатр-нарколог детский">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/12.webp" alt="Илюхина Белла Владимировна" loading="lazy"></span><small>Педиатрия</small><b>Илюхина Белла Владимировна</b><p>Врач-педиатр, врач-фтизиатр</p><a class="btn ghost" href="#finder" data-doc="Илюхина Белла Владимировна" data-role="Врач-педиатр, врач-фтизиатр">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/13.webp" alt="Анастасиади Лариса Леонидовна" loading="lazy"></span><small>Акушерство и гинекология, Ультразвуковая диагностика</small><b>Анастасиади Лариса Леонидовна</b><p>Врач-акушер-гинеколог, детский гинеколог, гинеколог-эндокринолог</p><a class="btn ghost" href="#finder" data-doc="Анастасиади Лариса Леонидовна" data-role="Врач-акушер-гинеколог, детский гинеколог, гинеколог-эндокринолог">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/14.webp" alt="Шуаева Аишат Юсуповна" loading="lazy"></span><small>Акушерство и гинекология</small><b>Шуаева Аишат Юсуповна</b><p>Врач-гинеколог</p><a class="btn ghost" href="#finder" data-doc="Шуаева Аишат Юсуповна" data-role="Врач-гинеколог">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/15.webp" alt="Ржевская София Петровна" loading="lazy"></span><small>Терапия</small><b>Ржевская София Петровна</b><p>Врач-терапевт<br>Стаж 11 лет</p><a class="btn ghost" href="#finder" data-doc="Ржевская София Петровна" data-role="Врач-терапевт">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/16.webp" alt="Ахтямова Лиана Гаджиявовна" loading="lazy"></span><small>Терапия</small><b>Ахтямова Лиана Гаджиявовна</b><p>Врач-терапевт</p><a class="btn ghost" href="#finder" data-doc="Ахтямова Лиана Гаджиявовна" data-role="Врач-терапевт">Записаться на приём</a></article>
+      <article class="dr"><span class="im"><img src="img/doctors/17.webp" alt="Невинчаная Александра Николаевна" loading="lazy"></span><small>Оториноларингология</small><b>Невинчаная Александра Николаевна</b><p>Врач-оториноларинголог</p><a class="btn ghost" href="#finder" data-doc="Невинчаная Александра Николаевна" data-role="Врач-оториноларинголог">Записаться на приём</a></article>
     </div>
   </div>
 </section>
@@ -950,7 +961,7 @@ const SIDX=[
  ['ЭКГ и ЭЭГ','#services','кардиограмма'],['Педиатр','#services','детский ребёнок дети'],['ЛОР-врач','#services','отоларинголог ухо горло нос'],['Ночные линзы','#services','офтальмолог глаза зрение'],
  ['Справки в школу и сад','#services','детский сад'],['Чек-ап программы','#services','обследование checkup'],['Лазерная эпиляция','#services','косметология'],['Дерматолог','#services','кожа бородавки'],
  ['Капельницы','#spa','витамины'],['Дневной стационар','#spa','стационар'],['Санаторий','#spa','спа программы детокс'],['Работаем по ДМС','#dms','страховка полис согаз ренессанс bestdoctor вск'],
- ['Профосмотры для компаний','#business','юрлица договор сотрудники'],['Врачи','#doctors','терапевт гинеколог офтальмолог дерматолог косметолог профпатолог'],['Награды врачей','#awards','продокторов рейтинг дипломы'],['Лицензии и документы','#docs','лицензия огрн'],
+ ['Профосмотры для компаний','#business','юрлица договор сотрудники'],['Врачи','#doctors','терапевт гинеколог офтальмолог дерматолог косметолог невролог педиатр психиатр нарколог узи лор'],['Награды врачей','#awards','продокторов рейтинг дипломы'],['Лицензии и документы','#docs','лицензия огрн'],
  ['Отзывы','#reviews','яндекс 2гис'],['Филиалы и контакты','#branches','адрес телефон тюмень сургут'],['Запись за минуту','#finder','записаться приём']];
 const POP=[0,1,4,10,15,18];
 const sBtn=document.getElementById('sBtn'),sPanel=document.getElementById('sPanel'),sIn=document.getElementById('sIn'),sRes=document.getElementById('sRes'),sLabel=document.getElementById('sLabel');
@@ -1014,7 +1025,11 @@ const WHAT={
 const DEF_NOTE='Перезвоним, уточним детали и подберём удобные дату и время.';
 const NAME_PH={self:'Ваше имя',kid:'Имя ребёнка и родителя',org:'Компания и контактное лицо'};
 const CITY_NAME={tmn:'Тюмень',sgt:'Сургут'};
-const st={who:'self',what:0,clinic:'b8'};
+const st={who:'self',what:0,clinic:'b8',doc:null};
+/* doctor cards: "Записаться на приём" books that doctor */
+const DOC_BTNS=[...document.querySelectorAll('[data-doc]')];
+const DOC_WHAT=WHAT.self.findIndex(w=>w.t==='Приём врача');
+const docNote=b=>`Запись к врачу: <b>${b.dataset.doc}</b>, ${b.dataset.role.toLowerCase()}. ${DEF_NOTE}`;
 const $=id=>document.getElementById(id);
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function esc(v){return String(v||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
@@ -1036,7 +1051,7 @@ $('fClinic').innerHTML=CLINICS.map(c=>chip(c.id,c.street,false,CITY_NAME[c.city]
 const allWhat=Object.values(WHAT).flat();
 initSlot($('fTitle'),allWhat.map(w=>w.t));
 initSlot($('fPlace'),CLINICS.map(placeHtml));
-initSlot($('fNote'),allWhat.map(w=>w.note||DEF_NOTE));
+initSlot($('fNote'),allWhat.map(w=>w.note||DEF_NOTE).concat(DOC_BTNS.map(docNote)));
 initSlot($('fDocs'),allWhat.map(docsHtml));
 const fForm=$('fForm'),fName=$('fName'),fTel=$('fTel'),fErr=$('fErr'),fRes=$('fRes');
 function setSent(on){
@@ -1060,7 +1075,7 @@ function renderFinder(){
   });
   put($('fTitle'),w.t);
   put($('fPlace'),placeHtml(c));
-  put($('fNote'),w.note||DEF_NOTE);
+  put($('fNote'),st.doc?docNote(st.doc):(w.note||DEF_NOTE));
   put($('fDocs'),docsHtml(w));
   fName.placeholder=NAME_PH[st.who];
   $('fCall').href='tel:'+c.href;
@@ -1074,7 +1089,7 @@ fForm.addEventListener('submit',e=>{
   }
   clearErr();
   const w=WHAT[st.who][st.what],c=CLINICS.find(x=>x.id===st.clinic);
-  $('fDoneWhat').textContent=`${w.t}. ${CITY_NAME[c.city]}, ${c.street}.`;
+  $('fDoneWhat').textContent=`${st.doc?`Приём: ${st.doc.dataset.doc}`:w.t}. ${CITY_NAME[c.city]}, ${c.street}.`;
   $('fDoneTel').innerHTML=`Администратор перезвонит по номеру <b>${esc(fTel.value)}</b>, чтобы согласовать дату и время.`;
   setSent(true);$('fAgain').focus({preventScroll:true});
 });
@@ -1086,8 +1101,12 @@ $('finder').addEventListener('click',e=>{
   else if(g==='what')st.what=+b.dataset.v;
   else if(g==='clinic')st.clinic=b.dataset.v;
   else return;
+  if(g!=='clinic')st.doc=null;
   setSent(false);renderFinder();
 });
+DOC_BTNS.forEach(b=>b.addEventListener('click',()=>{
+  st.who='self';st.what=DOC_WHAT;st.doc=b;setSent(false);renderFinder();
+}));
 document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>{
   const c=CLINICS.find(x=>x.id===st.clinic);
   if(c.city!==b.dataset.city&&!WHAT[st.who][st.what].spa)st.clinic=CLINICS.find(x=>x.city===b.dataset.city).id;
