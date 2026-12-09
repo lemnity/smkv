@@ -71,25 +71,33 @@ nav.main a:hover{color:var(--ink)}
 .badge small{color:var(--steel);font-size:13px;line-height:1.35;display:block;margin-top:2px}
 .dms{position:absolute;right:20px;top:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
 
-/* corridor */
-.corridor{margin-top:80px;padding:36px 0 56px;border-top:1px solid var(--line)}
-.corridor-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:22px;font-size:15px;color:var(--steel);flex-wrap:wrap}
-.corridor-head strong{color:var(--ink);font-size:18px}
-.clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--red);font-size:17px;white-space:nowrap}
-.doors{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
-.door{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px 16px 4px 4px;aspect-ratio:3/4.1;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,border-color .35s,color .35s}
-.door .num{font-size:13px;font-weight:600;color:var(--steel);font-variant-numeric:tabular-nums}
-.door .who{font-weight:700;font-size:15px;line-height:1.2;hyphens:auto}
-.door::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:14px;border-radius:3px;background:var(--line);transition:background .35s}
-.door.done{background:var(--blush);border-color:#F2C6C2}
-.door.done::after{background:var(--red)}
-.door.here{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-4px)}
-.door.here .num{color:#FFD9D6}
-.door.here::after{background:#fff}
-.door{transition:background .35s,border-color .35s,color .35s,transform .35s}
-.floor{height:6px;border-radius:6px;background:var(--line);margin-top:16px;position:relative;overflow:hidden}
-.floor i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);border-radius:6px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.corridor-note{margin-top:14px;font-size:14px;color:var(--steel)}
+/* finder: booking helper */
+.finder{margin:72px 0 72px;background:var(--paper);border-radius:var(--r-l);padding:36px;display:grid;grid-template-columns:.8fr 1.25fr 1fr 380px;gap:32px;align-items:start}
+.fstep h3{font-size:16px;font-weight:700;letter-spacing:0;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.fstep h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.fstep.col .chips{flex-direction:column;align-items:stretch}
+.fstep.col .chip{border-radius:14px;padding:11px 15px}
+.chip{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:500;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line)}
+.chip small{display:block;font-size:12.5px;opacity:.75;font-weight:400}
+.city-label{font-size:13px;color:var(--steel);margin:6px 0 2px}
+.fres{background:var(--white);border-radius:var(--r-m);padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fres::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
+.fres h3{font-size:22px;margin-bottom:4px;transition:opacity .2s}
+.fres .meta{color:var(--steel);font-size:14.5px}
+.fres .meta a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.fres .bring{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px}
+.fres .bring b{display:block;margin-bottom:6px}
+.fres .bring ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.fres .bring li{background:var(--blush);color:var(--red-deep);border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600}
+.fres .bring p{color:var(--steel)}
+.fres .acts{display:flex;gap:10px;margin-top:20px}
+.fres .acts .btn{flex:1;padding:14px 16px;font-size:15px}
+.fres.pulse h3{animation:pulse .35s ease}
+@keyframes pulse{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
 
 /* clinics bar */
 .clinics{background:var(--ink);color:#fff}
@@ -232,7 +240,8 @@ footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
 @media (max-width:1080px){
   .hero-top,.spa-grid,.biz-grid,.book-grid{grid-template-columns:1fr;gap:48px}
   .badge{left:16px}
-  .doors{grid-template-columns:repeat(9,128px);overflow-x:auto;padding:6px 0}
+  .finder{grid-template-columns:1fr 1fr;}
+  .fres{grid-column:1/-1}
   .svc{grid-template-columns:1fr 1fr}
   .card.lead-card{grid-column:span 2;grid-row:auto}
   .awards{grid-template-columns:1fr}
@@ -255,6 +264,7 @@ footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
   .clinic+.clinic{padding-left:0;border-left:0;border-top:1px solid #343843}
   .clinic b,.clinic a{font-size:17px}
   .svc,.steps,.progs{grid-template-columns:1fr}
+  .finder{grid-template-columns:1fr;padding:22px;gap:26px;margin:48px 0}
   .card.lead-card{grid-column:auto;padding:28px}
   .lead-card h3{font-size:28px}
   .award{grid-template-columns:1fr 110px;padding:20px}
@@ -319,24 +329,24 @@ footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
       </div>
     </div>
 
-    <div class="corridor" aria-label="Маршрут медкомиссии">
-      <div class="corridor-head">
-        <strong>Маршрут стандартного профосмотра</strong>
-        <span>Сейчас: <b id="cur">терапевт</b>, прошло <span class="clock" id="clock">0 мин</span></span>
+    <div class="finder" id="finder" aria-label="Подбор записи">
+      <div class="fstep">
+        <h3><i>1</i>Кто обращается</h3>
+        <div class="chips" data-group="who">
+          <button type="button" class="chip" data-v="self" aria-pressed="true">Я сам</button>
+          <button type="button" class="chip" data-v="kid" aria-pressed="false">Ребёнок</button>
+          <button type="button" class="chip" data-v="org" aria-pressed="false">Компания</button>
+        </div>
       </div>
-      <div class="doors">
-        <div class="door"><span class="num">каб. 1</span><span class="who">Терапевт</span></div>
-        <div class="door"><span class="num">каб. 2</span><span class="who">Хирург</span></div>
-        <div class="door"><span class="num">каб. 3</span><span class="who">Офтальмолог</span></div>
-        <div class="door"><span class="num">каб. 4</span><span class="who">ЛОР</span></div>
-        <div class="door"><span class="num">каб. 5</span><span class="who">Невролог</span></div>
-        <div class="door"><span class="num">каб. 6</span><span class="who">Дерматовенеролог</span></div>
-        <div class="door"><span class="num">каб. 7</span><span class="who">Психиатр-нарколог</span></div>
-        <div class="door"><span class="num">каб. 8</span><span class="who">Стоматолог</span></div>
-        <div class="door"><span class="num">каб. 9</span><span class="who">Гинеколог</span></div>
+      <div class="fstep">
+        <h3><i>2</i>Что нужно</h3>
+        <div class="chips" data-group="what" id="fWhat"></div>
       </div>
-      <div class="floor"><i id="floor"></i></div>
-      <p class="corridor-note">Плюс анализы крови и мочи, ЭКГ и флюорография в той же клинике. Состав врачей зависит от вида работы, по приказу Минздрава № 29н.</p>
+      <div class="fstep col">
+        <h3><i>3</i>Клиника</h3>
+        <div class="chips" data-group="clinic" id="fClinic"></div>
+      </div>
+      <div class="fres" id="fRes" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -579,23 +589,6 @@ function setCity(id){
 document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>setCity(b.dataset.city)));
 setCity('tmn');
 
-(function(){
-  const doors=[...document.querySelectorAll('.door')],floor=document.getElementById('floor'),
-        cur=document.getElementById('cur'),clock=document.getElementById('clock');
-  const fmt=m=>m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'');
-  let i=0,t;
-  function step(){
-    doors.forEach((d,k)=>{d.classList.toggle('done',k<i);d.classList.toggle('here',k===i)});
-    floor.style.width=((i+1)/doors.length*100)+'%';
-    cur.textContent=doors[i].querySelector('.who').textContent.toLowerCase();
-    clock.textContent=fmt(Math.round((i+1)/doors.length*120));
-  }
-  function finish(){doors.forEach(d=>{d.classList.remove('here');d.classList.add('done')});floor.style.width='100%';cur.textContent='все кабинеты пройдены';clock.textContent='2 ч'}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
-  const start=()=>{step();t=setInterval(()=>{i++;if(i>=doors.length){clearInterval(t);finish();return}step()},800)};
-  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();start()}},{threshold:.4}).observe(document.querySelector('.doors'));
-})();
-
 const tabs=[...document.querySelectorAll('.ptabs [role=tab]')];
 function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+1)%2];sel(n);n.focus()}})});
@@ -612,6 +605,51 @@ function who(w){
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>who(b.dataset.who)));
 document.querySelectorAll('[data-org]').forEach(a=>a.addEventListener('click',()=>who('o')));
 who('p');
+
+/* finder */
+const CLINICS=[
+  {id:'b8',city:'tmn',street:'ул. Евгения Богдановича, 8',tel:'+7 (3452) 92-22-39',href:'+73452922239',spa:true},
+  {id:'r146',city:'tmn',street:'ул. Республики, 146',tel:'+7 (3452) 92-22-36',href:'+73452922236'},
+  {id:'k14',city:'sgt',street:'ул. Иосифа Каролинского, 14/2',tel:'+7 (3462) 296-222',href:'+73462296222'},
+  {id:'k18',city:'sgt',street:'ул. Игоря Киртбая, 18',tel:'+7 (3462) 996-222',href:'+73462996222'}];
+const PROF=['Паспорт','СНИЛС','Полис ОМС','Направление от работодателя'];
+const WHAT={
+  self:[{t:'Медкомиссия на работу',docs:PROF,note:'Все врачи и анализы в одной клинике, около двух часов.'},{t:'Водительская справка'},{t:'Санитарная книжка',note:'С внесением в систему электронных медкнижек.'},{t:'УЗИ'},{t:'Анализы'},{t:'Ночные линзы'},{t:'Приём врача'},{t:'Санаторий или капельницы',spa:true,note:'Санаторно-курортную карту оформим в клинике. Приём терапевта при консультации бесплатно.'}],
+  kid:[{t:'Справка или медосмотр'},{t:'Педиатр'},{t:'Ночные линзы',note:'Подбор у офтальмолога, коррекция зрения во время сна.'},{t:'ЛОР с эндоскопом'}],
+  org:[{t:'Предварительный медосмотр',docs:PROF,note:'Профосмотр проходит в течение двух часов. Для юрлиц по договору действуют скидки.'},{t:'Периодический медосмотр',docs:PROF,note:'По приказу Минздрава № 29н, результаты загружаем в Центр профпатологии.'},{t:'Предрейсовые осмотры'},{t:'Санкнижки для персонала',note:'Оформляем прямо в клинике.'}]
+};
+const st={who:'self',what:0,clinic:'b8'};
+const cityNow=()=>document.querySelector('.city button[aria-pressed=true]').dataset.city;
+function chip(v,label,on,dis,sub){return `<button type="button" class="chip" data-v="${v}" aria-pressed="${on}"${dis?' disabled title="Санаторий есть только на Богдановича, 8"':''}>${label}${sub?`<small>${sub}</small>`:''}</button>`}
+function renderFinder(){
+  const items=WHAT[st.who],w=items[st.what];
+  document.querySelectorAll('[data-group=who] .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.who));
+  document.getElementById('fWhat').innerHTML=items.map((x,i)=>chip(i,x.t,i===st.what)).join('');
+  if(w.spa&&!CLINICS.find(c=>c.id===st.clinic).spa)st.clinic='b8';
+  const ordered=[...CLINICS].sort((a,b)=>(a.city===cityNow()?0:1)-(b.city===cityNow()?0:1));
+  document.getElementById('fClinic').innerHTML=ordered.map(c=>chip(c.id,c.street,c.id===st.clinic,w.spa&&!c.spa,c.city==='tmn'?'Тюмень':'Сургут')).join('');
+  const c=CLINICS.find(x=>x.id===st.clinic);
+  const bring=w.docs?`<b>Что взять</b><ul>${w.docs.map(d=>`<li>${d}</li>`).join('')}</ul>`:`<p>Что взять с собой, подскажет администратор при записи.</p>`;
+  const r=document.getElementById('fRes');
+  r.innerHTML=`<h3>${w.t}</h3><p class="meta">${c.city==='tmn'?'Тюмень':'Сургут'}, ${c.street}<br><a href="tel:${c.href}">${c.tel}</a></p>${w.note?`<p class="meta" style="margin-top:10px">${w.note}</p>`:''}<div class="bring">${bring}</div><div class="acts"><a class="btn" href="#book" id="fGo">Записаться</a><a class="btn ghost" href="tel:${c.href}">Позвонить</a></div>`;
+  r.classList.remove('pulse');void r.offsetWidth;r.classList.add('pulse');
+  document.getElementById('fGo').addEventListener('click',()=>{
+    if(cityNow()!==c.city)setCity(c.city);
+    who(st.who==='org'?'o':'p');
+    const sw=document.getElementById('f-what');
+    if(![...sw.options].some(o=>o.text===w.t))sw.insertAdjacentHTML('afterbegin',`<option>${w.t}</option>`);
+    sw.value=w.t;
+    document.getElementById('f-clinic').value=c.street;
+  });
+}
+document.getElementById('finder').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b||b.disabled)return;
+  const g=b.parentElement.dataset.group;
+  if(g==='who'){st.who=b.dataset.v;st.what=0}else if(g==='what'){st.what=+b.dataset.v}else{st.clinic=b.dataset.v}
+  renderFinder();
+});
+document.querySelectorAll('.city button').forEach(b=>b.addEventListener('click',()=>{const c=CLINICS.find(x=>x.id===st.clinic);if(c.city!==b.dataset.city&&!WHAT[st.who][st.what].spa)st.clinic=CLINICS.find(x=>x.city===b.dataset.city).id;renderFinder()}));
+renderFinder();
 
 document.getElementById('bk').addEventListener('submit',e=>{e.preventDefault();document.getElementById('done').classList.add('show')});
 </script>
