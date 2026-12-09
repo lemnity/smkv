@@ -826,9 +826,16 @@ html.tt .tt-h.tt-on .tt-i{transform:none;opacity:1;filter:none;color:inherit}
 html.tt h2.tt-h::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:3px;border-radius:3px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.16,1,.3,1) calc(var(--n)*70ms + 350ms)}
 html.tt h2.tt-h.tt-on::after{transform:scaleX(1)}
 html.tt .tt-h+.ssub{margin-top:30px}
+html.tt .tt-done .tt-w{overflow:visible}
 html.tt h2.tt-h+p{margin-top:36px}
 html.tt .shead .ssub,html.tt .shead .arrows{opacity:0;transform:translateY(12px);transition:opacity .7s ease .45s,transform .7s cubic-bezier(.16,1,.3,1) .45s}
 html.tt .shead.tt-on .ssub,html.tt .shead.tt-on .arrows{opacity:1;transform:none}
+
+/* headline proximity glow (after the studio's VariableProximity): letters near the pointer swell, redden and glow */
+.lp{display:inline-block;--p:0;-webkit-text-stroke:calc(var(--p)*.04em) var(--red);
+  color:color-mix(in srgb,var(--red) calc(var(--p)*100%),currentColor);
+  text-shadow:0 0 calc(var(--p)*22px) rgba(219,33,27,calc(var(--p)*.6)),0 0 calc(var(--p)*6px) rgba(219,33,27,calc(var(--p)*.35));
+  transition:-webkit-text-stroke-width .15s ease-out,text-shadow .2s ease-out}
 
 /* hero variant B */
 .hb{padding:0}
@@ -1775,8 +1782,24 @@ H.forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType
   parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='tt-w';const t=document.createElement('span');t.className='tt-i';t.style.setProperty('--i',i++);t.textContent=p;w.appendChild(t);f.appendChild(w)});
   c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};
   h.setAttribute('aria-label',h.innerText.replace(/\s+/g,' ').trim());walk(h);h.style.setProperty('--n',i);h.classList.add('tt-h')});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('tt-on');const sh=e.target.closest('.shead');if(sh)sh.classList.add('tt-on');io.unobserve(e.target)}),{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('tt-on');const t=e.target;setTimeout(()=>t.classList.add('tt-done'),1300+(parseInt(t.style.getPropertyValue('--n'))||0)*70);const sh=e.target.closest('.shead');if(sh)sh.classList.add('tt-on');io.unobserve(e.target)}),{threshold:.35,rootMargin:'0px 0px -8% 0px'});
 H.forEach(h=>io.observe(h));})();
+</script>
+<script>/* headline proximity glow */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer: fine)').matches)return;
+const roots=[...document.querySelectorAll('h2.stitle:not(.vh), .hb-h')];if(!roots.length)return;
+const sets=roots.map(h=>{const L=[];const tgt=h.querySelectorAll('.tt-i').length?h.querySelectorAll('.tt-i'):[h];
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(/\s/.test(ch)){f.appendChild(document.createTextNode(ch));return}const sp=document.createElement('span');sp.className='lp';sp.textContent=ch;f.appendChild(sp);L.push(sp)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('lp'))walk(c)})};
+  tgt.forEach(walk);return {h,L,lit:false}});
+let ptr=null,fr=0;
+const clear=s=>{if(!s.lit)return;s.L.forEach(l=>l.style.removeProperty('--p'));s.lit=false};
+const paint=()=>{fr=0;sets.forEach(s=>{if(!ptr)return clear(s);const fs=parseFloat(getComputedStyle(s.h).fontSize)||16,reach=Math.max(fs*1.8,110),b=s.h.getBoundingClientRect();
+  if(ptr.x<b.left-reach||ptr.x>b.right+reach||ptr.y<b.top-reach||ptr.y>b.bottom+reach)return clear(s);
+  s.L.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(ptr.x-(r.left+r.width/2),ptr.y-(r.top+r.height/2)),t=Math.max(0,1-d/reach),p=t*t*(3-2*t);
+    if(p>.01)l.style.setProperty('--p',p.toFixed(3));else l.style.removeProperty('--p')});s.lit=true})};
+const sch=()=>{if(!fr)fr=requestAnimationFrame(paint)};
+addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};sch()},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{ptr=null;sch()});addEventListener('scroll',sch,{passive:true});})();
 </script>
 <script>/* hero B fact card */
 (()=>{const c=document.getElementById('hbCard');if(!c)return;const F=[...c.querySelectorAll('.hb-f')],B=[...c.querySelectorAll('.hb-dots button')],P=[...document.querySelectorAll('#hbPhoto img')];let n=0,t;
