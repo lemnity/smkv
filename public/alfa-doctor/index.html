@@ -623,6 +623,11 @@ dialog.lb::backdrop{background:rgba(25,25,35,.82);backdrop-filter:blur(4px)}
   .feat{grid-template-columns:1fr}
   .feat div{height:360px}
 }
+/* header contrast */
+header.top{background:linear-gradient(var(--soft) 0 80px,#fff 80px);border-bottom:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(30,40,60,.22)}
+header.top.fixed{background:#fff;box-shadow:0 12px 32px -14px rgba(30,40,60,.28)}
+@media (max-width:900px){header.top{background:#fff}}
+header.top .logo img{mix-blend-mode:multiply}
 </style>
 </head>
 <body>
