@@ -72,7 +72,7 @@ nav.main a:hover{color:var(--ink)}
 .dms{position:absolute;right:20px;top:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
 
 /* finder: booking helper */
-.finder{margin:72px 0 72px;background:var(--paper);border-radius:var(--r-l);padding:36px;display:grid;grid-template-columns:.8fr 1.25fr 1fr 380px;gap:32px;align-items:start}
+.finder{scroll-margin-top:100px;margin:72px 0 72px;background:var(--paper);border-radius:var(--r-l);padding:36px;display:grid;grid-template-columns:.8fr 1.25fr 1fr 380px;gap:32px;align-items:start}
 .fstep h3{font-size:16px;font-weight:700;letter-spacing:0;margin-bottom:14px;display:flex;gap:10px;align-items:center}
 .fstep h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -94,7 +94,14 @@ nav.main a:hover{color:var(--ink)}
 .fres .bring ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .fres .bring li{background:var(--blush);color:var(--red-deep);border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:600}
 .fres .bring p{color:var(--steel)}
-.fres .acts{display:flex;gap:10px;margin-top:20px}
+.fres .acts{display:flex;gap:10px;margin-top:14px}
+.fform{margin-top:18px;display:grid;gap:10px}
+.fform input{width:100%;border:1.5px solid var(--line);border-radius:var(--r-s);padding:13px 14px;font-size:15.5px;background:var(--paper)}
+.fform input:focus{outline:none;border-color:var(--ink);background:#fff}
+.ferr{color:var(--red-deep);font-size:13.5px;min-height:0}
+.ferr:empty{display:none}
+.fres .ok{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700;margin-bottom:16px}
+.cnote{margin-top:14px;font-size:12.5px;color:var(--steel)}
 .fres .acts .btn{flex:1;padding:14px 16px;font-size:15px}
 .fres.pulse h3{animation:pulse .35s ease}
 @keyframes pulse{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -315,7 +322,7 @@ footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
         <h1>Медкомиссия за два часа.<span>Все врачи в одной клинике.</span></h1>
         <p>Сеть из четырёх клиник в Тюмени и Сургуте. Медкомиссии на работу и для водителей, санкнижки, анализы, УЗИ, детское отделение и городской санаторий.</p>
         <div class="row">
-          <a class="btn" href="#book">Записаться на приём</a>
+          <a class="btn" href="#finder">Записаться на приём</a>
           <a class="btn ghost" href="#business">Медосмотр для компании</a>
         </div>
       </div>
@@ -618,7 +625,7 @@ const WHAT={
   kid:[{t:'Справка или медосмотр'},{t:'Педиатр'},{t:'Ночные линзы',note:'Подбор у офтальмолога, коррекция зрения во время сна.'},{t:'ЛОР с эндоскопом'}],
   org:[{t:'Предварительный медосмотр',docs:PROF,note:'Профосмотр проходит в течение двух часов. Для юрлиц по договору действуют скидки.'},{t:'Периодический медосмотр',docs:PROF,note:'По приказу Минздрава № 29н, результаты загружаем в Центр профпатологии.'},{t:'Предрейсовые осмотры'},{t:'Санкнижки для персонала',note:'Оформляем прямо в клинике.'}]
 };
-const st={who:'self',what:0,clinic:'b8'};
+const st={who:'self',what:0,clinic:'b8',name:'',tel:'',sent:false};
 const cityNow=()=>document.querySelector('.city button[aria-pressed=true]').dataset.city;
 function chip(v,label,on,dis,sub){return `<button type="button" class="chip" data-v="${v}" aria-pressed="${on}"${dis?' disabled title="Санаторий есть только на Богдановича, 8"':''}>${label}${sub?`<small>${sub}</small>`:''}</button>`}
 function renderFinder(){
@@ -631,20 +638,34 @@ function renderFinder(){
   const c=CLINICS.find(x=>x.id===st.clinic);
   const bring=w.docs?`<b>Что взять</b><ul>${w.docs.map(d=>`<li>${d}</li>`).join('')}</ul>`:`<p>Что взять с собой, подскажет администратор при записи.</p>`;
   const r=document.getElementById('fRes');
-  r.innerHTML=`<h3>${w.t}</h3><p class="meta">${c.city==='tmn'?'Тюмень':'Сургут'}, ${c.street}<br><a href="tel:${c.href}">${c.tel}</a></p>${w.note?`<p class="meta" style="margin-top:10px">${w.note}</p>`:''}<div class="bring">${bring}</div><div class="acts"><a class="btn" href="#book" id="fGo">Записаться</a><a class="btn ghost" href="tel:${c.href}">Позвонить</a></div>`;
+  const place=`${c.city==='tmn'?'Тюмень':'Сургут'}, ${c.street}`;
+  if(st.sent){
+    r.innerHTML=`<div class="ok" aria-hidden="true">✓</div><h3>Заявка принята</h3><p class="meta">${w.t}. ${place}.</p><p class="meta" style="margin-top:10px">Администратор перезвонит по номеру <b>${esc(st.tel)}</b>, чтобы согласовать дату и время.</p><p class="cnote">Концепт: на рабочем сайте заявка уйдёт в клинику. Здесь она никуда не отправляется.</p><button type="button" class="btn ghost" id="fAgain" style="width:100%;margin-top:18px">Записаться ещё</button>`;
+    document.getElementById('fAgain').addEventListener('click',()=>{st.sent=false;renderFinder()});
+  }else{
+    r.innerHTML=`<h3>${w.t}</h3><p class="meta">${place}<br><a href="tel:${c.href}">${c.tel}</a></p>${w.note?`<p class="meta" style="margin-top:10px">${w.note}</p>`:''}<div class="bring">${bring}</div>
+    <form class="fform" id="fForm" novalidate>
+      <input id="fName" autocomplete="off" placeholder="${st.who==='org'?'Компания и контактное лицо':st.who==='kid'?'Имя ребёнка и родителя':'Ваше имя'}" aria-label="Имя" value="${esc(st.name)}">
+      <input id="fTel" type="tel" autocomplete="off" placeholder="Телефон" aria-label="Телефон" value="${esc(st.tel)}">
+      <p class="ferr" id="fErr" role="alert"></p>
+      <div class="acts"><button class="btn" type="submit">Записаться</button><a class="btn ghost" href="tel:${c.href}">Позвонить</a></div>
+    </form>`;
+    const f=document.getElementById('fForm');
+    f.fName.addEventListener('input',e=>st.name=e.target.value);
+    f.fTel.addEventListener('input',e=>st.tel=e.target.value);
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      if((st.tel.match(/\d/g)||[]).length<10){document.getElementById('fErr').textContent='Укажите телефон, чтобы администратор мог перезвонить.';f.fTel.focus();return}
+      st.sent=true;renderFinder();
+    });
+  }
   r.classList.remove('pulse');void r.offsetWidth;r.classList.add('pulse');
-  document.getElementById('fGo').addEventListener('click',()=>{
-    if(cityNow()!==c.city)setCity(c.city);
-    who(st.who==='org'?'o':'p');
-    const sw=document.getElementById('f-what');
-    if(![...sw.options].some(o=>o.text===w.t))sw.insertAdjacentHTML('afterbegin',`<option>${w.t}</option>`);
-    sw.value=w.t;
-    document.getElementById('f-clinic').value=c.street;
-  });
 }
+function esc(v){return String(v||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 document.getElementById('finder').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b||b.disabled)return;
   const g=b.parentElement.dataset.group;
+  st.sent=false;
   if(g==='who'){st.who=b.dataset.v;st.what=0}else if(g==='what'){st.what=+b.dataset.v}else{st.clinic=b.dataset.v}
   renderFinder();
 });
