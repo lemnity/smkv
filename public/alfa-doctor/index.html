@@ -741,6 +741,23 @@ header.top,header.top.fixed{background:#fff}
 @media (max-width:1180px){.hbar nav.main{gap:24px;margin-left:0}.hbar{gap:18px}.hbar .hphone small{display:none}}
 @media (max-width:1040px){.hbar .hphone{display:none}.hbar .hsearch{margin-left:auto}}
 @media (max-width:900px){.hwrap{height:66px}.hbar{height:66px;gap:12px}.hbar .logo img{height:40px}.hbar nav.main,.hbar .hsearch,.hbar .hicon,.hbar .hbook{display:none}.hbar .hcall{margin-left:auto}}
+
+/* header v3: logo | centered menu | actions */
+.hbar{display:grid;grid-template-columns:auto 1fr auto;gap:32px}
+.hbar .hl{display:flex;align-items:center}
+.hbar nav.main{margin:0;gap:40px;justify-self:center}
+.hact{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.hbar .hphone{margin:0 12px 0 0;display:flex;align-items:center;gap:12px}
+.hpi{width:44px;height:44px;border-radius:50%;background:var(--red-l);color:var(--red);display:grid;place-items:center;flex:none;transition:background .15s,color .15s}
+.hphone:hover .hpi{background:var(--red);color:#fff}
+.hpn{display:flex;flex-direction:column;line-height:1.25}
+.hpn small{font-size:13px;color:var(--grey);font-weight:400}
+.hsep{width:1px;height:28px;background:var(--line);margin:0 8px 0 4px}
+.hbar .hbook{margin-left:12px}
+.hbar .burger{margin-left:8px}
+@media (max-width:1280px){.hbar .hphone .hpn{display:none}.hbar .hphone{margin-right:0}.hsep{display:none}.hbar nav.main{gap:28px}}
+@media (max-width:1040px){.hbar{grid-template-columns:auto 1fr auto;gap:20px}.hbar nav.main{justify-self:start}.hbar .hphone{display:none}.hbar .hsearch{margin-left:0}}
+@media (max-width:900px){.hbar{grid-template-columns:auto 1fr}.hact{gap:12px}.hbar .hcall{margin-left:0}.hbar .burger{margin-left:0}}
 </style>
 </head>
 <body>
@@ -756,7 +773,7 @@ header.top,header.top.fixed{background:#fff}
 <header class="top" id="hdr">
   <div class="wrap">
     <div class="hbar">
-      <a class="logo" href="#top" aria-label="Альфа-Доктор, наверх"><img src="logo.png" alt="Сеть клиник Альфа-Доктор, работаем с 2014" width="168" height="52"></a>
+      <div class="hl"><a class="logo" href="#top" aria-label="Альфа-Доктор, наверх"><img src="logo.png" alt="Сеть клиник Альфа-Доктор, работаем с 2014" width="168" height="52"></a></div>
       <nav class="main" aria-label="Разделы">
         <div class="mi"><a class="mt" href="#services">Услуги<svg viewBox="0 0 13 7" fill="none"><path d="M1.7 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="hdd"><a href="#services">Все услуги</a><a href="#finder">Медосмотры и справки</a><a href="#services">Диагностика и УЗИ</a><a href="#services">Детское отделение</a><a href="#services">Анализы и чек-ап</a><a href="#services">Косметология</a><a href="#spa">Стационар и капельницы</a></div></div>
@@ -764,12 +781,15 @@ header.top,header.top.fixed{background:#fff}
         <div class="mi"><a class="mt" href="#top">Акции</a></div>
         <div class="mi"><a class="mt" href="#branches">Контакты</a></div>
       </nav>
-      <a class="hphone" id="hdrPhone" data-phone href="tel:+73452922239"><span>+7 (3452) 92-22-39</span><small id="hdrAddr">ул. Евгения Богдановича, 8</small></a>
-      <button type="button" class="hsearch" id="sBtn" aria-expanded="false" aria-controls="sPanel" aria-label="Поиск по сайту"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5"/></svg></button>
-      <button type="button" class="hicon" data-lk aria-label="Личный кабинет" title="Личный кабинет"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke-linecap="round"/></svg></button>
-      <a class="btn hbook" href="#finder">Записаться</a>
-      <a class="hcall" data-phone href="tel:+73452922239" aria-label="Позвонить в клинику"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3l4 1 1.5 4.5-2.3 1.6a11 11 0 005.7 5.7l1.6-2.3L20 15l1 4c-1 1.5-2.6 2-4 2C10 21 3 14 3 7c0-1.4.5-3 2-4z"/></svg></a>
-      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button>
+      <div class="hact">
+        <a class="hphone" id="hdrPhone" data-phone href="tel:+73452922239"><span class="hpi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l4 1 1.5 4.5-2.3 1.6a11 11 0 005.7 5.7l1.6-2.3L20 15l1 4c-1 1.5-2.6 2-4 2C10 21 3 14 3 7c0-1.4.5-3 2-4z"/></svg></span><span class="hpn"><span>+7 (3452) 92-22-39</span><small id="hdrAddr">Тюмень</small></span></a>
+        <span class="hsep" aria-hidden="true"></span>
+        <button type="button" class="hsearch" id="sBtn" aria-expanded="false" aria-controls="sPanel" aria-label="Поиск по сайту"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5"/></svg></button>
+        <button type="button" class="hicon" data-lk aria-label="Личный кабинет" title="Личный кабинет"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke-linecap="round"/></svg></button>
+        <a class="btn hbook" href="#finder">Записаться</a>
+        <a class="hcall" data-phone href="tel:+73452922239" aria-label="Позвонить в клинику"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3l4 1 1.5 4.5-2.3 1.6a11 11 0 005.7 5.7l1.6-2.3L20 15l1 4c-1 1.5-2.6 2-4 2C10 21 3 14 3 7c0-1.4.5-3 2-4z"/></svg></a>
+        <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </div>
   <div class="spanel" id="sPanel" hidden>
@@ -1230,7 +1250,7 @@ const CITIES={
 function setCity(id){
   const c=CITIES[id];
   document.querySelectorAll('.city button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===id));
-  document.getElementById('hdrPhone').querySelector('span').textContent=c.tel;document.getElementById('hdrAddr').textContent=c.addr;
+  document.querySelector('#hdrPhone .hpn>span').textContent=c.tel;document.getElementById('hdrAddr').textContent=id==='tmn'?'Тюмень':'Сургут';
   document.querySelector('.mtelnum').textContent=c.tel;document.querySelector('.mteladdr').textContent=c.addr;
   document.getElementById('cityName').textContent=id==='tmn'?'Тюмень':'Сургут';
   document.querySelectorAll('[data-phone]').forEach(a=>a.href='tel:'+c.href);
