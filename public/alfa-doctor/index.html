@@ -639,6 +639,7 @@ header.top .logo img{mix-blend-mode:multiply}
 /* reveal on scroll */
 html.rv [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
 html.rv [data-rv].in{opacity:1;transform:none}
+.promo b{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -926,10 +927,10 @@ html.rv [data-rv].in{opacity:1;transform:none}
       <img class="chief" src="img/cut/team.webp" alt="Врачи сети клиник Альфа-Доктор" loading="lazy">
       <p class="chiefcap"><b>Команда «Альфа-Доктор»</b>Тюмень и Сургут</p>
       <div class="promo">
-        <div><b>2014</b><span>год основания</span></div>
-        <div><b>4</b><span>клиники в сети</span></div>
-        <div><b>2</b><span>города: Тюмень и Сургут</span></div>
-        <div><b>10+</b><span>специальностей врачей</span></div>
+        <div><b data-count="2014" data-from="1990">2014</b><span>год основания</span></div>
+        <div><b data-count="4">4</b><span>клиники в сети</span></div>
+        <div><b data-count="2">2</b><span>города: Тюмень и Сургут</span></div>
+        <div><b data-count="10" data-suf="+">10+</b><span>специальностей врачей</span></div>
       </div>
     </div>
     <div class="feat">
@@ -1464,6 +1465,21 @@ setCity('tmn');
   }),{rootMargin:'0px 0px -8% 0px',threshold:0.08});
   document.documentElement.classList.add('rv');
   groups.forEach(g=>io.observe(g.el));
+})();
+</script>
+<script>
+/* count-up numbers */
+(()=>{
+  const els=[...document.querySelectorAll('[data-count]')];
+  if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  const run=el=>{
+    const to=+el.dataset.count,from=+(el.dataset.from||0),suf=el.dataset.suf||'',t0=performance.now(),D=1600;
+    const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e)+suf;if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  };
+  els.forEach(el=>{el.textContent=(+(el.dataset.from||0))+(el.dataset.suf||'')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);setTimeout(()=>run(e.target),250)}),{threshold:.6});
+  els.forEach(el=>io.observe(el));
 })();
 </script>
 </body>
