@@ -1617,3 +1617,22 @@ body { background: #fff; color: var(--ink); }
 .pmap .leaflet-control-attribution { margin: 0 12px 10px 0 !important; padding: 0 !important; background: none !important; font-size: 10px; line-height: 1; color: rgba(17, 17, 17, .4); }
 .pmap .leaflet-control-attribution a { color: inherit; text-decoration: none; }
 .pmap .leaflet-control-attribution a:hover { color: #111; }
+
+/* ---------- HEADER: «Стать партнёром», a quiet outline next to the red call to action ---------- */
+.top .top__join {
+  min-height: 48px; margin-right: 10px; padding: 0 20px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .28);
+  background: transparent; color: #fff; font-weight: 600; white-space: nowrap; transition: background .2s, border-color .2s;
+}
+.top .top__join:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .6); }
+.top .top__cta { white-space: nowrap; }
+@media (max-width: 1320px) { .top__mail { display: none; } }
+@media (max-width: 1100px) { .nav { gap: 18px; } .brand { margin-right: 24px; } }
+@media (max-width: 900px) { .top .top__join { display: none; } }
+.top .top__join { margin-left: 20px; }
+@media (max-width: 1180px) {
+  .nav { gap: 16px; } .nav a { font-size: 14px; }
+  .brand { margin-right: 20px; }
+  .top .top__join { padding: 0 14px; margin-left: 16px; margin-right: 8px; }
+  .top .top__cta { padding: 0 16px; }
+}
+@media (max-width: 1000px) { .nav, .top .top__cta, .top .top__join { display: none; } .burger { display: block; } }
