@@ -50,7 +50,7 @@ nav.main a:hover{color:var(--ink)}
 .city{display:inline-flex;background:var(--paper);border-radius:999px;padding:4px;margin-left:auto}
 .city button{border:0;background:none;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;color:var(--steel)}
 .city button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.hdr-phone{font-weight:700;text-decoration:none;white-space:nowrap}
+.hdr-phone{font-weight:700;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:11.2em;text-align:right}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:16px 28px;background:var(--red);color:#fff;transition:background .2s;white-space:nowrap}
 .btn:hover{background:var(--red-deep)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -123,14 +123,6 @@ nav.main a:hover{color:var(--ink)}
 .fdone .btn{width:100%;margin-top:auto}
 .cnote{margin:14px 0 18px;font-size:12.5px;color:var(--steel)}
 
-/* clinics bar */
-.clinics{background:var(--ink);color:#fff}
-.clinics .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
-.clinic{padding:30px 28px 30px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
-.clinic+.clinic{padding-left:28px;border-left:1px solid #343843}
-.clinic small{color:#9CA2AE;font-size:14px;display:block}
-.clinic b{font-size:20px;font-weight:700}
-.clinic a{color:#fff;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -283,10 +275,6 @@ footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
   .hdr-phone,.hdr .btn{display:none}
   .hero{padding-top:36px}
   .head{flex-direction:column;align-items:start;gap:18px;margin-bottom:36px}
-  .clinics .wrap{grid-template-columns:1fr}
-  .clinic{padding:22px 0}
-  .clinic+.clinic{padding-left:0;border-left:0;border-top:1px solid #343843}
-  .clinic b,.clinic a{font-size:17px}
   .svc,.steps,.progs{grid-template-columns:1fr}
   .finder{grid-template-columns:1fr;padding:22px;gap:26px;margin:48px 0}
   .card.lead-card{grid-column:auto;padding:28px}
@@ -397,10 +385,6 @@ footer.site{background:var(--ink);color:#8C92A0;font-size:14px;padding:0 0 40px}
     </div>
   </div>
 </section>
-
-<div class="clinics" aria-label="Клиники в выбранном городе">
-  <div class="wrap" id="clinics"></div>
-</div>
 
 <section id="services">
   <div class="wrap">
@@ -629,7 +613,6 @@ function setCity(id){
   const c=CITIES[id];
   document.querySelectorAll('.city button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city===id));
   document.querySelectorAll('[data-phone]').forEach(a=>{a.href='tel:'+c[0].href;if(a.classList.contains('hdr-phone'))a.textContent=c[0].tel});
-  document.getElementById('clinics').innerHTML=c.map(k=>`<div class="clinic"><div><small>${k.note}</small><b>${k.street}</b></div><a href="tel:${k.href}">${k.tel}</a></div>`).join('');
   document.getElementById('addr').innerHTML=c.map(k=>`<div><span>${k.street}</span><a href="tel:${k.href}">${k.tel}</a></div>`).join('');
   document.getElementById('f-clinic').innerHTML=c.map(k=>`<option>${k.street}</option>`).join('');
 }
