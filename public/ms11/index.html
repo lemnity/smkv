@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мостострой-11 — Соединяем берега</title>
+<meta name="description" content="АО «Мостострой-11»: строительство мостов, дорог, объектов промышленного и гражданского назначения.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logos/ms11.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b2a6b; --deep:#0d47b8; --blue:#1f6bff; --ink:#0f1b33; --muted:#5b6782;
+  --graphite:#4a4a55; --r:14px; --gut:clamp(16px,4vw,60px); --max:1400px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Roboto,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+:focus-visible{outline:3px solid #8db4ff;outline-offset:3px}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50;padding:clamp(20px,4vw,64px) 0 12px;transition:padding .35s cubic-bezier(.2,.7,.2,1),background .35s,box-shadow .35s,color .35s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.top.solid{padding:10px 0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 rgba(11,42,107,.08),0 8px 30px -18px rgba(11,42,107,.4)}
+.top.solid .brand,.top.solid .top-right{color:var(--navy)}
+.top.solid .brand{font-size:24px}
+.top.solid .burger{color:var(--navy)}
+.top.solid .burger:hover{background:#eef3fd}
+.brand{transition:font-size .35s,color .35s}
+.brand{display:flex;align-items:center;gap:14px;color:#fff;font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.01em}
+.brand svg{width:clamp(34px,3vw,44px);height:clamp(31px,2.7vw,40px)}
+.top-right{display:flex;align-items:center;gap:28px;color:#fff}
+.top-phone{font-size:16px;opacity:.9;display:none}
+@media(min-width:900px){.top-phone{display:block}}
+.burger{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:10px}
+.burger:hover{background:rgba(255,255,255,.12)}
+.burger span{display:block;width:20px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:clamp(560px,52vw,760px);color:#fff;overflow:hidden;background:var(--navy)}
+.hero-bg{position:absolute;inset:0;background:url(img/bg-layer.jpg) center 40%/cover no-repeat;transform:scale(1.08);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.15) translateX(-2%)}}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero-video.ready{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,30,80,.35) 0%,rgba(9,30,80,.1) 35%,rgba(9,36,100,.75) 78%,#0b2a6b 100%)}
+.hero-copy{position:relative;z-index:2;padding-top:clamp(200px,24vw,360px)}
+.hero h1{font-weight:700;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.02em;opacity:0;transform:translateY(24px);animation:up .9s .15s cubic-bezier(.2,.7,.2,1) forwards}
+.hero p{margin-top:14px;font-size:clamp(18px,2vw,28px);opacity:0;transform:translateY(16px);animation:up .9s .35s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* ---------- bento ---------- */
+.bento{position:relative;z-index:5;margin-top:clamp(-150px,-11vw,-90px)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1.15fr 1fr 1.3fr;grid-template-rows:minmax(200px,auto) minmax(170px,auto)}
+.card{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;padding:26px 28px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(11,42,107,.55)}
+.card.tilt{transition:transform .12s linear,box-shadow .35s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%)}
+.card.tilt::after{opacity:1}
+.c-news::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(31,107,255,.07),transparent 45%)}
+.news a{opacity:0;transform:translateX(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1),background .2s}
+.c-news.in .news a{opacity:1;transform:none}
+.c-news.in .news a:nth-child(2){transition-delay:.12s,.12s,0s}
+.c-news.in .news a:nth-child(3){transition-delay:.24s,.24s,0s}
+.c-news.in .news a:nth-child(4){transition-delay:.36s,.36s,0s}
+.card h3{font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.2}
+.c-objects{grid-row:1/3;background:var(--deep)}
+.c-objects .map{margin-top:auto;width:100%;height:auto}
+.c-objects .map path{fill:#5f8de6;stroke:var(--deep);stroke-width:.6}
+.c-objects .map path.on{fill:#cfe0ff}
+.c-objects .count{font-size:14px;opacity:.8;margin-top:8px}
+.c-ceo{background:linear-gradient(120deg,#1f5df0,#3b7dff)}
+.c-ceo h3{font-size:clamp(18px,1.45vw,22px);max-width:60%;position:relative;z-index:2;text-shadow:0 2px 14px rgba(13,50,160,.55)}
+.c-ceo .role{position:relative;z-index:2;margin-top:auto;font-size:14px;opacity:.85}
+.c-ceo img{position:absolute;right:-3%;bottom:0;height:min(64%,140px);width:auto;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 0 0;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.c-about{background:#7aa7d9 url(img/g2.jpg) center/cover;justify-content:flex-end}
+.c-about::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,40,110,.7))}
+.c-about h3{position:relative}
+.c-act,.c-prod{background:var(--blue);justify-content:space-between}
+.c-act svg,.c-prod svg{width:48px;height:48px}
+.c-act{grid-column:2}
+.c-prod{grid-column:3}
+.c-news{grid-column:4;grid-row:1/3;background:#fff;color:var(--ink);box-shadow:0 10px 40px -18px rgba(15,27,51,.35);padding:24px 24px 22px}
+.c-news h3{font-size:24px;margin-bottom:14px}
+.news{display:flex;flex-direction:column;gap:12px}
+.news a{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;border-radius:10px;padding:4px;margin:-4px;transition:background .2s}
+.news a:hover{background:#f1f5fd}
+.news img{width:96px;height:72px;object-fit:cover;border-radius:8px}
+.news time{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.news span{font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{margin-top:auto;padding-top:16px;font-size:15px;font-weight:500;color:var(--deep);display:inline-flex;gap:8px;align-items:center;transition:gap .2s}
+.more:hover{gap:12px}
+
+/* ---------- sections ---------- */
+section.block{padding-top:clamp(56px,6vw,90px)}
+h2.title{font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.15;text-transform:uppercase;letter-spacing:.01em;max-width:560px;position:relative;padding-top:18px}
+h2.title::before{content:"";position:absolute;left:0;top:0;width:48px;height:4px;border-radius:2px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .8s .2s cubic-bezier(.2,.7,.2,1)}
+h2.title.in::before,.nps.in h2.title::before{transform:scaleX(1)}
+.nps h2.title::before{background:#6f9cff}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:36px}
+.dir{display:flex;gap:16px;align-items:center;font-size:17px;line-height:1.3;padding:8px;margin:-8px;border-radius:12px;transition:background .2s}
+.dir:hover{background:#f1f5fd}
+.dir img{width:48px;height:48px;object-fit:contain;flex:none}
+
+.digital{display:grid;grid-template-columns:1.45fr .5fr 1fr;gap:14px;margin-top:28px;min-height:220px}
+.d-map{position:relative;border-radius:var(--r);background:#dbe9fb;overflow:hidden;min-height:220px}
+.d-map svg{position:absolute;left:-30%;top:-40%;width:170%;height:auto}
+.d-map path{fill:#bcd4f3;stroke:#dbe9fb;stroke-width:.8}
+.d-map path.on{fill:#7aa6ea}
+.d-map .dot{fill:var(--deep)}
+.d-map .dot-pulse{fill:none;stroke:var(--deep);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(3)}}
+.chip{position:absolute;top:16px;left:16px;z-index:2;background:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px -6px rgba(0,0,0,.2)}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--deep)}
+.d-stats{border-radius:var(--r);background:var(--blue);color:#fff;padding:24px;display:flex;flex-direction:column;gap:16px}
+.d-stats h4{font-weight:500;font-size:17px}
+.stat b{display:block;font-size:clamp(30px,2.6vw,40px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat small{font-size:13px;opacity:.85}
+.d-mstroy{border-radius:var(--r);background:var(--graphite);color:#fff;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative;overflow:hidden;transition:background .3s}
+.d-mstroy:hover{background:#3d3d47}
+.d-mstroy .logo{display:flex;align-items:center;gap:14px}
+.d-mstroy .logo b{display:block;font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.d-mstroy .logo small{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.d-mstroy p{font-size:18px;line-height:1.3;max-width:320px}
+.d-mstroy .ring{width:46px;height:46px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.d-mstroy .bld{position:absolute;right:28px;top:24px;width:48px;height:48px;opacity:.9}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;margin-top:28px}
+.g{display:flex;flex-direction:column;gap:18px}
+.g.big{grid-column:span 2}
+.g figure{overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#e9eef7}
+.g.big figure{aspect-ratio:16/7}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.g:hover img{transform:scale(1.05)}
+.g-zoom{all:unset;cursor:zoom-in;display:block;border-radius:12px;position:relative}
+.g-zoom:focus-visible{outline:3px solid #8db4ff;outline-offset:3px}
+.g-zoom::after{content:"";position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2a6b' stroke-width='2'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
+.g:hover .g-zoom::after,.g-zoom:focus-visible::after{opacity:1;transform:none}
+.g a{font-size:15px;color:#2b3550;line-height:1.4;padding:0 4px;transition:color .2s}
+.g a:hover{color:var(--blue)}
+
+/* ---------- NPS group ---------- */
+.nps{margin-top:clamp(56px,6vw,90px);background:radial-gradient(900px 400px at 85% -10%,rgba(59,125,255,.35),transparent 60%),var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,4vw,56px);overflow:hidden;position:relative}
+.nps-head{display:grid;grid-template-columns:1.1fr 1fr;gap:32px 56px;align-items:end}
+.nps-kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.nps h2.title{color:#fff;margin-top:10px}
+.nps-logo{width:min(320px,80%);height:auto;margin-top:26px}
+.nps-text{font-size:18px;line-height:1.5;color:#cfdbf5}
+.nps-link{display:inline-flex;gap:8px;margin-top:18px;color:#fff;font-weight:500;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px;transition:gap .2s,border-color .2s}
+.nps-link:hover{gap:12px;border-color:#fff}
+.nps-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.nps-stat{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;background:rgba(255,255,255,.04);transition:background .3s,border-color .3s}
+.nps-stat:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
+.nps-stat b{display:block;font-size:clamp(30px,3vw,46px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.nps-stat small{display:block;margin-top:10px;font-size:14px;color:#cfdbf5;line-height:1.35}
+.car-head{display:flex;justify-content:space-between;align-items:center;margin-top:48px;gap:16px}
+.car-head h3{font-weight:400;font-size:22px}
+.car-nav{display:flex;gap:8px}
+.car-nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;font-size:18px;transition:background .2s,border-color .2s,opacity .2s}
+.car-nav button:hover:not(:disabled){background:#fff;color:var(--navy)}
+.car-nav button:disabled{opacity:.35;cursor:default}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:20px calc(-1*clamp(28px,4vw,56px)) 0;padding:0 clamp(28px,4vw,56px) 8px;scroll-padding:0 clamp(28px,4vw,56px);scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.car.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.car.drag a{pointer-events:none}
+.slide{flex:0 0 clamp(250px,28vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;color:#fff;-webkit-user-drag:none}
+.slide figure{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#173a85}
+.slide img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;user-select:none}
+.slide:hover img{transform:scale(1.06)}
+.slide span{font-size:15.5px;line-height:1.35;color:#e3ebfb}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:120;background:rgba(5,14,38,.92);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+.lb figure{max-width:min(1200px,92vw);display:flex;flex-direction:column;gap:14px;transform:scale(.96);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.lb.open figure{transform:none}
+.lb img{max-height:78vh;width:auto;margin:0 auto;border-radius:12px;box-shadow:0 30px 80px -20px #000}
+.lb figcaption{color:#e3ebfb;font-size:16px;text-align:center}
+.lb figcaption a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;transition:background .2s}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .lb-x{top:20px;right:20px;font-size:28px}
+.lb .lb-prev{left:20px;top:50%;translate:0 -50%}
+.lb .lb-next{right:20px;top:50%;translate:0 -50%}
+.lb .lb-n{position:absolute;top:32px;left:50%;translate:-50% 0;color:#cfdbf5;font-size:14px;font-variant-numeric:tabular-nums}
+.gallery-foot{margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:999px;padding:14px 26px;font-weight:500;font-size:16px;transition:background .2s,gap .2s}
+.btn:hover{background:var(--deep);gap:14px}
+
+/* ---------- footer ---------- */
+footer{margin-top:clamp(70px,8vw,120px);background:var(--navy);color:#cfdbf5;padding:56px 0 32px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h5{color:#fff;font-weight:500;font-size:15px;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+footer a:hover{color:#fff}
+.f-phone{font-size:26px;color:#fff;font-weight:500;margin-top:18px;display:block}
+.f-group{margin-top:12px;font-size:13px;color:#9fb3dd}
+.f-group a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:20px;font-size:13px;flex-wrap:wrap}
+
+/* ---------- menu ---------- */
+.menu{position:fixed;inset:0;z-index:100;background:rgba(6,22,60,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.menu.open{opacity:1;visibility:visible}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(980px,100%);background:#fff;padding:40px clamp(24px,4vw,56px);overflow:auto;transform:translateX(30px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.menu.open .panel{transform:none}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.panel-head .brand{color:var(--navy)}
+.close{width:44px;height:44px;border:0;border-radius:10px;background:#f1f5fd;cursor:pointer;font-size:26px;line-height:1;color:var(--navy)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px}
+.cols h6{font-size:20px;font-weight:500;color:var(--navy);margin-bottom:12px}
+.cols ul{list-style:none;display:grid;gap:8px;font-size:15px;color:#2b3550}
+.cols a:hover{color:var(--blue)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+a.card.rv.in:hover{transform:translateY(-4px)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1180px){
+  .grid{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto}
+  .c-objects{grid-row:1/4}
+  .c-ceo{grid-column:2/4;min-height:200px}
+  .c-about{grid-column:2/3;min-height:170px}
+  .c-act{grid-column:3/4}
+  .c-prod{grid-column:2/4;min-height:150px}
+  .c-news{grid-column:1/4;grid-row:auto}
+  .c-news .news{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+  .digital{grid-template-columns:1fr 1fr}
+  .d-map{grid-column:1/3;min-height:260px}
+}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr 1fr}
+  .c-objects{grid-row:auto;grid-column:1/3;min-height:260px}
+  .c-objects .map{max-width:420px;margin-left:auto}
+  .c-ceo{grid-column:1/3}
+  .c-about{grid-column:1/3}
+  .c-act,.c-prod{grid-column:auto;min-height:160px}
+  .c-news{grid-column:1/3}
+  .c-news .news{grid-template-columns:1fr}
+  .dirs{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .nps-head{grid-template-columns:1fr}
+  .nps-stats{grid-template-columns:1fr 1fr}
+  .lb .lb-prev,.lb .lb-next{top:auto;bottom:20px;translate:none}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .dirs,.digital,.gallery{grid-template-columns:1fr}
+  .d-map{grid-column:auto}
+  .g.big{grid-column:auto}
+  .g.big figure{aspect-ratio:16/9}
+  .f-grid,.cols{grid-template-columns:1fr}
+  .c-ceo h3{max-width:60%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1,.hero p,.rv,.news a{opacity:1;transform:none}
+  h2.title::before{transform:none}
+  .hero-video{display:none}
+  .car{scroll-behavior:auto}
+}
+.brand img{height:auto;width:clamp(220px,24vw,340px)}
+.brand .logo-d{display:none}
+.top.solid .brand .logo-w{display:none}
+.top.solid .brand .logo-d{display:block}
+.top.solid .brand img{width:240px}
+footer .brand img{width:260px}
+.panel-head .brand img{width:260px}
+.mstroy-logo{width:min(230px,70%);height:auto;filter:brightness(0) invert(1)}
+.d-mstroy:hover .mstroy-logo{filter:none}
+@media(max-width:560px){.brand img{width:200px}.top.solid .brand img{width:190px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="НПС // Мостострой-11, на главную"><img class="logo-w" src="img/logos/ms11-white.png" alt="" width="275" height="16"><img class="logo-d" src="img/logos/ms11-dark.png" alt="" width="275" height="16"></a>
+    <div class="top-right">
+      <a class="top-phone" href="tel:+73452540300">+7 (3452) 540-300</a>
+      <button class="burger" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Мостовой переход через реку Обь"></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/bridge-poster.jpg" aria-hidden="true"><source src="video/bridge.mp4" type="video/mp4"></video>
+  <div class="wrap hero-copy">
+    <h1>Соединяем берега!</h1>
+    <p>Объединяем территории и людей</p>
+  </div>
+</section>
+
+<div class="wrap bento">
+  <div class="grid">
+    <a class="card c-objects rv" href="https://ms11.ru/obekty">
+      <h3>Наши<br>объекты</h3>
+      <div class="count">93 объекта в 15 регионах</div>
+      <svg class="map" id="mini-map" aria-hidden="true"></svg>
+    </a>
+    <a class="card c-ceo rv" href="https://ms11.ru/o-kompanii/struktura/rukovodstvo">
+      <h3>Руссу<br>Николай<br>Александрович</h3>
+      <div class="role">Генеральный директор</div>
+      <img src="img/ceo.png" alt="Руссу Николай Александрович">
+    </a>
+    <a class="card c-about rv" href="https://ms11.ru/o-kompanii"><h3>О компании</h3></a>
+    <a class="card c-act rv" href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 30h40M8 30v6M40 30v6M10 30c2-10 8-16 14-16s12 6 14 16"/><path d="M16 30v-9M24 30V16M32 30v-9M12 30v-5M36 30v-5"/></svg>
+      <h3>Деятельность</h3>
+    </a>
+    <a class="card c-prod rv" href="https://ms11.ru/produkciya">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 42h36M9 42V16h14v26M23 42V8h12v34M35 42V24h8v18"/><path d="M13 21h2M17 21h2M13 27h2M17 27h2M13 33h2M17 33h2M27 13h2M27 19h2M27 25h2M27 31h2M39 29h1M39 35h1"/></svg>
+      <h3>Продукция</h3>
+    </a>
+    <div class="card c-news rv">
+      <h3>Новости</h3>
+      <div class="news">
+        <a href="https://ms11.ru/novosti/s-operezheniem-grafika-pochti-na-4-mesyaca-v-orenburge-otkryto-dvizhenie-po-novomu-mostu"><img src="img/news-10_3.jpg" alt="" loading="lazy"><div><time datetime="2026-09-03">3 сентября 2026</time><span>С опережением графика почти на 4 месяца: в Оренбурге открыто движение по новому мосту через реку Сакмару</span></div></a>
+        <a href="https://ms11.ru/novosti/vypusknoy-bazovoy-kafedry-mostostroy-11-nps"><img src="img/news-dsc02964.jpg" alt="" loading="lazy"><div><time datetime="2026-07-13">13 июля 2026</time><span>Выпускной базовой кафедры «Мостострой-11» НПС</span></div></a>
+        <a href="https://ms11.ru/novosti/rekonstrukciya-gidrotehnicheskih-sooruzheniy-morskogo-porta-korsakov-na-sahline-0"><img src="img/news-kas00316.jpg" alt="" loading="lazy"><div><time datetime="2026-07-08">8 июля 2026</time><span>Реконструкция гидротехнических сооружений морского порта Корсаков на Сахалине</span></div></a>
+        <a href="https://ms11.ru/novosti/itogi-konkursa-mehanizatorov-dorozhno-stroitelnoy-otrasli-2026"><img src="img/news-kas09125.jpg" alt="" loading="lazy"><div><time datetime="2026-06-20">20 июня 2026</time><span>Итоги конкурса механизаторов дорожно-строительной отрасли — 2026</span></div></a>
+      </div>
+      <a class="more" href="https://ms11.ru/novosti">Все новости <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+<section class="block wrap">
+  <h2 class="title rv">Основные направления деятельности</h2>
+  <div class="dirs">
+    <a class="dir rv" href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo"><img src="img/dir-11.svg" alt="">Строительство объектов транспортной инфраструктуры</a>
+    <a class="dir rv" href="https://ms11.ru/deyatelnost/promyshlennoe-i-grazhdanskoe-stroitelstvo"><img src="img/dir-21.svg" alt="">Строительство объектов промышленно-гражданского назначения</a>
+    <a class="dir rv" href="https://ms11.ru/deyatelnost/stroitelstvo-avtomobilnih-dorog"><img src="img/dir-31.svg" alt="">Строительство автомобильных дорог</a>
+    <a class="dir rv" href="https://ms11.ru/deyatelnost/proektirovanie"><img src="img/dir-41.svg" alt="">Проектирование</a>
+    <a class="dir rv" href="https://ms11.ru/deyatelnost/tehnicheskoe-osnashchenie"><img src="img/dir-51.svg" alt="">Производство строительных материалов</a>
+    <a class="dir rv" href="https://ms11.ru/deyatelnost/obrazovatelnaya-deyatelnost"><img src="img/dir-edu.png" alt="">Образовательная деятельность</a>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2 class="title rv">Цифровое строительство</h2>
+  <div class="digital">
+    <div class="d-map rv">
+      <div class="chip"><i></i>Карта использования MStroy</div>
+      <svg id="big-map" role="img" aria-label="Регионы, где работает платформа MStroy"></svg>
+    </div>
+    <div class="d-stats rv">
+      <h4>Статистика:</h4>
+      <div class="stat"><b data-count="93">93</b><small>объекта на платформе</small></div>
+      <div class="stat"><b data-count="15">15</b><small>регионов присутствия</small></div>
+    </div>
+    <a class="d-mstroy rv" href="https://mstroy.tech/" target="_blank" rel="noopener">
+      <img class="mstroy-logo" src="img/logos/mstroy.svg" alt="MStroy — платформа цифрового строительства" width="305" height="89">
+      <svg class="bld" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M6 42h36M9 42V16h14v26M23 42V8h12v34M35 42V24h8v18"/></svg>
+      <p>Платформа цифрового строительства MStroy</p>
+    </a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="nps rv">
+    <div class="nps-head">
+      <div>
+        <div class="nps-kicker">Группа компаний</div>
+        <h2 class="title">Входим в группу компаний Нацпроектстрой</h2>
+        <img class="nps-logo" src="img/nps/nps-logo.svg" alt="Нацпроектстрой">
+      </div>
+      <div>
+        <p class="nps-text">Ведущий российский инфраструктурный холдинг: проектирует, строит и обслуживает объекты автодорожной, железнодорожной, энергетической и портовой инфраструктуры.</p>
+        <a class="nps-link" href="https://npsgk.ru/about/" target="_blank" rel="noopener">npsgk.ru <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="nps-stats">
+      <div class="nps-stat"><b data-count="100">100</b><small>компаний по всей России</small></div>
+      <div class="nps-stat"><b data-count="100000" data-prefix="&gt;">&gt;100 000</b><small>сотрудников</small></div>
+      <div class="nps-stat"><b data-count="10000">10 000</b><small>единиц строительной техники</small></div>
+      <div class="nps-stat"><b data-count="9">9</b><small>стран — география международной деятельности</small></div>
+    </div>
+    <div class="car-head">
+      <h3 id="car-title">Мосты группы</h3>
+      <div class="car-nav">
+        <button class="car-prev" aria-label="Предыдущие мосты" aria-controls="car">←</button>
+        <button class="car-next" aria-label="Следующие мосты" aria-controls="car">→</button>
+      </div>
+    </div>
+    <div class="car" id="car" tabindex="0" role="region" aria-labelledby="car-title">
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p1.jpg" alt="" loading="lazy" draggable="false"></figure><span>Звездный мост</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p2.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мост через реку Каму на обходе Нижнекамска</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p3.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мостовой переход через реку Волгу на обходе г. Тольятти</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p4.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мостовой переход через Оку М-12 «Восток»</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p5.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мостовой переход через реку Волгу в Казани</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p6.jpg" alt="" loading="lazy" draggable="false"></figure><span>Высокогорский мост через реку Енисей</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p7.jpg" alt="" loading="lazy" draggable="false"></figure><span>Большой Смоленский мост</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p8.jpg" alt="" loading="lazy" draggable="false"></figure><span>Архангельский мост через реку Шексну</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap">
+  <h2 class="title rv">Галерея объектов</h2>
+  <div class="gallery">
+    <div class="g big rv"><button class="g-zoom" aria-label="Открыть фото: Путепровод на ПК 87"><figure><img src="img/g1.jpg" alt="Путепровод на ПК 87 окружной автодороги г. Тюмени" loading="lazy"></figure></button><a href="https://ms11.ru/obekty/#node-1063">Путепровод на ПК 87 окружной автодороги г. Тюмени (IV пусковой комплекс)</a></div>
+    <div class="g big rv"><button class="g-zoom" aria-label="Открыть фото: мостовой переход через Туру"><figure><img src="img/g2.jpg" alt="Мостовой переход через реку Туру" loading="lazy"></figure></button><a href="https://ms11.ru/obekty/#node-1086">Реконструкция мостового перехода через реку Туру</a></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: окружная дорога Тюмени"><figure><img src="img/g3.jpg" alt="Окружная автомобильная дорога г. Тюмени" loading="lazy"></figure></button><a href="https://ms11.ru/obekty/#node-1068">Строительство окружной автомобильной дороги г. Тюмени. III пусковой комплекс</a></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: Площадь 400-летия Тюмени"><figure><img src="img/g4.jpg" alt="Площадь 400-летия Тюмени" loading="lazy"></figure></button><a href="https://ms11.ru/obekty/#node-955">Реконструкция Площади 400-летия Тюмени</a></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: парк «Россия — Моя история»"><figure><img src="img/g5.jpg" alt="Исторический парк «Россия — Моя история»" loading="lazy"></figure></button><a href="https://ms11.ru/obekty/#node-998">Исторический парк «Россия — Моя история»</a></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: ЖК «На Орловской»"><figure><img src="img/g6.jpg" alt="ЖК «На Орловской»" loading="lazy"></figure></button><a href="https://ms11.ru/obekty/#node-1069">ЖК «На Орловской» (ул. Орловская, 58)</a></div>
+  </div>
+  <div class="gallery-foot rv"><a class="btn" href="https://ms11.ru/obekty">Все объекты <span aria-hidden="true">→</span></a></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#" class="brand" aria-label="НПС // Мостострой-11"><img class="logo-w" src="img/logos/ms11-white.png" alt="" width="275" height="16"></a>
+        <a class="f-phone" href="tel:+73452540300">+7 (3452) 540-300</a>
+        <div class="f-group">Входит в <a href="https://npsgk.ru/" target="_blank" rel="noopener">ГК «Нацпроектстрой»</a></div>
+      </div>
+      <div><h5>О компании</h5><ul>
+        <li><a href="https://ms11.ru/o-kompanii">О компании</a></li>
+        <li><a href="https://ms11.ru/o-kompanii/karera">Карьера</a></li>
+        <li><a href="https://ms11.ru/o-kompanii/struktura/rukovodstvo">Руководство</a></li>
+        <li><a href="https://ms11.ru/o-kompanii/istoriya-kompanii">История</a></li>
+      </ul></div>
+      <div><h5>Деятельность</h5><ul>
+        <li><a href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo">Транспортное строительство</a></li>
+        <li><a href="https://ms11.ru/deyatelnost/stroitelstvo-avtomobilnih-dorog">Автомобильные дороги</a></li>
+        <li><a href="https://ms11.ru/deyatelnost/proektirovanie">Проектирование</a></li>
+        <li><a href="https://ms11.ru/deyatelnost/postavshchikam">Поставщикам</a></li>
+      </ul></div>
+      <div><h5>Пресс-центр</h5><ul>
+        <li><a href="https://ms11.ru/novosti">Новости</a></li>
+        <li><a href="https://ms11.ru/obekty">Наши объекты</a></li>
+        <li><a href="https://ms11.ru/kontakty">Контакты</a></li>
+        <li><a href="https://team-ms11.ru/">Вакансии</a></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2012–2026 АО «Мостострой-11»</span>
+      <a href="https://ms11.ru/politika-konfidencialnosti-v-otnoshenii-obrabotki-personalnyh-dannyh">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="panel-head">
+      <a href="#" class="brand" aria-label="НПС // Мостострой-11"><img class="logo-d" src="img/logos/ms11-dark.png" alt="" width="275" height="16" style="display:block"></a>
+      <button class="close" aria-label="Закрыть меню">×</button>
+    </div>
+    <div class="cols">
+      <div><h6>О компании</h6><ul>
+        <li><a href="https://ms11.ru/o-kompanii">О компании</a></li><li><a href="https://ms11.ru/o-kompanii/karera">Карьера</a></li>
+        <li><a href="https://ms11.ru/o-kompanii/struktura">Структура</a></li><li><a href="https://ms11.ru/o-kompanii/struktura/rukovodstvo">Руководство</a></li>
+        <li><a href="https://ms11.ru/o-kompanii/socialnaya-politika">Социальная политика</a></li><li><a href="https://ms11.ru/o-kompanii/istoriya-kompanii">История</a></li>
+        <li><a href="https://mstroy.tech/">Платформа MStroy</a></li></ul></div>
+      <div><h6>Деятельность</h6><ul>
+        <li><a href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo">Транспортное строительство</a></li><li><a href="https://ms11.ru/deyatelnost/tehnicheskoe-osnashchenie">Техническое оснащение</a></li>
+        <li><a href="https://ms11.ru/deyatelnost/promyshlennoe-i-grazhdanskoe-stroitelstvo">Промышленное и гражданское строительство</a></li><li><a href="https://ms11.ru/deyatelnost/stroitelstvo-avtomobilnih-dorog">Строительство автомобильных дорог</a></li>
+        <li><a href="https://ms11.ru/deyatelnost/proektirovanie">Проектирование</a></li><li><a href="https://ms11.ru/deyatelnost/kontrol-kachestva">Контроль качества</a></li>
+        <li><a href="https://ms11.ru/deyatelnost/zakazchiki-i-partnery">Заказчики и партнёры</a></li><li><a href="https://ms11.ru/deyatelnost/postavshchikam">Поставщикам</a></li>
+        <li><a href="https://ms11.ru/deyatelnost/obrazovatelnaya-deyatelnost">Образовательная деятельность</a></li></ul></div>
+      <div><h6>Продукция</h6><ul>
+        <li><a href="https://ms11.ru/produkciya/metallokonstrukcii">Металлоконструкции</a></li><li><a href="https://ms11.ru/produkciya/armatura-i-armaturnye-izdeliya">Арматурные изделия</a></li>
+        <li><a href="https://ms11.ru/produkciya/svetoprozrachnye-konstrukcii">Светопрозрачные конструкции</a></li><li><a href="https://ms11.ru/produkciya/beton">Бетон</a></li>
+        <li><a href="https://ms11.ru/produkciya/zhelezobetonnye-izdeliya">Железобетонные изделия</a></li><li><a href="https://ms11.ru/produkciya/realizaciya-nelikvidov">Реализация неликвидов</a></li></ul></div>
+      <div><h6>Недвижимость</h6><ul>
+        <li><a href="https://ndv.ms11.ru/">Главная</a></li><li><a href="https://ndv.ms11.ru/kvartiry">Квартиры</a></li>
+        <li><a href="https://ndv.ms11.ru/kak-kupit">Как купить</a></li><li><a href="https://ndv.ms11.ru/kommercheskaya-nedvizhimost">Коммерческая недвижимость</a></li>
+        <li><a href="https://ndv.ms11.ru/garazhi-i-parkingi">Гаражи и паркинги</a></li></ul></div>
+      <div><h6>Пресс-центр</h6><ul>
+        <li><a href="https://ms11.ru/novosti">Новости</a></li><li><a href="https://ms11.ru/obekty">Наши объекты</a></li></ul></div>
+      <div><h6>Контакты</h6><ul>
+        <li><a href="https://ms11.ru/kontakty">Контакты</a></li><li><a href="tel:+73452540300">+7 (3452) 540-300</a></li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <span class="lb-n" aria-live="polite"></span>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-prev" aria-label="Предыдущее фото">←</button>
+  <button class="lb-next" aria-label="Следующее фото">→</button>
+  <button class="lb-x" aria-label="Закрыть">×</button>
+</div>
+
+<script src="russia-map.js"></script>
+<script>
+(() => {
+  // regions with objects — from ms11.ru «География деятельности» (+ Kazakhstan: 2, not on the map)
+  const ON = {tu:49,ht:21,ya:5,ks:4,bs:2,om:2,kj:1,kr:1,mc:1,nn:1,pe:1,pr:1,ta:1,vo:1};
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+
+  function draw(svg, withDots){
+    const M = window.RU_MAP; if (!M || !svg) return;
+    svg.setAttribute('viewBox', `0 0 ${M.w} ${M.h}`);
+    const hits = [];
+    for (const [code, [d, name]] of Object.entries(M.p)){
+      const p = el('path', {d});
+      if (ON[code]){
+        p.classList.add('on');
+        const t = el('title', {}); t.textContent = `${name}: объектов — ${ON[code]}`; p.appendChild(t);
+        hits.push([p, ON[code]]);
+      }
+      svg.appendChild(p);
+    }
+    if (!withDots) return;
+    requestAnimationFrame(() => hits.forEach(([p, n], i) => {
+      const b = p.getBBox(), cx = b.x + b.width/2, cy = b.y + b.height/2, r = 4 + Math.min(6, Math.sqrt(n));
+      const ring = el('circle', {class:'dot-pulse', cx, cy, r}); ring.style.animationDelay = (i*.25)+'s';
+      svg.append(ring, el('circle', {class:'dot', cx, cy, r}));
+    }));
+  }
+  draw(document.getElementById('mini-map'), false);
+  draw(document.getElementById('big-map'), true);
+
+  // menu
+  const menu = document.getElementById('menu'), burger = document.querySelector('.burger');
+  const setMenu = open => {
+    menu.classList.toggle('open', open); menu.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : '';
+    (open ? menu.querySelector('.close') : burger).focus();
+  };
+  burger.addEventListener('click', () => setMenu(true));
+  menu.querySelector('.close').addEventListener('click', () => setMenu(false));
+  menu.addEventListener('click', e => { if (e.target === menu) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
+
+  // reveal + counters
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n, pre='') => pre + Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' ');
+  const count = node => {
+    const to = +node.dataset.count, pre = node.dataset.prefix || ''; if (reduce) return;
+    const t0 = performance.now(), dur = 1400;
+    const step = t => { const k = Math.min(1, (t-t0)/dur); node.textContent = fmt(to*(1-Math.pow(1-k,3)), pre); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+
+  // sticky header: transparent over hero, frosted bar after it
+  const top = document.querySelector('.top'), hero = document.querySelector('.hero');
+  const onScroll = () => top.classList.toggle('solid', scrollY > Math.min(120, hero.offsetHeight * .2));
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // hero video: fade in when playable, drop on error / reduced motion
+  const vid = document.querySelector('.hero-video');
+  if (vid){
+    if (reduce) vid.remove();
+    else {
+      const kill = () => vid.remove();
+      vid.addEventListener('playing', () => vid.classList.add('ready'), {once:true});
+      vid.addEventListener('error', kill, true);
+      vid.querySelector('source')?.addEventListener('error', kill);
+      if (vid.networkState === 3) kill(); // source already failed before this script ran
+      const p = vid.play(); if (p && p.catch) p.catch(() => {});
+    }
+  }
+
+  // bento: subtle 3D tilt + spotlight (mouse only)
+  if (!reduce && matchMedia('(pointer: fine)').matches){
+    document.querySelectorAll('.bento .card').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
+        c.classList.add('tilt');
+        c.style.setProperty('--mx', x*100+'%'); c.style.setProperty('--my', y*100+'%');
+        const k = c.classList.contains('c-news') ? 1.5 : 4;
+        c.style.transform = `perspective(900px) rotateX(${(.5-y)*k}deg) rotateY(${(x-.5)*k}deg) translateY(-3px)`;
+      });
+      c.addEventListener('pointerleave', () => { c.classList.remove('tilt'); c.style.transform = ''; });
+    });
+  }
+
+  // carousel: arrows, wheel (native), drag with mouse
+  const car = document.getElementById('car');
+  if (car){
+    const prev = document.querySelector('.car-prev'), next = document.querySelector('.car-next');
+    const stepW = () => (car.querySelector('.slide')?.offsetWidth || 300) + 16;
+    const sync = () => { prev.disabled = car.scrollLeft < 4; next.disabled = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4; };
+    prev.addEventListener('click', () => car.scrollBy({left: -stepW()}));
+    next.addEventListener('click', () => car.scrollBy({left: stepW()}));
+    car.addEventListener('scroll', sync, {passive:true}); addEventListener('resize', sync); sync();
+    car.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight'){ e.preventDefault(); car.scrollBy({left: stepW()}); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); car.scrollBy({left: -stepW()}); }
+    });
+    let down = null, moved = false;
+    car.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = {x: e.clientX, s: car.scrollLeft}; moved = false; });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 5){ moved = true; car.classList.add('drag'); }
+      if (moved) car.scrollLeft = down.s - dx;
+    });
+    addEventListener('pointerup', () => {
+      if (!down) return; down = null;
+      if (moved){
+        car.classList.remove('drag');
+        const w = stepW(); car.scrollTo({left: Math.round(car.scrollLeft / w) * w});
+        car.addEventListener('click', ev => ev.preventDefault(), {capture:true, once:true});
+      }
+    });
+  }
+
+  // gallery lightbox
+  const lb = document.getElementById('lb');
+  const items = [...document.querySelectorAll('.g')].map(g => ({img: g.querySelector('img'), link: g.querySelector('a'), btn: g.querySelector('.g-zoom')}));
+  let cur = 0, opener = null;
+  const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'), lbN = lb.querySelector('.lb-n');
+  const show = i => {
+    cur = (i + items.length) % items.length; const it = items[cur];
+    lbImg.src = it.img.currentSrc || it.img.src; lbImg.alt = it.img.alt;
+    lbCap.innerHTML = ''; const a = it.link.cloneNode(true); lbCap.appendChild(a);
+    lbN.textContent = `${cur+1} / ${items.length}`;
+  };
+  const openLb = i => { opener = document.activeElement; show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; requestAnimationFrame(() => lb.querySelector('.lb-x').focus()); };
+  const closeLb = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; opener?.focus(); };
+  items.forEach((it, i) => it.btn.addEventListener('click', () => openLb(i)));
+  lb.querySelector('.lb-x').addEventListener('click', closeLb);
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(cur-1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(cur+1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') show(cur-1);
+    else if (e.key === 'ArrowRight') show(cur+1);
+    else if (e.key === 'Tab'){
+      const f = [...lb.querySelectorAll('button, a[href]')]; const first = f[0], last = f[f.length-1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      else if (!lb.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+    }
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target);
+  }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach((n, i) => { n.style.transitionDelay = (i%4)*70+'ms'; io.observe(n); });
+})();
+</script>
+</body>
+</html>
