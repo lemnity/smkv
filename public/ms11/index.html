@@ -179,18 +179,24 @@ h2.title.in::before{transform:scaleX(1)}
 .chip i{width:14px;height:14px;border-radius:50%;background:var(--red)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 14px;margin-top:32px}
-.g{display:flex;flex-direction:column;gap:18px}
-.g.big{grid-column:span 2}
-.g figure{overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:var(--light)}
-.g.big figure{aspect-ratio:16/7}
-.g img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
-.g:hover img{transform:scale(1.05)}
-.g-zoom{all:unset;cursor:zoom-in;display:block;border-radius:12px;position:relative}
-.g-zoom::after{content:"";position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23044b76' stroke-width='2'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
-.g:hover .g-zoom::after,.g-zoom:focus-visible::after{opacity:1;transform:none}
-.g a{font-size:15px;color:var(--ink);line-height:1.4;padding:0;transition:color .2s}
-.g a:hover{color:var(--blue)}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(180px,15vw,300px);gap:12px;margin-top:32px}
+.gallery .g{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;background:var(--abyss,#04233a)}
+.gallery .g:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery .g:nth-child(4),.gallery .g:nth-child(5),.gallery .g:nth-child(6){grid-column:span 2}
+.gallery .g-zoom{all:unset;position:absolute;inset:0;cursor:zoom-in;display:block}
+.gallery .g figure{margin:0;width:100%;height:100%}
+.gallery .g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.gallery .g:hover img{transform:scale(1.06)}
+.gallery .g::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,22,38,0) 40%,rgba(2,22,38,.85));opacity:.55;transition:opacity .5s}
+.gallery .g:hover::before,.gallery .g:focus-within::before{opacity:1}
+.g-cap{position:absolute;z-index:2;left:20px;right:84px;bottom:18px;pointer-events:none;color:#fff}
+.g-k{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gallery .g-cap a{display:block;color:#fff;font-size:16px;line-height:1.3;max-width:34ch;max-height:0;overflow:hidden;opacity:0;margin-top:10px;transition:max-height .6s var(--ease-out),opacity .4s;pointer-events:auto}
+.gallery .g:nth-child(1) .g-cap a{font-size:clamp(20px,1.6vw,26px)}
+.gallery .g:hover .g-cap a,.gallery .g:focus-within .g-cap a{max-height:5em;opacity:1}
+.gallery .g-zoom::after{content:"";position:absolute;z-index:3;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23044b76' stroke-width='2'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s}
+.gallery .g:hover .g-zoom::after,.gallery .g-zoom:focus-visible::after{opacity:1;transform:none}
+.gallery .g-zoom:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px;border-radius:var(--r)}
 
 /* ---------- NPS group (after npsgk.ru: project video slider, numbers, CEO word, divisions) ---------- */
 section.grp-sec{margin-top:var(--sec);padding:var(--sec) 0;background:var(--abyss);color:#fff;position:relative;overflow:hidden;isolation:isolate}
@@ -404,13 +410,19 @@ footer a:hover{color:#fff}
   .c-news .news{grid-template-columns:1fr}
   .dx{grid-template-columns:1fr}
   .dx-stage{min-height:420px;order:-1}
-  .gallery{grid-template-columns:1fr 1fr}
   .lb .lb-prev,.lb .lb-next{top:auto;bottom:20px;translate:none}
   .f-grid{grid-template-columns:1fr 1fr}
   .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
-  .gallery{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .gallery .g:nth-child(n){grid-column:auto;grid-row:auto}
+  .gallery .g:nth-child(1),.gallery .g:nth-child(4){grid-column:span 2}
+  .gallery .g::before{opacity:1}
+  .g-cap{left:14px;right:14px;bottom:12px}
+  .gallery .g-cap a{max-height:5em;opacity:1;font-size:14px}
+  .gallery .g:nth-child(1) .g-cap a{font-size:16px}
+  .gallery .g:not(:nth-child(1)):not(:nth-child(4)) .g-k{display:none}
   .dx-stage{display:none}
   .dx-list{border:0;gap:12px}
   .dx-i{min-height:150px;align-content:end;grid-template-columns:34px minmax(0,1fr) 30px;padding:18px;border:0;border-radius:var(--r);overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(2,22,38,.15),rgba(2,22,38,.85)),var(--img) center/cover}
@@ -418,8 +430,6 @@ footer a:hover{color:#fff}
   .dx-i .dx-n,.dx-i.dx-act .dx-n{color:#fff}
   .dx-i.dx-act{color:#fff;background:linear-gradient(180deg,rgba(2,22,38,.15),rgba(2,22,38,.85)),var(--img) center/cover}
   .dx-i .dx-a,.dx-i.dx-act .dx-a{opacity:1;background:var(--red);border-color:var(--red);color:#fff}
-  .g.big{grid-column:auto}
-  .g.big figure{aspect-ratio:16/9}
   .f-grid,.cols{grid-template-columns:1fr}
   .c-ceo h3{max-width:60%}
 }
@@ -1083,12 +1093,12 @@ html:not(.loading) .ld{pointer-events:none}
 <section class="block wrap">
   <h2 class="title rv">Галерея объектов</h2>
   <div class="gallery">
-    <div class="g big rv"><button class="g-zoom" aria-label="Открыть фото: Путепровод на ПК 87"><figure><img src="img/g1.jpg" alt="Путепровод на ПК 87 окружной автодороги г. Тюмени" loading="lazy"></figure></button><a href="#">Путепровод на ПК 87 окружной автодороги г. Тюмени (IV пусковой комплекс)</a></div>
-    <div class="g big rv"><button class="g-zoom" aria-label="Открыть фото: мостовой переход через Туру"><figure><img src="img/g2.jpg" alt="Мостовой переход через реку Туру" loading="lazy"></figure></button><a href="#">Реконструкция мостового перехода через реку Туру</a></div>
-    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: окружная дорога Тюмени"><figure><img src="img/g3.jpg" alt="Окружная автомобильная дорога г. Тюмени" loading="lazy"></figure></button><a href="#">Строительство окружной автомобильной дороги г. Тюмени. III пусковой комплекс</a></div>
-    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: Площадь 400-летия Тюмени"><figure><img src="img/g4.jpg" alt="Площадь 400-летия Тюмени" loading="lazy"></figure></button><a href="#">Реконструкция Площади 400-летия Тюмени</a></div>
-    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: парк «Россия — Моя история»"><figure><img src="img/g5.jpg" alt="Исторический парк «Россия — Моя история»" loading="lazy"></figure></button><a href="#">Исторический парк «Россия — Моя история»</a></div>
-    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: ЖК «На Орловской»"><figure><img src="img/g6.jpg" alt="ЖК «На Орловской»" loading="lazy"></figure></button><a href="#">ЖК «На Орловской» (ул. Орловская, 58)</a></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: Путепровод на ПК 87"><figure><img src="img/g1.jpg" alt="Путепровод на ПК 87 окружной автодороги г. Тюмени" loading="lazy"></figure></button><div class="g-cap"><span class="g-k">Путепровод</span><a href="#">Путепровод на ПК 87 окружной автодороги г. Тюмени (IV пусковой комплекс)</a></div></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: мостовой переход через Туру"><figure><img src="img/g2.jpg" alt="Мостовой переход через реку Туру" loading="lazy"></figure></button><div class="g-cap"><span class="g-k">Мост</span><a href="#">Реконструкция мостового перехода через реку Туру</a></div></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: окружная дорога Тюмени"><figure><img src="img/g3.jpg" alt="Окружная автомобильная дорога г. Тюмени" loading="lazy"></figure></button><div class="g-cap"><span class="g-k">Дорога</span><a href="#">Строительство окружной автомобильной дороги г. Тюмени. III пусковой комплекс</a></div></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: Площадь 400-летия Тюмени"><figure><img src="img/g4.jpg" alt="Площадь 400-летия Тюмени" loading="lazy"></figure></button><div class="g-cap"><span class="g-k">Благоустройство</span><a href="#">Реконструкция Площади 400-летия Тюмени</a></div></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: парк «Россия — Моя история»"><figure><img src="img/g5.jpg" alt="Исторический парк «Россия — Моя история»" loading="lazy"></figure></button><div class="g-cap"><span class="g-k">Общественное здание</span><a href="#">Исторический парк «Россия — Моя история»</a></div></div>
+    <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: ЖК «На Орловской»"><figure><img src="img/g6.jpg" alt="ЖК «На Орловской»" loading="lazy"></figure></button><div class="g-cap"><span class="g-k">Жилой комплекс</span><a href="#">ЖК «На Орловской» (ул. Орловская, 58)</a></div></div>
   </div>
   <div class="gallery-foot rv"><a class="btn" href="#">Все объекты <span aria-hidden="true">→</span></a></div>
 </section>
