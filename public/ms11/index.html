@@ -435,7 +435,8 @@ section.dig-sec{margin-top:var(--sec)}
 .dm-links path.tagl{stroke:var(--cyan);filter:drop-shadow(0 0 3px rgba(53,197,243,.8))}
 .dm-tag{position:absolute;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;background:var(--cyan);color:var(--abyss);font-size:15px;font-weight:500;pointer-events:none;opacity:0;transition:opacity .4s}
 .dm-tag.on{opacity:1}
-.dm-tag i{position:absolute;right:-8px;top:-8px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:13px;line-height:18px;text-align:center;font-weight:700}
+.dm-tag-x{position:absolute;right:-10px;top:-10px;width:22px;height:22px;border-radius:50%;border:0;padding:0;background:var(--red);color:#fff;font:700 15px/22px inherit;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(2,32,54,.4);transition:transform .2s,background .2s}
+.dm-tag-x:hover{background:var(--red-d);transform:scale(1.1)}
 .dm-regs{position:absolute;z-index:3;left:22px;right:22px;top:64px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding:2px 40px 2px 0}
 .dm-regs::-webkit-scrollbar{display:none}
 .dm-regs button{flex:none;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 6px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(2,32,54,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
@@ -904,7 +905,7 @@ html:not(.loading) .ld{pointer-events:none}
           <a class="dm-go" href="https://mstroy.tech/" target="_blank" rel="noopener">mstroy.tech <span aria-hidden="true">↗</span></a>
         </div>
         <svg class="dm-links" id="dm-links" aria-hidden="true"></svg>
-        <div class="dm-tag" id="dm-tag" hidden><span></span><i aria-hidden="true">+</i></div>
+        <div class="dm-tag" id="dm-tag" hidden><span></span><button type="button" class="dm-tag-x" id="dm-tag-x" aria-label="Сбросить выбор региона">×</button></div>
         <div class="om-main dm-main">
           <h3>93 объекта в 15 регионах</h3>
           <ul class="dm-mods"><li>Строительство</li><li>Исполнительная документация</li><li>Трудовые ресурсы</li><li>Строительный контроль</li><li>Машины и механизмы</li><li>Классификатор строительной информации</li></ul>
@@ -1461,9 +1462,8 @@ html:not(.loading) .ld{pointer-events:none}
         document.getElementById('dm-close').focus({preventScroll: true});
         const r = grid.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) window.scrollBy({top: r.top - 90, behavior: reduce ? 'auto' : 'smooth'});
       } else {
-        om.classList.remove('shown'); reset();
         await om.animate([{clipPath: 'inset(0px 0px 0px 0px round 14px)'}, {clipPath: rectClip()}], {duration: dur * .8, easing: E, fill: 'forwards'}).finished;
-        om.classList.remove('open'); om.getAnimations().forEach(a => a.cancel());
+        om.classList.remove('open'); om.classList.remove('shown'); om.getAnimations().forEach(a => a.cancel()); reset(true);
         card.focus({preventScroll: true});
       }
       busy = false;
@@ -1475,8 +1475,8 @@ html:not(.loading) .ld{pointer-events:none}
     const back = document.getElementById('dm-back'), title = document.getElementById('dm-title'), box = om.querySelector('.om-box');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let sel = null, zr = 0, seq = 0;
-    const zoom = target => new Promise(res => {
-      cancelAnimationFrame(zr); const from = vb.slice(), t0 = performance.now(), dur = still ? 0 : 900;
+    const zoom = (target, instant) => new Promise(res => {
+      cancelAnimationFrame(zr); const from = vb.slice(), t0 = performance.now(), dur = still || instant ? 0 : 900;
       const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
       const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = ease(k);
         vb = from.map((v, i) => v + (target[i] - v) * e); dsvg.setAttribute('viewBox', vb.join(' '));
@@ -1484,10 +1484,10 @@ html:not(.loading) .ld{pointer-events:none}
       zr = requestAnimationFrame(step);
     });
     const clear = () => { links.replaceChildren(); tag.classList.remove('on'); tag.hidden = true; dsvg.querySelectorAll('.site,.hub').forEach(n => n.remove()); };
-    const reset = async () => {
+    const reset = async instant => {
       const my = ++seq; clear(); if (sel){ sel.classList.remove('sel'); sel = null; }
       mapBox.classList.remove('zoomed'); mapBox.parentElement.classList.remove('zm'); back.hidden = true; title.textContent = 'Все регионы'; title.title = ''; mark(null); figures(null);
-      if (base) await zoom(base);
+      if (base) await zoom(base, instant);
     };
     const pick = async p => {
       if (!base) return; if (sel === p){ reset(); return; }
@@ -1542,7 +1542,8 @@ html:not(.loading) .ld{pointer-events:none}
       liveB.forEach((b, i) => { if (+b.dataset.count === v[i] && b.dataset.odo) return; b.dataset.count = v[i]; delete b.dataset.odo; b.textContent = fmt(v[i]); count(b); });
     };
     const mark = code => (code || regs.scrollTo({left: 0, behavior: still ? 'auto' : 'smooth'}), Object.entries(rb)).forEach(([c, b]) => { const on = c === code; b.setAttribute('aria-pressed', String(on)); if (on) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth'}); });
-    back.addEventListener('click', reset);
+    back.addEventListener('click', () => reset());
+    document.getElementById('dm-tag-x').addEventListener('click', e => { e.stopPropagation(); reset(); });
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (sel){ const p = sel; sel = null; p.classList.remove('sel'); pick(p); } }, 200); });
     document.getElementById('dm-close').addEventListener('click', () => setOpen(false));
     addEventListener('keydown', e => { if (e.key === 'Escape' && om.classList.contains('open') && !document.querySelector('.menu.open,.lb.open')) setOpen(false); });
