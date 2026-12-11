@@ -378,7 +378,7 @@ footer .brand img{width:260px}
 
 /* ---------- digital construction (MStroy) ---------- */
 section.dig-sec{margin-top:var(--sec)}
-.dig{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr) minmax(0,1fr);gap:14px;margin-top:32px;min-height:270px}
+.dig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr) minmax(0,1.6fr);gap:14px;margin-top:32px;min-height:330px}
 .d-map{background:var(--light)}
 .d-map path{fill:#c9dce8;stroke:var(--light)}
 .d-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;animation:scan 6s var(--ease-io) infinite}
@@ -386,6 +386,17 @@ section.dig-sec{margin-top:var(--sec)}
 .d-map .route{fill:none;stroke:var(--deep);stroke-width:1.4;stroke-dasharray:4 5;opacity:.55;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-18}}
 .d-map .spark{fill:#fff;stroke:var(--red);stroke-width:2}
+.d-live{position:absolute;z-index:2;top:0;right:0;bottom:0;width:min(270px,42%);padding:22px 22px 20px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(90deg,rgba(230,238,243,0),rgba(230,238,243,.92) 22%,var(--light) 40%)}
+.d-live h5{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.d-live h5.pl{font-weight:400;color:var(--muted)}
+.d-live ul{list-style:none;display:grid;gap:2px}
+.d-live li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);height:26px}
+.d-live li>i{flex:none;width:10px;height:10px;border-radius:50%;background:#3fbf6f;box-shadow:0 0 0 3px rgba(63,191,111,.18)}
+.d-live li.lv-r>i{background:var(--red);box-shadow:0 0 0 3px rgba(223,32,40,.15)}
+.d-live li b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums;color:var(--deep)}
+.d-map .d-lines{position:absolute;inset:0;left:0;top:0;z-index:1;width:100%;height:100%;pointer-events:none;overflow:visible}
+.d-lines path{fill:none;stroke:#3fbf6f;stroke-width:1.2;opacity:.85}
+.d-lines circle{fill:#3fbf6f}
 .d-st{position:relative;overflow:hidden;border-radius:var(--r);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--blue),var(--deep) 45%,var(--cyan) 100%);background-size:220% 220%;animation:hue 9s ease-in-out infinite alternate}
 @keyframes hue{to{background-position:100% 100%}}
 .d-st h4{font-weight:500;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);display:flex;align-items:center;gap:8px}
@@ -408,7 +419,7 @@ section.dig-sec{margin-top:var(--sec)}
 .dig-ring g:nth-child(2n){animation-direction:reverse;animation-duration:80s}
 .dig-ring circle{fill:var(--cyan)}
 @media(max-width:1100px){.dig{grid-template-columns:1fr 1fr}.dig .d-map{grid-column:1/-1;min-height:300px}}
-@media(max-width:620px){.dig{grid-template-columns:1fr}.d-st{flex-direction:row;flex-wrap:wrap}.d-st h4{width:100%}.d-st>div{flex:1}.d-ms{min-height:240px}}
+@media(max-width:620px){.dig{grid-template-columns:1fr}.dig .d-map{min-height:0;display:flex;flex-direction:column}.d-map #big-map{position:relative;left:-30%;top:auto;margin-top:-10%;height:280px}.d-live{position:relative;width:auto;background:var(--light);padding:18px 20px}.d-lines{display:none}.d-st{flex-direction:row;flex-wrap:wrap}.d-st h4{width:100%}.d-st>div{flex:1}.d-ms{min-height:240px}}
 
 /* ---------- buttons: one pill system ---------- */
 .btn,.btn-w,.vac-btns a{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15px;line-height:1;white-space:nowrap;transition:background var(--t-fast,.25s),color var(--t-fast,.25s)}
@@ -433,7 +444,7 @@ section.dig-sec{margin-top:var(--sec)}
 .odo-d{display:inline-block;height:1em;line-height:1;overflow:hidden;position:relative}
 .odo-d>span{display:flex;flex-direction:column;will-change:transform}
 .odo-d>span>i{font-style:normal;height:1em;line-height:1;display:block;text-align:center}
-.odo-s{display:inline-block;line-height:1}
+.odo-s{display:inline-block;line-height:1;white-space:pre}
 @media(prefers-reduced-motion:reduce){
 }
 
@@ -777,15 +788,6 @@ html:not(.loading) .ld{pointer-events:none}
 <section class="block wrap dig-sec" id="digital">
   <h2 class="title rv">Цифровое строительство</h2>
   <div class="dig">
-    <div class="d-map rv">
-      <div class="chip"><i></i>Карта использования MStroy</div>
-      <svg id="big-map" role="img" aria-label="Регионы, где работает платформа MStroy"></svg>
-    </div>
-    <div class="d-st rv">
-      <h4><i></i>Онлайн</h4>
-      <div><b data-count="93">93</b><small>объекта на платформе</small></div>
-      <div><b data-count="15">15</b><small>регионов присутствия</small></div>
-    </div>
     <a class="d-ms rv" id="d-ms" href="https://mstroy.tech/" target="_blank" rel="noopener">
       <svg class="dig-ring" id="dig-ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
       <img class="mstroy-logo" src="img/logos/mstroy.svg" alt="MStroy — платформа цифрового строительства" width="305" height="89">
@@ -793,6 +795,21 @@ html:not(.loading) .ld{pointer-events:none}
       <ul><li>№ 9846 в реестре ПО</li><li>100% отечественная</li></ul>
       <span class="go" aria-hidden="true">↗</span>
     </a>
+    <div class="d-st rv">
+      <h4><i></i>Онлайн</h4>
+      <div><b data-count="93">93</b><small>объекта на платформе</small></div>
+      <div><b data-count="15">15</b><small>регионов присутствия</small></div>
+    </div>
+    <div class="d-map rv">
+      <div class="chip"><i></i>Карта использования MStroy</div>
+      <svg id="big-map" role="img" aria-label="Регионы, где работает платформа MStroy"></svg>
+      <svg class="d-lines" id="d-lines" aria-hidden="true"></svg>
+      <div class="d-live" id="d-live">
+        <div><h5>Сейчас на объекте:</h5><ul><li class="lv-g"><i></i>Человек<b data-count="5689">5 689</b></li><li class="lv-g"><i></i>Машин<b data-count="125">125</b></li></ul></div>
+        <div><h5>Строительство</h5><ul><li class="lv-g"><i></i>Мосты<b data-count="1">1</b></li><li class="lv-g"><i></i>Объекты<b data-count="5">5</b></li></ul></div>
+        <div><h5 class="pl">Запланировано</h5><ul><li class="lv-r"><i></i>Мосты<b data-count="1">1</b></li><li class="lv-r"><i></i>Автострады<b data-count="2">2</b></li></ul></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1048,6 +1065,36 @@ html:not(.loading) .ld{pointer-events:none}
   }
   draw(document.getElementById('mini-map'), false);
   draw(document.getElementById('big-map'), true);
+
+  // leader lines: from each "live" item in the panel to an object dot on the map, drawn in when visible
+  (() => {
+    const box = document.querySelector('.d-map'), lines = document.getElementById('d-lines'), live = document.getElementById('d-live');
+    if (!box || !lines || !live) return;
+    let shown = false;
+    const build = () => {
+      if (getComputedStyle(lines).display === 'none') return;
+      const b = box.getBoundingClientRect(), lr = live.getBoundingClientRect();
+      const dots = [...box.querySelectorAll('#big-map .dot')].map(d => d.getBoundingClientRect())
+        .map(r => [r.left + r.width/2 - b.left, r.top + r.height/2 - b.top])
+        .filter(([x, y]) => x > 20 && x < lr.left - b.left - 30 && y > 60 && y < b.height - 20)
+        .sort((p, q) => q[0] - p[0]);
+      const items = [...live.querySelectorAll('li.lv-g>i')];
+      lines.replaceChildren();
+      items.forEach((it, i) => {
+        const t = dots[i % Math.max(1, dots.length)]; if (!t) return;
+        const r = it.getBoundingClientRect(), x = r.left - b.left, y = r.top + r.height/2 - b.top;
+        const mx = x - 70;
+        const path = el('path', {d: `M${x},${y} L${mx},${y} L${t[0]},${t[1]}`});
+        lines.append(path, el('circle', {cx: t[0], cy: t[1], r: 3}));
+        if (shown || reduceM) return;
+        const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+        path.animate([{strokeDashoffset: L}, {strokeDashoffset: 0}], {duration: 1100, delay: 300 + i * 180, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards'});
+      });
+    };
+    const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); requestAnimationFrame(() => requestAnimationFrame(() => { build(); shown = true; })); } }, {threshold: .4}).observe(box);
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => shown && build(), 150); });
+  })();
 
   // MStroy ring: dotted circles like the platform logo
   (() => {
