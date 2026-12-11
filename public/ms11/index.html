@@ -417,18 +417,30 @@ section.dig-sec{margin-top:var(--sec)}
 .dm-mods li{height:24px;padding:0 10px;font-size:12px;background:rgba(2,32,54,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media(max-width:860px){.dm-mods{display:none}.dm .om-box{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.dm-live{grid-template-columns:repeat(3,1fr)}}
 .dm .om-box{position:relative}
-.dm-map path.sel{fill:#fff}
+.dm-map path{transition:fill .5s}
+.dm-map.zoomed path{fill:#0a3150;stroke:#03223a}
+.dm-map.zoomed path.on{fill:#1d6189}
+.dm-map.zoomed path.on:hover{fill:#2a83b3}
+.dm-map.zoomed path.sel,.dm-map path.sel{fill:#fff;filter:drop-shadow(0 0 18px rgba(255,255,255,.35))}
 .dm-map.zoomed .route,.dm-map.zoomed .spark,.dm-map.zoomed .dot,.dm-map.zoomed .dot-pulse{display:none}
 .om.shown .om-box>.dm-main.zm>.dm-mods{opacity:0;pointer-events:none}
 .dm-main>h3{text-shadow:0 2px 14px rgba(2,32,54,.6)}
+.dm-main::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:120px;pointer-events:none;background:linear-gradient(180deg,rgba(2,32,54,.55),rgba(2,32,54,0))}
 .dm-map .site{fill:var(--blue)}
 .dm-map .hub{fill:var(--blue);stroke:#fff}
 .dm-links{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
-.dm-links path{fill:none;stroke:#7dffb0;stroke-width:1}
-.dm-links path.tagl{stroke:var(--cyan)}
+.dm-links path{fill:none;stroke:#7dffb0;stroke-width:1.6;filter:drop-shadow(0 0 3px rgba(125,255,176,.7))}
+.dm-links path.tagl{stroke:var(--cyan);filter:drop-shadow(0 0 3px rgba(53,197,243,.8))}
 .dm-tag{position:absolute;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;background:var(--cyan);color:var(--abyss);font-size:15px;font-weight:500;pointer-events:none;opacity:0;transition:opacity .4s}
 .dm-tag.on{opacity:1}
 .dm-tag i{position:absolute;right:-8px;top:-8px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:13px;line-height:18px;text-align:center;font-weight:700}
+.dm-regs{position:absolute;z-index:3;left:22px;right:22px;top:64px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding:2px 40px 2px 0}
+.dm-regs::-webkit-scrollbar{display:none}
+.dm-regs button{flex:none;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 6px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(2,32,54,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.dm-regs button:hover{background:rgba(2,32,54,.75);border-color:rgba(255,255,255,.45)}
+.dm-regs button b{min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.18);font-size:11px;font-weight:700;display:grid;place-items:center}
+.dm-regs button[aria-pressed="true"]{background:#fff;color:var(--deep);border-color:#fff}
+.dm-regs button[aria-pressed="true"] b{background:var(--red);color:#fff}
 .dm-back{position:absolute;z-index:3;right:20px;top:18px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(2,32,54,.4);color:#fff;font:inherit;font-size:14px;cursor:pointer;transition:background .2s}
 .dm-back:hover{background:rgba(2,32,54,.7)}
 .dm-map path.on{cursor:pointer}
@@ -895,7 +907,8 @@ html:not(.loading) .ld{pointer-events:none}
           <h3>93 объекта в 15 регионах</h3>
           <ul class="dm-mods"><li>Строительство</li><li>Исполнительная документация</li><li>Трудовые ресурсы</li><li>Строительный контроль</li><li>Машины и механизмы</li><li>Классификатор строительной информации</li></ul>
           <div class="om-map dm-map"><svg id="dm-svg" role="img" aria-label="Регионы, где работает платформа MStroy"></svg></div>
-          <button class="dm-back" id="dm-back" type="button" hidden>← Вся карта</button>
+          <div class="dm-regs" id="dm-regs" role="group" aria-label="Выбор региона"></div>
+          <button class="dm-back" id="dm-back" type="button" hidden>Вся Россия</button>
           <button class="om-close" id="dm-close" type="button"><span aria-hidden="true">✕</span>Закрыть</button>
         </div>
       </div>
@@ -1471,7 +1484,7 @@ html:not(.loading) .ld{pointer-events:none}
     const clear = () => { links.replaceChildren(); tag.classList.remove('on'); tag.hidden = true; dsvg.querySelectorAll('.site,.hub').forEach(n => n.remove()); };
     const reset = async () => {
       const my = ++seq; clear(); if (sel){ sel.classList.remove('sel'); sel = null; }
-      mapBox.classList.remove('zoomed'); mapBox.parentElement.classList.remove('zm'); back.hidden = true; title.textContent = 'MStroy · онлайн';
+      mapBox.classList.remove('zoomed'); mapBox.parentElement.classList.remove('zm'); back.hidden = true; title.textContent = 'MStroy · онлайн'; mark(null);
       if (base) await zoom(base);
     };
     const pick = async p => {
@@ -1479,10 +1492,10 @@ html:not(.loading) .ld{pointer-events:none}
       const my = ++seq; clear(); if (sel) sel.classList.remove('sel');
       sel = p; p.classList.add('sel'); mapBox.classList.add('zoomed'); mapBox.parentElement.classList.add('zm'); back.hidden = false;
       const code = p.dataset.code, name = window.RU_MAP.p[code][1];
-      title.textContent = `MStroy · ${name}`;
+      title.textContent = `MStroy · ${name.replace(/ автономный округ$/, ' АО')}`; mark(code);
       const b = p.getBBox(), ar = dsvg.clientWidth / Math.max(1, dsvg.clientHeight);
-      let h = Math.max(b.height * 1.6, b.width * 1.6 / ar, 60), w = h * ar;
-      await zoom([b.x + b.width/2 - w * .4, b.y + b.height/2 - h * .45, w, h]);
+      let h = Math.max(b.height * 1.9, b.width * 1.7 / ar, 60), w = h * ar;
+      await zoom([b.x + b.width/2 - w * .4, b.y + b.height/2 - h * .58, w, h]);
       if (my !== seq) return;
       // sites inside the region (sampled points that fall in its fill) and a hub near its centre
       const inside = (x, y) => { try { return p.isPointInFill(new DOMPoint(x, y)); } catch(e){ return true; } };
@@ -1507,6 +1520,15 @@ html:not(.loading) .ld{pointer-events:none}
       setTimeout(() => { if (my === seq) tag.classList.add('on'); }, still ? 0 : 600);
     };
     dsvg.addEventListener('click', e => { const p = e.target.closest('path.on'); if (p) pick(p); });
+    // region strip: one tap to jump to any region, the current one is highlighted
+    const regs = document.getElementById('dm-regs'), rb = {};
+    Object.entries(ON).sort((a, b) => b[1] - a[1]).forEach(([code, n]) => {
+      const nm = window.RU_MAP.p[code]?.[1]; if (!nm) return;
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `${nm.replace(/ автономный округ$/, ' АО')}<b>${n}</b>`; rb[code] = b; regs.appendChild(b);
+      b.addEventListener('click', () => { const p = dsvg.querySelector(`path[data-code="${code}"]`); if (p) pick(p); });
+    });
+    const mark = code => Object.entries(rb).forEach(([c, b]) => { const on = c === code; b.setAttribute('aria-pressed', String(on)); if (on) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth'}); });
     back.addEventListener('click', reset);
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (sel){ const p = sel; sel = null; p.classList.remove('sel'); pick(p); } }, 200); });
     document.getElementById('dm-close').addEventListener('click', () => setOpen(false));
