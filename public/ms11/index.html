@@ -409,7 +409,9 @@ section.dig-sec{margin-top:var(--sec)}
 .dm .om-close{right:auto;left:0;border-top-left-radius:0;border-top-right-radius:var(--r)}
 
 .dm-side{padding:18px 20px;gap:10px}
-.dm-side h4{padding-bottom:8px;font-size:15px}
+.dm-side h4{padding-bottom:8px;font-size:15px;min-width:0;white-space:nowrap}
+.dm-side h4 span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dm-side h4 .dm-dot{flex:none}
 .dm-main{padding:0;position:relative}
 .dm-main>h3{position:absolute;z-index:2;left:22px;top:18px;font-size:clamp(20px,1.8vw,28px);pointer-events:none}
 .dm-main>.dm-map{position:absolute;inset:0;margin:0;border-radius:0}
@@ -893,7 +895,7 @@ html:not(.loading) .ld{pointer-events:none}
     <div class="om-in">
       <div class="om-box">
         <div class="om-side dm-side">
-          <h4><i class="dm-dot"></i><span id="dm-title">MStroy · онлайн</span></h4>
+          <h4><i class="dm-dot"></i><span id="dm-title">Все регионы</span></h4>
           <div class="dm-live">
             <div><h5>Сейчас на объектах</h5><ul><li class="lv-g"><i></i>Человек<b data-count="5689">5 689</b></li><li class="lv-g"><i></i>Машин<b data-count="125">125</b></li></ul></div>
             <div><h5>Строительство</h5><ul><li class="lv-g"><i></i>Мосты<b data-count="1">1</b></li><li class="lv-g"><i></i>Объекты<b data-count="5">5</b></li></ul></div>
@@ -1484,7 +1486,7 @@ html:not(.loading) .ld{pointer-events:none}
     const clear = () => { links.replaceChildren(); tag.classList.remove('on'); tag.hidden = true; dsvg.querySelectorAll('.site,.hub').forEach(n => n.remove()); };
     const reset = async () => {
       const my = ++seq; clear(); if (sel){ sel.classList.remove('sel'); sel = null; }
-      mapBox.classList.remove('zoomed'); mapBox.parentElement.classList.remove('zm'); back.hidden = true; title.textContent = 'MStroy · онлайн'; mark(null);
+      mapBox.classList.remove('zoomed'); mapBox.parentElement.classList.remove('zm'); back.hidden = true; title.textContent = 'Все регионы'; title.title = ''; mark(null); figures(null);
       if (base) await zoom(base);
     };
     const pick = async p => {
@@ -1492,7 +1494,7 @@ html:not(.loading) .ld{pointer-events:none}
       const my = ++seq; clear(); if (sel) sel.classList.remove('sel');
       sel = p; p.classList.add('sel'); mapBox.classList.add('zoomed'); mapBox.parentElement.classList.add('zm'); back.hidden = false;
       const code = p.dataset.code, name = window.RU_MAP.p[code][1];
-      title.textContent = `MStroy · ${name.replace(/ автономный округ$/, ' АО')}`; mark(code);
+      title.textContent = name.replace(/ автономный округ$/, ' АО'); title.title = name; mark(code); figures(code);
       const b = p.getBBox(), ar = dsvg.clientWidth / Math.max(1, dsvg.clientHeight);
       let h = Math.max(b.height * 1.9, b.width * 1.7 / ar, 60), w = h * ar;
       await zoom([b.x + b.width/2 - w * .4, b.y + b.height/2 - h * .58, w, h]);
@@ -1528,7 +1530,18 @@ html:not(.loading) .ld{pointer-events:none}
       b.innerHTML = `${nm.replace(/ автономный округ$/, ' АО')}<b>${n}</b>`; rb[code] = b; regs.appendChild(b);
       b.addEventListener('click', () => { const p = dsvg.querySelector(`path[data-code="${code}"]`); if (p) pick(p); });
     });
-    const mark = code => Object.entries(rb).forEach(([c, b]) => { const on = c === code; b.setAttribute('aria-pressed', String(on)); if (on) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth'}); });
+    // demo figures per region (placeholder until the live MStroy feed is connected): scaled by the region's object count,
+    // with a stable per-region jitter so each region always shows the same numbers; they roll like the counters
+    const liveB = [...om.querySelectorAll('.dm-live li b')], TOTAL = liveB.map(b => +b.dataset.count);
+    const rnd = (code, k) => { let h = 0; for (const c of code + k) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h % 1000) / 1000; };
+    const figures = code => {
+      const v = !code ? TOTAL : (() => { const n = ON[code] || 1, f = n / 93;
+        return [Math.round(5689 * f * (.75 + rnd(code, 'p') * .5)) + 12, Math.max(1, Math.round(125 * f * (.7 + rnd(code, 'm') * .6))),
+                Math.floor(rnd(code, 'b') * 3), Math.max(1, Math.min(n, Math.round(n * (.15 + rnd(code, 'o') * .2)))),
+                Math.floor(rnd(code, 'pb') * 2.4), Math.floor(rnd(code, 'pr') * 3.4)]; })();
+      liveB.forEach((b, i) => { if (+b.dataset.count === v[i] && b.dataset.odo) return; b.dataset.count = v[i]; delete b.dataset.odo; b.textContent = fmt(v[i]); count(b); });
+    };
+    const mark = code => (code || regs.scrollTo({left: 0, behavior: still ? 'auto' : 'smooth'}), Object.entries(rb)).forEach(([c, b]) => { const on = c === code; b.setAttribute('aria-pressed', String(on)); if (on) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth'}); });
     back.addEventListener('click', reset);
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (sel){ const p = sel; sel = null; p.classList.remove('sel'); pick(p); } }, 200); });
     document.getElementById('dm-close').addEventListener('click', () => setOpen(false));
