@@ -126,10 +126,47 @@ section.block{padding-top:var(--sec)}
 h2.title{font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.15;text-transform:uppercase;letter-spacing:.01em;max-width:560px;position:relative;padding-top:18px}
 h2.title::before{content:"";position:absolute;left:0;top:0;width:48px;height:4px;border-radius:2px;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .8s .2s var(--ease-out)}
 h2.title.in::before{transform:scaleX(1)}
-.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:32px}
-.dir{display:flex;gap:16px;align-items:center;font-size:17px;line-height:1.3;padding:8px;margin:-8px;border-radius:12px;transition:background .2s}
-.dir:hover{background:var(--light)}
-.dir img{width:48px;height:48px;object-fit:contain;flex:none}
+.dx{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,3.2vw,64px);margin-top:36px;align-items:stretch}
+.dx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.dx-list li{flex:1}
+.dx-i{position:relative;height:100%;display:grid;grid-template-columns:34px 40px minmax(0,1fr) 30px;align-items:center;gap:18px;padding:16px 10px 16px 6px;border-bottom:1px solid var(--line);color:var(--muted);transition:color .35s,background .45s}
+.dx-i .dx-n{font-size:13px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#a3adb4;transition:color .35s}
+.dx-i img{width:40px;height:40px;object-fit:contain;opacity:.55;filter:grayscale(1);transition:opacity .35s,filter .35s}
+.dx-i .dx-t{font-size:18px;line-height:1.3}
+.dx-i .dx-a{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);opacity:0;transition:opacity .35s,background .35s,border-color .35s,color .35s}
+.dx-i .dx-a svg{width:12px;height:12px}
+.dx-i::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left}
+.dx-i.dx-act{color:var(--deep);background:linear-gradient(90deg,var(--light),rgba(230,238,243,0))}
+.dx-i.dx-act .dx-n{color:var(--red)}
+.dx-i.dx-act img{opacity:1;filter:none}
+.dx-i.dx-act .dx-a{opacity:1;background:var(--deep);border-color:var(--deep);color:#fff}
+.dx:not(.dx-auto) .dx-i.dx-act::after{transform:scaleX(1);transition:transform .5s var(--ease-out)}
+.dx.dx-auto .dx-i.dx-act::after{animation:dxp 5.5s linear forwards}
+@keyframes dxp{to{transform:scaleX(1)}}
+.dx-i:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.dx-stage{position:relative;min-height:460px;border-radius:var(--r);overflow:hidden;background:var(--abyss,#04233a);isolation:isolate}
+.dx-s{position:absolute;inset:0;z-index:0;visibility:hidden;clip-path:polygon(124% 0,124% 0,100% 100%,100% 100%);color:#fff}
+.dx-s.dx-was{z-index:1;visibility:visible;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.dx-s.dx-on{z-index:2;visibility:visible;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.dx-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease-out)}
+.dx-s.dx-on img{transform:scale(1)}
+.dx-s::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(2,22,38,.1) 30%,rgba(2,22,38,.88)),linear-gradient(90deg,rgba(2,22,38,.45),rgba(2,22,38,0) 60%)}
+.dx-c{position:absolute;z-index:2;left:clamp(24px,3vw,44px);right:clamp(24px,3vw,44px);bottom:clamp(24px,3vw,40px)}
+.dx-c>*{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.dx-s.dx-on .dx-c>*{opacity:1;transform:none}
+.dx-s.dx-on .dx-c>:nth-child(1){transition-delay:.35s}
+.dx-s.dx-on .dx-c>:nth-child(2){transition-delay:.45s}
+.dx-s.dx-on .dx-c>:nth-child(3){transition-delay:.55s}
+.dx-s.dx-on .dx-c>:nth-child(4){transition-delay:.65s}
+.dx-k{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:12px}
+.dx-k b{color:#fff;font-weight:600}
+.dx-c h3{font-size:clamp(24px,2vw,34px);line-height:1.15;margin:0 0 12px;max-width:22ch;color:#fff}
+.dx-c p{margin:0 0 22px;max-width:46ch;font-size:16px;line-height:1.5;color:rgba(255,255,255,.82)}
+.dx-more{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:#fff;color:var(--deep);font-size:15px;font-weight:600;transition:background .25s,color .25s}
+.dx-more:hover{background:var(--red);color:#fff}
+.dx-more svg{width:12px;height:12px}
+.dx-big{position:absolute;z-index:2;top:clamp(16px,2vw,28px);right:clamp(20px,2.4vw,36px);font-size:clamp(72px,7vw,120px);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4);font-variant-numeric:tabular-nums;opacity:0;transform:translateX(30px);transition:opacity .8s .3s,transform 1s .3s var(--ease-out)}
+.dx-s.dx-on .dx-big{opacity:1;transform:none}
 
 .d-map{position:relative;border-radius:var(--r);background:#fff;overflow:hidden;min-height:300px}
 .d-map svg{position:absolute;left:-30%;top:-40%;width:170%;height:auto}
@@ -365,14 +402,22 @@ footer a:hover{color:#fff}
   .c-act,.c-prod{grid-column:auto;min-height:160px}
   .c-news{grid-column:1/3}
   .c-news .news{grid-template-columns:1fr}
-  .dirs{grid-template-columns:1fr 1fr}
+  .dx{grid-template-columns:1fr}
+  .dx-stage{min-height:420px;order:-1}
   .gallery{grid-template-columns:1fr 1fr}
   .lb .lb-prev,.lb .lb-next{top:auto;bottom:20px;translate:none}
   .f-grid{grid-template-columns:1fr 1fr}
   .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
-  .dirs,.gallery{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .dx-stage{display:none}
+  .dx-list{border:0;gap:12px}
+  .dx-i{min-height:150px;align-content:end;grid-template-columns:34px minmax(0,1fr) 30px;padding:18px;border:0;border-radius:var(--r);overflow:hidden;color:#fff;background:linear-gradient(180deg,rgba(2,22,38,.15),rgba(2,22,38,.85)),var(--img) center/cover}
+  .dx-i img,.dx-i::after{display:none}
+  .dx-i .dx-n,.dx-i.dx-act .dx-n{color:#fff}
+  .dx-i.dx-act{color:#fff;background:linear-gradient(180deg,rgba(2,22,38,.15),rgba(2,22,38,.85)),var(--img) center/cover}
+  .dx-i .dx-a,.dx-i.dx-act .dx-a{opacity:1;background:var(--red);border-color:var(--red);color:#fff}
   .g.big{grid-column:auto}
   .g.big figure{aspect-ratio:16/9}
   .f-grid,.cols{grid-template-columns:1fr}
@@ -884,13 +929,23 @@ html:not(.loading) .ld{pointer-events:none}
 
 <section class="block wrap">
   <h2 class="title rv">Основные направления деятельности</h2>
-  <div class="dirs">
-    <a class="dir rv" href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo"><img src="img/dir-11.svg" alt="">Строительство объектов транспортной инфраструктуры</a>
-    <a class="dir rv" href="https://ms11.ru/deyatelnost/promyshlennoe-i-grazhdanskoe-stroitelstvo"><img src="img/dir-21.svg" alt="">Строительство объектов промышленно-гражданского назначения</a>
-    <a class="dir rv" href="https://ms11.ru/deyatelnost/stroitelstvo-avtomobilnih-dorog"><img src="img/dir-31.svg" alt="">Строительство автомобильных дорог</a>
-    <a class="dir rv" href="https://ms11.ru/deyatelnost/proektirovanie"><img src="img/dir-41.svg" alt="">Проектирование</a>
-    <a class="dir rv" href="https://ms11.ru/deyatelnost/tehnicheskoe-osnashchenie"><img src="img/dir-51.svg" alt="">Производство строительных материалов</a>
-    <a class="dir rv" href="https://ms11.ru/deyatelnost/obrazovatelnaya-deyatelnost"><img src="img/dir-edu.png" alt="">Образовательная деятельность</a>
+  <div class="dx">
+    <ul class="dx-list">
+      <li class="rv"><a class="dx-i dx-act" href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo" data-i="0" style="--img:url(img/nps/p4.jpg)"><span class="dx-n">01</span><img src="img/dir-11.svg" alt=""><span class="dx-t">Строительство объектов транспортной инфраструктуры</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
+      <li class="rv"><a class="dx-i" href="https://ms11.ru/deyatelnost/promyshlennoe-i-grazhdanskoe-stroitelstvo" data-i="1" style="--img:url(img/g6.jpg)"><span class="dx-n">02</span><img src="img/dir-21.svg" alt=""><span class="dx-t">Строительство объектов промышленно-гражданского назначения</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
+      <li class="rv"><a class="dx-i" href="https://ms11.ru/deyatelnost/stroitelstvo-avtomobilnih-dorog" data-i="2" style="--img:url(img/g1.jpg)"><span class="dx-n">03</span><img src="img/dir-31.svg" alt=""><span class="dx-t">Строительство автомобильных дорог</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
+      <li class="rv"><a class="dx-i" href="https://ms11.ru/deyatelnost/proektirovanie" data-i="3" style="--img:url(img/career/c3.jpg)"><span class="dx-n">04</span><img src="img/dir-41.svg" alt=""><span class="dx-t">Проектирование</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
+      <li class="rv"><a class="dx-i" href="https://ms11.ru/deyatelnost/tehnicheskoe-osnashchenie" data-i="4" style="--img:url(img/about-default.jpg)"><span class="dx-n">05</span><img src="img/dir-51.svg" alt=""><span class="dx-t">Производство строительных материалов</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
+      <li class="rv"><a class="dx-i" href="https://ms11.ru/deyatelnost/obrazovatelnaya-deyatelnost" data-i="5" style="--img:url(img/career/c5.jpg)"><span class="dx-n">06</span><img src="img/dir-edu.png" alt=""><span class="dx-t">Образовательная деятельность</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
+    </ul>
+    <div class="dx-stage rv">
+      <div class="dx-s dx-on"><img src="img/nps/p4.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">01</span><div class="dx-c"><span class="dx-k"><b>01</b> / 06 · Направление</span><h3>Строительство объектов транспортной инфраструктуры</h3><p>Мосты, путепроводы, транспортные развязки и искусственные сооружения: от подготовки площадки до ввода в эксплуатацию.</p><a class="dx-more" href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
+      <div class="dx-s" aria-hidden="true"><img src="img/g6.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">02</span><div class="dx-c"><span class="dx-k"><b>02</b> / 06 · Направление</span><h3>Строительство объектов промышленно-гражданского назначения</h3><p>Промышленные, общественные и жилые здания под ключ: генеральный подряд, собственная техника и кадры.</p><a class="dx-more" href="https://ms11.ru/deyatelnost/promyshlennoe-i-grazhdanskoe-stroitelstvo" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
+      <div class="dx-s" aria-hidden="true"><img src="img/g1.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">03</span><div class="dx-c"><span class="dx-k"><b>03</b> / 06 · Направление</span><h3>Строительство автомобильных дорог</h3><p>Строительство, реконструкция и ремонт федеральных и региональных трасс с полным циклом дорожных работ.</p><a class="dx-more" href="https://ms11.ru/deyatelnost/stroitelstvo-avtomobilnih-dorog" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
+      <div class="dx-s" aria-hidden="true"><img src="img/career/c3.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">04</span><div class="dx-c"><span class="dx-k"><b>04</b> / 06 · Направление</span><h3>Проектирование</h3><p>Инженерные изыскания, проектная и рабочая документация, сопровождение проекта до экспертизы и на стройке.</p><a class="dx-more" href="https://ms11.ru/deyatelnost/proektirovanie" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
+      <div class="dx-s" aria-hidden="true"><img src="img/about-default.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">05</span><div class="dx-c"><span class="dx-k"><b>05</b> / 06 · Направление</span><h3>Производство строительных материалов</h3><p>Металлоконструкции, бетон, арматурные и железобетонные изделия для собственных объектов и заказчиков.</p><a class="dx-more" href="https://ms11.ru/deyatelnost/tehnicheskoe-osnashchenie" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
+      <div class="dx-s" aria-hidden="true"><img src="img/career/c5.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">06</span><div class="dx-c"><span class="dx-k"><b>06</b> / 06 · Направление</span><h3>Образовательная деятельность</h3><p>Подготовка, обучение и повышение квалификации специалистов для транспортного строительства.</p><a class="dx-more" href="https://ms11.ru/deyatelnost/obrazovatelnaya-deyatelnost" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
+    </div>
   </div>
 </section>
 
@@ -1659,6 +1714,37 @@ html:not(.loading) .ld{pointer-events:none}
     }, 2800), k * 1400);
   });
 
+  // directions: list on the left drives the photo stage on the right, auto-advancing while in view
+  (() => {
+    const dx = document.querySelector('.dx'); if (!dx) return;
+    const its = [...dx.querySelectorAll('.dx-i')], sl = [...dx.querySelectorAll('.dx-s')];
+    let cur = 0, t = 0, vis = false, hold = false;
+    let want = 0;
+    const set = (i) => {
+      if (i === want) return; want = i;
+      const im = sl[i].querySelector('img');
+      (im.complete ? Promise.resolve() : im.decode().catch(() => {})).then(() => { if (want === i) show(i); });
+    };
+    const show = (i) => {
+      if (i === cur) return;
+      sl.forEach((s, k) => { s.classList.toggle('dx-was', k === cur); s.classList.toggle('dx-on', k === i); s.setAttribute('aria-hidden', k !== i); s.querySelector('.dx-more').tabIndex = k === i ? 0 : -1; });
+      its.forEach((a, k) => a.classList.toggle('dx-act', k === i));
+      cur = i; tick();
+    };
+    const tick = () => {
+      clearTimeout(t); its[cur].classList.remove('dx-act'); void its[cur].offsetWidth; its[cur].classList.add('dx-act');
+      const on = vis && !hold && !reduce && !document.hidden; dx.classList.toggle('dx-auto', on);
+      if (on) t = setTimeout(() => set((cur + 1) % its.length), 5500);
+    };
+    its.forEach((a, k) => { a.addEventListener('mouseenter', () => set(k)); a.addEventListener('focus', () => set(k)); });
+    dx.addEventListener('mouseenter', () => { hold = true; tick(); });
+    dx.addEventListener('mouseleave', () => { hold = false; tick(); });
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; tick(); }, {threshold: .35}).observe(dx);
+    // fetch every photo once the block is near, so a slide never wipes in empty
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sl.forEach(s => s.querySelector('img').loading = 'eager'); o.disconnect(); } }, {rootMargin: '800px'}).observe(dx);
+    document.addEventListener('visibilitychange', tick);
+  })();
+
   // sticky header: transparent over hero, frosted bar after it
   const top = document.querySelector('.top'), hero = document.querySelector('.hero');
   const onScroll = () => top.classList.toggle('solid', scrollY > Math.min(120, hero.offsetHeight * .2));
@@ -1673,7 +1759,8 @@ html:not(.loading) .ld{pointer-events:none}
       vid.addEventListener('playing', () => vid.classList.add('ready'), {once:true});
       vid.addEventListener('error', kill, true);
       vid.querySelector('source')?.addEventListener('error', kill);
-      if (vid.networkState === 3) kill(); // source already failed before this script ran
+      // NETWORK_NO_SOURCE is also the normal state while the browser is still picking a <source>, so only a real error counts
+      if (vid.error) kill();
       const p = vid.play(); if (p && p.catch) p.catch(() => {});
     }
   }
