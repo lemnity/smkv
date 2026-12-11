@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0b2a6b; --deep:#0d47b8; --blue:#1f6bff; --ink:#0f1b33; --muted:#5b6782;
-  --graphite:#4a4a55; --r:14px; --gut:clamp(16px,4vw,60px); --max:1400px;
+  /* accent palette from npsgk.ru */
+  --navy:#044b76; --deep:#015689; --blue:#007aae; --cyan:#35c5f3; --red:#df2028; --light:#e6eef3; --ink:#08131a; --muted:#5a5f62;
+  --graphite:#282929; --r:14px; --gut:clamp(16px,4vw,60px); --max:1400px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -21,16 +22,16 @@ body{font-family:Roboto,system-ui,sans-serif;color:var(--ink);background:#fff;-w
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-:focus-visible{outline:3px solid #8db4ff;outline-offset:3px}
+:focus-visible{outline:3px solid #35c5f3;outline-offset:3px}
 
 /* ---------- header ---------- */
 .top{position:fixed;inset:0 0 auto;z-index:50;padding:clamp(20px,4vw,64px) 0 12px;transition:padding .35s cubic-bezier(.2,.7,.2,1),background .35s,box-shadow .35s,color .35s}
 .top .wrap{display:flex;align-items:center;justify-content:space-between}
-.top.solid{padding:10px 0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 rgba(11,42,107,.08),0 8px 30px -18px rgba(11,42,107,.4)}
+.top.solid{padding:10px 0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 rgba(4,75,118,.08),0 8px 30px -18px rgba(4,75,118,.4)}
 .top.solid .brand,.top.solid .top-right{color:var(--navy)}
 .top.solid .brand{font-size:24px}
 .top.solid .burger{color:var(--navy)}
-.top.solid .burger:hover{background:#eef3fd}
+.top.solid .burger:hover{background:#e6eef3}
 .brand{transition:font-size .35s,color .35s}
 .brand{display:flex;align-items:center;gap:14px;color:#fff;font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.01em}
 .brand svg{width:clamp(34px,3vw,44px);height:clamp(31px,2.7vw,40px)}
@@ -47,7 +48,7 @@ img{display:block;max-width:100%}
 @keyframes drift{to{transform:scale(1.15) translateX(-2%)}}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .hero-video.ready{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,30,80,.35) 0%,rgba(9,30,80,.1) 35%,rgba(9,36,100,.75) 78%,#0b2a6b 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,50,80,.35) 0%,rgba(4,50,80,.1) 35%,rgba(4,60,95,.75) 78%,#044b76 100%)}
 .hero-copy{position:relative;z-index:2;padding-top:clamp(200px,24vw,360px)}
 .hero h1{font-weight:700;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.02em;opacity:0;transform:translateY(24px);animation:up .9s .15s cubic-bezier(.2,.7,.2,1) forwards}
 .hero p{margin-top:14px;font-size:clamp(18px,2vw,28px);opacity:0;transform:translateY(16px);animation:up .9s .35s cubic-bezier(.2,.7,.2,1) forwards}
@@ -57,11 +58,11 @@ img{display:block;max-width:100%}
 .bento{position:relative;z-index:5;margin-top:clamp(-150px,-11vw,-90px)}
 .grid{display:grid;gap:14px;grid-template-columns:1fr 1.15fr 1fr 1.3fr;grid-template-rows:minmax(200px,auto) minmax(170px,auto)}
 .card{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;padding:26px 28px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(11,42,107,.55)}
+a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(4,75,118,.55)}
 .card.tilt{transition:transform .12s linear,box-shadow .35s}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%)}
 .card.tilt::after{opacity:1}
-.c-news::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(31,107,255,.07),transparent 45%)}
+.c-news::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(0,122,174,.07),transparent 45%)}
 .news a{opacity:0;transform:translateX(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1),background .2s}
 .c-news.in .news a{opacity:1;transform:none}
 .c-news.in .news a:nth-child(2){transition-delay:.12s,.12s,0s}
@@ -70,25 +71,25 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(11,42,
 .card h3{font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.2}
 .c-objects{grid-row:1/3;background:var(--deep)}
 .c-objects .map{margin-top:auto;width:100%;height:auto}
-.c-objects .map path{fill:#5f8de6;stroke:var(--deep);stroke-width:.6}
-.c-objects .map path.on{fill:#cfe0ff}
+.c-objects .map path{fill:#3d86b3;stroke:var(--deep);stroke-width:.6}
+.c-objects .map path.on{fill:#bfeefc}
 .c-objects .count{font-size:14px;opacity:.8;margin-top:8px}
-.c-ceo{background:linear-gradient(120deg,#1f5df0,#3b7dff)}
-.c-ceo h3{font-size:clamp(18px,1.45vw,22px);max-width:60%;position:relative;z-index:2;text-shadow:0 2px 14px rgba(13,50,160,.55)}
+.c-ceo{background:linear-gradient(120deg,#015689,#0a8fc6)}
+.c-ceo h3{font-size:clamp(18px,1.45vw,22px);max-width:60%;position:relative;z-index:2;text-shadow:0 2px 14px rgba(1,60,100,.55)}
 .c-ceo .role{position:relative;z-index:2;margin-top:auto;font-size:14px;opacity:.85}
 .c-ceo img{position:absolute;right:-3%;bottom:0;height:min(64%,140px);width:auto;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 0 0;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
-.c-about{background:#7aa7d9 url(img/g2.jpg) center/cover;justify-content:flex-end}
-.c-about::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,40,110,.7))}
+.c-about{background:#7fb2cf url(img/g2.jpg) center/cover;justify-content:flex-end}
+.c-about::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(1,70,112,.7))}
 .c-about h3{position:relative}
 .c-act,.c-prod{background:var(--blue);justify-content:space-between}
 .c-act svg,.c-prod svg{width:48px;height:48px}
 .c-act{grid-column:2}
 .c-prod{grid-column:3}
-.c-news{grid-column:4;grid-row:1/3;background:#fff;color:var(--ink);box-shadow:0 10px 40px -18px rgba(15,27,51,.35);padding:24px 24px 22px}
+.c-news{grid-column:4;grid-row:1/3;background:#fff;color:var(--ink);box-shadow:0 10px 40px -18px rgba(8,19,26,.35);padding:24px 24px 22px}
 .c-news h3{font-size:24px;margin-bottom:14px}
 .news{display:flex;flex-direction:column;gap:12px}
 .news a{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;border-radius:10px;padding:4px;margin:-4px;transition:background .2s}
-.news a:hover{background:#f1f5fd}
+.news a:hover{background:#e6eef3}
 .news img{width:96px;height:72px;object-fit:cover;border-radius:8px}
 .news time{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 .news span{font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -98,30 +99,29 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(11,42,
 /* ---------- sections ---------- */
 section.block{padding-top:clamp(56px,6vw,90px)}
 h2.title{font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.15;text-transform:uppercase;letter-spacing:.01em;max-width:560px;position:relative;padding-top:18px}
-h2.title::before{content:"";position:absolute;left:0;top:0;width:48px;height:4px;border-radius:2px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .8s .2s cubic-bezier(.2,.7,.2,1)}
-h2.title.in::before,.nps.in h2.title::before{transform:scaleX(1)}
-.nps h2.title::before{background:#6f9cff}
+h2.title::before{content:"";position:absolute;left:0;top:0;width:48px;height:4px;border-radius:2px;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .8s .2s cubic-bezier(.2,.7,.2,1)}
+h2.title.in::before{transform:scaleX(1)}
 .dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:36px}
 .dir{display:flex;gap:16px;align-items:center;font-size:17px;line-height:1.3;padding:8px;margin:-8px;border-radius:12px;transition:background .2s}
-.dir:hover{background:#f1f5fd}
+.dir:hover{background:#e6eef3}
 .dir img{width:48px;height:48px;object-fit:contain;flex:none}
 
 .digital{display:grid;grid-template-columns:1.45fr .5fr 1fr;gap:14px;margin-top:28px;min-height:220px}
-.d-map{position:relative;border-radius:var(--r);background:#dbe9fb;overflow:hidden;min-height:220px}
+.d-map{position:relative;border-radius:var(--r);background:#d6e6ef;overflow:hidden;min-height:220px}
 .d-map svg{position:absolute;left:-30%;top:-40%;width:170%;height:auto}
-.d-map path{fill:#bcd4f3;stroke:#dbe9fb;stroke-width:.8}
-.d-map path.on{fill:#7aa6ea}
+.d-map path{fill:#b9d3e3;stroke:#d6e6ef;stroke-width:.8}
+.d-map path.on{fill:#35c5f3}
 .d-map .dot{fill:var(--deep)}
 .d-map .dot-pulse{fill:none;stroke:var(--deep);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(3)}}
 .chip{position:absolute;top:16px;left:16px;z-index:2;background:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px -6px rgba(0,0,0,.2)}
-.chip i{width:14px;height:14px;border-radius:50%;background:var(--deep)}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--red)}
 .d-stats{border-radius:var(--r);background:var(--blue);color:#fff;padding:24px;display:flex;flex-direction:column;gap:16px}
 .d-stats h4{font-weight:500;font-size:17px}
 .stat b{display:block;font-size:clamp(30px,2.6vw,40px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .stat small{font-size:13px;opacity:.85}
 .d-mstroy{border-radius:var(--r);background:var(--graphite);color:#fff;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative;overflow:hidden;transition:background .3s}
-.d-mstroy:hover{background:#3d3d47}
+.d-mstroy:hover{background:#363838}
 .d-mstroy .logo{display:flex;align-items:center;gap:14px}
 .d-mstroy .logo b{display:block;font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1}
 .d-mstroy .logo small{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
@@ -133,87 +133,100 @@ h2.title.in::before,.nps.in h2.title::before{transform:scaleX(1)}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;margin-top:28px}
 .g{display:flex;flex-direction:column;gap:18px}
 .g.big{grid-column:span 2}
-.g figure{overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#e9eef7}
+.g figure{overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#e6eef3}
 .g.big figure{aspect-ratio:16/7}
 .g img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .g:hover img{transform:scale(1.05)}
 .g-zoom{all:unset;cursor:zoom-in;display:block;border-radius:12px;position:relative}
-.g-zoom:focus-visible{outline:3px solid #8db4ff;outline-offset:3px}
+.g-zoom:focus-visible{outline:3px solid #35c5f3;outline-offset:3px}
 .g-zoom::after{content:"";position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2a6b' stroke-width='2'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
 .g:hover .g-zoom::after,.g-zoom:focus-visible::after{opacity:1;transform:none}
-.g a{font-size:15px;color:#2b3550;line-height:1.4;padding:0 4px;transition:color .2s}
+.g a{font-size:15px;color:#282929;line-height:1.4;padding:0 4px;transition:color .2s}
 .g a:hover{color:var(--blue)}
 
 /* ---------- NPS group ---------- */
-.nps{margin-top:clamp(56px,6vw,90px);background:radial-gradient(900px 400px at 85% -10%,rgba(59,125,255,.35),transparent 60%),var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,4vw,56px);overflow:hidden;position:relative}
-.nps-head{display:grid;grid-template-columns:1.1fr 1fr;gap:32px 56px;align-items:end}
-.nps-kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.nps h2.title{color:#fff;margin-top:10px}
-.nps-logo{width:min(320px,80%);height:auto;margin-top:26px}
-.nps-text{font-size:18px;line-height:1.5;color:#cfdbf5}
-.nps-link{display:inline-flex;gap:8px;margin-top:18px;color:#fff;font-weight:500;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px;transition:gap .2s,border-color .2s}
-.nps-link:hover{gap:12px;border-color:#fff}
-.nps-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
-.nps-stat{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;background:rgba(255,255,255,.04);transition:background .3s,border-color .3s}
-.nps-stat:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
-.nps-stat b{display:block;font-size:clamp(30px,3vw,46px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.nps-stat small{display:block;margin-top:10px;font-size:14px;color:#cfdbf5;line-height:1.35}
-.car-head{display:flex;justify-content:space-between;align-items:center;margin-top:48px;gap:16px}
-.car-head h3{font-weight:400;font-size:22px}
+.grp{display:grid;grid-template-columns:1.25fr .75fr .75fr;grid-template-rows:auto auto;gap:14px;margin-top:28px}
+.grp-main{grid-row:1/3;position:relative;border-radius:var(--r);overflow:hidden;color:#fff;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px;min-height:420px;background:var(--navy)}
+.grp-main>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.grp-main:hover>img.bg{transform:scale(1.04)}
+.grp-main::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,75,118,.92) 0%,rgba(4,75,118,.55) 45%,rgba(4,75,118,.15) 70%,rgba(4,75,118,.85) 100%)}
+.grp-main>*:not(.bg){position:relative;z-index:2}
+.nps-logo{width:min(300px,75%);height:auto}
+.grp-main p{font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:480px;color:#e6eef3}
+.grp-main p b{color:#fff;font-weight:500}
+.grp-main .btn-w{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;align-items:center;background:#fff;color:var(--navy);border-radius:999px;padding:13px 24px;font-weight:500;transition:gap .2s,background .2s}
+.grp-main .btn-w:hover{gap:14px;background:#e6eef3}
+.nps-stat{border-radius:var(--r);padding:22px 24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:200px;position:relative;overflow:hidden}
+.nps-stat:nth-of-type(1){background:var(--deep)}
+.nps-stat:nth-of-type(2){background:var(--blue)}
+.nps-stat:nth-of-type(3){background:var(--blue)}
+.nps-stat:nth-of-type(4){background:var(--graphite)}
+.nps-stat b{display:block;font-size:clamp(34px,3.4vw,54px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nps-stat small{display:block;font-size:15px;line-height:1.35;opacity:.9;max-width:200px}
+.nps-stat svg{position:absolute;right:18px;top:18px;width:34px;height:34px;opacity:.55}
+.grp-dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.grp-dir{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-radius:var(--r);background:#e6eef3;color:var(--navy);font-size:17px;font-weight:500;transition:background .25s,color .25s}
+.grp-dir span{transition:transform .25s}
+.grp-dir:hover{background:var(--deep);color:#fff}
+.grp-dir:hover span{transform:translate(3px,-3px)}
+.car-head{display:flex;justify-content:space-between;align-items:center;margin-top:44px;gap:16px}
+.car-head h3{font-weight:400;font-size:clamp(22px,2vw,28px);text-transform:uppercase;letter-spacing:.01em}
 .car-nav{display:flex;gap:8px}
-.car-nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;font-size:18px;transition:background .2s,border-color .2s,opacity .2s}
-.car-nav button:hover:not(:disabled){background:#fff;color:var(--navy)}
+.car-nav button{width:46px;height:46px;border-radius:50%;border:1px solid #c9d6df;background:#fff;color:var(--navy);cursor:pointer;font-size:18px;transition:background .2s,border-color .2s,color .2s,opacity .2s}
+.car-nav button:hover:not(:disabled){background:var(--deep);border-color:var(--deep);color:#fff}
 .car-nav button:disabled{opacity:.35;cursor:default}
-.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:20px calc(-1*clamp(28px,4vw,56px)) 0;padding:0 clamp(28px,4vw,56px) 8px;scroll-padding:0 clamp(28px,4vw,56px);scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:20px calc(-1*var(--gut)) 0;padding:0 var(--gut) 8px;scroll-padding:0 var(--gut);scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .car::-webkit-scrollbar{display:none}
 .car.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .car.drag a{pointer-events:none}
-.slide{flex:0 0 clamp(250px,28vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;color:#fff;-webkit-user-drag:none}
-.slide figure{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#173a85}
+.slide{flex:0 0 clamp(250px,26vw,360px);aspect-ratio:3/4;scroll-snap-align:start;position:relative;border-radius:var(--r);overflow:hidden;color:#fff;-webkit-user-drag:none;background:#044b76}
+.slide figure{position:absolute;inset:0}
 .slide img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;user-select:none}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(4,50,80,.88))}
 .slide:hover img{transform:scale(1.06)}
-.slide span{font-size:15.5px;line-height:1.35;color:#e3ebfb}
+.slide span{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;font-size:clamp(17px,1.4vw,20px);line-height:1.3}
+.slide i{position:absolute;z-index:2;top:16px;left:16px;font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px}
 
 /* ---------- lightbox ---------- */
-.lb{position:fixed;inset:0;z-index:120;background:rgba(5,14,38,.92);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(8,19,26,.92);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .lb.open{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
 .lb figure{max-width:min(1200px,92vw);display:flex;flex-direction:column;gap:14px;transform:scale(.96);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .lb.open figure{transform:none}
 .lb img{max-height:78vh;width:auto;margin:0 auto;border-radius:12px;box-shadow:0 30px 80px -20px #000}
-.lb figcaption{color:#e3ebfb;font-size:16px;text-align:center}
+.lb figcaption{color:#e6eef3;font-size:16px;text-align:center}
 .lb figcaption a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
 .lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;transition:background .2s}
 .lb button:hover{background:rgba(255,255,255,.25)}
 .lb .lb-x{top:20px;right:20px;font-size:28px}
 .lb .lb-prev{left:20px;top:50%;translate:0 -50%}
 .lb .lb-next{right:20px;top:50%;translate:0 -50%}
-.lb .lb-n{position:absolute;top:32px;left:50%;translate:-50% 0;color:#cfdbf5;font-size:14px;font-variant-numeric:tabular-nums}
+.lb .lb-n{position:absolute;top:32px;left:50%;translate:-50% 0;color:#c4d6e2;font-size:14px;font-variant-numeric:tabular-nums}
 .gallery-foot{margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:999px;padding:14px 26px;font-weight:500;font-size:16px;transition:background .2s,gap .2s}
 .btn:hover{background:var(--deep);gap:14px}
 
 /* ---------- footer ---------- */
-footer{margin-top:clamp(70px,8vw,120px);background:var(--navy);color:#cfdbf5;padding:56px 0 32px}
+footer{margin-top:clamp(70px,8vw,120px);background:var(--navy);color:#c4d6e2;padding:56px 0 32px}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
 footer h5{color:#fff;font-weight:500;font-size:15px;margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
 footer a:hover{color:#fff}
 .f-phone{font-size:26px;color:#fff;font-weight:500;margin-top:18px;display:block}
-.f-group{margin-top:12px;font-size:13px;color:#9fb3dd}
+.f-group{margin-top:12px;font-size:13px;color:#95aabf}
 .f-group a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
 .f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:20px;font-size:13px;flex-wrap:wrap}
 
 /* ---------- menu ---------- */
-.menu{position:fixed;inset:0;z-index:100;background:rgba(6,22,60,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.menu{position:fixed;inset:0;z-index:100;background:rgba(8,19,26,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .menu.open{opacity:1;visibility:visible}
 .panel{position:absolute;right:0;top:0;bottom:0;width:min(980px,100%);background:#fff;padding:40px clamp(24px,4vw,56px);overflow:auto;transform:translateX(30px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .menu.open .panel{transform:none}
 .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
 .panel-head .brand{color:var(--navy)}
-.close{width:44px;height:44px;border:0;border-radius:10px;background:#f1f5fd;cursor:pointer;font-size:26px;line-height:1;color:var(--navy)}
+.close{width:44px;height:44px;border:0;border-radius:10px;background:#e6eef3;cursor:pointer;font-size:26px;line-height:1;color:var(--navy)}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px}
 .cols h6{font-size:20px;font-weight:500;color:var(--navy);margin-bottom:12px}
-.cols ul{list-style:none;display:grid;gap:8px;font-size:15px;color:#2b3550}
+.cols ul{list-style:none;display:grid;gap:8px;font-size:15px;color:#282929}
 .cols a:hover{color:var(--blue)}
 
 /* ---------- reveal ---------- */
@@ -245,13 +258,18 @@ a.card.rv.in:hover{transform:translateY(-4px)}
   .c-news .news{grid-template-columns:1fr}
   .dirs{grid-template-columns:1fr 1fr}
   .gallery{grid-template-columns:1fr 1fr}
-  .nps-head{grid-template-columns:1fr}
-  .nps-stats{grid-template-columns:1fr 1fr}
+  .grp{grid-template-columns:1fr 1fr}
+  .grp-main{grid-row:auto;grid-column:1/3;min-height:380px}
+  .grp-dirs{grid-template-columns:1fr 1fr}
   .lb .lb-prev,.lb .lb-next{top:auto;bottom:20px;translate:none}
   .f-grid{grid-template-columns:1fr 1fr}
   .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
+  .grp{grid-template-columns:1fr}
+  .grp-main{grid-column:auto}
+  .nps-stat{min-height:150px}
+  .grp-dirs{grid-template-columns:1fr}
   .dirs,.digital,.gallery{grid-template-columns:1fr}
   .d-map{grid-column:auto}
   .g.big{grid-column:auto}
@@ -276,9 +294,214 @@ footer .brand img{width:260px}
 .mstroy-logo{width:min(230px,70%);height:auto;filter:brightness(0) invert(1)}
 .d-mstroy:hover .mstroy-logo{filter:none}
 @media(max-width:560px){.brand img{width:200px}.top.solid .brand img{width:190px}}
+
+/* ---------- logo loader ---------- */
+.ld{position:fixed;inset:0;z-index:300;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.ld-word{display:flex;align-items:center;height:var(--h)}
+.ld-l{display:block;height:var(--h);overflow:hidden;flex:none}
+.ld-l i{display:block;height:100%;background:url(img/logos/ms11-white.png) no-repeat;background-size:auto 100%;transform:translateY(105%)}
+.ld-box{transform:skewX(-36deg);border-radius:3px}
+.ld-box img{transform:skewX(36deg) scale(1.7)}
+.ld-box{flex:none;width:0;height:calc(var(--h)*2.6);margin:0 0;position:relative;overflow:hidden;border-radius:6px}
+.ld-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.ld-box img.on{opacity:1}
+.ld-full{position:absolute;inset:0;background:var(--navy) center/cover no-repeat;clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%);z-index:2}
+.ld-bar{position:absolute;left:50%;bottom:clamp(28px,6vh,60px);width:min(260px,50vw);height:2px;background:rgba(255,255,255,.15);transform:translateX(-50%);overflow:hidden;border-radius:2px}
+.ld-bar b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+html.loading body{overflow:hidden}
+html.loading .hero h1,html.loading .hero p{animation-play-state:paused}
+html:not(.loading) .ld{pointer-events:none}
+
+/* ---------- header: vacancies button ---------- */
+.top-vac{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 10px 0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);color:#fff;font-weight:500;font-size:15px;letter-spacing:.01em;transition:background .3s,color .3s,border-color .3s,transform .3s,box-shadow .3s}
+.top-vac svg{width:18px;height:18px;flex:none}
+.top-vac::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.top-vac:hover{background:#fff;color:var(--navy);border-color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(8,19,26,.5)}
+.top-vac:hover::after{transform:translateX(120%);transition:transform .8s ease}
+.top.solid .top-vac{background:var(--deep);border-color:var(--deep);color:#fff}
+.top.solid .top-vac:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+@keyframes vac{70%{box-shadow:0 0 0 8px rgba(223,32,40,0)}100%{box-shadow:0 0 0 0 rgba(223,32,40,0)}}
+@media(max-width:560px){.top-vac{height:40px;padding:0 6px 0 12px;font-size:14px;gap:8px}.top-vac svg{display:none}.top-right{gap:10px}}
+
+/* ---------- objects: expanding interactive map ---------- */
+.c-objects{cursor:pointer}
+.c-objects .open-hint{margin-top:10px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;align-self:flex-start;transition:background .2s}
+.c-objects:hover .open-hint{background:rgba(255,255,255,.28)}
+.c-objects .open-hint b{display:inline-block;transition:transform .35s}
+.c-objects[aria-expanded="true"] .open-hint b{transform:rotate(180deg)}
+.grid{position:relative}
+.om{position:absolute;inset:0;z-index:20;visibility:hidden;clip-path:inset(0 100% 0 0 round 14px);border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(8,19,26,.6)}
+.om.open{visibility:visible}
+.om-in{height:100%}
+.om-box{display:grid;grid-template-columns:minmax(260px,.32fr) 1fr;height:100%;border-radius:var(--r);overflow:hidden;color:#fff}
+.om-box>*>*{opacity:0;transform:translateX(-12px);transition:opacity .3s,transform .3s}
+.om.shown .om-box>*>*{opacity:1;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.om.shown .om-main>*{transition-delay:.08s}
+.om-side{min-height:0;background:var(--blue);padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:12px}
+.om-side h3{font-weight:400;font-size:clamp(16px,1.25vw,19px);line-height:1.3}
+.om-side h4{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.35)}
+.om-list{list-style:none;display:grid;align-content:start;gap:2px;flex:1;min-height:0;overflow:auto;margin-right:-10px;padding-right:10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
+.om-list button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 10px;border-radius:9px;font-size:15px;line-height:1.25;cursor:pointer;transition:background .2s}
+.om-list button:hover,.om-list button.hl{background:rgba(255,255,255,.14)}
+.om-list button[aria-pressed="true"]{background:#fff;color:var(--deep)}
+.om-list button:focus-visible{outline:2px solid #fff}
+.om-list i{font-style:normal;font-size:13px;font-weight:700;min-width:30px;text-align:center;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.2)}
+.om-list button[aria-pressed="true"] i{background:var(--red);color:#fff}
+.om-main{position:relative;background:var(--deep);padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;min-height:0}
+.om-main h3{font-size:clamp(24px,2.4vw,36px);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.om-main .sub{margin-top:8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;max-width:640px;color:rgba(255,255,255,.85);line-height:1.5}
+.om-map{position:relative;flex:1;margin-top:8px;min-height:0;overflow:hidden;border-radius:10px}
+.om-map svg{position:absolute;inset:0;width:100%;height:100%}
+.om-map path{fill:rgba(255,255,255,.22);stroke:var(--deep);stroke-width:.7;transition:fill .25s}
+.om-map path.on{fill:#9fdcf3;cursor:pointer}
+.om-map path.on:hover,.om-map path.hl{fill:#fff}
+.om-map path.sel{fill:#fff}
+.om-map .pin{fill:var(--red);stroke:#fff;stroke-width:2;pointer-events:none}
+.om-map .pin-ring{fill:none;stroke:var(--red);stroke-width:2;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+.om-tip{position:absolute;z-index:3;pointer-events:none;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 10px 30px -10px rgba(8,19,26,.5);opacity:0;transform:translate(-50%,-120%);transition:opacity .15s;white-space:nowrap}
+.om-tip b{color:var(--deep)}
+.om-card{position:absolute;left:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);z-index:2;background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;width:min(280px,calc(100% - 36px));box-shadow:0 20px 40px -20px rgba(8,19,26,.6);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none}
+.om-card.show{opacity:1;transform:none;pointer-events:auto}
+.om-card small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.om-card h5{font-size:17px;font-weight:500;margin:2px 0 6px;line-height:1.2}
+.om-card .n{font-size:28px;font-weight:700;color:var(--deep);line-height:1}
+.om-card .n span{font-size:15px;font-weight:400;color:var(--muted);margin-left:6px}
+.om-card a{margin-top:8px;font-size:14px;display:inline-flex;gap:8px;color:var(--deep);font-weight:500;transition:gap .2s}
+.om-card a:hover{gap:12px}
+.om-close{position:absolute;right:0;bottom:0;z-index:3;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--red);color:#fff;font:inherit;font-size:15px;padding:12px 22px;border-top-left-radius:var(--r);transition:background .2s}
+.om-close:hover{background:#c41820}
+.om-close span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--red);font-size:13px;font-weight:700}
+@media(max-width:860px){
+  .om-box{grid-template-columns:1fr;grid-template-rows:minmax(0,.45fr) minmax(0,.55fr)}
+  .om-list{grid-template-columns:1fr 1fr}
+  .om-main .sub{display:none}
+  .om-close{top:0;bottom:auto;border-top-left-radius:0;border-bottom-left-radius:var(--r)}
+}
+@media(max-width:560px){.om-list{grid-template-columns:1fr}}
+
+/* ---------- vacancies ---------- */
+.vac{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:28px}
+.vac-hero{position:relative;border-radius:var(--r);overflow:hidden;min-height:520px;color:#fff;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+.vac-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vac-hero:hover img{transform:scale(1.04)}
+.vac-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,75,118,0) 15%,rgba(4,75,118,.55) 45%,rgba(4,75,118,.94) 80%)}
+.vac-hero>*:not(img){position:relative;z-index:2}
+.vac-hero h3{font-size:clamp(26px,2.6vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.vac-hero p{font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:520px;color:#e6eef3}
+.vac-btns{display:flex;flex-wrap:wrap;gap:10px}
+.vac-btns a{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font-weight:500;transition:gap .2s,background .2s}
+.vac-btns .go{background:var(--red);color:#fff}
+.vac-btns .go:hover{background:#c41820;gap:14px}
+.vac-btns .vid{background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vac-btns .vid:hover{background:rgba(255,255,255,.28)}
+.vac-btns .vid b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--deep);font-size:10px}
+.vac-side{display:grid;grid-template-rows:auto 1fr;gap:14px}
+.vac-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vac-stat{border-radius:var(--r);padding:20px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.vac-stat:nth-child(1){background:var(--deep)}
+.vac-stat:nth-child(2){background:var(--blue)}
+.vac-stat:nth-child(3){background:var(--graphite)}
+.vac-stat b{font-size:clamp(30px,3vw,44px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.vac-stat small{font-size:14px;line-height:1.3;opacity:.9}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.perk{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r);background:var(--light);font-size:16px;line-height:1.3;color:var(--ink);transition:background .25s,transform .25s}
+.perk:hover{background:#d6e6ef;transform:translateY(-2px)}
+.perk img{width:54px;height:54px;flex:none;padding:9px;border-radius:12px;background:var(--deep)}
+@media(max-width:1180px){.vac{grid-template-columns:1fr}.vac-hero{min-height:420px}}
+@media(max-width:560px){.vac-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.vac-stat{padding:14px;min-height:120px}.vac-stat small{font-size:12px}.perks{grid-template-columns:1fr}}
+
+/* ---------- new vacancies (hh.ru) ---------- */
+.hh{margin-top:14px;border-radius:var(--r);background:var(--light);padding:clamp(20px,2.4vw,32px)}
+.hh-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hh-head h3{font-size:clamp(20px,1.8vw,26px);font-weight:500;color:var(--ink);display:flex;align-items:center;gap:12px}
+.hh-all{display:inline-flex;align-items:center;gap:8px;color:var(--deep);font-weight:500;transition:gap .2s}
+.hh-all:hover{gap:12px}
+.hh-list{list-style:none;display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden}
+.hh-item+.hh-item{border-top:1px solid #e3eaef}
+.hh-item a{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr) 40px;align-items:center;gap:20px;padding:20px 24px;color:var(--ink);transition:background .25s}
+.hh-item b{font-size:17px;font-weight:500;line-height:1.3}
+.hh-item .sal{font-size:15px;font-weight:700;color:var(--deep)}
+.hh-item .sal.na{font-weight:400;color:var(--muted)}
+.hh-item .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.hh-item .meta span:first-child{color:var(--ink);font-weight:500}
+.hh-item .go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--light);color:var(--deep);transition:background .25s,color .25s,transform .25s}
+.hh-item a:hover{background:#f4f8fa}
+.hh-item a:hover .go{background:var(--red);color:#fff;transform:rotate(-45deg)}
+@media(max-width:860px){.hh-item a{grid-template-columns:minmax(0,1fr) 40px;gap:8px 16px;padding:18px}.hh-item b{grid-column:1}.hh-item .sal,.hh-item .meta{grid-column:1}.hh-item .go{grid-column:2;grid-row:1/span 3}}
 </style>
 </head>
 <body>
+<div class="ld" id="ld" aria-hidden="true">
+  <div class="ld-word" id="ld-word"></div>
+  <div class="ld-full" id="ld-full"></div>
+  <div class="ld-bar"><b id="ld-bar"></b></div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, ld = document.getElementById('ld');
+  const done = () => { root.classList.remove('loading'); ld && ld.remove(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !ld.animate) { done(); return; }
+  setTimeout(() => root.classList.contains('loading') && done(), 9000); // safety net
+
+  // glyph runs of img/logos/ms11-white.png (1100x64): НПС / / МОСТОСТРОЙ-11 — the two slashes are separate files
+  const RUNS = [[0,64],[76,140],[147,211],'s1',[304,385],[389,457],[462,527],[531,593],[596,664],[669,733],[739,801],[805,866],[869,938],[943,1004],[1011,1030],[1034,1066],[1069,1100]];
+  const SL = {s1: {src: 'img/logos/slash1.png', x: 222, w: 48}, s2: {src: 'img/logos/slash2.png', x: 247, w: 46}};
+  const word = document.getElementById('ld-word');
+  const h = Math.max(20, Math.min(56, innerWidth * .042)), k = h / 64, gap = 9 * k;
+  word.style.setProperty('--h', h + 'px');
+  const letters = [];
+  const box = document.createElement('div'); box.className = 'ld-box';
+  const PICS = ['img/g1.jpg','img/nps/p5.jpg','img/g2.jpg','img/nps/p1.jpg','img/g4.jpg','video/bridge-poster.jpg'];
+  PICS.forEach(src => { const im = new Image(); im.src = src; im.alt = ''; box.appendChild(im); });
+  const piece = (w, bg, pos) => {
+    const l = document.createElement('span'); l.className = 'ld-l'; l.style.width = w * k + 'px';
+    const g = document.createElement('i'); if (bg) g.style.backgroundImage = `url(${bg})`; g.style.backgroundPosition = pos;
+    l.appendChild(g); word.appendChild(l); letters.push(g); return l;
+  };
+  let s2;
+  RUNS.forEach((r, i) => {
+    let l;
+    if (r === 's1'){
+      l = piece(SL.s1.w, SL.s1.src, '0 0'); l.style.marginRight = '0px';
+      word.appendChild(box);                                  // the window opens between the slashes
+      s2 = piece(SL.s2.w, SL.s2.src, '0 0');
+      s2.style.marginLeft = (SL.s2.x - (SL.s1.x + SL.s1.w)) * k + 'px'; // slashes overlap in the logo
+      s2.style.marginRight = gap + 'px';
+      return;
+    }
+    l = piece(r[1] - r[0], null, (-r[0] * k) + 'px 0');
+    if (i < RUNS.length - 1) l.style.marginRight = gap + 'px';
+  });
+  const full = document.getElementById('ld-full'), bar = document.getElementById('ld-bar');
+  full.style.backgroundImage = 'url(video/bridge-poster.jpg)';
+  const E = 'cubic-bezier(.87,0,.13,1)'; // expo in-out
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const anim = (el, kf, o) => el.animate(kf, Object.assign({fill: 'forwards', easing: E}, o)).finished;
+
+  (async () => {
+    anim(bar, [{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: 3000, easing: 'cubic-bezier(.3,.6,.3,1)'});
+    // 1. letters rise
+    await Promise.all(letters.map((g, i) => anim(g, [{transform: 'translateY(105%)'}, {transform: 'translateY(0)'}], {duration: 1000, delay: i * 28})));
+    await wait(150);
+    // 2. the slashes step aside, a window opens and flicks through objects
+    const bw = h * 3.6;
+    anim(s2, [{marginLeft: s2.style.marginLeft}, {marginLeft: gap * 1.5 + 'px'}], {duration: 1000});
+    const opened = anim(box, [{width: '0px', marginLeft: '0px'}, {width: bw + 'px', marginLeft: gap * 1.5 + 'px'}], {duration: 1000});
+    const imgs = [...box.querySelectorAll('img')];
+    for (let i = 0; i < imgs.length; i++){ imgs.forEach((im, j) => im.classList.toggle('on', j === i)); await wait(i ? 200 : 380); }
+    await opened;
+    // 3. the window becomes the screen
+    const r = box.getBoundingClientRect(), W = innerWidth, H = innerHeight, t = r.height * Math.tan(36 * Math.PI / 180);
+    const from = `polygon(${r.left + t}px ${r.top}px, ${r.right}px ${r.top}px, ${r.right - t}px ${r.bottom}px, ${r.left}px ${r.bottom}px)`;
+    const to = `polygon(0px 0px, ${W}px 0px, ${W}px ${H}px, 0px ${H}px)`;
+    letters.forEach((g, i) => anim(g, [{transform: 'translateY(0)'}, {transform: 'translateY(-105%)'}], {duration: 700, delay: i * 12}));
+    await anim(full, [{clipPath: from}, {clipPath: to}], {duration: 1100});
+    root.classList.remove('loading');
+    await anim(ld, [{opacity: 1}, {opacity: 0}], {duration: 600, easing: 'ease'});
+    done();
+  })().catch(done);
+})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 </svg>
@@ -287,6 +510,7 @@ footer .brand img{width:260px}
   <div class="wrap">
     <a href="#" class="brand" aria-label="НПС // Мостострой-11, на главную"><img class="logo-w" src="img/logos/ms11-white.png" alt="" width="275" height="16"><img class="logo-d" src="img/logos/ms11-dark.png" alt="" width="275" height="16"></a>
     <div class="top-right">
+      <a class="top-vac" href="#vacancies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg>Вакансии</a>
       <a class="top-phone" href="tel:+73452540300">+7 (3452) 540-300</a>
       <button class="burger" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><span></span></button>
     </div>
@@ -305,9 +529,10 @@ footer .brand img{width:260px}
 
 <div class="wrap bento">
   <div class="grid">
-    <a class="card c-objects rv" href="https://ms11.ru/obekty">
+    <a class="card c-objects rv" href="https://ms11.ru/obekty" role="button" aria-expanded="false" aria-controls="om">
       <h3>Наши<br>объекты</h3>
       <div class="count">93 объекта в 15 регионах</div>
+      <span class="open-hint">Карта объектов <b aria-hidden="true">→</b></span>
       <svg class="map" id="mini-map" aria-hidden="true"></svg>
     </a>
     <a class="card c-ceo rv" href="https://ms11.ru/o-kompanii/struktura/rukovodstvo">
@@ -334,6 +559,24 @@ footer .brand img{width:260px}
       </div>
       <a class="more" href="https://ms11.ru/novosti">Все новости <span aria-hidden="true">→</span></a>
     </div>
+  <div class="om" id="om" aria-hidden="true" inert>
+    <div class="om-in">
+      <div class="om-box">
+        <div class="om-side">
+          <h3>География деятельности<br>АО «Мостострой-11» сегодня</h3>
+          <h4><svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21s7-6.5 7-12A7 7 0 0 0 2 9c0 5.5 7 12 7 12z"/><circle cx="9" cy="9" r="2.5"/></svg><span id="om-count">15 регионов:</span></h4>
+          <ul class="om-list" id="om-list"></ul>
+        </div>
+        <div class="om-main">
+          <h3><span id="om-total">93</span> объекта в 15 регионах</h3>
+          <p class="sub">АО «Мостострой-11» реализует проекты в сфере транспортного и промышленно-гражданского строительства на территории Российской Федерации и ближнего зарубежья</p>
+          <div class="om-map" id="om-map"><svg id="om-svg" role="img" aria-label="Карта регионов присутствия АО «Мостострой-11»"></svg><div class="om-tip" id="om-tip"></div></div>
+          <div class="om-card" id="om-card" aria-live="polite"><small>Регион</small><h5 id="om-name"></h5><div class="n">0<span id="om-n"></span></div><a id="om-link" href="https://ms11.ru/obekty" target="_blank" rel="noopener">Смотреть объекты региона <span aria-hidden="true">↗</span></a></div>
+          <button class="om-close" id="om-close" type="button"><span aria-hidden="true">✕</span>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -369,42 +612,42 @@ footer .brand img{width:260px}
   </div>
 </section>
 
-<section class="wrap">
-  <div class="nps rv">
-    <div class="nps-head">
-      <div>
-        <div class="nps-kicker">Группа компаний</div>
-        <h2 class="title">Входим в группу компаний Нацпроектстрой</h2>
-        <img class="nps-logo" src="img/nps/nps-logo.svg" alt="Нацпроектстрой">
-      </div>
-      <div>
-        <p class="nps-text">Ведущий российский инфраструктурный холдинг: проектирует, строит и обслуживает объекты автодорожной, железнодорожной, энергетической и портовой инфраструктуры.</p>
-        <a class="nps-link" href="https://npsgk.ru/about/" target="_blank" rel="noopener">npsgk.ru <span aria-hidden="true">↗</span></a>
-      </div>
+<section class="block wrap">
+  <h2 class="title rv">Группа компаний</h2>
+  <div class="grp">
+    <a class="grp-main rv" href="https://npsgk.ru/about/" target="_blank" rel="noopener">
+      <img class="bg" src="img/nps/p5.jpg" alt="" loading="lazy">
+      <img class="nps-logo" src="img/nps/nps-logo.svg" alt="Нацпроектстрой">
+      <p><b>АО «Мостострой-11» входит в ГК «Нацпроектстрой»</b> — ведущий российский инфраструктурный холдинг, который проектирует, строит и обслуживает объекты автодорожной, железнодорожной, энергетической и портовой инфраструктуры.</p>
+      <span class="btn-w">О холдинге <span aria-hidden="true">↗</span></span>
+    </a>
+    <div class="nps-stat rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 42h40M8 42V14l10-6v34M18 42V20h12v22M30 42V26h10v16"/></svg><b data-count="100">100</b><small>компаний по всей России</small></div>
+    <div class="nps-stat rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M6 40c1-8 5-12 11-12s10 4 11 12M27 40c1-6 3-9 7-9s7 3 8 9"/></svg><b data-count="100000" data-prefix="&gt;">&gt;100 000</b><small>сотрудников</small></div>
+    <div class="nps-stat rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 34h28V20H20l-6 8H4zM32 26h8l4 8h-12M10 38a4 4 0 1 0 0 .1M36 38a4 4 0 1 0 0 .1M24 20V10l14 6"/></svg><b data-count="10000">10 000</b><small>единиц строительной техники</small></div>
+    <div class="nps-stat rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/></svg><b data-count="9">9</b><small>стран — география международной деятельности</small></div>
+  </div>
+  <div class="grp-dirs">
+    <a class="grp-dir rv" href="https://npsgk.ru/directions/dorogi-i-mosty/" target="_blank" rel="noopener">Дороги и мосты<span aria-hidden="true">↗</span></a>
+    <a class="grp-dir rv" href="https://npsgk.ru/directions/divizion-zheleznye-dorogi/" target="_blank" rel="noopener">Железные дороги<span aria-hidden="true">↗</span></a>
+    <a class="grp-dir rv" href="https://npsgk.ru/directions/divizion-eip/" target="_blank" rel="noopener">Энергетика и порты<span aria-hidden="true">↗</span></a>
+    <a class="grp-dir rv" href="https://npsgk.ru/green-effect/" target="_blank" rel="noopener">Экология<span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="car-head rv">
+    <h3 id="car-title">Мосты группы</h3>
+    <div class="car-nav">
+      <button class="car-prev" aria-label="Предыдущие мосты" aria-controls="car">←</button>
+      <button class="car-next" aria-label="Следующие мосты" aria-controls="car">→</button>
     </div>
-    <div class="nps-stats">
-      <div class="nps-stat"><b data-count="100">100</b><small>компаний по всей России</small></div>
-      <div class="nps-stat"><b data-count="100000" data-prefix="&gt;">&gt;100 000</b><small>сотрудников</small></div>
-      <div class="nps-stat"><b data-count="10000">10 000</b><small>единиц строительной техники</small></div>
-      <div class="nps-stat"><b data-count="9">9</b><small>стран — география международной деятельности</small></div>
-    </div>
-    <div class="car-head">
-      <h3 id="car-title">Мосты группы</h3>
-      <div class="car-nav">
-        <button class="car-prev" aria-label="Предыдущие мосты" aria-controls="car">←</button>
-        <button class="car-next" aria-label="Следующие мосты" aria-controls="car">→</button>
-      </div>
-    </div>
-    <div class="car" id="car" tabindex="0" role="region" aria-labelledby="car-title">
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p1.jpg" alt="" loading="lazy" draggable="false"></figure><span>Звездный мост</span></a>
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p2.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мост через реку Каму на обходе Нижнекамска</span></a>
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p3.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мостовой переход через реку Волгу на обходе г. Тольятти</span></a>
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p4.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мостовой переход через Оку М-12 «Восток»</span></a>
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p5.jpg" alt="" loading="lazy" draggable="false"></figure><span>Мостовой переход через реку Волгу в Казани</span></a>
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p6.jpg" alt="" loading="lazy" draggable="false"></figure><span>Высокогорский мост через реку Енисей</span></a>
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p7.jpg" alt="" loading="lazy" draggable="false"></figure><span>Большой Смоленский мост</span></a>
-      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p8.jpg" alt="" loading="lazy" draggable="false"></figure><span>Архангельский мост через реку Шексну</span></a>
-    </div>
+  </div>
+  <div class="car" id="car" tabindex="0" role="region" aria-labelledby="car-title">
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p1.jpg" alt="" loading="lazy" draggable="false"></figure><i>Красноярск</i><span>Звездный мост</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p2.jpg" alt="" loading="lazy" draggable="false"></figure><i>Татарстан</i><span>Мост через реку Каму на обходе Нижнекамска</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p3.jpg" alt="" loading="lazy" draggable="false"></figure><i>Самарская обл.</i><span>Мостовой переход через реку Волгу на обходе г. Тольятти</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p4.jpg" alt="" loading="lazy" draggable="false"></figure><i>М-12</i><span>Мостовой переход через Оку М-12 «Восток»</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p5.jpg" alt="" loading="lazy" draggable="false"></figure><i>Казань</i><span>Мостовой переход через реку Волгу в Казани</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p6.jpg" alt="" loading="lazy" draggable="false"></figure><i>Красноярский край</i><span>Высокогорский мост через реку Енисей</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p7.jpg" alt="" loading="lazy" draggable="false"></figure><i>Санкт-Петербург</i><span>Большой Смоленский мост</span></a>
+      <a class="slide" href="https://npsgk.ru/projects/" target="_blank" rel="noopener"><figure><img src="img/nps/p8.jpg" alt="" loading="lazy" draggable="false"></figure><i>Череповец</i><span>Архангельский мост через реку Шексну</span></a>
   </div>
 </section>
 
@@ -419,6 +662,50 @@ footer .brand img{width:260px}
     <div class="g rv"><button class="g-zoom" aria-label="Открыть фото: ЖК «На Орловской»"><figure><img src="img/g6.jpg" alt="ЖК «На Орловской»" loading="lazy"></figure></button><a href="https://ms11.ru/obekty/#node-1069">ЖК «На Орловской» (ул. Орловская, 58)</a></div>
   </div>
   <div class="gallery-foot rv"><a class="btn" href="https://ms11.ru/obekty">Все объекты <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="block wrap" id="vacancies">
+  <h2 class="title rv">Вакансии</h2>
+  <div class="vac">
+    <div class="vac-hero rv">
+      <img src="img/career/c5.jpg" alt="Молодые специалисты «Мостостроя-11» на строительстве моста" loading="lazy">
+      <h3>Кадровая политика</h3>
+      <p>За успехом Компании всегда стоят люди — энергичные, умные, целеустремлённые, ответственные. Мы создаём достойные условия труда для благополучия и развития каждого.</p>
+      <div class="vac-btns">
+        <a class="go" href="https://team-ms11.ru/" target="_blank" rel="noopener">Смотреть вакансии <span aria-hidden="true">↗</span></a>
+        <a class="vid" href="https://www.youtube.com/watch?v=5wZMkwL57MI" target="_blank" rel="noopener"><b aria-hidden="true">▶</b>Видео об условиях работы</a>
+      </div>
+    </div>
+    <div class="vac-side">
+      <div class="vac-stats">
+        <div class="vac-stat rv"><b data-count="6500">6500</b><small>сотрудников в компании</small></div>
+        <div class="vac-stat rv"><b>8,2</b><small>года — средний стаж работы</small></div>
+        <div class="vac-stat rv"><b>38,4</b><small>года — средний возраст работника</small></div>
+      </div>
+      <div class="perks">
+        <div class="perk rv"><img src="img/career/k01.svg" alt="">Достойный уровень заработной платы</div>
+        <div class="perk rv"><img src="img/career/k02.svg" alt="">Профессиональное развитие</div>
+        <div class="perk rv"><img src="img/career/k03.svg" alt="">Официальное трудоустройство</div>
+        <div class="perk rv"><img src="img/career/k04.svg" alt="">Целевое обучение</div>
+        <div class="perk rv"><img src="img/career/k05.svg" alt="">Социальные гарантии</div>
+        <div class="perk rv"><img src="img/career/k06.svg" alt="">Корпоративные ивенты и спортивные события</div>
+      </div>
+    </div>
+  </div>
+  <div class="hh rv" id="hh">
+    <div class="hh-head">
+      <h3>Новые вакансии</h3>
+      <a class="hh-all" href="https://tyumen.hh.ru/employer/669806?tab=VACANCIES" target="_blank" rel="noopener">Все вакансии на hh.ru <span aria-hidden="true">↗</span></a>
+    </div>
+    <!-- latest 5 from hh.ru (employer 669806); static for now, to be fed from the site later -->
+    <ul class="hh-list" id="hh-list">
+      <li class="hh-item"><a href="https://hh.ru/vacancy/139404875" target="_blank" rel="noopener"><b>Электромонтер по ремонту и обслуживанию электроустановок</b><span class="sal">от 160 000 ₽ за вахту</span><span class="meta"><span>Тюмень</span><span>Опыт 3–6 лет</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+      <li class="hh-item"><a href="https://hh.ru/vacancy/140368947" target="_blank" rel="noopener"><b>Мастер СМР (строительно-монтажных работ)</b><span class="sal na">По договорённости</span><span class="meta"><span>Омск</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+      <li class="hh-item"><a href="https://hh.ru/vacancy/140368948" target="_blank" rel="noopener"><b>Мастер СМР (строительно-монтажных работ)</b><span class="sal na">По договорённости</span><span class="meta"><span>Тюмень</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+      <li class="hh-item"><a href="https://hh.ru/vacancy/140364621" target="_blank" rel="noopener"><b>Машинист крана пневмоколесного, автомобильного, гусеничного</b><span class="sal">от 227 000 ₽ в месяц</span><span class="meta"><span>Южно-Сахалинск</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+      <li class="hh-item"><a href="https://hh.ru/vacancy/140364622" target="_blank" rel="noopener"><b>Машинист крана пневмоколесного, автомобильного, гусеничного</b><span class="sal">от 227 000 ₽ в месяц</span><span class="meta"><span>Сургут</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+    </ul>
+  </div>
 </section>
 </main>
 
@@ -529,6 +816,114 @@ footer .brand img{width:260px}
   draw(document.getElementById('mini-map'), false);
   draw(document.getElementById('big-map'), true);
 
+
+  // ---- objects: expanding interactive map (after museum.mstroy.tech) ----
+  (() => {
+    const M = window.RU_MAP, card = document.querySelector('.c-objects'), om = document.getElementById('om');
+    if (!M || !card || !om) return;
+    const svg = document.getElementById('om-svg'), list = document.getElementById('om-list'), tip = document.getElementById('om-tip');
+    const ocard = document.getElementById('om-card'), mapBox = document.getElementById('om-map');
+    const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
+    const regions = Object.entries(ON).map(([code, n]) => ({code, n, name: M.p[code][1]}));
+    regions.push({code: 'kz', n: 2, name: 'Казахстан', abroad: true});
+    regions.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru'));
+    document.getElementById('om-count').textContent = `${regions.length} ${plural(regions.length, 'регион', 'региона', 'регионов')}:`;
+    const total = regions.reduce((s, r) => s + r.n, 0);
+    document.getElementById('om-total').textContent = total;
+    svg.setAttribute('viewBox', `0 0 ${M.w} ${M.h}`); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    const paths = {}, btns = {};
+    for (const [code, [d]] of Object.entries(M.p)){
+      const p = el('path', {d}); if (ON[code]){ p.classList.add('on'); p.dataset.code = code; } svg.appendChild(p); paths[code] = p;
+    }
+    const pinG = el('g', {}); svg.appendChild(pinG);
+    regions.forEach(r => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.code = r.code;
+      b.innerHTML = `<span>${r.name}${r.abroad ? ' <small style="opacity:.7">(зарубежье)</small>' : ''}</span><i>${r.n}</i>`;
+      li.appendChild(b); list.appendChild(li); btns[r.code] = b;
+    });
+    const byCode = Object.fromEntries(regions.map(r => [r.code, r]));
+    // viewBox zoom
+    const full = [0, 0, M.w, M.h]; let vb = full.slice(), raf = 0;
+    const zoomTo = target => {
+      cancelAnimationFrame(raf);
+      const from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
+      const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+      const step = now => {
+        const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = ease(k);
+        vb = from.map((v, i) => v + (target[i] - v) * e); svg.setAttribute('viewBox', vb.join(' '));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    let sel = null;
+    const select = code => {
+      if (sel === code) code = null;
+      if (sel){ paths[sel]?.classList.remove('sel'); btns[sel]?.setAttribute('aria-pressed', 'false'); }
+      sel = code; pinG.replaceChildren();
+      if (!code){ ocard.classList.remove('show'); zoomTo(full); return; }
+      const r = byCode[code]; btns[code].setAttribute('aria-pressed', 'true');
+      document.getElementById('om-name').textContent = r.name;
+      document.getElementById('om-n').parentElement.firstChild.nodeValue = r.n;
+      document.getElementById('om-n').textContent = plural(r.n, 'объект', 'объекта', 'объектов');
+      document.getElementById('om-link').href = `https://ms11.ru/obekty?field_regions_value=${code}&type=all`;
+      ocard.classList.add('show');
+      const p = paths[code];
+      if (!p){ zoomTo(full); return; }
+      p.classList.add('sel');
+      const b = p.getBBox(), ar = svg.clientWidth / Math.max(1, svg.clientHeight);
+      let h = Math.max(b.height * 2.2, b.width * 2.2 / ar, 150), w = h * ar;   // fit the real box, not the map's ratio
+      const wide = innerWidth > 860, fx = wide ? .62 : .5;                     // keep the region right of the info card
+      zoomTo([b.x + b.width/2 - w * fx, b.y + b.height/2 - h * .45, w, h]);
+      const cx = b.x + b.width/2, cy = b.y + b.height/2, rr = Math.max(3, w / 90);
+      const ring = el('circle', {class: 'pin-ring', cx, cy, r: rr}); const pin = el('circle', {class: 'pin', cx, cy, r: rr});
+      ring.style.strokeWidth = pin.style.strokeWidth = rr / 3; pinG.append(ring, pin);
+    };
+    const hl = (code, on) => { paths[code]?.classList.toggle('hl', on); btns[code]?.classList.toggle('hl', on); };
+    list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.code); });
+    list.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) hl(b.dataset.code, true); });
+    list.addEventListener('pointerout', e => { const b = e.target.closest('button'); if (b) hl(b.dataset.code, false); });
+    svg.addEventListener('click', e => { const p = e.target.closest('path.on'); if (p) select(p.dataset.code); });
+    svg.addEventListener('pointermove', e => {
+      const p = e.target.closest('path.on'); const r = mapBox.getBoundingClientRect();
+      if (!p){ tip.style.opacity = 0; return; }
+      const reg = byCode[p.dataset.code];
+      tip.innerHTML = `${reg.name} · <b>${reg.n}</b>`; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.opacity = 1;
+    });
+    svg.addEventListener('pointerleave', () => { tip.style.opacity = 0; });
+    const grid = om.parentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rectClip = () => {
+      const g = grid.getBoundingClientRect(), c = card.getBoundingClientRect();
+      return `inset(${c.top - g.top}px ${g.right - c.right}px ${g.bottom - c.bottom}px ${c.left - g.left}px round 14px)`;
+    };
+    let busy = null;
+    const setOpen = async open => {
+      if (busy) await busy;
+      const isOpen = om.classList.contains('open'); if (open === isOpen) return;
+      card.setAttribute('aria-expanded', String(open)); om.setAttribute('aria-hidden', String(!open)); om.inert = !open;
+      const dur = reduce ? 0 : 750, E = 'cubic-bezier(.77,0,.18,1)';
+      busy = (async () => {
+        if (open){
+          om.classList.add('open');
+          const from = rectClip();
+          await om.animate([{clipPath: from}, {clipPath: 'inset(0px 0px 0px 0px round 14px)'}], {duration: dur, easing: E, fill: 'forwards'}).finished;
+          om.classList.add('shown');
+          const r = grid.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) window.scrollBy({top: r.top - 90, behavior: reduce ? 'auto' : 'smooth'});
+        } else {
+          om.classList.remove('shown'); select(null);
+          await om.animate([{clipPath: 'inset(0px 0px 0px 0px round 14px)'}, {clipPath: rectClip()}], {duration: dur * .8, easing: E, fill: 'forwards'}).finished;
+          om.classList.remove('open'); om.getAnimations().forEach(a => a.cancel());
+          card.focus({preventScroll: true});
+        }
+      })();
+      await busy; busy = null;
+    };
+    card.addEventListener('click', e => { e.preventDefault(); setOpen(!om.classList.contains('open')); });
+    card.addEventListener('keydown', e => { if (e.key === ' '){ e.preventDefault(); card.click(); } });
+    document.getElementById('om-close').addEventListener('click', () => setOpen(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && om.classList.contains('open') && !document.querySelector('.menu.open,.lb.open')) setOpen(false); });
+  })();
+
   // menu
   const menu = document.getElementById('menu'), burger = document.querySelector('.burger');
   const setMenu = open => {
@@ -588,7 +983,7 @@ footer .brand img{width:260px}
   const car = document.getElementById('car');
   if (car){
     const prev = document.querySelector('.car-prev'), next = document.querySelector('.car-next');
-    const stepW = () => (car.querySelector('.slide')?.offsetWidth || 300) + 16;
+    const stepW = () => (car.querySelector('.slide')?.offsetWidth || 300) + 14;
     const sync = () => { prev.disabled = car.scrollLeft < 4; next.disabled = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4; };
     prev.addEventListener('click', () => car.scrollBy({left: -stepW()}));
     next.addEventListener('click', () => car.scrollBy({left: stepW()}));
