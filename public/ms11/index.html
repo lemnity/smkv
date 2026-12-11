@@ -90,7 +90,25 @@ a.card:hover{box-shadow:0 18px 40px -16px rgba(4,75,118,.55)}
 .c-about::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(1,70,112,.7))}
 .c-about h3{position:relative}
 .c-act,.c-prod{background:var(--blue);justify-content:space-between}
-.c-act svg,.c-prod svg{width:48px;height:48px}
+.cx{isolation:isolate;background:linear-gradient(140deg,var(--deep) 0%,var(--blue) 100%)}
+.c-prod.cx{background:linear-gradient(140deg,var(--blue) 0%,#0b93c9 100%)}
+.cx-bg{position:absolute;inset:0;z-index:-1;background:var(--img) center/cover;opacity:.16;mix-blend-mode:luminosity;transform:scale(1.08);transition:opacity .7s,transform 1.4s var(--ease-out)}
+.cx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(-54deg,transparent 0 52px,rgba(255,255,255,.05) 52px 64px);transition:background-position 1.4s var(--ease-out)}
+.cx:hover::before{background-position:80px 0}
+.cx:hover .cx-bg{opacity:.38;transform:scale(1)}
+.cx-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cx-ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cx-ic svg{width:36px;height:36px}
+.cx-ic path{stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease-out)}
+.cx.rv:not(.in) .cx-ic path{stroke-dashoffset:100}
+.cx:hover .cx-ic path{animation:draw 1.1s var(--ease-out)}
+@keyframes draw{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}
+.cx-go{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:15px;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.cx:hover .cx-go{background:#fff;color:var(--deep);border-color:#fff}
+.cx-bot{display:block}
+.cx-tick{position:relative;display:block;height:20px;margin-top:8px;overflow:hidden;font-size:14px;color:var(--on-dark)}
+.cx-tick span{position:absolute;left:0;right:0;top:0;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-tick span::before{content:"";display:inline-block;width:14px;height:2px;margin-right:8px;vertical-align:middle;background:var(--red)}
 .c-act{grid-column:2}
 .c-prod{grid-column:3}
 .c-news{grid-column:4;grid-row:1/3;background:#fff;color:var(--ink);box-shadow:0 10px 40px -18px rgba(8,19,26,.35);padding:24px 24px 22px}
@@ -823,13 +841,15 @@ html:not(.loading) .ld{pointer-events:none}
       <img src="img/ceo-russu.webp" alt="Руссу Николай Александрович" width="560" height="645">
     </a>
     <a class="card c-about rv" href="https://ms11.ru/o-kompanii"><h3>О компании</h3></a>
-    <a class="card c-act rv" href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 30h40M8 30v6M40 30v6M10 30c2-10 8-16 14-16s12 6 14 16"/><path d="M16 30v-9M24 30V16M32 30v-9M12 30v-5M36 30v-5"/></svg>
-      <h3>Деятельность</h3>
+    <a class="card c-act cx rv" href="https://ms11.ru/deyatelnost/transportnoe-stroitelstvo">
+      <span class="cx-bg" style="--img:url(img/bridge1.jpg)" aria-hidden="true"></span>
+      <span class="cx-top"><i class="cx-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path pathLength="100" d="M4 30h40M8 30v6M40 30v6M10 30c2-10 8-16 14-16s12 6 14 16"/><path pathLength="100" d="M16 30v-9M24 30V16M32 30v-9M12 30v-5M36 30v-5"/></svg></i><b class="cx-go" aria-hidden="true">↗</b></span>
+      <span class="cx-bot"><h3>Деятельность</h3><span class="cx-tick" data-items="Транспортное строительство|Автомобильные дороги|Мосты и путепроводы|Проектирование"><span>Транспортное строительство</span></span></span>
     </a>
-    <a class="card c-prod rv" href="https://ms11.ru/produkciya">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 42h36M9 42V16h14v26M23 42V8h12v34M35 42V24h8v18"/><path d="M13 21h2M17 21h2M13 27h2M17 27h2M13 33h2M17 33h2M27 13h2M27 19h2M27 25h2M27 31h2M39 29h1M39 35h1"/></svg>
-      <h3>Продукция</h3>
+    <a class="card c-prod cx rv" href="https://ms11.ru/produkciya">
+      <span class="cx-bg" style="--img:url(img/g4.jpg)" aria-hidden="true"></span>
+      <span class="cx-top"><i class="cx-ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path pathLength="100" d="M6 42h36M9 42V16h14v26M23 42V8h12v34M35 42V24h8v18"/><path pathLength="100" d="M13 21h2M17 21h2M13 27h2M17 27h2M13 33h2M17 33h2M27 13h2M27 19h2M27 25h2M27 31h2M39 29h1M39 35h1"/></svg></i><b class="cx-go" aria-hidden="true">↗</b></span>
+      <span class="cx-bot"><h3>Продукция</h3><span class="cx-tick" data-items="Металлоконструкции|Арматурные изделия|Бетон|Железобетонные изделия|Светопрозрачные конструкции"><span>Металлоконструкции</span></span></span>
     </a>
     <div class="card c-news rv">
       <h3>Новости</h3>
@@ -1625,6 +1645,19 @@ html:not(.loading) .ld{pointer-events:none}
       [{transform: 'translateY(0)', filter: 'blur(3px)'}, {transform: `translateY(-${stop * 0.85}em)`, filter: 'blur(1.5px)', offset: .75}, {transform: `translateY(-${stop}em)`, filter: 'blur(0)'}],
       {duration: 1500 + i * 260, delay: 80, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'both'}));
   };
+
+  // bento direction cards: the list under the title rolls through the sub-directions
+  document.querySelectorAll('.cx-tick').forEach((t, k) => {
+    const items = t.dataset.items.split('|'); if (items.length < 2 || reduce) return;
+    let i = 0;
+    setTimeout(() => setInterval(() => {
+      if (document.hidden) return;
+      const old = t.firstElementChild, nu = document.createElement('span'); i = (i + 1) % items.length; nu.textContent = items[i]; t.appendChild(nu);
+      const E = 'cubic-bezier(.65,0,.35,1)';
+      old.animate([{transform: 'translateY(0)', opacity: 1}, {transform: 'translateY(-100%)', opacity: 0}], {duration: 600, easing: E, fill: 'forwards'}).finished.then(() => old.remove());
+      nu.animate([{transform: 'translateY(100%)', opacity: 0}, {transform: 'translateY(0)', opacity: 1}], {duration: 600, easing: E});
+    }, 2800), k * 1400);
+  });
 
   // sticky header: transparent over hero, frosted bar after it
   const top = document.querySelector('.top'), hero = document.querySelector('.hero');
