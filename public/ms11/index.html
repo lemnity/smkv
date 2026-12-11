@@ -117,8 +117,8 @@ h2.title.in::before{transform:scaleX(1)}
 .d-map svg{position:absolute;left:-30%;top:-40%;width:170%;height:auto}
 .d-map path{fill:#d5e3ec;stroke:#fff;stroke-width:.8}
 .d-map path.on{fill:var(--cyan)}
-.d-map .dot{fill:var(--deep)}
-.d-map .dot-pulse{fill:none;stroke:var(--deep);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+:is(.d-map,.dm-map) .dot{fill:var(--deep)}
+:is(.d-map,.dm-map) .dot-pulse{fill:none;stroke:var(--deep);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(3)}}
 .chip{position:absolute;top:16px;left:16px;z-index:2;background:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px -6px rgba(0,0,0,.2)}
 .chip i{width:14px;height:14px;border-radius:50%;background:var(--red)}
@@ -383,9 +383,9 @@ section.dig-sec{margin-top:var(--sec)}
 .d-map path{fill:#c9dce8;stroke:var(--light)}
 .d-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;animation:scan 6s var(--ease-io) infinite}
 @keyframes scan{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
-.d-map .route{fill:none;stroke:var(--deep);stroke-width:1.1;stroke-dasharray:3 5;opacity:.3;animation:flow 1.6s linear infinite}
+:is(.d-map,.dm-map) .route{fill:none;stroke:var(--deep);stroke-width:1.1;stroke-dasharray:3 5;opacity:.3;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-18}}
-.d-map .spark{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(53,197,243,.9))}
+:is(.d-map,.dm-map) .spark{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(53,197,243,.9))}
 .d-live{position:absolute;z-index:2;top:14px;right:14px;bottom:14px;width:min(250px,40%);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-radius:12px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 10px 30px -18px rgba(4,75,118,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
 .d-live h5{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px}
 .d-live h5.pl{font-weight:400;color:var(--muted)}
@@ -403,13 +403,71 @@ section.dig-sec{margin-top:var(--sec)}
 .d-lines .pulse{fill:#7dffb0;filter:drop-shadow(0 0 4px #3fbf6f)}
 .d-live li>i.go{animation:blink .6s ease-out}
 @keyframes blink{40%{box-shadow:0 0 0 7px rgba(63,191,111,.35)}}
-.d-st{position:relative;overflow:hidden;border-radius:var(--r);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--blue),var(--deep) 45%,var(--cyan) 100%);background-size:220% 220%;animation:hue 9s ease-in-out infinite alternate}
+.dig{position:relative}
+.dm .om-box{grid-template-columns:1fr minmax(230px,.28fr)}
+.dm .om-side{order:2}
+.dm .om-close{right:auto;left:0;border-top-left-radius:0;border-top-right-radius:var(--r)}
+
+.dm-side{padding:18px 20px;gap:10px}
+.dm-side h4{padding-bottom:8px;font-size:15px}
+.dm-main{padding:0;position:relative}
+.dm-main>h3{position:absolute;z-index:2;left:22px;top:18px;font-size:clamp(20px,1.8vw,28px);pointer-events:none}
+.dm-main>.dm-map{position:absolute;inset:0;margin:0;border-radius:0}
+.dm-mods{position:absolute;z-index:2;left:170px;bottom:16px;right:22px;margin:0;gap:5px;justify-content:flex-end}
+.dm-mods li{height:24px;padding:0 10px;font-size:12px;background:rgba(2,32,54,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media(max-width:860px){.dm-mods{display:none}.dm .om-box{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.dm-live{grid-template-columns:repeat(3,1fr)}}
+.dm .om-box{position:relative}
+.dm-map path.sel{fill:#fff}
+.dm-map.zoomed .route,.dm-map.zoomed .spark,.dm-map.zoomed .dot,.dm-map.zoomed .dot-pulse{display:none}
+.om.shown .om-box>.dm-main.zm>.dm-mods{opacity:0;pointer-events:none}
+.dm-main>h3{text-shadow:0 2px 14px rgba(2,32,54,.6)}
+.dm-map .site{fill:var(--blue)}
+.dm-map .hub{fill:var(--blue);stroke:#fff}
+.dm-links{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.dm-links path{fill:none;stroke:#7dffb0;stroke-width:1}
+.dm-links path.tagl{stroke:var(--cyan)}
+.dm-tag{position:absolute;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;background:var(--cyan);color:var(--abyss);font-size:15px;font-weight:500;pointer-events:none;opacity:0;transition:opacity .4s}
+.dm-tag.on{opacity:1}
+.dm-tag i{position:absolute;right:-8px;top:-8px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:13px;line-height:18px;text-align:center;font-weight:700}
+.dm-back{position:absolute;z-index:3;right:20px;top:18px;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(2,32,54,.4);color:#fff;font:inherit;font-size:14px;cursor:pointer;transition:background .2s}
+.dm-back:hover{background:rgba(2,32,54,.7)}
+.dm-map path.on{cursor:pointer}
+.dm-map path{fill:rgba(255,255,255,.16);stroke:var(--deep);stroke-width:.7}
+.dm-map path.on{fill:var(--cyan)}
+.dm-map path.on:hover{fill:#7fdcfb}
+.dm-map .dot{fill:#fff}
+.dm-map .dot-pulse{stroke:#fff}
+.dm-map .route{stroke:#fff;opacity:.45}
+.dm-side{gap:16px}
+.dm-side h4 .dm-dot{width:10px;height:10px;border-radius:50%;background:#7dffb0;animation:live 1.8s infinite}
+.dm-live{display:grid;gap:8px;align-content:start;flex:1;min-height:0}
+.dm-live h5{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);margin-bottom:1px}
+.dm-live ul{list-style:none;display:grid;gap:2px}
+.dm-live li{display:flex;align-items:center;gap:10px;font-size:14px;height:22px}
+.dm-live li>i{flex:none;width:8px;height:8px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 3px rgba(125,255,176,.2)}
+.dm-live li.lv-r>i{background:#ff6b70;box-shadow:0 0 0 3px rgba(255,107,112,.2)}
+.dm-live li b{margin-left:auto;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.dm-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:34px;padding:0 14px;border-radius:999px;background:#fff;color:var(--deep);font-size:14px;font-weight:500}
+.dm-go span{transition:transform .35s var(--ease-out)}.dm-go:hover span{transform:translate(3px,-3px)}
+.dm-mods{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dm-mods li{height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:13px}
+.om-box>*>.dm-mods,.om-box>*>.dm-live,.om-box>*>.dm-go{opacity:0;transition:opacity .3s}
+.om.shown .om-box>*>.dm-mods,.om.shown .om-box>*>.dm-live,.om.shown .om-box>*>.dm-go{opacity:1;transition:opacity .45s .1s}
+.d-map{cursor:pointer}
+.d-open{position:absolute;z-index:3;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:var(--deep);color:#fff;font-size:14px;font-weight:500;transition:background .25s}
+.d-open b{display:inline-block;transition:transform .35s var(--ease-out)}
+.d-map:hover .d-open{background:var(--navy)}.d-map:hover .d-open b{transform:translateX(4px)}
+.d-map:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.d-st{position:relative;overflow:hidden;border-radius:var(--r);color:#fff;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:linear-gradient(135deg,var(--blue),var(--deep) 45%,var(--cyan) 100%);background-size:220% 220%;animation:hue 9s ease-in-out infinite alternate}
 @keyframes hue{to{background-position:100% 100%}}
 .d-st h4{font-weight:500;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);display:flex;align-items:center;gap:8px}
 .d-st h4 i{width:8px;height:8px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 0 rgba(125,255,176,.6);animation:live 1.8s infinite}
 @keyframes live{70%{box-shadow:0 0 0 8px rgba(125,255,176,0)}100%{box-shadow:0 0 0 0 rgba(125,255,176,0)}}
-.d-st b{display:block;font-size:clamp(40px,3.6vw,58px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.d-st small{display:block;margin-top:6px;font-size:14px;color:var(--on-dark)}
+.d-st>div{padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
+.d-st b{display:block;font-size:clamp(32px,2.8vw,44px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.d-st small{display:block;margin-top:4px;font-size:13px;color:var(--on-dark)}
+.d-isup{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.25;color:#fff;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.12)}
+.d-isup svg{flex:none;color:#7dffb0}
 .d-ms{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r);background:var(--abyss);color:#fff;padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;}
 .d-ms::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(320px circle at var(--mx,70%) var(--my,30%),rgba(53,197,243,.18),transparent 60%)}
 .d-ms:hover::before{opacity:1}
@@ -524,7 +582,7 @@ html:not(.loading) .ld{pointer-events:none}
 .om-tip{position:absolute;z-index:3;pointer-events:none;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 10px 30px -10px rgba(8,19,26,.5);opacity:0;transform:translate(-50%,-120%);transition:opacity .15s;white-space:nowrap}
 .om-tip b{color:var(--deep)}
 .om-card{position:absolute;left:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);z-index:2;background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;top:auto;height:auto;width:min(280px,calc(100% - 36px));box-shadow:0 20px 40px -20px rgba(8,19,26,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;pointer-events:none}
-.om-card.show{opacity:1;visibility:visible;transition:opacity .35s;pointer-events:auto}
+.om-card.is-on{opacity:1;visibility:visible;transition:opacity .35s;pointer-events:auto}
 .om-card small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .om-card h5{font-size:17px;font-weight:500;margin:2px 0 6px;line-height:1.2}
 .om-card .n{font-size:28px;font-weight:700;color:var(--deep);line-height:1}
@@ -805,9 +863,12 @@ html:not(.loading) .ld{pointer-events:none}
       <h4><i></i>Онлайн</h4>
       <div><b data-count="93">93</b><small>объекта на платформе</small></div>
       <div><b data-count="15">15</b><small>регионов присутствия</small></div>
+      <div><b data-count="6">6</b><small>модулей платформы</small></div>
+      <p class="d-isup"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Интеграция с ИСУП Минстроя РФ</p>
     </div>
-    <div class="d-map rv">
+    <div class="d-map rv" role="button" tabindex="0" aria-expanded="false" aria-controls="dm" aria-label="Развернуть карту использования MStroy">
       <div class="chip"><i></i>Карта использования MStroy</div>
+      <span class="d-open">Развернуть карту <b aria-hidden="true">→</b></span>
       <svg id="big-map" role="img" aria-label="Регионы, где работает платформа MStroy"></svg>
       <svg class="d-lines" id="d-lines" aria-hidden="true"></svg>
       <div class="d-live" id="d-live">
@@ -816,6 +877,30 @@ html:not(.loading) .ld{pointer-events:none}
         <div><h5 class="pl">Запланировано</h5><ul><li class="lv-r"><i></i>Мосты<b data-count="1">1</b></li><li class="lv-r"><i></i>Автострады<b data-count="2">2</b></li></ul></div>
       </div>
     </div>
+  <div class="om dm" id="dm" aria-hidden="true" inert>
+    <div class="om-in">
+      <div class="om-box">
+        <div class="om-side dm-side">
+          <h4><i class="dm-dot"></i><span id="dm-title">MStroy · онлайн</span></h4>
+          <div class="dm-live">
+            <div><h5>Сейчас на объектах</h5><ul><li class="lv-g"><i></i>Человек<b data-count="5689">5 689</b></li><li class="lv-g"><i></i>Машин<b data-count="125">125</b></li></ul></div>
+            <div><h5>Строительство</h5><ul><li class="lv-g"><i></i>Мосты<b data-count="1">1</b></li><li class="lv-g"><i></i>Объекты<b data-count="5">5</b></li></ul></div>
+            <div><h5>Запланировано</h5><ul><li class="lv-r"><i></i>Мосты<b data-count="1">1</b></li><li class="lv-r"><i></i>Автострады<b data-count="2">2</b></li></ul></div>
+          </div>
+          <a class="dm-go" href="https://mstroy.tech/" target="_blank" rel="noopener">mstroy.tech <span aria-hidden="true">↗</span></a>
+        </div>
+        <svg class="dm-links" id="dm-links" aria-hidden="true"></svg>
+        <div class="dm-tag" id="dm-tag" hidden><span></span><i aria-hidden="true">+</i></div>
+        <div class="om-main dm-main">
+          <h3>93 объекта в 15 регионах</h3>
+          <ul class="dm-mods"><li>Строительство</li><li>Исполнительная документация</li><li>Трудовые ресурсы</li><li>Строительный контроль</li><li>Машины и механизмы</li><li>Классификатор строительной информации</li></ul>
+          <div class="om-map dm-map"><svg id="dm-svg" role="img" aria-label="Регионы, где работает платформа MStroy"></svg></div>
+          <button class="dm-back" id="dm-back" type="button" hidden>← Вся карта</button>
+          <button class="om-close" id="dm-close" type="button"><span aria-hidden="true">✕</span>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -1040,7 +1125,7 @@ html:not(.loading) .ld{pointer-events:none}
     for (const [code, [d, name]] of Object.entries(M.p)){
       const p = el('path', {d});
       if (ON[code]){
-        p.classList.add('on');
+        p.classList.add('on'); p.dataset.code = code;
         const t = el('title', {}); t.textContent = `${name}: объектов — ${ON[code]}`; p.appendChild(t);
         hits.push([p, ON[code]]);
       }
@@ -1223,18 +1308,19 @@ html:not(.loading) .ld{pointer-events:none}
   })();
 
   // ---- objects: expanding interactive map (after museum.mstroy.tech) ----
-  (() => {
-    const M = window.RU_MAP, card = document.querySelector('.c-objects'), om = document.getElementById('om');
-    if (!M || !card || !om) return;
-    const svg = document.getElementById('om-svg'), list = document.getElementById('om-list'), tip = document.getElementById('om-tip');
-    const ocard = document.getElementById('om-card'), mapBox = document.getElementById('om-map');
+  // shared by the objects card (hero) and the MStroy map card: the card unfolds over its grid into list + zoomable map
+  const explorer = (card, om, P, linkFor) => {
+    const M = window.RU_MAP; if (!M || !card || !om) return;
+    const $id = k => document.getElementById(P + k);
+    const svg = $id('svg'), list = $id('list'), tip = $id('tip');
+    const ocard = $id('card'), mapBox = $id('map');
     const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
     const regions = Object.entries(ON).map(([code, n]) => ({code, n, name: M.p[code][1]}));
     regions.push({code: 'kz', n: 2, name: 'Казахстан', abroad: true});
     regions.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'ru'));
-    document.getElementById('om-count').textContent = `${regions.length} ${plural(regions.length, 'регион', 'региона', 'регионов')}:`;
+    $id('count').textContent = `${regions.length} ${plural(regions.length, 'регион', 'региона', 'регионов')}:`;
     const total = regions.reduce((s, r) => s + r.n, 0);
-    document.getElementById('om-total').textContent = total;
+    $id('total').textContent = total;
     svg.setAttribute('viewBox', `0 0 ${M.w} ${M.h}`); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     const paths = {}, btns = {};
     for (const [code, [d]] of Object.entries(M.p)){
@@ -1266,13 +1352,13 @@ html:not(.loading) .ld{pointer-events:none}
       if (sel === code) code = null;
       if (sel){ paths[sel]?.classList.remove('sel'); btns[sel]?.setAttribute('aria-pressed', 'false'); }
       sel = code; pinG.replaceChildren();
-      if (!code){ ocard.classList.remove('show'); zoomTo(full); return; }
+      if (!code){ ocard.classList.remove('is-on'); zoomTo(full); return; }
       const r = byCode[code]; btns[code].setAttribute('aria-pressed', 'true');
-      document.getElementById('om-name').textContent = r.name;
-      document.getElementById('om-n').parentElement.firstChild.nodeValue = r.n;
-      document.getElementById('om-n').textContent = plural(r.n, 'объект', 'объекта', 'объектов');
-      document.getElementById('om-link').href = `https://ms11.ru/obekty?field_regions_value=${code}&type=all`;
-      ocard.classList.add('show');
+      $id('name').textContent = r.name;
+      $id('n').parentElement.firstChild.nodeValue = r.n;
+      $id('n').textContent = plural(r.n, 'объект', 'объекта', 'объектов');
+      $id('link').href = linkFor(code);
+      ocard.classList.add('is-on');
       const p = paths[code];
       if (!p){ zoomTo(full); return; }
       p.classList.add('sel');
@@ -1324,10 +1410,109 @@ html:not(.loading) .ld{pointer-events:none}
       await busy; busy = null;
     };
     card.addEventListener('click', e => { e.preventDefault(); setOpen(!om.classList.contains('open')); });
-    card.addEventListener('keydown', e => { if (e.key === ' '){ e.preventDefault(); card.click(); } });
-    document.getElementById('om-close').addEventListener('click', () => setOpen(false));
+    card.addEventListener('keydown', e => { if (e.key === ' ' || (e.key === 'Enter' && card.tagName !== 'A')){ e.preventDefault(); card.click(); } });
+    $id('close').addEventListener('click', () => setOpen(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && om.classList.contains('open') && !document.querySelector('.menu.open,.lb.open')) setOpen(false); });
+  };
+  explorer(document.querySelector('.c-objects'), document.getElementById('om'), 'om-', code => `https://ms11.ru/obekty?field_regions_value=${code}&type=all`);
+
+  // MStroy map card: unfolds over its row like the objects card, but with its own content —
+  // live monitoring figures, platform modules and the same animated map (routes, pulses) at full size
+  (() => {
+    const card = document.querySelector('.d-map'), om = document.getElementById('dm'); if (!card || !om) return;
+    const dsvg = document.getElementById('dm-svg');
+    let base = null, vb = null;
+    draw(dsvg, true);
+    // frame the regions that use the platform instead of the whole country
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const on = [...dsvg.querySelectorAll('path.on')]; if (!on.length) return;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      on.forEach(p => { const b = p.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+      const px = (x1 - x0) * .12, py = (y1 - y0) * .12;
+      base = [x0 - px, y0 - py, x1 - x0 + 2*px, y1 - y0 + 2*py]; vb = base.slice(); dsvg.setAttribute('viewBox', base.join(' '));
+    }));
+    const grid = om.parentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, E = 'cubic-bezier(.77,0,.18,1)';
+    const rectClip = () => { const g = grid.getBoundingClientRect(), c = card.getBoundingClientRect();
+      return `inset(${c.top - g.top}px ${g.right - c.right}px ${g.bottom - c.bottom}px ${c.left - g.left}px round 14px)`; };
+    let busy = false;
+    const setOpen = async open => {
+      if (busy || open === om.classList.contains('open')) return; busy = true;
+      card.setAttribute('aria-expanded', String(open)); om.setAttribute('aria-hidden', String(!open)); om.inert = !open;
+      const dur = reduce ? 0 : 750;
+      if (open){
+        const from = rectClip(); om.classList.add('open');
+        await om.animate([{clipPath: from}, {clipPath: 'inset(0px 0px 0px 0px round 14px)'}], {duration: dur, easing: E, fill: 'forwards'}).finished;
+        om.classList.add('shown'); om.querySelectorAll('[data-count]').forEach(n => count(n));
+        document.getElementById('dm-close').focus({preventScroll: true});
+        const r = grid.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) window.scrollBy({top: r.top - 90, behavior: reduce ? 'auto' : 'smooth'});
+      } else {
+        om.classList.remove('shown'); reset();
+        await om.animate([{clipPath: 'inset(0px 0px 0px 0px round 14px)'}, {clipPath: rectClip()}], {duration: dur * .8, easing: E, fill: 'forwards'}).finished;
+        om.classList.remove('open'); om.getAnimations().forEach(a => a.cancel());
+        card.focus({preventScroll: true});
+      }
+      busy = false;
+    };
+    card.addEventListener('click', () => setOpen(true));
+    card.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); setOpen(true); } });
+    // region click: zoom in, light the region, scatter its sites, tie the hub to the live figures and a name tag
+    const mapBox = om.querySelector('.dm-map'), links = document.getElementById('dm-links'), tag = document.getElementById('dm-tag');
+    const back = document.getElementById('dm-back'), title = document.getElementById('dm-title'), box = om.querySelector('.om-box');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let sel = null, zr = 0, seq = 0;
+    const zoom = target => new Promise(res => {
+      cancelAnimationFrame(zr); const from = vb.slice(), t0 = performance.now(), dur = still ? 0 : 900;
+      const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+      const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = ease(k);
+        vb = from.map((v, i) => v + (target[i] - v) * e); dsvg.setAttribute('viewBox', vb.join(' '));
+        if (k < 1) zr = requestAnimationFrame(step); else res(); };
+      zr = requestAnimationFrame(step);
+    });
+    const clear = () => { links.replaceChildren(); tag.classList.remove('on'); tag.hidden = true; dsvg.querySelectorAll('.site,.hub').forEach(n => n.remove()); };
+    const reset = async () => {
+      const my = ++seq; clear(); if (sel){ sel.classList.remove('sel'); sel = null; }
+      mapBox.classList.remove('zoomed'); mapBox.parentElement.classList.remove('zm'); back.hidden = true; title.textContent = 'MStroy · онлайн';
+      if (base) await zoom(base);
+    };
+    const pick = async p => {
+      if (!base) return; if (sel === p){ reset(); return; }
+      const my = ++seq; clear(); if (sel) sel.classList.remove('sel');
+      sel = p; p.classList.add('sel'); mapBox.classList.add('zoomed'); mapBox.parentElement.classList.add('zm'); back.hidden = false;
+      const code = p.dataset.code, name = window.RU_MAP.p[code][1];
+      title.textContent = `MStroy · ${name}`;
+      const b = p.getBBox(), ar = dsvg.clientWidth / Math.max(1, dsvg.clientHeight);
+      let h = Math.max(b.height * 1.6, b.width * 1.6 / ar, 60), w = h * ar;
+      await zoom([b.x + b.width/2 - w * .4, b.y + b.height/2 - h * .45, w, h]);
+      if (my !== seq) return;
+      // sites inside the region (sampled points that fall in its fill) and a hub near its centre
+      const inside = (x, y) => { try { return p.isPointInFill(new DOMPoint(x, y)); } catch(e){ return true; } };
+      let hub = [b.x + b.width/2, b.y + b.height/2]; if (!inside(...hub)){ for (let i = 0; i < 200; i++){ const x = b.x + Math.random()*b.width, y = b.y + Math.random()*b.height; if (inside(x, y)){ hub = [x, y]; break; } } }
+      const r = w / 70, n = Math.min(4, Math.max(2, ON[code] || 2)); let tries = 0, sites = [];
+      while (sites.length < n && tries++ < 400){ const x = b.x + Math.random()*b.width, y = b.y + Math.random()*b.height;
+        if (inside(x, y) && Math.hypot(x - hub[0], y - hub[1]) > r * 5 && sites.every(q => Math.hypot(x - q[0], y - q[1]) > r * 5)) sites.push([x, y]); }
+      sites.forEach(([x, y], i) => { const c = el('circle', {class: 'site', cx: x, cy: y, r: r * .8}); dsvg.appendChild(c);
+        if (!still) c.animate([{opacity: 0}, {opacity: 1}], {duration: 400, delay: i * 90, fill: 'backwards'}); });
+      const hc = el('circle', {class: 'hub', cx: hub[0], cy: hub[1], r, 'stroke-width': r / 3}); dsvg.appendChild(hc);
+      // screen-space links
+      const B = box.getBoundingClientRect(), H = hc.getBoundingClientRect(), hx = H.left + H.width/2 - B.left, hy = H.top + H.height/2 - B.top;
+      const line = (d, cls, delay) => { const pth = el('path', {d}); if (cls) pth.setAttribute('class', cls); links.appendChild(pth);
+        if (still) return; const L = pth.getTotalLength(); pth.style.strokeDasharray = L;
+        pth.animate([{strokeDashoffset: L}, {strokeDashoffset: 0}], {duration: 700, delay, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both'}); };
+      om.querySelectorAll('.dm-live li.lv-g>i').forEach((dot, i) => { const R = dot.getBoundingClientRect();
+        line(`M${hx},${hy} L${R.left - B.left - 3},${R.top + R.height/2 - B.top}`, '', 150 + i * 120); });
+      tag.firstElementChild.textContent = name; tag.hidden = false;
+      const side = om.querySelector('.dm-side').getBoundingClientRect().left - B.left, tw = tag.offsetWidth, tx = Math.max(20, Math.min(side - tw - 30, hx + 40)), ty = Math.min(B.height - 70, hy + 110);
+      tag.style.left = tx + 'px'; tag.style.top = ty + 'px';
+      line(`M${hx},${hy} L${tx + tw/2},${ty}`, 'tagl', 200);
+      setTimeout(() => { if (my === seq) tag.classList.add('on'); }, still ? 0 : 600);
+    };
+    dsvg.addEventListener('click', e => { const p = e.target.closest('path.on'); if (p) pick(p); });
+    back.addEventListener('click', reset);
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (sel){ const p = sel; sel = null; p.classList.remove('sel'); pick(p); } }, 200); });
+    document.getElementById('dm-close').addEventListener('click', () => setOpen(false));
     addEventListener('keydown', e => { if (e.key === 'Escape' && om.classList.contains('open') && !document.querySelector('.menu.open,.lb.open')) setOpen(false); });
   })();
+
 
   // menu
   // ---- mega menu: slanted wipe in from the right (logo slant), sections blur in, hover/click shows sub-links ----
