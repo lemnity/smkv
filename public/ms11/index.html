@@ -555,8 +555,9 @@ html:not(.loading) .ld{pointer-events:none}
 .top-vac::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
 .top-vac:hover{background:#fff;color:var(--navy);border-color:#fff;box-shadow:0 10px 24px -12px rgba(8,19,26,.5)}
 .top-vac:hover::after{transform:translateX(120%);transition:transform .8s ease}
-.top.solid .top-vac{background:var(--deep);border-color:var(--deep);color:#fff}
-.top.solid .top-vac:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.top.solid .top-vac{background:transparent;border-color:var(--line);color:var(--deep);-webkit-backdrop-filter:none;backdrop-filter:none}
+.top.solid .top-vac:hover{background:var(--light);border-color:var(--light-2);color:var(--navy);box-shadow:none}
+.top.solid .top-vac::after{display:none}
 @media(max-width:560px){.top-vac{height:40px;padding:0 6px 0 12px;font-size:14px;gap:8px}.top-vac svg{display:none}.top-right{gap:10px}}
 
 /* ---------- objects: expanding interactive map ---------- */
