@@ -54,9 +54,10 @@ img{display:block;max-width:100%}
 @keyframes drift{to{transform:scale(1.15) translateX(-2%)}}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .hero-video.ready{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,50,80,.35) 0%,rgba(4,50,80,.1) 35%,rgba(4,60,95,.75) 78%,#044b76 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,50,80,.35) 0%,rgba(4,50,80,.1) 35%,rgba(4,60,95,.75) 78%,#044b76 100%),linear-gradient(90deg,rgba(2,32,54,.55) 0%,rgba(2,32,54,.25) 45%,rgba(2,32,54,0) 70%)}
 .hero-copy{position:relative;z-index:2;padding-top:clamp(200px,24vw,360px)}
 .hero h1{font-weight:700;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.02em;opacity:0;transform:translateY(24px);animation:up .9s .15s var(--ease-out) forwards}
+.hero h1,.hero p{text-shadow:0 2px 28px rgba(2,22,38,.45)}
 .hero p{margin-top:14px;font-size:clamp(18px,2vw,28px);opacity:0;transform:translateY(16px);animation:up .9s .35s var(--ease-out) forwards}
 @keyframes up{to{opacity:1;transform:none}}
 
@@ -76,7 +77,7 @@ a.card:hover{box-shadow:0 18px 40px -16px rgba(4,75,118,.55)}
 .c-news.in .news a:nth-child(4){transition-delay:.36s,.36s,0s}
 .card h3{font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.2}
 .c-objects{grid-row:1/3;background:var(--deep)}
-.c-objects .map{margin-top:auto;width:100%;height:auto}
+.c-objects .map{margin:auto -5% -2%;width:110%;max-width:none;height:auto}
 .c-objects .map path{fill:#3d86b3;stroke:var(--deep);stroke-width:.6}
 .c-objects .map path.on{fill:var(--sky)}
 .c-objects .count{font-size:14px;opacity:.8;margin-top:8px}
@@ -130,7 +131,7 @@ h2.title.in::before{transform:scaleX(1)}
 .dx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);display:flex;flex-direction:column}
 .dx-list li{flex:1}
 .dx-i{position:relative;height:100%;display:grid;grid-template-columns:34px 40px minmax(0,1fr) 30px;align-items:center;gap:18px;padding:16px 10px 16px 6px;border-bottom:1px solid var(--line);color:var(--muted);transition:color .35s,background .45s}
-.dx-i .dx-n{font-size:13px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#a3adb4;transition:color .35s}
+.dx-i .dx-n{font-size:13px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#6f7c86;transition:color .35s}
 .dx-i img{width:40px;height:40px;object-fit:contain;opacity:.55;filter:grayscale(1);transition:opacity .35s,filter .35s}
 .dx-i .dx-t{font-size:18px;line-height:1.3}
 .dx-i .dx-a{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);opacity:0;transition:opacity .35s,background .35s,border-color .35s,color .35s}
@@ -160,7 +161,7 @@ h2.title.in::before{transform:scaleX(1)}
 .dx-s.dx-on .dx-c>:nth-child(4){transition-delay:.65s}
 .dx-k{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:12px}
 .dx-k b{color:#fff;font-weight:600}
-.dx-c h3{font-size:clamp(24px,2vw,34px);line-height:1.15;margin:0 0 12px;max-width:22ch;color:#fff}
+.dx-c h3{font-size:clamp(24px,2vw,34px);font-weight:500;line-height:1.15;margin:0 0 12px;max-width:22ch;color:#fff}
 .dx-c p{margin:0 0 22px;max-width:46ch;font-size:16px;line-height:1.5;color:rgba(255,255,255,.82)}
 .dx-more{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:#fff;color:var(--deep);font-size:15px;font-weight:600;transition:background .25s,color .25s}
 .dx-more:hover{background:var(--red);color:#fff}
@@ -198,6 +199,11 @@ h2.title.in::before{transform:scaleX(1)}
 .gallery .g:hover .g-zoom::after,.gallery .g-zoom:focus-visible::after{opacity:1;transform:none}
 .gallery .g-zoom:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px;border-radius:var(--r)}
 
+
+/* links are switched off for now: no pointer and no "go elsewhere" arrows on them */
+a[href="#"]:not([role=button]){cursor:default}
+.dx-more,.dx-a,.hh-all,.hh-item .go,.btn-w,.dm-go,#om-link,.d-ms .go,.cx-go,.div .ar,.gallery-foot,a.more,.vac-btns .vid{display:none!important}
+.c-act .cx-top,.c-prod .cx-top{justify-content:flex-start}
 /* ---------- NPS group (after npsgk.ru: project video slider, numbers, CEO word, divisions) ---------- */
 section.grp-sec{margin-top:var(--sec);padding:var(--sec) 0;background:var(--abyss);color:#fff;position:relative;overflow:hidden;isolation:isolate}
 .grp-sec::before{content:"";position:absolute;right:0;top:0;width:60%;height:min(100%,900px);z-index:-1;opacity:.06;background:repeating-linear-gradient(-54deg,transparent 0 120px,#fff 120px 168px,transparent 168px 220px);-webkit-mask-image:radial-gradient(120% 90% at 100% 0,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 100% 0,#000 30%,transparent 75%)}
@@ -244,7 +250,7 @@ section.grp-sec{margin-top:var(--sec);padding:var(--sec) 0;background:var(--abys
 .nps-nums{display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(36px,4vw,56px);border-top:1px solid rgba(255,255,255,.16)}
 .nps-num{padding:26px clamp(14px,1.6vw,26px) 6px 0;position:relative}
 .nps-num+.nps-num{padding-left:clamp(14px,1.6vw,26px);border-left:1px solid rgba(255,255,255,.16)}
-.nps-num b{display:block;font-size:clamp(34px,3.6vw,58px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nps-num b{display:block;font-size:clamp(30px,3vw,52px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nps-num small{display:block;margin-top:12px;font-size:15px;line-height:1.35;color:var(--on-dark-2);max-width:220px}
 .nps-num::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--red);transition:width 1.2s .2s var(--ease-out)}
 .nps-num+.nps-num::after{left:-1px}
@@ -402,7 +408,7 @@ footer a:hover{color:#fff}
 @media(max-width:860px){
   .grid{grid-template-columns:1fr 1fr}
   .c-objects{grid-row:auto;grid-column:1/3;min-height:260px}
-  .c-objects .map{max-width:420px;margin-left:auto}
+  .c-objects .map{max-width:420px;width:100%;margin:auto 0 0 auto}
   .c-ceo{grid-column:1/3}
   .c-about{grid-column:1/3}
   .c-act,.c-prod{grid-column:auto;min-height:160px}
@@ -461,7 +467,7 @@ section.dig-sec{margin-top:var(--sec)}
 :is(.d-map,.dm-map) .spark{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(53,197,243,.9))}
 .d-live{position:absolute;z-index:2;top:14px;right:14px;bottom:14px;width:min(250px,40%);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-radius:12px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 10px 30px -18px rgba(4,75,118,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
 .d-live h5{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px}
-.d-live h5.pl{font-weight:400;color:var(--muted)}
+.d-live h5.pl{font-weight:700;color:var(--ink)}
 .d-live ul{list-style:none;display:grid;gap:2px}
 .d-live li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);height:26px}
 .d-live li>i{flex:none;width:10px;height:10px;border-radius:50%;background:#3fbf6f;box-shadow:0 0 0 3px rgba(63,191,111,.18)}
@@ -517,6 +523,8 @@ section.dig-sec{margin-top:var(--sec)}
 .dm-tag{position:absolute;z-index:5;display:inline-flex;align-items:center;height:34px;padding:0 16px;background:var(--cyan);color:var(--abyss);font-size:15px;font-weight:500;pointer-events:none;opacity:0;transition:opacity .4s}
 .dm-tag.on{opacity:1}
 .dm-tag-x{position:absolute;right:-10px;top:-10px;width:22px;height:22px;border-radius:50%;border:0;padding:0;background:var(--red);color:#fff;font:700 15px/22px inherit;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(2,32,54,.4);transition:transform .2s,background .2s}
+.dm-tag-x::before{content:"";position:absolute;inset:-11px}
+@media(pointer:coarse){.dm-regs button{height:40px}}
 .dm-tag-x:hover{background:var(--red-d);transform:scale(1.1)}
 .dm-regs{position:absolute;z-index:3;left:22px;right:22px;top:64px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding:2px 40px 2px 0}
 .dm-regs::-webkit-scrollbar{display:none}
@@ -701,8 +709,9 @@ html:not(.loading) .ld{pointer-events:none}
 /* ---------- vacancies ---------- */
 .vac{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:32px}
 .vac-hero{position:relative;border-radius:var(--r);overflow:hidden;min-height:520px;color:#fff;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
-.vac-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
-.vac-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,75,118,0) 15%,rgba(4,75,118,.55) 45%,rgba(4,75,118,.94) 80%)}
+.vac-hero{background:#04466f}
+.vac-hero img{position:absolute;left:0;top:0;width:100%;height:68%;object-fit:cover;object-position:center 30%;transition:transform 1.2s var(--ease-out)}
+.vac-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,70,111,0) 30%,rgba(4,70,111,.75) 52%,#04466f 68%)}
 .vac-hero>*:not(img){position:relative;z-index:2}
 .vac-hero h3{font-size:clamp(26px,2.8vw,44px);font-weight:500;line-height:1.1;letter-spacing:-.01em}
 .vac-hero p{font-size:clamp(16px,1.3vw,19px);line-height:1.45;max-width:520px;color:var(--light)}
@@ -715,9 +724,7 @@ html:not(.loading) .ld{pointer-events:none}
 .vac-side{display:grid;grid-template-rows:auto 1fr;gap:14px}
 .vac-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .vac-stat{border-radius:var(--r);padding:20px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.vac-stat:nth-child(1){background:var(--deep)}
-.vac-stat:nth-child(2){background:var(--blue)}
-.vac-stat:nth-child(3){background:var(--abyss)}
+.vac-stat{background:var(--deep)}
 .vac-stat b{font-size:clamp(30px,3vw,44px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .vac-stat small{font-size:14px;line-height:1.3;opacity:.9}
 .perks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -941,7 +948,7 @@ html:not(.loading) .ld{pointer-events:none}
   <h2 class="title rv">Основные направления деятельности</h2>
   <div class="dx">
     <ul class="dx-list">
-      <li class="rv"><a class="dx-i dx-act" href="#" data-i="0" style="--img:url(img/nps/p4.jpg)"><span class="dx-n">01</span><img src="img/dir-11.svg" alt=""><span class="dx-t">Строительство объектов транспортной инфраструктуры</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
+      <li class="rv"><a class="dx-i dx-act" href="#" data-i="0" style="--img:url(img/nps/p3.jpg)"><span class="dx-n">01</span><img src="img/dir-11.svg" alt=""><span class="dx-t">Строительство объектов транспортной инфраструктуры</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
       <li class="rv"><a class="dx-i" href="#" data-i="1" style="--img:url(img/g6.jpg)"><span class="dx-n">02</span><img src="img/dir-21.svg" alt=""><span class="dx-t">Строительство объектов промышленно-гражданского назначения</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
       <li class="rv"><a class="dx-i" href="#" data-i="2" style="--img:url(img/g1.jpg)"><span class="dx-n">03</span><img src="img/dir-31.svg" alt=""><span class="dx-t">Строительство автомобильных дорог</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
       <li class="rv"><a class="dx-i" href="#" data-i="3" style="--img:url(img/career/c3.jpg)"><span class="dx-n">04</span><img src="img/dir-41.svg" alt=""><span class="dx-t">Проектирование</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
@@ -949,7 +956,7 @@ html:not(.loading) .ld{pointer-events:none}
       <li class="rv"><a class="dx-i" href="#" data-i="5" style="--img:url(img/career/c5.jpg)"><span class="dx-n">06</span><img src="img/dir-edu.png" alt=""><span class="dx-t">Образовательная деятельность</span><span class="dx-a"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a></li>
     </ul>
     <div class="dx-stage rv">
-      <div class="dx-s dx-on"><img src="img/nps/p4.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">01</span><div class="dx-c"><span class="dx-k"><b>01</b> / 06 · Направление</span><h3>Строительство объектов транспортной инфраструктуры</h3><p>Мосты, путепроводы, транспортные развязки и искусственные сооружения: от подготовки площадки до ввода в эксплуатацию.</p><a class="dx-more" href="#">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
+      <div class="dx-s dx-on"><img src="img/nps/p3.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">01</span><div class="dx-c"><span class="dx-k"><b>01</b> / 06 · Направление</span><h3>Строительство объектов транспортной инфраструктуры</h3><p>Мосты, путепроводы, транспортные развязки и искусственные сооружения: от подготовки площадки до ввода в эксплуатацию.</p><a class="dx-more" href="#">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
       <div class="dx-s" aria-hidden="true"><img src="img/g6.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">02</span><div class="dx-c"><span class="dx-k"><b>02</b> / 06 · Направление</span><h3>Строительство объектов промышленно-гражданского назначения</h3><p>Промышленные, общественные и жилые здания под ключ: генеральный подряд, собственная техника и кадры.</p><a class="dx-more" href="#" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
       <div class="dx-s" aria-hidden="true"><img src="img/g1.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">03</span><div class="dx-c"><span class="dx-k"><b>03</b> / 06 · Направление</span><h3>Строительство автомобильных дорог</h3><p>Строительство, реконструкция и ремонт федеральных и региональных трасс с полным циклом дорожных работ.</p><a class="dx-more" href="#" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
       <div class="dx-s" aria-hidden="true"><img src="img/career/c3.jpg" alt="" loading="lazy" decoding="async"><span class="dx-big">04</span><div class="dx-c"><span class="dx-k"><b>04</b> / 06 · Направление</span><h3>Проектирование</h3><p>Инженерные изыскания, проектная и рабочая документация, сопровождение проекта до экспертизы и на стройке.</p><a class="dx-more" href="#" tabindex="-1">Подробнее <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></a></div></div>
@@ -1111,7 +1118,7 @@ html:not(.loading) .ld{pointer-events:none}
       <h3>Кадровая политика</h3>
       <p>За успехом Компании всегда стоят люди — энергичные, умные, целеустремлённые, ответственные. Мы создаём достойные условия труда для благополучия и развития каждого.</p>
       <div class="vac-btns">
-        <a class="go" href="#">Смотреть вакансии <span aria-hidden="true">↗</span></a>
+        <a class="go" href="#hh">Смотреть вакансии <span aria-hidden="true">↓</span></a>
         <a class="vid" href="#"><b aria-hidden="true">▶</b>Видео об условиях работы</a>
       </div>
     </div>
@@ -1139,11 +1146,9 @@ html:not(.loading) .ld{pointer-events:none}
     <!-- latest 5 from hh.ru (employer 669806); static for now, to be fed from the site later -->
     <ul class="hh-list" id="hh-list">
       <li class="hh-item"><a href="#"><b>Электромонтер по ремонту и обслуживанию электроустановок</b><span class="sal">от 160 000 ₽ за вахту</span><span class="meta"><span>Тюмень</span><span>Опыт 3–6 лет</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
-      <li class="hh-item"><a href="#"><b>Мастер СМР (строительно-монтажных работ)</b><span class="sal na">По договорённости</span><span class="meta"><span>Омск</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
-      <li class="hh-item"><a href="#"><b>Мастер СМР (строительно-монтажных работ)</b><span class="sal na">По договорённости</span><span class="meta"><span>Тюмень</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
-      <li class="hh-item"><a href="#"><b>Машинист крана пневмоколесного, автомобильного, гусеничного</b><span class="sal">от 227 000 ₽ в месяц</span><span class="meta"><span>Южно-Сахалинск</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
-      <li class="hh-item"><a href="#"><b>Машинист крана пневмоколесного, автомобильного, гусеничного</b><span class="sal">от 227 000 ₽ в месяц</span><span class="meta"><span>Сургут</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
-    </ul>
+      <li class="hh-item"><a href="#"><b>Мастер СМР (строительно-монтажных работ)</b><span class="sal na">По договорённости</span><span class="meta"><span>Омск · Тюмень</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+            <li class="hh-item"><a href="#"><b>Машинист крана пневмоколесного, автомобильного, гусеничного</b><span class="sal">от 227 000 ₽ в месяц</span><span class="meta"><span>Южно-Сахалинск · Сургут</span><span>Опыт 1–3 года</span><span>Вахта</span></span><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></li>
+          </ul>
   </div>
 </section>
 </main>
@@ -1552,12 +1557,15 @@ html:not(.loading) .ld{pointer-events:none}
       const dur = reduce ? 0 : 750;
       if (open){
         const from = rectClip(); om.classList.add('open');
-        await om.animate([{clipPath: from}, {clipPath: 'inset(0px 0px 0px 0px round 14px)'}], {duration: dur, easing: E, fill: 'forwards'}).finished;
+        // soft unfold: the panel fades in over the card while it widens, and the map settles from a slight zoom
+        const SOFT = 'cubic-bezier(.45,0,.2,1)', T = reduce ? 0 : 1000;
+        om.querySelector('.dm-map').animate([{transform: 'scale(1.06)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: T * 1.1, easing: 'cubic-bezier(.16,1,.3,1)'});
+        await om.animate([{clipPath: from, opacity: 0}, {opacity: 1, offset: .3}, {clipPath: 'inset(0px 0px 0px 0px round 14px)', opacity: 1}], {duration: T, easing: SOFT, fill: 'forwards'}).finished;
         om.classList.add('shown'); om.querySelectorAll('[data-count]').forEach(n => count(n));
         document.getElementById('dm-close').focus({preventScroll: true});
         const r = grid.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) window.scrollBy({top: r.top - 90, behavior: reduce ? 'auto' : 'smooth'});
       } else {
-        await om.animate([{clipPath: 'inset(0px 0px 0px 0px round 14px)'}, {clipPath: rectClip()}], {duration: dur * .8, easing: E, fill: 'forwards'}).finished;
+        await om.animate([{clipPath: 'inset(0px 0px 0px 0px round 14px)', opacity: 1}, {opacity: 1, offset: .7}, {clipPath: rectClip(), opacity: 0}], {duration: reduce ? 0 : 850, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards'}).finished;
         om.classList.remove('open'); om.classList.remove('shown'); om.getAnimations().forEach(a => a.cancel()); reset(true);
         card.focus({preventScroll: true});
       }
