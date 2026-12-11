@@ -383,10 +383,10 @@ section.dig-sec{margin-top:var(--sec)}
 .d-map path{fill:#c9dce8;stroke:var(--light)}
 .d-map::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;animation:scan 6s var(--ease-io) infinite}
 @keyframes scan{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
-.d-map .route{fill:none;stroke:var(--deep);stroke-width:1.4;stroke-dasharray:4 5;opacity:.55;animation:flow 1.6s linear infinite}
+.d-map .route{fill:none;stroke:var(--deep);stroke-width:1.1;stroke-dasharray:3 5;opacity:.3;animation:flow 1.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-18}}
-.d-map .spark{fill:#fff;stroke:var(--red);stroke-width:2}
-.d-live{position:absolute;z-index:2;top:0;right:0;bottom:0;width:min(270px,42%);padding:22px 22px 20px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(90deg,rgba(230,238,243,0),rgba(230,238,243,.92) 22%,var(--light) 40%)}
+.d-map .spark{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(53,197,243,.9))}
+.d-live{position:absolute;z-index:2;top:14px;right:14px;bottom:14px;width:min(250px,40%);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-radius:12px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 10px 30px -18px rgba(4,75,118,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
 .d-live h5{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px}
 .d-live h5.pl{font-weight:400;color:var(--muted)}
 .d-live ul{list-style:none;display:grid;gap:2px}
@@ -395,8 +395,14 @@ section.dig-sec{margin-top:var(--sec)}
 .d-live li.lv-r>i{background:var(--red);box-shadow:0 0 0 3px rgba(223,32,40,.15)}
 .d-live li b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums;color:var(--deep)}
 .d-map .d-lines{position:absolute;inset:0;left:0;top:0;z-index:1;width:100%;height:100%;pointer-events:none;overflow:visible}
-.d-lines path{fill:none;stroke:#3fbf6f;stroke-width:1.2;opacity:.85}
-.d-lines circle{fill:#3fbf6f}
+.d-lines path{fill:none;stroke:#2fae60;stroke-width:1.3;stroke-linejoin:round}
+.d-lines .end{fill:#2fae60;stroke:#fff;stroke-width:1.5}
+.d-lines .ping{fill:none;stroke:#2fae60;stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0}
+.d-lines .ping.go{animation:ping 1s ease-out}
+@keyframes ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
+.d-lines .pulse{fill:#7dffb0;filter:drop-shadow(0 0 4px #3fbf6f)}
+.d-live li>i.go{animation:blink .6s ease-out}
+@keyframes blink{40%{box-shadow:0 0 0 7px rgba(63,191,111,.35)}}
 .d-st{position:relative;overflow:hidden;border-radius:var(--r);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--blue),var(--deep) 45%,var(--cyan) 100%);background-size:220% 220%;animation:hue 9s ease-in-out infinite alternate}
 @keyframes hue{to{background-position:100% 100%}}
 .d-st h4{font-weight:500;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);display:flex;align-items:center;gap:8px}
@@ -1058,7 +1064,7 @@ html:not(.loading) .ld{pointer-events:none}
       const d = `M${hx},${hy} Q${mx},${my} ${x},${y}`;
       layer.appendChild(el('path', {class:'route', d}));
       if (still) return;
-      const sp = el('circle', {class:'spark', r: 3.2}), m = el('animateMotion', {dur: (2.6 + (i % 4) * .5) + 's', begin: (i * .37) + 's', repeatCount: 'indefinite', path: d, keyTimes: '0;1', keySplines: '.45 0 .25 1', calcMode: 'spline'});
+      const sp = el('circle', {class:'spark', r: 2.2}), m = el('animateMotion', {dur: (2.6 + (i % 4) * .5) + 's', begin: (i * .37) + 's', repeatCount: 'indefinite', path: d, keyTimes: '0;1', keySplines: '.45 0 .25 1', calcMode: 'spline'});
       sp.appendChild(m); layer.appendChild(sp);
     });
     svg.insertBefore(layer, svg.querySelector('.dot-pulse'));
@@ -1066,32 +1072,51 @@ html:not(.loading) .ld{pointer-events:none}
   draw(document.getElementById('mini-map'), false);
   draw(document.getElementById('big-map'), true);
 
-  // leader lines: from each "live" item in the panel to an object dot on the map, drawn in when visible
+  // leader lines: each "live" item is tied to an object dot; lines never cross (both sides sorted top→bottom),
+  // they draw in one by one, then a green pulse keeps running along each line and the dot pings on arrival
   (() => {
     const box = document.querySelector('.d-map'), lines = document.getElementById('d-lines'), live = document.getElementById('d-live');
     if (!box || !lines || !live) return;
-    let shown = false;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let shown = false, timers = [];
     const build = () => {
+      timers.forEach(clearTimeout); timers = []; lines.replaceChildren();
       if (getComputedStyle(lines).display === 'none') return;
-      const b = box.getBoundingClientRect(), lr = live.getBoundingClientRect();
-      const dots = [...box.querySelectorAll('#big-map .dot')].map(d => d.getBoundingClientRect())
-        .map(r => [r.left + r.width/2 - b.left, r.top + r.height/2 - b.top])
-        .filter(([x, y]) => x > 20 && x < lr.left - b.left - 30 && y > 60 && y < b.height - 20)
-        .sort((p, q) => q[0] - p[0]);
+      const b = box.getBoundingClientRect(), lr = live.getBoundingClientRect(), edge = lr.left - b.left;
       const items = [...live.querySelectorAll('li.lv-g>i')];
-      lines.replaceChildren();
+      const dots = [...box.querySelectorAll('#big-map .dot')].map(d => { const r = d.getBoundingClientRect(); return {x: r.left + r.width/2 - b.left, y: r.top + r.height/2 - b.top, r: r.width}; })
+        .filter(d => d.x > 30 && d.x < edge - 60 && d.y > 70 && d.y < b.height - 30)
+        .sort((p, q) => q.x - p.x).slice(0, items.length)
+        .sort((p, q) => p.y - q.y);
+      const elbow = edge - 34;
       items.forEach((it, i) => {
-        const t = dots[i % Math.max(1, dots.length)]; if (!t) return;
-        const r = it.getBoundingClientRect(), x = r.left - b.left, y = r.top + r.height/2 - b.top;
-        const mx = x - 70;
-        const path = el('path', {d: `M${x},${y} L${mx},${y} L${t[0]},${t[1]}`});
-        lines.append(path, el('circle', {cx: t[0], cy: t[1], r: 3}));
-        if (shown || reduceM) return;
-        const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
-        path.animate([{strokeDashoffset: L}, {strokeDashoffset: 0}], {duration: 1100, delay: 300 + i * 180, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards'});
+        const t = dots[i]; if (!t) return;
+        const r = it.getBoundingClientRect(), x = r.left - b.left - 4, y = r.top + r.height/2 - b.top;
+        const kx = Math.max(t.x + 16, elbow);
+        const path = el('path', {d: `M${x},${y} H${kx} L${t.x},${t.y}`});
+        const ping = el('circle', {class: 'ping', cx: t.x, cy: t.y, r: 4});
+        lines.append(path, ping, el('circle', {class: 'end', cx: t.x, cy: t.y, r: 3.5}));
+        const L = path.getTotalLength();
+        if (!shown && !still){
+          path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+          path.animate([{strokeDashoffset: L}, {strokeDashoffset: 0}], {duration: 900, delay: 250 + i * 220, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards'});
+        }
+        if (still) return;
+        // looping pulse from the panel to the dot
+        const dot = el('circle', {class: 'pulse', r: 2.6, opacity: 0}); lines.appendChild(dot);
+        const run = () => {
+          it.classList.remove('go'); void it.offsetWidth; it.classList.add('go');
+          dot.animate([{opacity: 0, offset: 0}, {opacity: 1, offset: .1}, {opacity: 1, offset: .9}, {opacity: 0, offset: 1}], {duration: 1300, easing: 'linear'});
+          const t0 = performance.now();
+          const step = now => { const k = Math.min(1, (now - t0) / 1300), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2, pt = path.getPointAtLength(e * L);
+            dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+            if (k < 1) requestAnimationFrame(step); else { ping.classList.remove('go'); void ping.getBoundingClientRect(); ping.classList.add('go'); } };
+          requestAnimationFrame(step);
+          timers.push(setTimeout(run, 4200 + Math.random() * 1500));
+        };
+        timers.push(setTimeout(run, (shown ? 400 : 1400) + i * 900));
       });
     };
-    const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); requestAnimationFrame(() => requestAnimationFrame(() => { build(); shown = true; })); } }, {threshold: .4}).observe(box);
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => shown && build(), 150); });
   })();
