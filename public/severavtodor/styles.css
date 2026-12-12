@@ -884,48 +884,39 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 .c-news .more span { transition: transform .3s var(--ease-out); }
 .c-news .more:hover span { transform: translateX(4px); }
 
-/* ---------- v14: bento in road-sign language (same layout as ms11, own visuals) ---------- */
-.bento { --sign: #1C5FAF; }
-.bento .card { border-radius: 14px; box-shadow: none; }
+/* ---------- v15: bento on photos (ms11 layout; photo cards with a dark fade, two navy cards) ---------- */
+.bento .card { border-radius: 20px; box-shadow: none; }
 .bento .card::after { display: none; }
-.bento .card.tilt, .bento a.card:hover { transform: none !important; box-shadow: none; }
-.bento .card h3 { font-weight: 600; letter-spacing: -.01em; }
+.bento .card.tilt, .bento a.card:hover { transform: none !important; }
+.bento .card h3 { font-weight: 500; letter-spacing: -.01em; }
 
-/* branches: blue guide sign with a white inner border */
-.bento .c-net { background: var(--sign); }
-.bento .c-net::before { content: ""; position: absolute; inset: 8px; z-index: 3; border: 2px solid #fff; border-radius: 9px; pointer-events: none; }
-.bento .c-net .mini-go { background: #fff; color: var(--sign); border-radius: 6px; -webkit-backdrop-filter: none; backdrop-filter: none; font-weight: 600; }
-.bento .c-net .mini-go:hover { background: var(--green); color: var(--ink); }
-
-/* winter roads now: dark dispatch board with sign plates */
+/* navy cards: branches and winter roads */
+.bento .c-net { background: var(--abyss); }
+.bento .c-net .mini-go { padding: 0; background: none; border: 0; color: #fff; font-weight: 600; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bento .c-net .mini-go svg { transition: transform .35s var(--ease-out); }
+.bento .c-net:hover .mini-go svg { transform: translateX(4px); }
 .bento .c-now { background: var(--abyss-2); }
 .bento .c-now .now-list li { border-bottom-color: rgba(255,255,255,.12); align-items: center; }
-.bento .c-now .st { flex: none; padding: 2px 8px; border-radius: 3px; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--abyss-2); }
-.bento .c-now .st::before { display: none; }
-.bento .c-now .st--open { background: var(--green); color: var(--abyss-2); }
-.bento .c-now .st--limit { background: #F5B841; color: var(--abyss-2); }
-.bento .c-now .st--closed { background: #F0705F; color: var(--abyss-2); }
+.bento .c-now .st { flex: none; font-size: 14px; font-weight: 600; }
+.bento .c-now .st::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+.bento .c-now .st--open { color: var(--sky); } .bento .c-now .st--limit { color: #FFD27A; } .bento .c-now .st--closed { color: #FF9C8F; }
 
-/* about: photo with a white caption plate */
-.bento .c-about { padding: 10px; }
-.bento .c-about::before { display: none; }
-.bento .c-about h3 { align-self: flex-start; padding: 12px 16px 2px; border-radius: 9px 9px 0 0; background: #fff; color: var(--navy); }
-.bento .c-about .small { align-self: flex-start; margin: 0; padding: 2px 16px 12px; border-radius: 0 9px 9px 9px; background: #fff; color: var(--muted); }
-
-/* activity / production: full photo, title on a blue sign plate */
-.bento .cx { padding: 10px; justify-content: flex-end; background: var(--abyss-2); }
-.bento .cx::before { display: none; }
-.bento .cx-bg { opacity: 1 !important; mix-blend-mode: normal; transform: none; transition: scale .9s var(--ease-out); }
+/* photo cards: about, activity, production */
+.bento .c-about::before,
+.bento .cx::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4,27,53,0) 35%, rgba(4,27,53,.82) 100%); transition: opacity .5s; }
+.bento .c-about { background-position: center; }
+.bento .c-about > * { position: relative; z-index: 1; }
+.bento .c-about .small { color: var(--on-dark); }
+.bento .cx { justify-content: flex-end; background: var(--abyss-2); }
+.bento .cx-bg { z-index: -2; opacity: 1 !important; mix-blend-mode: normal; transform: none; transition: scale 1s var(--ease-out); }
+.bento .cx::before { z-index: -1; background: linear-gradient(180deg, rgba(4,27,53,.05) 10%, rgba(4,27,53,.88) 100%); }
 .bento .cx:hover .cx-bg { scale: 1.06; }
 .bento .cx-top { display: none; }
-.bento .cx-bot { position: relative; padding: 14px 16px 15px; border-radius: 9px; background: var(--sign); box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 6px #fff; }
-.bento .cx-bot h3 { font-size: clamp(19px, 1.6vw, 24px); }
-.bento .cx-tick { margin-top: 4px; color: #fff; }
-.bento .cx-tick span::before { background: #fff; width: 10px; }
-.bento .cx:hover .cx-bot { background: var(--deep); box-shadow: inset 0 0 0 4px var(--deep), inset 0 0 0 6px #fff; }
+.bento .cx-bot h3 { font-size: clamp(22px, 1.9vw, 28px); }
+.bento .cx-tick { color: var(--on-dark); }
+.bento .cx-tick span::before { background: var(--green); }
+.bento .c-about { background-size: cover; }
 
-/* news: plain white list */
-.bento .c-news { border: 1px solid var(--light); box-shadow: none; }
-.bento .c-news h3 { font-weight: 600; }
-.bento .news a { border-radius: 6px; }
-.bento .news img { border-radius: 4px; }
+/* news stays a white list */
+.bento .c-news { box-shadow: 0 10px 40px -18px rgba(11,23,38,.35); }
+.bento .c-news h3 { font-weight: 500; }
