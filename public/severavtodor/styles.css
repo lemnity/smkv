@@ -958,3 +958,23 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 .top.solid .pill { border: 0; }
 .btn--green { background: #78D03F; color: #06200C; font-weight: 600; box-shadow: 0 10px 26px -12px rgba(70,160,30,.9); }
 .btn--green:hover { background: #fff; color: var(--navy); }
+
+/* ---------- v18: winter card as a status summary ---------- */
+.bento .c-now { justify-content: space-between; gap: 18px; }
+.bento .c-now .head { align-items: flex-start; }
+.bento .c-now .live { white-space: nowrap; padding-top: 6px; }
+.now-bar { display: flex; gap: 4px; height: 10px; }
+.now-bar i { border-radius: 3px; transform-origin: left; }
+.nb--open { background: var(--green); } .nb--limit { background: #F5B841; } .nb--closed { background: #F0705F; }
+.now-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.now-sum div { display: flex; flex-direction: column; gap: 6px; }
+.now-sum b { font: 400 clamp(26px, 2.2vw, 34px)/1 "Euro Ext", sans-serif; }
+.now-sum span { font-size: 13px; line-height: 1.25; color: var(--on-dark-2); }
+.ns--open b { color: var(--sky); } .ns--limit b { color: #FFD27A; } .ns--closed b { color: #FF9C8F; }
+.now-last { padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: 14px; line-height: 1.4; color: #fff; }
+.now-last small { display: block; margin-bottom: 4px; font-size: 12px; color: var(--on-dark-2); }
+.now-last .st--open { color: var(--sky); } .now-last .st--limit { color: #FFD27A; } .now-last .st--closed { color: #FF9C8F; }
+@media (prefers-reduced-motion: no-preference) {
+  .now-bar i { transform: scaleX(0); animation: nbGrow .9s var(--ease-out) forwards; animation-delay: calc(900ms + var(--i) * 160ms); }
+}
+@keyframes nbGrow { to { transform: scaleX(1); } }

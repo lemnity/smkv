@@ -150,12 +150,17 @@
   focusBranch(0);
 
   /* ---------- winter board ---------- */
-  const nowList = $("#nowList");
-  WINTER.slice(0, 3).forEach((w) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<span>${w.name}</span><span class="st st--${w.s}">${ST[w.s]}</span>`;
-    nowList.appendChild(li);
-  });
+  // bento winter card: status split bar, three counts, the latest real change
+  const nowSum = $("#nowSum");
+  if (nowSum) {
+    const c = { open: 0, limit: 0, closed: 0 };
+    WINTER.forEach((w) => c[w.s]++);
+    const ORDER = [["open", "открыто"], ["limit", "ограничение"], ["closed", "закрыто"]];
+    $("#nowBar").innerHTML = ORDER.map(([k], i) => `<i class="nb--${k}" style="flex:${c[k]};--i:${i}"></i>`).join("");
+    nowSum.innerHTML = ORDER.map(([k, l]) => `<div class="ns--${k}"><b>${c[k]}</b><span>${l}</span></div>`).join("");
+    const r = WINTER.find((w) => w.real);
+    $("#nowLast").innerHTML = `<small>Последнее изменение, 10 декабря</small>${r.name}: <b class="st--${r.s}">${ST[r.s].toLowerCase()}</b>`;
+  }
   const wList = $("#wtList");
   const ICON = {
     ice: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21c3 0 3-2 6.5-2S13 21 16 21s3-2 6.5-2S26 21 29 21M3 26c3 0 3-2 6.5-2S13 26 16 26s3-2 6.5-2S26 26 29 26"/><path d="M6 15h20M10 15V9h12v6"/></svg>',
