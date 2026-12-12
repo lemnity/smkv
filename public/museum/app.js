@@ -375,6 +375,104 @@
     p.classList.add('shown');
   }
 
+  /* ---------------- inner-page wow layer ----------------
+     Runs on every piece of content a panel renders — first open, filters, prev/next, region list,
+     leaders overlay, partner card — so each re-render gets the same choreography:
+     headings rise out of a mask, photos open from behind a navy curtain with a red leading edge
+     and settle from a zoom, text and list items rise in sequence, cards get an outlined index
+     and follow the pointer with a slight tilt. */
+  const FX_HEAD = 'h2, .cp-about h3, .sc-hist h3, .hs-tl h4, .sc-tl h4, .leaders h3, .mp-list h3, .hs-note h4';
+  const FX_PHOTO = '.ph, .gal figure, .leader .ph';
+  const FX_TEXT = '.txt p, .sc-about .scroll > *, .sc-hist .scroll > *, .hs-story > *, .hs-about > *, .cp-bio > *, .od-text .scroll > *, .ppop-in > *, .hs-person p, .sc-person .card2 > *';
+  const FX_LIST = '.mp-list li, .ro-side li, .team-row button, .pcard, .metric, .od-params li, .stats > div, .plist li, .uc > *';
+  const FX_TILT = '.pcard, .metric, .card .im';
+  // skip anything that already has its own entrance (stag rise, card slide-in, accordion cells)
+  const busy = (el) => el.classList.contains('stag') || getComputedStyle(el).animationName !== 'none';
+  function fxUp(els, base, step, cap = 14) {
+    els.slice(0, cap).forEach((el, i) => {
+      if (el.__fx || busy(el)) return;
+      el.__fx = 1;
+      el.style.setProperty('--fd', `${base + i * step}ms`);
+      el.classList.add('fx-up');
+      // drop the class once done so hover / tilt transitions on transform work again
+      el.addEventListener('animationend', (e) => { if (e.target === el) el.classList.remove('fx-up'); }, { once: true });
+    });
+  }
+  function fx(root) {
+    if (RM || !root.closest) return;
+    const panel = root.closest('.panel');
+    if (!panel) return;
+    const base = panel.classList.contains('opening') ? 340 : 60;
+    const all = (sel) => [...(root.matches(sel) ? [root] : []), ...root.querySelectorAll(sel)];
+    all(FX_HEAD).forEach((h, i) => {
+      if (h.__fx) return;
+      h.__fx = 1;
+      const m = document.createElement('span'), t = document.createElement('span');
+      m.className = 'fx-m'; t.className = 'fx-t';
+      t.style.setProperty('--fd', `${base + 120 + i * 90}ms`);
+      while (h.firstChild) t.append(h.firstChild); // move nodes, so references held by count-ups stay live
+      m.append(t); h.append(m);
+    });
+    all(FX_PHOTO).forEach((ph, i) => {
+      if (ph.__fx || ph.closest('.home')) return;
+      ph.__fx = 1;
+      const cs = getComputedStyle(ph);
+      if (cs.position === 'static') ph.style.position = 'relative';
+      ph.classList.add('fx-host');
+      const d = base + 80 + Math.min(i, 6) * 110;
+      const cur = document.createElement('i');
+      cur.className = 'fx-cur';
+      cur.style.setProperty('--fd', `${d}ms`);
+      cur.addEventListener('animationend', () => cur.remove(), { once: true });
+      ph.append(cur);
+      const z = ph.matches('figure') ? ph.querySelector('img') : ph;
+      if (z && getComputedStyle(z).animationName === 'none') {
+        z.style.setProperty('--fd', `${d + 150}ms`);
+        z.classList.add('fx-zoom');
+        z.addEventListener('animationend', (e) => { if (e.target === z) z.classList.remove('fx-zoom'); }, { once: true });
+      }
+    });
+    fxUp(all(FX_TEXT), base + 200, 70);
+    const lists = new Map();
+    all(FX_LIST).forEach((el) => { const k = el.parentElement; lists.set(k, [...(lists.get(k) || []), el]); });
+    lists.forEach((els) => fxUp(els, base + 160, 45, 24));
+    all('.rail .card .im').forEach((im, i) => {
+      if (im.querySelector('.fx-num')) return;
+      im.insertAdjacentHTML('beforeend', `<span class="fx-num">${String(i + 1).padStart(2, '0')}</span>`);
+    });
+    all(FX_TILT).forEach((el) => el.classList.add('fx-tilt'));
+  }
+  if (!RM) {
+    let queue = new Set(), raf = 0;
+    new MutationObserver((muts) => {
+      muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && !/(^|\s)fx-/.test(n.className || '')) queue.add(n); }));
+      if (queue.size && !raf) raf = requestAnimationFrame(() => { const q = queue; queue = new Set(); raf = 0; q.forEach((n) => n.isConnected && fx(n)); });
+    }).observe(stage, { childList: true, subtree: true });
+    // pointer tilt for cards, metrics and partner tiles
+    let tilted = null;
+    const untilt = (el) => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); };
+    stage.addEventListener('pointermove', (e) => {
+      const t = e.target.closest?.('.fx-tilt');
+      if (tilted && tilted !== t) untilt(tilted);
+      tilted = t;
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - 0.5) * 9}deg`);
+      t.style.setProperty('--rx', `${(0.5 - ((e.clientY - r.top) / r.height)) * 7}deg`);
+      t.style.setProperty('--lx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      t.style.setProperty('--ly', `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+    stage.addEventListener('pointerleave', () => { if (tilted) untilt(tilted); tilted = null; });
+    // magnetic action buttons
+    actions.addEventListener('pointermove', (e) => {
+      const b = e.target.closest('.btn');
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
+    });
+    actions.addEventListener('pointerout', (e) => { const b = e.target.closest('.btn'); if (b && !b.contains(e.relatedTarget)) b.style.translate = ''; });
+  }
+
   /* ---------------- lightbox ---------------- */
   let lb = null;
   function lightbox(items, index = 0) {
@@ -866,7 +964,7 @@
       b.className = 'bar big act-in';
       b.style.left = `${(l + w / 2) * 100}%`;
       b.style.transform = 'translateX(-50%)';
-      b.innerHTML = `<button data-d="-1" ${idx.v <= 0 ? 'disabled' : ''}>Предыдущий проект</button><button data-d="1" ${idx.v >= list.length - 1 ? 'disabled' : ''}>Следующий проект</button>`;
+      b.innerHTML = `<button data-d="-1" ${idx.v <= 0 ? 'disabled' : ''}>Предыдущий проект</button><span class="cnt"><b>${String(idx.v + 1).padStart(2, '0')}</b> / ${String(list.length).padStart(2, '0')}</span><button data-d="1" ${idx.v >= list.length - 1 ? 'disabled' : ''}>Следующий проект</button>`;
       b.addEventListener('click', (e) => {
         const d = e.target.closest('[data-d]');
         if (!d) return;

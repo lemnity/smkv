@@ -828,3 +828,69 @@ body{color:#fff}
 .metric b{font-size:calc(3.4*var(--u))}
 .metric span{font-size:calc(1.25*var(--u))}
 .home-right .mini .tx{font-size:calc(1.42*var(--u))}
+
+/* ============================================================
+   inner-page wow layer (classes added by fx() in app.js)
+   ============================================================ */
+/* headings rise out of a mask after the red rule draws */
+.fx-m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.fx-t{display:block;animation:fxRise .9s var(--ease) var(--fd,0ms) both}
+@keyframes fxRise{from{transform:translateY(105%) skewY(4deg);opacity:0}}
+
+/* photos: navy curtain with a red leading edge slides away, the picture settles from a zoom */
+.fx-host{overflow:hidden}
+.fx-cur{position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(90deg,var(--red) 0 calc(.5*var(--u)),var(--navy) calc(.5*var(--u)));animation:fxCur 1.05s var(--ease-io) var(--fd,0ms) both}
+@keyframes fxCur{0%{transform:translateX(0)}100%{transform:translateX(101%)}}
+.fx-zoom{animation:fxZoom 1.8s var(--ease) var(--fd,0ms) both}
+@keyframes fxZoom{from{scale:1.22;filter:saturate(.3) brightness(.8)}}
+
+/* text and list items rise in sequence */
+.fx-up{animation:fxUp .8s var(--ease) var(--fd,0ms) both}
+@keyframes fxUp{from{opacity:0;transform:translateY(calc(2.2*var(--u)))}}
+
+/* outlined ms11 index on cards */
+.fx-num{position:absolute;right:calc(1.8*var(--u));top:calc(1*var(--u));z-index:3;font-family:var(--ext);font-size:calc(7*var(--u));line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.75);pointer-events:none;transition:transform .7s var(--ease),-webkit-text-stroke-color .4s;text-shadow:0 0 calc(3*var(--u)) rgba(0,0,0,.25)}
+.card:hover .fx-num{transform:translateY(calc(-.6*var(--u)));-webkit-text-stroke-color:#fff}
+
+/* pointer tilt with a soft light spot */
+.fx-tilt{transform:perspective(calc(90*var(--u))) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease),box-shadow .45s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.pcard.fx-tilt:hover{transform:perspective(calc(90*var(--u))) translateY(calc(-.8*var(--u))) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.pcard,.metric{position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 60% at var(--lx,50%) var(--ly,50%),rgba(53,197,243,.14),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.pcard:hover::before{opacity:1}
+.pcard::after{content:"";position:absolute;left:0;bottom:0;height:calc(.3*var(--u));width:0;background:var(--red);transition:width .6s var(--ease)}
+.pcard:hover::after{width:100%}
+
+/* card titles get a red rule that draws in on hover */
+.card .ttl{background:linear-gradient(var(--red),var(--red)) 0 100%/0 calc(.25*var(--u)) no-repeat;padding-bottom:calc(.6*var(--u));transition:color .3s,background-size .6s var(--ease)}
+.card:hover .ttl{background-size:calc(6*var(--u)) calc(.25*var(--u))}
+
+/* white panels carry the ms11 diagonal stripes, fading out from the top-right corner */
+.ol,.pt{background:radial-gradient(110% 90% at 100% 0,transparent 25%,#fff 70%),repeating-linear-gradient(-54deg,transparent 0 calc(12*var(--u)),rgba(4,75,118,.06) calc(12*var(--u)) calc(16.8*var(--u)),transparent calc(16.8*var(--u)) calc(22*var(--u))),#fff}
+.hs-tl,.sc-tl{background:radial-gradient(110% 70% at 100% 100%,transparent 20%,var(--light) 70%),repeating-linear-gradient(-54deg,transparent 0 calc(8*var(--u)),rgba(4,75,118,.07) calc(8*var(--u)) calc(11*var(--u)),transparent calc(11*var(--u)) calc(15*var(--u))),var(--light)}
+
+/* project counter between prev / next */
+.bar .cnt{display:flex;align-items:center;font-family:Eurostile,Gilroy,sans-serif;font-weight:700;font-size:calc(1.6*var(--u));color:var(--on-dark-2);color:#9aa9b3;letter-spacing:.06em;padding:0 calc(1*var(--u))}
+.bar .cnt b{color:var(--red);font-size:calc(2*var(--u));margin-right:calc(.4*var(--u))}
+
+/* magnetic close: translate is set inline, ease it */
+.btn{transition:translate .35s var(--ease),background .3s}
+
+/* timeline: the newest visible dot breathes */
+.tl-item.vis .yr::before{animation:dotPulse 2.4s ease-out infinite}
+@keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(223,32,40,.35)}70%,100%{box-shadow:0 0 0 calc(1*var(--u)) rgba(223,32,40,0)}}
+
+/* scroll areas get a red thumb, like ms11 progress lines */
+.panel .scroll{scrollbar-color:var(--red) transparent}
+.panel .scroll::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* partner logos sit in greyscale until touched */
+.pcard img{filter:grayscale(1) contrast(1.05);opacity:.8;transition:transform .6s var(--ease),filter .45s,opacity .45s}
+.pcard:hover img{filter:none;opacity:1}
+
+/* gallery: hover lifts the frame, caption slides up */
+.gal figcaption{transform:translateY(100%);transition:opacity .3s,transform .5s var(--ease)}
+.gal figure:hover figcaption{transform:none}
+
+@media (prefers-reduced-motion:reduce){.fx-cur{display:none}.fx-tilt{transform:none!important}}
+.tl-item .yr::before{left:calc(-.5*var(--u))}
