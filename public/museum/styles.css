@@ -937,9 +937,8 @@ body{color:#fff}
 .m-map{display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(4,75,118,.92),rgba(3,54,90,.92));padding:calc(2.6*var(--u)) calc(4.4*var(--u)) calc(2.6*var(--u));background-image:linear-gradient(160deg,rgba(4,75,118,.92),rgba(3,54,90,.92)),repeating-linear-gradient(135deg,rgba(159,220,243,.05) 0 1px,transparent 1px 14px)}
 .m-map .mini-map{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 calc(10*var(--u))}
 .m-map .mini-map svg{width:100%;height:100%;overflow:visible}
-.m-map .region{fill:#1f8fd6;stroke:var(--abyss);stroke-width:.7}
-.m-map .region.act{fill:var(--sky)}
-.m-map:hover .region.act{fill:#c4ecfb}
+.m-map .region{stroke:var(--abyss);stroke-width:.7}
+.m-map:hover .region.act{fill:#5aa3cf}
 .m-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(2*var(--u));padding-top:calc(1.6*var(--u));border-top:1px solid rgba(159,220,243,.2);position:relative;z-index:2}
 .m-stat h6{font-size:calc(1.15*var(--u));font-weight:600;letter-spacing:.04em;margin-bottom:calc(.7*var(--u));color:#fff}
 .m-stat p{font-size:calc(1.45*var(--u));line-height:1.75;color:var(--on-dark);white-space:nowrap}
@@ -1014,3 +1013,71 @@ body{color:#fff}
 @media (prefers-reduced-motion:reduce){.m-news .ph{will-change:auto}}
 .m-pager{transition:opacity .4s}
 .has-panel .m-pager{opacity:0;pointer-events:none}
+
+/* ---------- «Мы на карте» panel (m11) ---------- */
+.panel .mx{display:grid;grid-template-columns:1fr calc(44*var(--u));gap:calc(3*var(--u));padding:calc(3*var(--u)) calc(3.6*var(--u)) calc(2.6*var(--u));color:#fff;background:radial-gradient(70% 80% at 30% 60%,rgba(31,111,214,.35),transparent 70%),linear-gradient(160deg,#06215f,#040c4a 60%,#03072f);overflow:hidden}
+.mx::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(93,141,255,.35) 1px,transparent 1.6px) 0 0/calc(2.2*var(--u)) calc(2.2*var(--u));-webkit-mask:radial-gradient(40% 50% at 45% 0,#000,transparent 70%);mask:radial-gradient(40% 50% at 45% 0,#000,transparent 70%);opacity:.8}
+.mx-l{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:0;min-width:0}
+.mx-h{display:flex;align-items:center;gap:calc(3*var(--u));font-weight:500;font-size:calc(4.6*var(--u));line-height:1;letter-spacing:-.01em}
+.mx-h i{width:calc(1.8*var(--u));height:calc(1.8*var(--u));border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:mxDot 2.4s ease-out infinite}
+@keyframes mxDot{70%{box-shadow:0 0 0 calc(1.6*var(--u)) rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.mx-map{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:calc(1*var(--u)) 0}
+.mx-map svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(1.4*var(--u)) calc(3*var(--u)) rgba(0,10,60,.6))}
+.mx .region{fill:#3b8ff2;stroke:#6be36d;stroke-width:.55;transition:fill .3s;cursor:default}
+.mx .region.act{fill:#4a9af5;cursor:pointer}
+.mx .region:hover{fill:#6fb2ff}
+.mx .pinw .core{fill:#7cf06a}
+.mx .pinw .wave{stroke:#7cf06a;stroke-width:1}
+.mx-tip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(3,10,60,.92);border:1px solid rgba(107,227,109,.6);border-radius:var(--r-s);padding:calc(.8*var(--u)) calc(1.2*var(--u));font-size:calc(1.4*var(--u));white-space:nowrap;opacity:0;margin:calc(1.6*var(--u)) 0 0 calc(1.6*var(--u));transition:opacity .2s}
+.mx-tip.on{opacity:1}
+.mx-tip b{display:block;font-weight:600}
+.mx-tip span{color:#7cf06a;font-size:.9em}
+.mx h4{font-weight:700;font-size:calc(2*var(--u));margin-bottom:calc(1.2*var(--u))}
+.mx-foot{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;gap:calc(3*var(--u));align-items:start}
+.mx-now p,.mx-stat p,.mx-rate p{display:flex;align-items:center;gap:calc(1.6*var(--u));font-size:calc(2.4*var(--u));line-height:1;height:calc(4.6*var(--u))}
+.mx-now .on{flex:none;width:calc(1.3*var(--u));height:calc(1.3*var(--u));border-radius:50%;background:#7cf06a;box-shadow:0 0 calc(1*var(--u)) #7cf06a;animation:blink 1.6s ease-in-out infinite}
+.mx-now .ic{display:grid;place-items:center;width:calc(2.4*var(--u))}
+.mx-now .ic svg{width:100%}
+.mx-now b,.mx-stat b{margin-left:auto;font-weight:400;font-variant-numeric:tabular-nums}
+.mx-rate p{gap:calc(1.6*var(--u))}
+.mx-rate .st{width:calc(2.3*var(--u));color:#fff;opacity:0;transform:scale(.3) rotate(-40deg);animation:stIn .6s var(--ease) both;animation-delay:calc(.9s + var(--k)*90ms)}
+.mx-rate p+p .st{animation-delay:calc(1.3s + var(--k)*90ms)}
+.mx-rate .st.dim{color:#3ea6e6}
+@keyframes stIn{to{opacity:1;transform:none}}
+.mx-stat{border-left:1px solid rgba(255,255,255,.35);padding-left:calc(2*var(--u))}
+.mx-r{display:flex;flex-direction:column;gap:calc(2*var(--u));min-height:0}
+.mx-now.lg h4{font-size:calc(2.5*var(--u))}
+.mx-now.lg p{font-size:calc(2.6*var(--u));height:calc(4.8*var(--u))}
+.mx-charts{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(1.2*var(--u))}
+.mx-chart{display:flex;flex-direction:column;border:1px solid rgba(120,170,255,.45);background:rgba(5,15,90,.55);min-height:0;transition:border-color .3s,background .3s}
+.mx-chart:hover{border-color:#7cb8ff;background:rgba(10,30,130,.6)}
+.mx-chart.wide{grid-column:1/3}
+.mx-chart .hd{display:flex;justify-content:space-between;padding:calc(1*var(--u)) calc(1.2*var(--u)) calc(.8*var(--u));border-bottom:1px solid rgba(120,170,255,.45)}
+.mx-chart small{display:block;font-size:calc(1*var(--u));opacity:.8}
+.mx-chart b{display:block;font-size:calc(1.9*var(--u));font-weight:600;margin:calc(.2*var(--u)) 0}
+.mx-chart em{display:block;font-style:normal;font-size:calc(.95*var(--u));opacity:.6}
+.mx-chart .hd i{width:calc(1.1*var(--u));height:calc(1.1*var(--u));border-radius:50%;background:#c5cbe0;flex:none}
+.mx-chart .bd{flex:1;min-height:0;padding:calc(.6*var(--u)) calc(.8*var(--u)) 0}
+.mx-chart .bd svg{width:100%;height:100%}
+.mx-chart .lg{display:flex;justify-content:center;gap:calc(1.6*var(--u));font-size:calc(.95*var(--u));padding:calc(.4*var(--u)) 0 calc(.8*var(--u));opacity:.85}
+.mx-chart .lg span::before{content:"";display:inline-block;width:calc(1.4*var(--u));height:calc(.4*var(--u));margin-right:calc(.5*var(--u));vertical-align:middle;background:currentColor}
+.mx-chart .c1{color:#6f8cff}.mx-chart .c2{color:#c77dff}.mx-chart .c3{color:#ff5fa8}
+.mx-chart .lg span{color:#fff}.mx-chart .lg .c1::before{background:#6f8cff}.mx-chart .lg .c2::before{background:#c77dff}.mx-chart .lg .c3::before{background:#ff5fa8}
+.mx-chart .gl{stroke:rgba(160,190,255,.28);stroke-width:.4}
+.mx-chart .ax{fill:rgba(220,230,255,.75);font-size:5px;font-family:Gilroy,sans-serif}
+.mx-chart .ln{fill:none;stroke:currentColor;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) both;animation-delay:calc(.6s + var(--d))}
+.mx-chart .ln.dash{stroke-width:.9}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mx-chart .pt{fill:currentColor;opacity:0;animation:fadeIn .4s both;animation-delay:calc(.6s + var(--d))}
+.mx-chart .ar{fill:rgba(111,160,255,.75);opacity:0;transform-origin:center 60%;transform-box:fill-box;animation:arIn 1.2s var(--ease) both;animation-delay:calc(.6s + var(--d))}
+@keyframes arIn{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+.mx-chart .bb{fill:currentColor;fill-opacity:.8;transform-box:fill-box;transform-origin:center;animation:bbIn .7s var(--ease) both,bbFloat 5s ease-in-out infinite alternate;animation-delay:calc(.7s + var(--d)),calc(1.5s + var(--d))}
+@keyframes bbIn{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes bbFloat{to{transform:translateY(-2px) scale(1.08)}}
+@keyframes fadeIn{to{opacity:1}}
+.mx-more{align-self:flex-end;display:inline-flex;align-items:center;gap:calc(1.2*var(--u));height:calc(4.6*var(--u));padding:0 calc(2.4*var(--u));border-radius:999px;background:var(--red);color:#fff;font-size:calc(1.7*var(--u))}
+.mx-more img{width:calc(1.6*var(--u))}
+.mx-more:hover{background:var(--red-d)}
+@media (prefers-reduced-motion:reduce){.mx-chart .ln{stroke-dashoffset:0;animation:none}.mx-chart *,.mx-rate .st{animation:none!important;opacity:1!important;transform:none!important}}
+.mx-h i{display:block;flex:none;position:static;margin:0}
+.mx-h::before,.mx-h::after{display:none}

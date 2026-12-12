@@ -296,18 +296,24 @@
     { name: 'Солохин Валентин Фёдорович', pos: 'Руководитель треста в 1975–2005 гг.', img: 'img/CompanyHistoryPage/ValentinSolohinLeadersPhoto.png' },
     { name: 'Дядькин Сергей Николаевич', pos: 'Руководитель компании в 2005–2008 гг.', img: 'img/CompanyHistoryPage/SergeyDyadkinLeadersPhoto.png' },
   ];
-  const STATS = [['> ', 3200, ''], ['> ', 800, ' к. км']];
+  // home map card figures, taken from the museum data (map, «О компании», partners)
+  const pNum = (h) => +String(h).replace(/\D/g, '');
+  const STATS = [
+    { h: 'География', rows: [['Регионов присутствия', '', Object.keys(SINCE).length, ''], ['Работаем сегодня', 'в ', D.mapList.length, ' регионах']] },
+    { h: 'Компания', rows: [['Сотрудников', '> ', 5000, ''], ['Собственное производство', 'до ', 90, '%']] },
+    { h: 'Партнёры', rows: [['Поставщиков', '> ', pNum(D.partnerStats[0].header), ''], ['Субподрядчиков', '> ', pNum(D.partnerStats[1].header), '']] },
+  ];
   function buildHomeM11() {
     const NEWS = [...D.openObjects].sort((a, b) => String(b.dates.open).localeCompare(String(a.dates.open)));
     const prod = D.directions.find((d) => /ПРОИЗВОДСТВ/.test(d.label));
     const SERV = (prod ? prod.sections : []).filter((x) => typeof x === 'string').map((t, i) => ({ t, img: `img/company/${(i % 5) + 1}.jpg` }));
-    const statCol = (i) => `<div class="m-stat" style="--s:${i}"><h6>Количество объектов</h6>${STATS.map(([p, n, sfx]) => `<p>Всего с 1975 года <b data-n="${n}" data-p="${p}" data-sfx="${sfx}">${p}0${sfx}</b></p>`).join('')}</div>`;
+    const statCol = (i) => `<div class="m-stat" style="--s:${i}"><h6>${STATS[i].h}</h6>${STATS[i].rows.map(([l, p, n, sfx]) => `<p>${l} <b data-n="${n}" data-p="${p}" data-sfx="${sfx}">${p}0${sfx}</b></p>`).join('')}</div>`;
     const newsCard = (cls, i) => `<button class="tile m-news ${cls}" style="--i:${i}" data-slot="${i}"><div class="ph"></div><div class="m-cap"><div class="m-meta"><span class="m-tag">Открытия</span><span class="m-date"></span></div><div class="m-ttl"></div></div></button>`;
     stage.innerHTML = `
     <div class="home m11-home" id="home">
       <div class="m-left">
         <h2 class="m-h" style="--i:0">Информационная карта</h2>
-        <div class="tile m-map" data-open="map" style="--i:1" role="button" tabindex="0" aria-label="Информационная карта — география деятельности">
+        <div class="tile m-map" data-open="mapx" style="--i:1" role="button" tabindex="0" aria-label="Информационная карта — география деятельности">
           <div class="mini-map">${mapSvg()}</div>
           <div class="m-stats">${[0, 1, 2].map(statCol).join('')}</div>
         </div>
@@ -324,7 +330,7 @@
       <div class="m-right">
         <div class="m-newsgrid">${newsCard('big', 0)}${newsCard('sm', 1)}${newsCard('sm', 2)}</div>
         <div class="m-pager" aria-label="Лента новостей"><button class="pg up" data-nav="-1" aria-label="Предыдущая новость">${ARW('up')}</button><div class="dots2">${NEWS.map((_, i) => `<button data-go="${i}" aria-label="Новость ${i + 1}"></button>`).join('')}</div><button class="pg dn" data-nav="1" aria-label="Следующая новость">${ARW('down')}</button></div>
-        <div class="m-arrows"><button class="sq" data-row="-1" aria-label="Назад">${ARW('up')}</button><button class="sq" data-row="1" aria-label="Вперёд">${ARW('down')}</button></div>
+        <div class="m-arrows"><button class="sq" data-nav="-1" aria-label="Предыдущая новость">${ARW('up')}</button><button class="sq" data-nav="1" aria-label="Следующая новость">${ARW('down')}</button></div>
         <div class="m-row">
           <button class="tile m-card m-obj" style="--i:6"><div class="ph"></div><div class="m-cap"><span class="m-tag">Объекты</span><div class="m-ttl"></div></div></button>
           <button class="tile m-card m-srv" data-open="directions" style="--i:7"><div class="ph"></div><div class="m-cap"><span class="m-tag">Услуги и продукция</span><div class="m-ttl caps"></div></div></button>
@@ -371,26 +377,28 @@
       slots.forEach((el, k) => {
         const o = NEWS[(ni + k) % NEWS.length];
         if (!dir || RM) return fillNews(el, o);
-        const cap = $('.m-cap', el), ph = $('.ph', el);
-        setTimeout(() => {
-          cap.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-dir * 18}px)` }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
-          ph.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: dir > 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)' }], { duration: 380, easing: EASE, fill: 'forwards' }).finished.then(() => {
-            fillNews(el, o);
-            ph.animate([{ clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', transform: 'scale(1.12)' }, { clipPath: 'inset(0 0 0 0)', transform: 'scale(1)' }], { duration: 900, easing: EASE_OUT, fill: 'forwards' });
-            cap.animate([{ opacity: 0, transform: `translateY(${dir * 22}px)` }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 200, easing: EASE_OUT, fill: 'both' });
-          });
-        }, k * 90);
+        // conveyor: the old photo + caption slide out, the next ones slide in from the opposite edge
+        const ph = $('.ph', el), cap = $('.m-cap', el);
+        const oldPh = ph.cloneNode(true), oldCap = cap.cloneNode(true);
+        oldPh.classList.add('ghost'); oldCap.classList.add('ghost');
+        ph.after(oldPh); cap.after(oldCap);
+        fillNews(el, o);
+        const drop = (n) => () => n.remove();
+        const T = { duration: 820, delay: k * 70, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' };
+        ph.animate([{ transform: `translateY(${dir * 100}%)` }, { transform: 'translateY(0)' }], T);
+        oldPh.animate([{ transform: 'translateY(0)', filter: 'brightness(1)' }, { transform: `translateY(${-dir * 100}%)`, filter: 'brightness(.45)' }], T).finished.then(drop(oldPh), drop(oldPh));
+        oldCap.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-dir * 60}px)` }], { ...T, duration: 420 }).finished.then(drop(oldCap), drop(oldCap));
+        cap.animate([{ opacity: 0, transform: `translateY(${dir * 60}px)` }, { opacity: 1, transform: 'none' }], { ...T, duration: 760, delay: k * 70 + 260, easing: EASE_OUT });
       });
     };
     const kick = () => { clearInterval(auto); if (!RM) auto = setInterval(() => { if (!frame.classList.contains('has-panel') && home.isConnected) showNews(ni + 1, 1); }, 7000); };
     showNews(0);
     kick();
 
-    /* bottom row: objects + products, stepped by the square arrows */
+    /* bottom row: objects + products, looping on a timer */
     const OBJ = D.objects;
     let ri = 0;
     const objC = $('.m-obj', home), srvC = $('.m-srv', home);
-    const sqs = $$('.m-arrows .sq', home);
     const fillRow = () => {
       const o = OBJ[ri % OBJ.length], s = SERV[ri % SERV.length];
       objC.dataset.id = o.id;
@@ -398,13 +406,10 @@
       const parts = (Array.isArray(o.title) ? o.title : [o.title]).map((x) => textOf([x])).filter(Boolean);
       $('.m-ttl', objC).textContent = parts.join(' — ') + (o.city ? ` (${objCity(o)})` : '');
       if (s) { $('.ph', srvC).style.backgroundImage = `url('${s.img}')`; $('.m-ttl', srvC).textContent = s.t; }
-      sqs[0].disabled = ri === 0;
     };
     const stepRow = (d) => {
       const n = Math.max(OBJ.length, SERV.length);
-      const next = Math.min(n - 1, Math.max(0, ri + d));
-      if (next === ri) return;
-      ri = next;
+      ri = (ri + d + n) % n;
       if (RM) return fillRow();
       [objC, srvC].forEach((c, k) => {
         const kids = [$('.ph', c), $('.m-cap', c)];
@@ -416,6 +421,7 @@
       });
     };
     fillRow();
+    if (!RM) setInterval(() => { if (home.isConnected && !frame.classList.contains('has-panel')) stepRow(1); }, 6000);
 
     home.addEventListener('click', (e) => {
       const nav = e.target.closest('[data-nav]'), go = e.target.closest('[data-go]');
@@ -1335,6 +1341,108 @@
     });
   }
 
+  /* ---------------- «Мы на карте» (m11 map screen, frame 3832) ---------------- */
+  // demo figures from the mockup; charts are generated from a seeded series so they look the same on every open
+  const LIVE = { people: 5689, machines: 125 };
+  const ICO = {
+    man: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.2" fill="currentColor"/><path d="M3.5 22c.6-5 4-7.6 8.5-7.6s7.9 2.6 8.5 7.6z" fill="currentColor"/></svg>',
+    truck: '<svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 3h15v10H1zM16 6h6l4 4v3h-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 6l3 4M7 6l3 4M11 6l3 4" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="16" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="21" cy="16" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z" fill="currentColor"/></svg>',
+  };
+  function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
+  const MON = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн'];
+  function chartSVG(kind, seed) {
+    const r = rng(seed);
+    const W = 240, H = 128, x0 = 26, x1 = 232, y0 = 6, y1 = 104;
+    const X = (i, n) => x0 + ((x1 - x0) * i) / (n - 1);
+    const Y = (v) => y0 + ((100 - v) / 200) * (y1 - y0);
+    let g = '';
+    [100, 60, 20, 0, -20, -60, -100].forEach((v) => { g += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${x0 - 4}" y="${Y(v) + 2}" class="ax" text-anchor="end">${v}</text>`; });
+    MON.forEach((m, i) => { g += `<line x1="${X(i, 6)}" x2="${X(i, 6)}" y1="${y0}" y2="${y1}" class="gl"/><text x="${X(i, 6)}" y="${y1 + 10}" class="ax" text-anchor="middle">${m}</text>`; });
+    let body = '';
+    const series = (n) => Array.from({ length: n }, () => Math.round(r() * 180 - 90));
+    if (kind === 'line') {
+      ['c1', 'c2', 'c3'].forEach((c, k) => {
+        const s = series(7);
+        body += `<polyline class="ln ${c}" pathLength="1" style="--d:${k * 0.25}s" points="${s.map((v, i) => `${X(i, 7)},${Y(v)}`).join(' ')}"/>`;
+        body += s.map((v, i) => `<circle class="pt ${c}" cx="${X(i, 7)}" cy="${Y(v)}" r="1.8" style="--d:${0.6 + k * 0.25 + i * 0.05}s"/>`).join('');
+      });
+    } else if (kind === 'area') {
+      const a = series(6);
+      body += `<polygon class="ar" style="--d:.1s" points="${x0},${Y(0)} ${a.map((v, i) => `${X(i, 6)},${Y(v)}`).join(' ')} ${x1},${Y(0)}"/>`;
+      ['c2', 'c3'].forEach((c, k) => {
+        const s = series(6);
+        body += `<polyline class="ln dash ${c}" pathLength="1" style="--d:${0.4 + k * 0.25}s" points="${s.map((v, i) => `${X(i, 6)},${Y(v)}`).join(' ')}"/>`;
+        body += s.map((v, i) => `<circle class="pt ${c}" cx="${X(i, 6)}" cy="${Y(v)}" r="1.8" style="--d:${0.8 + i * 0.06}s"/>`).join('');
+      });
+    } else {
+      for (let i = 0; i < 70; i++) {
+        const c = ['c1', 'c2', 'c3'][i % 3];
+        body += `<circle class="bb ${c}" cx="${(x0 + 4 + r() * (x1 - x0 - 8)).toFixed(1)}" cy="${(y0 + 4 + r() * (y1 - y0 - 8)).toFixed(1)}" r="${(1.5 + r() * r() * 7).toFixed(1)}" style="--d:${(i * 0.025).toFixed(2)}s"/>`;
+      }
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${g}${body}</svg>`;
+  }
+  const chartCard = (cls, title, value, sub, kind, seed, s) => `
+    <div class="mx-chart ${cls} stag" style="--s:${s}">
+      <div class="hd"><div><small>${title}</small>${value ? `<b>${value}</b>` : ''}<em>${sub}</em></div><i></i></div>
+      <div class="bd">${chartSVG(kind, seed)}</div>
+      <div class="lg"><span class="c1">Объект 1</span><span class="c2">Объект 2</span><span class="c3">Объект 3</span></div>
+    </div>`;
+  function openMapM11(from) {
+    openPanel('mapx', 'full', from, (root) => {
+      root.classList.add('mx');
+      const now = (cls) => `
+        <div class="mx-now ${cls}">
+          <h4>Сейчас работает:</h4>
+          <p><i class="on"></i><span class="ic">${ICO.man}</span>Человек<b data-n="${LIVE.people}">0</b></p>
+          <p><i class="on"></i><span class="ic">${ICO.truck}</span>Машин<b data-n="${LIVE.machines}">0</b></p>
+        </div>`;
+      const stars = (lit) => Array.from({ length: 5 }, (_, i) => `<span class="st${i < lit ? '' : ' dim'}" style="--k:${i}">${ICO.star}</span>`).join('');
+      root.innerHTML = `
+        <div class="mx-l">
+          <h2 class="mx-h stag"><i></i>Мы на карте</h2>
+          <div class="mx-map map-in">${mapSvg()}<div class="mx-tip"></div></div>
+          <div class="mx-foot stag" style="--s:3">
+            ${now('sm')}
+            <div class="mx-rate"><h4>Рейтинг</h4><p>${stars(3)}</p><p>${stars(5)}</p></div>
+            <div class="mx-stat"><h4>Статистика</h4><p>Человек<b data-n="${LIVE.people}">0</b></p><p>Машин<b data-n="${LIVE.machines}">0</b></p></div>
+          </div>
+        </div>
+        <div class="mx-r">
+          <div class="stag" style="--s:1">${now('lg')}</div>
+          <div class="mx-charts">
+            ${chartCard('', 'Статистика', '5.987,37', 'Выработка за период', 'line', 11, 2)}
+            ${chartCard('', 'Загрузка техники', '5.987,34', 'По объектам', 'area', 29, 3)}
+            ${chartCard('wide', 'Активность на объектах', '', 'Январь — июнь', 'bubble', 47, 4)}
+          </div>
+          <button class="mx-more stag" style="--s:5" data-list>Регионы и объекты <img src="${IC('right-arrow--white')}" alt=""></button>
+        </div>`;
+      const svg = $('.mx-map svg', root), tip = $('.mx-tip', root), box = $('.mx-map', root);
+      decorateMap(svg, 3);
+      setTimeout(() => $$('[data-n]', root).forEach((b, k) => setTimeout(() => countUp(b, +b.dataset.n, 1500), k * 90)), 450);
+      // group thousands like the mockup: 5 689
+      const sp = () => $$('[data-n]', root).forEach((b) => { b.textContent = b.textContent.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); });
+      const spT = setInterval(() => { if (!root.isConnected) return clearInterval(spT); sp(); }, 40);
+      setTimeout(() => clearInterval(spT), 2600);
+      svg.addEventListener('pointermove', (e) => {
+        const p = e.target.closest('.region');
+        if (!p) { tip.classList.remove('on'); return; }
+        const s = SINCE[p.dataset.id];
+        const br = box.getBoundingClientRect();
+        tip.innerHTML = `<b>${esc(regionName[p.dataset.id] || '')}</b>${s ? `<span>работаем с ${yearOf(s.since)} года</span>` : ''}`;
+        tip.style.transform = `translate(${e.clientX - br.left}px, ${e.clientY - br.top}px)`;
+        tip.classList.add('on');
+      });
+      svg.addEventListener('pointerleave', () => tip.classList.remove('on'));
+      root.addEventListener('click', (e) => {
+        const p = e.target.closest('.region.act');
+        if (p && regionItems(p.dataset.id).length) return openRegion(p.dataset.id, p);
+        if (e.target.closest('[data-list]')) openMap(e.target.closest('[data-list]'));
+      });
+    });
+  }
+
   const OPEN = {
     map: openMap,
     company: openCompany,
@@ -1344,6 +1452,7 @@
     partners: openPartners,
     history: openHistory,
     team: openTeam,
+    mapx: openMapM11,
   };
 
   /* ---------------- idle → back home ---------------- */
