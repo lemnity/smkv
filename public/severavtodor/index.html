@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preload" href="fonts/eurostile_black-extended-plus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Gilroy-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-bridge.jpg">
+<link rel="preload" as="image" href="video/hero.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -48,11 +48,15 @@
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="video/hero.jpg" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video>
   <div class="wrap hero-copy">
     <p class="chip-live"><span class="dot" aria-hidden="true"></span><span>В Сургуте <time id="clock">--:--</time>, диспетчерская на связи</span></p>
     <h1 id="hero-title">Дороги Югры<br>круглый год</h1>
     <p class="sub">Строим, ремонтируем и содержим дороги, мосты и зимники округа с 1987 года</p>
+    <div class="hero-act">
+      <a class="btn btn--green" href="#winter">Зимники сейчас</a>
+      <a class="btn btn--glass" href="#report">Сообщить о проблеме</a>
+    </div>
   </div>
 </section>
 
@@ -75,7 +79,7 @@
       <p class="small">Генподрядчик дорог Югры</p>
     </a>
 
-    <a class="card cx c-act" href="#directions" style="--img:url(img/dorozn.jpg)">
+    <a class="card cx c-act" href="#directions" style="--img:url(img/paving.jpg)">
       <span class="cx-bg" aria-hidden="true"></span>
       <div class="cx-top">
         <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M12 32 16 4M24 32 20 4"/><path d="M18 8v3M18 16v3M18 24v4"/></svg></span>
@@ -84,7 +88,7 @@
       <div class="cx-bot"><h3>Деятельность</h3><span class="cx-tick" data-tick="Строительство дорог и мостов|Ремонт и капремонт|Содержание круглый год|Автозимники и ледовые переправы"></span></div>
     </a>
 
-    <a class="card cx c-prod" href="#production" style="--img:url(img/asfalto.jpg)">
+    <a class="card cx c-prod" href="#production" style="--img:url(img/machines.jpg)">
       <span class="cx-bg" aria-hidden="true"></span>
       <div class="cx-top">
         <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 32V16l8 5v-5l8 5V8h10v24z"/><path d="M24 8V4M28 8V5"/></svg></span>
@@ -96,10 +100,10 @@
     <div class="card c-news">
       <h3>Новости</h3>
       <div class="news">
-        <a href="#winter"><img src="img/w7.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-12-09">9 декабря 2026</time>Открыто движение по зимнику Былино — Зайцева речка</span></a>
-        <a href="#main"><img src="img/hero-bridge.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-02-17">17 февраля 2026</time>Генеральным директором назначен Роман Тудачков</span></a>
-        <a href="#objects"><img src="img/w2.jpg" alt="" width="96" height="72" loading="lazy"><span><time>18 мая</time>Отремонтируем дорогу по улице Мира в Нижневартовске</span></a>
-        <a href="#objects"><img src="img/w4.jpg" alt="" width="96" height="72" loading="lazy"><span><time>15 мая</time>В Нефтеюганске отремонтируем объездную дорогу</span></a>
+        <a href="#winter"><img src="img/winter-road.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-12-09">9 декабря 2026</time>Открыто движение по зимнику Былино — Зайцева речка</span></a>
+        <a href="#main"><img src="img/team.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-02-17">17 февраля 2026</time>Генеральным директором назначен Роман Тудачков</span></a>
+        <a href="#objects"><img src="img/roller.jpg" alt="" width="96" height="72" loading="lazy"><span><time>18 мая</time>Отремонтируем дорогу по улице Мира в Нижневартовске</span></a>
+        <a href="#objects"><img src="img/machines.jpg" alt="" width="96" height="72" loading="lazy"><span><time>15 мая</time>В Нефтеюганске отремонтируем объездную дорогу</span></a>
       </div>
     </div>
   </div>
@@ -121,12 +125,26 @@
       <li><button class="dx-i" role="tab" type="button"><span class="dx-n">06</span><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M10 3h6M11 3v7l-6 11h16l-6-11V3"/></svg></span><span class="dx-t">Проектирование и лаборатория</span><span class="dx-a" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span></button></li>
     </ol>
     <div class="dx-stage" aria-live="polite">
-      <div class="dx-s" role="tabpanel"><img src="img/most-4.jpg" alt="Вантовый Югорский мост через Обь" width="1797" height="400" loading="lazy" style="object-position:40% 90%"><span class="dx-big" aria-hidden="true">01</span><div class="dx-c"><span class="dx-k"><b>01</b> / 06, направление</span><h3>Строительство дорог и мостов</h3><p>Дороги, развязки, мосты, здания и сооружения. Например, дорога Устье-Аха — Урай протяжённостью 110 км.</p></div></div>
-      <div class="dx-s" role="tabpanel"><img src="img/proizvod.jpg" alt="Самосвалы компании в фирменной сине-зелёной окраске" width="1920" height="413" loading="lazy"><span class="dx-big" aria-hidden="true">02</span><div class="dx-c"><span class="dx-k"><b>02</b> / 06, направление</span><h3>Ремонт и капитальный ремонт</h3><p>В том числе по нацпроекту «Безопасные качественные дороги». Капремонт Северного широтного коридора сдан в 2020 году.</p></div></div>
-      <div class="dx-s" role="tabpanel"><img src="img/dorozn.jpg" alt="Дорожно-ремонтный пункт с боксами для техники" width="1920" height="401" loading="lazy"><span class="dx-big" aria-hidden="true">03</span><div class="dx-c"><span class="dx-k"><b>03</b> / 06, направление</span><h3>Содержание дорог круглый год</h3><p>26 дорожно-ремонтных пунктов содержат 3296 км дорог и 2474 км автозимников и ледовых переправ.</p></div></div>
-      <div class="dx-s" role="tabpanel"><img src="img/asfalto.jpg" alt="Асфальтобетонный завод компании" width="1920" height="663" loading="lazy"><span class="dx-big" aria-hidden="true">04</span><div class="dx-c"><span class="dx-k"><b>04</b> / 06, направление</span><h3>Асфальтобетон и материалы</h3><p>20 асфальтобетонных установок, до 1130 тонн смеси в час. Продаём смеси, бетон, эмульсию и герметик другим подрядчикам.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/roller.jpg" alt="Каток и грейдер на строительстве дороги" width="1600" height="1067" loading="lazy"><span class="dx-big" aria-hidden="true">01</span><div class="dx-c"><span class="dx-k"><b>01</b> / 06, направление</span><h3>Строительство дорог и мостов</h3><p>Дороги, развязки, мосты, здания и сооружения. Например, дорога Устье-Аха — Урай протяжённостью 110 км.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/paving.jpg" alt="Катки и асфальтоукладчик на ремонте дороги" width="1600" height="900" loading="lazy"><span class="dx-big" aria-hidden="true">02</span><div class="dx-c"><span class="dx-k"><b>02</b> / 06, направление</span><h3>Ремонт и капитальный ремонт</h3><p>В том числе по нацпроекту «Безопасные качественные дороги». Капремонт Северного широтного коридора сдан в 2020 году.</p></div></div>
+      <div class="dx-s" role="tabpanel"><video muted loop playsinline preload="none" poster="video/plow.jpg" aria-hidden="true"><source src="video/plow.mp4" type="video/mp4"></video><span class="dx-big" aria-hidden="true">03</span><div class="dx-c"><span class="dx-k"><b>03</b> / 06, направление</span><h3>Содержание дорог круглый год</h3><p>26 дорожно-ремонтных пунктов содержат 3296 км дорог и 2474 км автозимников и ледовых переправ.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/machines.jpg" alt="Катки и дорожная фреза на ремонте городской улицы" width="1600" height="1200" loading="lazy"><span class="dx-big" aria-hidden="true">04</span><div class="dx-c"><span class="dx-k"><b>04</b> / 06, направление</span><h3>Асфальтобетон и материалы</h3><p>20 асфальтобетонных установок, до 1130 тонн смеси в час. Продаём смеси, бетон, эмульсию и герметик другим подрядчикам.</p></div></div>
       <div class="dx-s" role="tabpanel"><img src="img/czex-zn.jpg" alt="Сотрудник цеха держит только что напечатанный дорожный знак" width="1620" height="1080" loading="lazy"><span class="dx-big" aria-hidden="true">05</span><div class="dx-c"><span class="dx-k"><b>05</b> / 06, направление</span><h3>Дорожные знаки и ограждения</h3><p>Цех работает больше 30 лет. В 2019 году выпустил 125 000 единиц продукции.</p></div></div>
-      <div class="dx-s" role="tabpanel"><img src="img/hero-bridge.jpg" alt="Мост с баннером «25 лет на дорогах Югры»" width="1620" height="1080" loading="lazy"><span class="dx-big" aria-hidden="true">06</span><div class="dx-c"><span class="dx-k"><b>06</b> / 06, направление</span><h3>Проектирование и лаборатория</h3><p>Своя проектная группа и центральная лаборатория контроля качества материалов.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/aerial-alley.jpg" alt="Дорога сквозь заснеженный лес, вид сверху" width="1600" height="1067" loading="lazy"><span class="dx-big" aria-hidden="true">06</span><div class="dx-c"><span class="dx-k"><b>06</b> / 06, направление</span><h3>Проектирование и лаборатория</h3><p>Своя проектная группа и центральная лаборатория контроля качества материалов.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER: winter roads film -->
+<section class="film" id="film" aria-label="Автозимники">
+  <div class="film__pin">
+    <div class="film__frame">
+      <video muted loop playsinline preload="none" poster="video/forest.jpg" aria-hidden="true"><source src="video/forest.mp4" type="video/mp4"></video>
+    </div>
+    <div class="film__copy wrap">
+      <p class="film__k">Когда приходит зима</p>
+      <p class="film__big"><b data-count="2474">2474</b> км</p>
+      <p class="film__t">автозимников и ледовых переправ содержит компания. Для многих посёлков Югры это единственная дорога до весны.</p>
     </div>
   </div>
 </section>
@@ -207,10 +225,10 @@
     </div>
 
     <div class="show" id="show" aria-roledescription="слайдер" aria-label="Производство">
-      <div class="sh-slide"><img src="img/asfalto.jpg" alt="Асфальтобетонный завод компании" width="1920" height="663" loading="lazy"></div>
+      <div class="sh-slide"><img src="img/machines.jpg" alt="Дорожная техника на ремонте улицы" width="1600" height="1200" loading="lazy"></div>
       <div class="sh-slide"><img src="img/czex-zn.jpg" alt="Цех дорожных знаков" width="1620" height="1080" loading="lazy"></div>
-      <div class="sh-slide"><img src="img/proizvod.jpg" alt="Самосвалы компании в ряд" width="1920" height="413" loading="lazy"></div>
-      <div class="sh-slide"><img src="img/dorozn.jpg" alt="Дорожно-ремонтный пункт" width="1920" height="401" loading="lazy"></div>
+      <div class="sh-slide"><img src="img/plows.jpg" alt="Колонна снегоуборочных машин" width="1600" height="1200" loading="lazy"></div>
+      <div class="sh-slide"><img src="img/truck-winter.jpg" alt="Грузовик на зимней трассе в тайге" width="1600" height="1444" loading="lazy"></div>
       <div class="sh-copy" aria-live="polite">
         <div class="sh-meta"><span class="sh-num" id="shNum">01 <em>/ 04</em></span><span class="sh-tag" id="shTag">Асфальтобетон</span></div>
         <h3 id="shTitle">20 асфальтобетонных установок</h3>
@@ -241,8 +259,8 @@
       </div>
       <div class="divs">
         <a class="div" href="http://www.severznak.ru/" target="_blank" rel="noopener"><img src="img/czex-zn.jpg" alt="" loading="lazy"><b>Интернет-магазин знаков</b><p>Знаки, аншлаги, ограждения и информационные щиты собственного производства.</p><span class="btn-s go">severznak.ru</span></a>
-        <a class="div" href="#contacts"><img src="img/asfalto.jpg" alt="" loading="lazy"><b>Продажа смесей и бетона</b><p>Асфальтобетонные смеси, товарный бетон, битумная эмульсия и битумно-полимерный герметик.</p><span class="btn-s go">Отдел продаж</span></a>
-        <a class="div" href="#chronicle"><img src="img/most-4.jpg" alt="" loading="lazy"><b>Музей моста</b><p>Наследие мостостроителей и дорожников Югры. Югорский мост через Обь: 2110 м, пилон 149,1 м.</p><span class="btn-s go">Фотохроника</span></a>
+        <a class="div" href="#contacts"><img src="img/paving.jpg" alt="" loading="lazy"><b>Продажа смесей и бетона</b><p>Асфальтобетонные смеси, товарный бетон, битумная эмульсия и битумно-полимерный герметик.</p><span class="btn-s go">Отдел продаж</span></a>
+        <a class="div" href="#chronicle"><img src="img/w1.jpg" alt="" loading="lazy" style="object-position:center 70%"><b>Музей моста</b><p>Наследие мостостроителей и дорожников Югры. Югорский мост через Обь: 2110 м, пилон 149,1 м.</p><span class="btn-s go">Фотохроника</span></a>
       </div>
     </div>
   </div>
@@ -254,7 +272,7 @@
     <h2 class="title rv" id="chr-title">Фотохроника</h2>
     <p class="lead rv">Ремонт покрытия Югорского моста через Обь, август 2013 года. Работали в том числе ночью, чтобы не перекрывать движение днём.</p>
   </div>
-  <div class="gallery" id="gallery">
+  <div class="gallery strip" id="gallery">
     <div class="g rv"><button type="button" data-i="0" aria-label="Открыть фото: самосвал под пилоном ночью"><img src="img/w1.jpg" alt="Самосвал «Северавтодора» ночью под освещённым пилоном моста" width="500" height="750" loading="lazy"></button><div class="g-cap"><span class="g-k">Ночная смена</span><span>Самосвал под пилоном моста</span></div></div>
     <div class="g rv"><button type="button" data-i="1" aria-label="Открыть фото: фреза снимает старое покрытие"><img src="img/w2.jpg" alt="Дорожная фреза снимает старое покрытие на мосту" width="500" height="333" loading="lazy"></button><div class="g-cap"><span class="g-k">Фрезерование</span><span>Снимаем старое покрытие</span></div></div>
     <div class="g rv"><button type="button" data-i="2" aria-label="Открыть фото: укладка асфальта ночью"><img src="img/w7.jpg" alt="Асфальтоукладчик работает на мосту ночью" width="500" height="333" loading="lazy"></button><div class="g-cap"><span class="g-k">Укладка</span><span>Асфальтоукладчик на мосту</span></div></div>
@@ -272,6 +290,15 @@
     <p class="lead rv">Крупные объекты компании последних лет: строительство, реконструкция и ремонт.</p>
   </div>
   <ul class="objs" id="objs"></ul>
+</section>
+
+<!-- CHAPTER: ice -->
+<section class="ice" aria-labelledby="ice-title">
+  <img src="img/ice.jpg" alt="" width="1600" height="981" loading="lazy">
+  <div class="wrap ice__copy">
+    <h2 class="ice__t rv" id="ice-title">Реки зимой становятся дорогами</h2>
+    <p class="rv">Ледовые переправы через Обь и Иртыш намораживаем, проверяем толщину льда и держим открытыми, пока это безопасно.</p>
+  </div>
 </section>
 
 <!-- VACANCIES -->
@@ -351,6 +378,7 @@
     <div class="f-bot">
       <p>© 1987–2026 АО «Государственная компания «Северавтодор»</p>
       <p>Концепт редизайна. Не официальный сайт компании. <a href="analogi/">Аналоги</a></p>
+      <p class="credits">Иллюстративные фото и видео: Unsplash (Y. Tretyakov, A. Popovkin, W. Weiser, A. Matveev, M. Lupan, A. Zolotukhina, B. Dittrich, C. Plater) и Mixkit. Фотохроника моста и цех знаков — фото компании.</p>
     </div>
   </div>
 </footer>

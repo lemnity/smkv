@@ -71,16 +71,30 @@
   tick(); setInterval(tick, 15000);
 
   /* ---------- header: solid on scroll + progress ---------- */
-  const top = $("#top");
-  let ticking = false;
+  const top = $("#top"), heroEl = $(".hero"), film = $("#film"), ice = $(".ice");
+  let ticking = false, filmCounted = false;
   const onScroll = () => {
     ticking = false;
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     top.classList.toggle("solid", y > 40);
     top.style.setProperty("--p", h > 0 ? (y / h).toFixed(4) : 0);
+    if (reduced) return;
+    const vh = innerHeight;
+    if (y < vh * 1.2) heroEl.style.setProperty("--hs", Math.min(1, y / vh).toFixed(3));
+    if (film) {
+      const r = film.getBoundingClientRect(), run = r.height - vh;
+      const k = Math.max(0, Math.min(1, -r.top / (run * .6)));
+      film.style.setProperty("--k", k.toFixed(3));
+      if (k > .55 && !filmCounted) { filmCounted = true; $$("[data-count]", film).forEach((n) => countUp(n)); }
+    }
+    if (ice) {
+      const r = ice.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) ice.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1));
+    }
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
+  addEventListener("resize", () => requestAnimationFrame(onScroll), { passive: true });
+  requestAnimationFrame(onScroll);
 
   /* ---------- drawer ---------- */
   const drawer = $("#drawer"), burger = $("#burger");
@@ -200,6 +214,19 @@
     io.unobserve(e.target);
   }), { rootMargin: "0px 0px -10% 0px", threshold: .12 });
   $$(".rv, .title, .bars, .map, .num, .vac-stat, .wz-num").forEach((n) => io.observe(n));
+
+  /* ---------- videos play only while on screen ---------- */
+  const vids = $$("video");
+  if (reduced) vids.forEach((v) => { v.autoplay = false; v.pause(); });
+  else {
+    const vio = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; const pr = v.play(); if (pr) pr.catch(() => {}); }
+      else v.pause();
+    }), { threshold: .05 });
+    vids.forEach((v) => vio.observe(v));
+  }
+  if (reduced && film) $$("[data-count]", film).forEach((n) => io.observe(n));
 
   /* ---------- bento tilt + glow ---------- */
   if (finePointer && !reduced) {
