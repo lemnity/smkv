@@ -102,7 +102,7 @@
   }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
   // a fully clipped element never reports as intersecting, so watch its parent
   $$(".rv").forEach((h) => { const w = h.parentElement; w._rv = h; io.observe(w); });
-  $$(".row, .duo, .segs, .plant__stats, #fleetCv").forEach((el) => io.observe(el));
+  $$(".row, .duo, .segs, .plant__stats, #fleetCv, #cycle").forEach((el) => io.observe(el));
 
   /* ---------- hero network nodes ---------- */
   const SVGNS = "http://www.w3.org/2000/svg";
@@ -140,8 +140,6 @@
   /* ---------- scroll-linked progress ---------- */
   const progs = $$("[data-prog]");
   const hero = $("#hero");
-  const run = $("#cycle");
-  const track = $(".run__track", run);
   const bridge = $("#bridge");
   const top = $(".top");
   const rail = $(".rail");
@@ -164,11 +162,6 @@
     window.__heroP = hp;
     if (hp > 0.78) netStats.forEach(runOdo);
 
-    if (getComputedStyle(track).position === "absolute") {
-      const rp = progressOf(run);
-      const travel = track.scrollWidth - innerWidth + innerWidth * 0.1;
-      track.style.setProperty("--x", `${(-rp * travel).toFixed(1)}px`);
-    }
     if (!reduced) cableKm.textContent = Math.round(26 * clamp(progressOf(bridge) * 1.7)).toString();
 
     top.classList.toggle("is-solid", y > vh * 0.6);

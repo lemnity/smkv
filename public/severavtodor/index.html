@@ -16,7 +16,6 @@
 <body>
 
 <a class="skip" href="#main">Перейти к содержанию</a>
-<div class="grain" aria-hidden="true"></div>
 
 <!-- road-marking progress rail -->
 <div class="rail" aria-hidden="true">
@@ -130,6 +129,27 @@
   </div>
 </div>
 
+<!-- QUICK HELP -->
+<section class="help" aria-labelledby="help-title">
+  <div class="wrap">
+    <h2 class="help__h" id="help-title">Чем можем помочь</h2>
+    <ul class="help__grid">
+      <li><a class="plate plate--green" href="tel:+73462224849">
+        <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span>
+        <span><span class="plate__t">Позвонить диспетчеру</span><span class="plate__s">Круглосуточно: <span class="nw">(3462) 22-48-49</span></span></span></a></li>
+      <li><a class="plate plate--amber" href="#feedback">
+        <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span>
+        <span><span class="plate__t">Сообщить о проблеме на дороге</span><span class="plate__s">Яма, снежный вал, сбитый знак</span></span></a></li>
+      <li><a class="plate" href="#winter">
+        <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></svg></span>
+        <span><span class="plate__t">Открыт ли зимник</span><span class="plate__s">Автозимники и ледовые переправы сейчас</span></span></a></li>
+      <li><a class="plate" href="#career">
+        <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
+        <span><span class="plate__t">Работа в компании</span><span class="plate__s">Вакансии в восьми городах округа</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- COMPANY -->
 <section class="sec" id="company" data-km="01" aria-labelledby="company-title">
   <div class="wrap">
@@ -146,11 +166,13 @@
   </dl>
 </section>
 
-<!-- LIFECYCLE: horizontal run -->
-<section class="run" id="cycle" data-prog data-km="02" aria-labelledby="cycle-title">
-  <div class="run__pin">
-    <h2 class="run__h" id="cycle-title">Полный цикл дороги</h2>
-    <div class="run__road" aria-hidden="true"><i class="run__done"></i></div>
+<!-- LIFECYCLE: a road with kilometre posts -->
+<section class="run" id="cycle" data-km="02" aria-labelledby="cycle-title">
+  <div class="wrap">
+    <h2 class="h2" id="cycle-title">Полный цикл дороги</h2>
+  </div>
+  <div class="run__road" aria-hidden="true"><i class="run__done"></i></div>
+  <div class="wrap">
     <ol class="run__track">
       <li class="post"><span class="post__km">км 0</span><h3>Проектирование</h3><p>Собственная проектная группа и центральная лаборатория.</p></li>
       <li class="post"><span class="post__km">км 1</span><h3>Строительство</h3><p>Дороги, развязки, мосты, здания и сооружения.</p></li>
