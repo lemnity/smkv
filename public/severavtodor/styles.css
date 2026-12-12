@@ -902,3 +902,49 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 .c-news .more { margin-top: auto; padding-top: 16px; display: inline-flex; gap: 8px; align-self: flex-start; font-size: 15px; font-weight: 600; color: var(--deep); }
 .c-news .more span { transition: transform .3s var(--ease-out); }
 .c-news .more:hover span { transform: translateX(4px); }
+
+/* ---------- v14: bento in road-sign language (same layout as ms11, own visuals) ---------- */
+.bento { --sign: #1C5FAF; }
+.bento .card { border-radius: 14px; box-shadow: none; }
+.bento .card::after { display: none; }
+.bento .card.tilt, .bento a.card:hover { transform: none !important; box-shadow: none; }
+.bento .card h3 { font-weight: 600; letter-spacing: -.01em; }
+
+/* branches: blue guide sign with a white inner border */
+.bento .c-net { background: var(--sign); }
+.bento .c-net::before { content: ""; position: absolute; inset: 8px; z-index: 3; border: 2px solid #fff; border-radius: 9px; pointer-events: none; }
+.bento .c-net .mini-go { background: #fff; color: var(--sign); border-radius: 6px; -webkit-backdrop-filter: none; backdrop-filter: none; font-weight: 600; }
+.bento .c-net .mini-go:hover { background: var(--green); color: var(--ink); }
+
+/* winter roads now: dark dispatch board with sign plates */
+.bento .c-now { background: var(--abyss-2); }
+.bento .c-now .now-list li { border-bottom-color: rgba(255,255,255,.12); align-items: center; }
+.bento .c-now .st { flex: none; padding: 2px 8px; border-radius: 3px; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--abyss-2); }
+.bento .c-now .st::before { display: none; }
+.bento .c-now .st--open { background: var(--green); color: var(--abyss-2); }
+.bento .c-now .st--limit { background: #F5B841; color: var(--abyss-2); }
+.bento .c-now .st--closed { background: #F0705F; color: var(--abyss-2); }
+
+/* about: photo with a white caption plate */
+.bento .c-about { padding: 10px; }
+.bento .c-about::before { display: none; }
+.bento .c-about h3 { align-self: flex-start; padding: 12px 16px 2px; border-radius: 9px 9px 0 0; background: #fff; color: var(--navy); }
+.bento .c-about .small { align-self: flex-start; margin: 0; padding: 2px 16px 12px; border-radius: 0 9px 9px 9px; background: #fff; color: var(--muted); }
+
+/* activity / production: full photo, title on a blue sign plate */
+.bento .cx { padding: 10px; justify-content: flex-end; background: var(--abyss-2); }
+.bento .cx::before { display: none; }
+.bento .cx-bg { opacity: 1 !important; mix-blend-mode: normal; transform: none; transition: scale .9s var(--ease-out); }
+.bento .cx:hover .cx-bg { scale: 1.06; }
+.bento .cx-top { display: none; }
+.bento .cx-bot { position: relative; padding: 14px 16px 15px; border-radius: 9px; background: var(--sign); box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 6px #fff; }
+.bento .cx-bot h3 { font-size: clamp(19px, 1.6vw, 24px); }
+.bento .cx-tick { margin-top: 4px; color: #fff; }
+.bento .cx-tick span::before { background: #fff; width: 10px; }
+.bento .cx:hover .cx-bot { background: var(--deep); box-shadow: inset 0 0 0 4px var(--deep), inset 0 0 0 6px #fff; }
+
+/* news: plain white list */
+.bento .c-news { border: 1px solid var(--light); box-shadow: none; }
+.bento .c-news h3 { font-weight: 600; }
+.bento .news a { border-radius: 6px; }
+.bento .news img { border-radius: 4px; }
