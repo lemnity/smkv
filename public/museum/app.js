@@ -1351,44 +1351,112 @@
   };
   function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
   const MON = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн'];
-  function chartSVG(kind, seed) {
+  // chart drawn in the card's own pixel box (W×H) so it fills the card; every mark carries data-s/m/v for tooltips
+  const MON_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь'];
+  function chartSVG(kind, seed, W = 240, H = 128) {
     const r = rng(seed);
-    const W = 240, H = 128, x0 = 26, x1 = 232, y0 = 6, y1 = 104;
-    const X = (i, n) => x0 + ((x1 - x0) * i) / (n - 1);
+    const x0 = 26, x1 = W - 8, y0 = 8, y1 = H - 16;
+    const X = (i) => x0 + ((x1 - x0) * i) / 5;
     const Y = (v) => y0 + ((100 - v) / 200) * (y1 - y0);
     let g = '';
-    [100, 60, 20, 0, -20, -60, -100].forEach((v) => { g += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${x0 - 4}" y="${Y(v) + 2}" class="ax" text-anchor="end">${v}</text>`; });
-    MON.forEach((m, i) => { g += `<line x1="${X(i, 6)}" x2="${X(i, 6)}" y1="${y0}" y2="${y1}" class="gl"/><text x="${X(i, 6)}" y="${y1 + 10}" class="ax" text-anchor="middle">${m}</text>`; });
+    [100, 60, 20, 0, -20, -60, -100].forEach((v) => { g += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" class="gl${v === 0 ? ' z' : ''}"/><text x="${x0 - 4}" y="${Y(v) + 2.5}" class="ax" text-anchor="end">${v}</text>`; });
+    MON.forEach((m, i) => { g += `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${y1}" class="gl"/><text x="${X(i)}" y="${y1 + 11}" class="ax" text-anchor="middle">${m}</text>`; });
     let body = '';
-    const series = (n) => Array.from({ length: n }, () => Math.round(r() * 180 - 90));
+    const series = () => Array.from({ length: 6 }, () => Math.round(r() * 180 - 90));
+    const pts = (s, c, k) => s.map((v, i) => `<circle class="pt ${c}" data-s="${c}" data-m="${i}" data-v="${v}" cx="${X(i)}" cy="${Y(v)}" r="2.6" style="--d:${0.5 + k * 0.2 + i * 0.05}s"/>`).join('');
+    const poly = (s) => s.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
     if (kind === 'line') {
       ['c1', 'c2', 'c3'].forEach((c, k) => {
-        const s = series(7);
-        body += `<polyline class="ln ${c}" pathLength="1" style="--d:${k * 0.25}s" points="${s.map((v, i) => `${X(i, 7)},${Y(v)}`).join(' ')}"/>`;
-        body += s.map((v, i) => `<circle class="pt ${c}" cx="${X(i, 7)}" cy="${Y(v)}" r="1.8" style="--d:${0.6 + k * 0.25 + i * 0.05}s"/>`).join('');
+        const s = series();
+        body += `<g class="sr ${c}"><polyline class="ln ${c}" pathLength="1" style="--d:${k * 0.2}s" points="${poly(s)}"/>${pts(s, c, k)}</g>`;
       });
     } else if (kind === 'area') {
-      const a = series(6);
-      body += `<polygon class="ar" style="--d:.1s" points="${x0},${Y(0)} ${a.map((v, i) => `${X(i, 6)},${Y(v)}`).join(' ')} ${x1},${Y(0)}"/>`;
+      const a = series();
+      body += `<g class="sr c1"><polygon class="ar" style="--d:.05s" points="${x0},${Y(0)} ${poly(a)} ${x1},${Y(0)}"/>${pts(a, 'c1', 0).replace(/class="pt c1"/g, 'class="pt c1 ghost"')}</g>`;
       ['c2', 'c3'].forEach((c, k) => {
-        const s = series(6);
-        body += `<polyline class="ln dash ${c}" pathLength="1" style="--d:${0.4 + k * 0.25}s" points="${s.map((v, i) => `${X(i, 6)},${Y(v)}`).join(' ')}"/>`;
-        body += s.map((v, i) => `<circle class="pt ${c}" cx="${X(i, 6)}" cy="${Y(v)}" r="1.8" style="--d:${0.8 + i * 0.06}s"/>`).join('');
+        const s = series();
+        body += `<g class="sr ${c}"><polyline class="ln dash ${c}" pathLength="1" style="--d:${0.3 + k * 0.2}s" points="${poly(s)}"/>${pts(s, c, k + 1)}</g>`;
       });
     } else {
-      for (let i = 0; i < 70; i++) {
+      const groups = { c1: '', c2: '', c3: '' };
+      const n = Math.round(56 * Math.max(1, W / 420));
+      for (let i = 0; i < n; i++) {
         const c = ['c1', 'c2', 'c3'][i % 3];
-        body += `<circle class="bb ${c}" cx="${(x0 + 4 + r() * (x1 - x0 - 8)).toFixed(1)}" cy="${(y0 + 4 + r() * (y1 - y0 - 8)).toFixed(1)}" r="${(1.5 + r() * r() * 7).toFixed(1)}" style="--d:${(i * 0.025).toFixed(2)}s"/>`;
+        const x = x0 + 4 + r() * (x1 - x0 - 8), y = y0 + 4 + r() * (y1 - y0 - 8);
+        const v = Math.round(100 - ((y - y0) / (y1 - y0)) * 200), m = Math.min(5, Math.round(((x - x0) / (x1 - x0)) * 5));
+        groups[c] += `<circle class="bb ${c}" data-s="${c}" data-m="${m}" data-v="${v}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.5 + r() * r() * 11).toFixed(1)}" style="--d:${(i * 0.018).toFixed(2)}s"/>`;
       }
+      body = Object.entries(groups).map(([c, h]) => `<g class="sr ${c}">${h}</g>`).join('');
     }
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${g}${body}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${g}${body}</svg>`;
   }
   const chartCard = (cls, title, value, sub, kind, seed, s) => `
-    <div class="mx-chart ${cls} stag" style="--s:${s}">
-      <div class="hd"><div><small>${title}</small>${value ? `<b>${value}</b>` : ''}<em>${sub}</em></div><i></i></div>
-      <div class="bd">${chartSVG(kind, seed)}</div>
-      <div class="lg"><span class="c1">Объект 1</span><span class="c2">Объект 2</span><span class="c3">Объект 3</span></div>
+    <div class="mx-chart ${cls} stag" style="--s:${s}" data-kind="${kind}" data-seed="${seed}">
+      <div class="hd"><div><small>${title}</small>${value ? `<b data-val="${value}">${value}</b>` : ''}<em>${sub}</em></div><button class="live on" aria-label="Обновление данных: вкл/выкл" title="Онлайн-обновление"></button></div>
+      <div class="bd"></div>
+      <div class="lg"><button class="c1" data-ser="c1">Объект 1</button><button class="c2" data-ser="c2">Объект 2</button><button class="c3" data-ser="c3">Объект 3</button></div>
+      <div class="mx-tt"></div>
     </div>`;
+  // live charts: fill the card, tooltips, legend toggles, periodic refresh with a counted header value
+  function wireCharts(root) {
+    const fmtV = (n) => { const [i, d] = n.toFixed(2).split('.'); return `${i.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${d}`; };
+    const parseV = (s) => +String(s).replace(/\./g, '').replace(',', '.');
+    const cards = $$('.mx-chart', root);
+    const draw = (card) => {
+      const bd = $('.bd', card);
+      const w = Math.max(160, Math.round(bd.clientWidth)), h = Math.max(90, Math.round(bd.clientHeight));
+      bd.innerHTML = chartSVG(card.dataset.kind, +card.dataset.seed, w, h);
+      $$('.lg [data-ser]', card).forEach((b) => bd.querySelector('svg').classList.toggle(`off-${b.dataset.ser}`, b.classList.contains('off')));
+    };
+    cards.forEach((card) => {
+      draw(card);
+      const tt = $('.mx-tt', card);
+      card.addEventListener('pointerover', (e) => {
+        const m = e.target.closest('[data-v]');
+        const ser = e.target.closest('[data-ser]');
+        card.classList.toggle('hl', !!ser);
+        if (ser) card.dataset.hl = ser.dataset.ser;
+        if (!m) { tt.classList.remove('on'); return; }
+        const cr = card.getBoundingClientRect(), mr = m.getBoundingClientRect();
+        tt.innerHTML = `<i class="${m.dataset.s}"></i>Объект ${m.dataset.s.slice(1)} · ${MON_FULL[+m.dataset.m]}<b>${+m.dataset.v > 0 ? '+' : ''}${m.dataset.v}</b>`;
+        tt.style.left = `${mr.left - cr.left + mr.width / 2}px`;
+        tt.style.top = `${mr.top - cr.top}px`;
+        tt.classList.add('on');
+      });
+      card.addEventListener('pointerleave', () => { tt.classList.remove('on'); card.classList.remove('hl'); });
+      card.addEventListener('click', (e) => {
+        const ser = e.target.closest('[data-ser]');
+        if (ser) {
+          const lg = $$('.lg [data-ser]', card);
+          if (lg.filter((b) => !b.classList.contains('off')).length === 1 && !ser.classList.contains('off')) return; // keep at least one series
+          ser.classList.toggle('off');
+          $('.bd svg', card).classList.toggle(`off-${ser.dataset.ser}`, ser.classList.contains('off'));
+          return;
+        }
+        const lv = e.target.closest('.live');
+        if (lv) { lv.classList.toggle('on'); card.classList.toggle('paused', !lv.classList.contains('on')); }
+      });
+    });
+    if (RM) return;
+    let k = 0;
+    const tick = setInterval(() => {
+      if (!root.isConnected) return clearInterval(tick);
+      const live = cards.filter((c) => $('.live', c).classList.contains('on'));
+      if (!live.length || $('.mx-tt.on', root)) return;
+      const card = live[k++ % live.length];
+      card.dataset.seed = (+card.dataset.seed * 48271) % 2147483647 || 7;
+      draw(card);
+      card.classList.remove('pulse'); void card.offsetWidth; card.classList.add('pulse');
+      const b = $('.hd b', card);
+      if (b) {
+        const from = parseV(b.textContent), to = Math.max(1000, from + (rng(+card.dataset.seed)() - 0.45) * 420);
+        const t0 = performance.now();
+        const st = (t) => { const q = Math.min(1, (t - t0) / 1200); b.textContent = fmtV(from + (to - from) * (1 - (1 - q) ** 3)); if (q < 1) requestAnimationFrame(st); };
+        requestAnimationFrame(st);
+        b.classList.toggle('up', to >= from); b.classList.toggle('dn', to < from);
+      }
+    }, 3800);
+  }
   function openMapM11(from) {
     openPanel('mapx', 'full', from, (root) => {
       root.classList.add('mx');
@@ -1420,6 +1488,7 @@
         </div>`;
       const svg = $('.mx-map svg', root), tip = $('.mx-tip', root), box = $('.mx-map', root);
       decorateMap(svg, 3);
+      wireCharts(root);
       // count up, grouping thousands like the mockup: 5 689
       const grp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       $$('[data-n]', root).forEach((b, k) => {
