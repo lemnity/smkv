@@ -1001,3 +1001,12 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 }
 .job:focus-within::before { transform: scaleX(1); }
 .job:focus-within b { color: #fff; } .job:focus-within span { color: var(--sky); }
+
+/* ---------- v21: calmer vacancy hover ---------- */
+.job::before { background: #F2F7FC; transition: transform .6s var(--ease-out); }
+@media (hover: hover) {
+  .job:hover b { color: var(--deep); transform: translateX(4px); }
+  .job:hover span { color: var(--muted); }
+  .job:hover .btn { background: var(--deep); border-color: var(--deep); color: #fff; }
+}
+.job:focus-within b { color: var(--deep); } .job:focus-within span { color: var(--muted); }
