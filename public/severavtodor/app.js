@@ -10,7 +10,7 @@
 
   /* ---------- data ---------- */
   const BRANCHES = [
-    { city: "Сургут", role: "Аппарат управления и Филиал №3", addr: "ул. Промышленная, 5", tel: "+7 (3462) 22-49-10", x: 558, y: 295, lx: 16, ly: -16 },
+    { city: "Сургут", role: "Аппарат управления и Филиал №3", addr: "ул.\u00a0Промышленная,\u00a05", tel: "+7 (3462) 22-49-10", x: 558, y: 295, lx: 16, ly: -16 },
     { city: "Нижневартовск", role: "Филиал №1", addr: "п/о № 6, а/я 210", tel: "+7 (3466) 61-39-54", x: 711, y: 326, lx: -96, ly: 40 },
     { city: "Нефтеюганск", role: "Филиал №4", addr: "Промзона «Левый берег Юганской Оби»", tel: "+7 (3463) 25-04-12", x: 520, y: 310, lx: -40, ly: 42 },
     { city: "Ханты-Мансийск", role: "Филиал №5", addr: "ул. Мира, 116", tel: "+7 (3467) 38-80-24", x: 346, y: 320, lx: -80, ly: 42 },
@@ -52,7 +52,7 @@
     { name: "Устье-Аха — Урай", what: "Строительство", km: 110 },
     { name: "Сургут — Нефтеюганск", what: "Реконструкция с переводом в I категорию", km: 6 },
     { name: "Развязка: Нефтеюганское шоссе — ул. Грибоедова", what: "Строительство, Сургут", km: 4.2 },
-    { name: "Северный широтный коридор, 101–103 км", what: "Капитальный ремонт, 4 полосы, сдан в 2020", km: 3.5 },
+    { name: "Северный широтный коридор, 101–103\u00a0км", what: "Капитальный ремонт, 4 полосы, сдан в 2020", km: 3.5 },
     { name: "Сургут — Аэропорт", what: "Реконструкция, подземный переход", km: 0 },
     { name: "Сургут — Лянтор", what: "Ремонт", km: 0 },
   ];
@@ -61,7 +61,7 @@
     { tag: "Асфальтобетон", title: "20 асфальтобетонных установок", text: "До 1130 тонн смеси в час и 1,8 млн тонн в год: смеси для строительства, ремонта и ямочного ремонта." },
     { tag: "Дорожные знаки", title: "Цех знаков работает больше 30 лет", text: "Знаки, аншлаги, ограждения и информационные щиты. В 2019 году цех выпустил 125 000 единиц продукции." },
     { tag: "Парк техники", title: "1025 единиц техники", text: "Комбинированные и универсальные дорожные машины, грейдеры, катки, снегоочистители, укладчики и фрезы." },
-    { tag: "Дорожные пункты", title: "26 дорожно-ремонтных пунктов", text: "Содержат дороги округа круглый год: летом ремонт и разметка, зимой расчистка, подсыпка и зимники." },
+    { tag: "Дорожные пункты", title: "26 дорожно\u2011ремонтных пунктов", text: "Содержат дороги округа круглый год: летом ремонт и разметка, зимой расчистка, подсыпка и зимники." },
   ];
 
   /* ---------- clock (Surgut, UTC+5) ---------- */
@@ -159,7 +159,7 @@
     $("#nowBar").innerHTML = ORDER.map(([k], i) => `<i class="nb--${k}" style="flex:${c[k]};--i:${i}"></i>`).join("");
     nowSum.innerHTML = ORDER.map(([k, l]) => `<div class="ns--${k}"><b>${c[k]}</b><span>${l}</span></div>`).join("");
     const r = WINTER.find((w) => w.real);
-    $("#nowLast").innerHTML = `<small>Последнее изменение, 10 декабря</small>${r.name}: <b class="st--${r.s}">${ST[r.s].toLowerCase()}</b>`;
+    $("#nowLast").innerHTML = `<small>По сводке на 10 декабря</small>${r.name}: <b class="st--${r.s}">${ST[r.s].toLowerCase()}</b>`;
   }
   const wList = $("#wtList");
   const ICON = {
@@ -255,7 +255,7 @@
   OBJECTS.forEach((o) => {
     const li = document.createElement("li");
     li.className = "obj rv";
-    li.innerHTML = `<span class="obj-w">${o.what}</span><b>${o.name}</b><span class="obj-k">${o.km ? `<strong>${String(o.km).replace(".", ",")}</strong><small>км</small>` : `<span class="none">Протяжённость уточняется</span>`}</span>`;
+    li.innerHTML = `<b>${o.name}</b><span class="obj-w">${o.what}</span><span class="obj-k">${o.km ? `<strong>${String(o.km).replace(".", ",")}</strong><small>км</small>` : `<span class="none" title="Протяжённость уточняется">—</span>`}</span>`;
     objs.appendChild(li);
   });
 
@@ -502,4 +502,15 @@
     [...bento.children].forEach((ch, i) => ch.style.setProperty("--i", i));
     setTimeout(() => bento.classList.add("in"), reduced ? 0 : 450);
   }
+
+  /* ---------- v22: mobile dock hides over hero CTA, report form and footer ---------- */
+  (() => {
+    const dockEl = $(".dock"); if (!dockEl || !("IntersectionObserver" in window)) return;
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      dockEl.classList.toggle("is-hidden", seen.size > 0);
+    }, { threshold: 0 });
+    [".hero-act", "#report", "footer"].forEach((q) => { const el = $(q); if (el) io.observe(el); });
+  })();
 })();
