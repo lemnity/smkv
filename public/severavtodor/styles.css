@@ -978,3 +978,9 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
   .now-bar i { transform: scaleX(0); animation: nbGrow .9s var(--ease-out) forwards; animation-delay: calc(900ms + var(--i) * 160ms); }
 }
 @keyframes nbGrow { to { transform: scaleX(1); } }
+
+/* ---------- v19: news card — full headlines spread over the card height ---------- */
+.bento .c-news .news { flex: 1; justify-content: space-between; gap: 14px; }
+.bento .c-news .news a { grid-template-columns: 88px 1fr; align-items: center; }
+.bento .c-news .news img { width: 88px; height: 88px; }
+.bento .c-news .news span { -webkit-line-clamp: 4; font-size: 15px; line-height: 1.35; }
