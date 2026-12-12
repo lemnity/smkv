@@ -113,16 +113,6 @@
   /* ---------- maps ---------- */
   const el = (tag, attrs, parent) => { const n = document.createElementNS(SVG, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
 
-  // bento mini map
-  const mini = $("#mini");
-  RIVERS.forEach((d) => el("path", { d, class: "riv" }, mini));
-  ROADS.forEach((d) => el("path", { d, class: "r" }, mini));
-  WINTERS.forEach((d) => el("path", { d, class: "w" }, mini));
-  BRANCHES.forEach((b, i) => {
-    if (i < 4) el("circle", { cx: b.x, cy: b.y, r: 12, class: "np" }, mini);
-    el("circle", { cx: b.x, cy: b.y, r: 12, class: "n" }, mini);
-  });
-
   // contacts map + branch list
   const map = $("#map");
   const gR = el("g", { class: "map__river" }, map), gW = el("g", { class: "map__winter" }, map), gRd = el("g", { class: "map__roads" }, map), gN = el("g", { class: "map__nodes" }, map);
@@ -471,10 +461,12 @@
   $$(".sg, .mr").forEach((n) => mio.observe(n));
 
   // the bento follows the hero copy on load
-  const bento = $(".bento .grid");
+  const bento = $(".console");
   if (bento) {
-    bento.classList.add("sg");
-    [...bento.children].forEach((ch, i) => ch.style.setProperty("--i", i));
-    setTimeout(() => bento.classList.add("in"), reduced ? 0 : 450);
+    $$(".cs-row, .cs-idx", bento).forEach((g, n) => {
+      g.classList.add("sg");
+      [...g.children].forEach((ch, i) => ch.style.setProperty("--i", i + n * 3));
+    });
+    setTimeout(() => $$(".sg", bento).forEach((g) => g.classList.add("in")), reduced ? 0 : 650);
   }
 })();

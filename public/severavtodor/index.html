@@ -60,54 +60,41 @@
   </div>
 </section>
 
-<div class="bento wrap">
-  <div class="grid">
-    <a class="card c-net" href="#contacts">
-      <h3>Филиалы<br>и дорожные пункты</h3>
-      <p class="small">8 филиалов, 26 дорожно-ремонтных пунктов</p>
-      <span class="btn-s mini-go">Карта филиалов <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
-      <svg class="mini" id="mini" viewBox="0 0 780 500" aria-hidden="true"></svg>
-    </a>
-
-    <a class="card c-now" href="#winter">
-      <div class="head"><h3>Зимники сейчас</h3><span class="live"><span class="dot" aria-hidden="true"></span>онлайн</span></div>
-      <ul class="now-list" id="nowList"></ul>
-    </a>
-
-    <a class="card c-about" href="#directions">
-      <h3>О компании</h3>
-      <p class="small">Генподрядчик дорог Югры</p>
-    </a>
-
-    <a class="card cx c-act" href="#directions" style="--img:url(img/paving.jpg)">
-      <span class="cx-bg" aria-hidden="true"></span>
-      <div class="cx-top">
-        <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M12 32 16 4M24 32 20 4"/><path d="M18 8v3M18 16v3M18 24v4"/></svg></span>
-        <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M5 3h6v6"/></svg></span>
+<section class="console" aria-label="Коротко о главном">
+  <div class="wrap">
+    <div class="cs-row">
+      <div class="cs-col cs-now">
+        <p class="cs-k"><span class="dot" aria-hidden="true"></span>Зимники сейчас</p>
+        <ul class="now-list" id="nowList"></ul>
+        <a class="cs-more" href="#winter">Все участки на карте <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a>
       </div>
-      <div class="cx-bot"><h3>Деятельность</h3><span class="cx-tick" data-tick="Строительство дорог и мостов|Ремонт и капремонт|Содержание круглый год|Автозимники и ледовые переправы"></span></div>
-    </a>
-
-    <a class="card cx c-prod" href="#production" style="--img:url(img/machines.jpg)">
-      <span class="cx-bg" aria-hidden="true"></span>
-      <div class="cx-top">
-        <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 32V16l8 5v-5l8 5V8h10v24z"/><path d="M24 8V4M28 8V5"/></svg></span>
-        <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M5 3h6v6"/></svg></span>
+      <div class="cs-col cs-net">
+        <p class="cs-k">Сеть дорог округа</p>
+        <dl class="cs-figs">
+          <div><dd>3296</dd><dt>км дорог содержим</dt></div>
+          <div><dd>2474</dd><dt>км зимников и переправ</dt></div>
+          <div><dd>8</dd><dt>филиалов</dt></div>
+          <div><dd>26</dd><dt>дорожно-ремонтных пунктов</dt></div>
+        </dl>
+        <a class="cs-more" href="#contacts">Карта филиалов <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a>
       </div>
-      <div class="cx-bot"><h3>Производство</h3><span class="cx-tick" data-tick="Асфальтобетонные смеси|Дорожные знаки и ограждения|Товарный бетон|Битумная эмульсия"></span></div>
-    </a>
-
-    <div class="card c-news">
-      <h3>Новости</h3>
-      <div class="news">
-        <a href="#winter"><img src="img/winter-road.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-12-09">9 декабря 2026</time>Открыто движение по зимнику Былино — Зайцева речка</span></a>
-        <a href="#main"><img src="img/team.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-02-17">17 февраля 2026</time>Генеральным директором назначен Роман Тудачков</span></a>
-        <a href="#objects"><img src="img/roller.jpg" alt="" width="96" height="72" loading="lazy"><span><time>18 мая</time>Отремонтируем дорогу по улице Мира в Нижневартовске</span></a>
-        <a href="#objects"><img src="img/machines.jpg" alt="" width="96" height="72" loading="lazy"><span><time>15 мая</time>В Нефтеюганске отремонтируем объездную дорогу</span></a>
+      <div class="cs-col cs-news">
+        <p class="cs-k">Новости</p>
+        <ul class="cs-feed">
+          <li><a href="#winter"><time datetime="2026-12-09">9 декабря</time>Открыто движение по зимнику Былино — Зайцева речка</a></li>
+          <li><a href="#main"><time datetime="2026-02-17">17 февраля</time>Генеральным директором назначен Роман Тудачков</a></li>
+          <li><a href="#objects"><time>18 мая</time>Отремонтируем дорогу по улице Мира в Нижневартовске</a></li>
+        </ul>
       </div>
     </div>
+    <nav class="cs-idx" aria-label="Разделы">
+      <a href="#directions" style="--img:url(img/paving.jpg)"><span class="cs-ph" aria-hidden="true"></span><b>Деятельность <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span class="cx-tick" data-tick="Строительство дорог и мостов|Ремонт и капремонт|Содержание круглый год|Автозимники и переправы"></span></a>
+      <a href="#production" style="--img:url(img/machines.jpg)"><span class="cs-ph" aria-hidden="true"></span><b>Производство <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span class="cx-tick" data-tick="Асфальтобетонные смеси|Дорожные знаки и ограждения|Товарный бетон|Битумная эмульсия"></span></a>
+      <a href="#objects" style="--img:url(img/roller.jpg)"><span class="cs-ph" aria-hidden="true"></span><b>Объекты <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span class="cx-tick" data-tick="Устье-Аха — Урай, 110 км|Сургут — Нефтеюганск|Северный широтный коридор"></span></a>
+      <a href="#vacancies" style="--img:url(img/team.jpg)"><span class="cs-ph" aria-hidden="true"></span><b>Вакансии <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span class="cx-tick" data-tick="Водители и машинисты|Дорожные рабочие|Инженеры и мастера"></span></a>
+    </nav>
   </div>
-</div>
+</section>
 
 
 <!-- DIRECTIONS -->
