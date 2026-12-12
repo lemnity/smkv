@@ -198,4 +198,21 @@
     if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
   $$("main > section").forEach((s) => so.observe(s));
+  // v3c: gentle parallax on the photo chapters
+  const chapters = [...document.querySelectorAll(".chapter img")];
+  if (chapters.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ticking = false;
+    const drift = () => {
+      ticking = false;
+      const vh = innerHeight;
+      for (const img of chapters) {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const k = (r.top + r.height / 2 - vh / 2) / vh;
+        img.style.setProperty("--py", (k * -40).toFixed(1) + "px");
+      }
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+    drift();
+  }
 })();

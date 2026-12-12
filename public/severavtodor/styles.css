@@ -377,3 +377,27 @@ main { position: relative; }
   .jobs summary::after { grid-column: 2; grid-row: 1 / span 2; }
   .phones div { flex-direction: column; gap: 2px; }
 }
+
+/* ---------- v3c accents ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap, .hero > .band, .hero > .hero__photo { position: relative; z-index: 1; }
+.hero__road { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero__edge { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 3; }
+.hero__dash { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 10; stroke-dasharray: 46 40; }
+.h1__l { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__dash { animation: drive 2.4s linear infinite; }
+  .h1__l { animation: stencil .9s cubic-bezier(.65,0,.35,1) both; }
+  .h1__l + .h1__l { animation-delay: .35s; }
+  .chapter img { transform: translateY(var(--py, 0px)) scale(1.14); will-change: transform; }
+}
+@keyframes drive { to { stroke-dashoffset: -86; } }
+@keyframes stencil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.chapter { position: relative; z-index: 4; margin: 0; height: clamp(280px, 34vw, 480px); overflow: hidden; background: var(--ink); color: #fff; }
+.chapter img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.chapter::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,22,40,.82) 0%, rgba(8,22,40,.25) 55%, rgba(8,22,40,0) 80%); }
+.chapter figcaption { position: absolute; left: 0; right: 0; bottom: clamp(24px, 3.4vw, 48px); z-index: 1; display: grid; gap: 8px; }
+.chapter b { font: 900 clamp(28px, 3.6vw, 56px)/1.04 var(--display); text-transform: uppercase; max-width: 22ch; }
+.chapter span { font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; }
+@media (max-width: 620px) { .chapter { height: 300px; } .chapter b { font-size: 30px; } }
