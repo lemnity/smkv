@@ -192,12 +192,12 @@
           for (let j = i + 1; j < pts.length; j++) {
             const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
             if (d < L * L) {
-              ctx.strokeStyle = `rgba(110,160,255,${0.22 * (1 - Math.sqrt(d) / L)})`;
+              ctx.strokeStyle = `rgba(159,220,243,${0.16 * (1 - Math.sqrt(d) / L)})`;
               ctx.lineWidth = 0.7;
               ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             }
           }
-          ctx.fillStyle = 'rgba(150,190,255,.75)';
+          ctx.fillStyle = 'rgba(159,220,243,.55)';
           ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
         }
       }
@@ -298,9 +298,12 @@
   /* ---------------- panel manager ---------------- */
   const AREAS = { full: [0, 1], center: [0.4, 0.45], centerRight: [0.4, 0.6] };
   const stack = [];
+  // panels and tiles share the ms11 corner radius: --r = 1.6u in styles.css, 1u = frame height / 100
+  const radius = () => (frame.getBoundingClientRect().height / 100) * 1.6;
+  const FULL = () => `inset(0px 0px 0px 0px round ${radius()}px)`;
   function insetFrom(fr, pr) {
     const c = (v) => Math.max(0, v);
-    return `inset(${c(fr.top - pr.top)}px ${c(pr.right - fr.right)}px ${c(pr.bottom - fr.bottom)}px ${c(fr.left - pr.left)}px)`;
+    return `inset(${c(fr.top - pr.top)}px ${c(pr.right - fr.right)}px ${c(pr.bottom - fr.bottom)}px ${c(fr.left - pr.left)}px round ${radius()}px)`;
   }
   function openPanel(key, area, from, build) {
     if (stack.some((p) => p.key === key)) return null;
@@ -321,7 +324,7 @@
     const pr = el.getBoundingClientRect();
     const fr = from && from.isConnected ? from.getBoundingClientRect() : { top: pr.top + pr.height / 2 - 2, bottom: pr.top + pr.height / 2 + 2, left: pr.left + pr.width / 2 - 2, right: pr.left + pr.width / 2 + 2 };
     entry.inset = insetFrom(fr, pr);
-    const anim = el.animate([{ clipPath: entry.inset }, { clipPath: 'inset(0px 0px 0px 0px)' }], { duration: RM ? 1 : 800, easing: EASE });
+    const anim = el.animate([{ clipPath: entry.inset }, { clipPath: FULL() }], { duration: RM ? 1 : 800, easing: EASE });
     anim.finished.then(() => { el.classList.remove('opening'); entry.api.onOpen?.(); }).catch(() => {});
     setTimeout(() => el.classList.add('shown'), RM ? 0 : 260);
     frame.classList.add('has-panel');
@@ -337,7 +340,7 @@
     if (instant || RM) e.el.remove();
     else {
       e.el.style.pointerEvents = 'none';
-      e.el.animate([{ clipPath: 'inset(0px 0px 0px 0px)', opacity: 1 }, { clipPath: target, opacity: 0.4 }], { duration: 620, easing: EASE, fill: 'forwards' }).finished.then(() => e.el.remove()).catch(() => e.el.remove());
+      e.el.animate([{ clipPath: FULL(), opacity: 1 }, { clipPath: target, opacity: 0.4 }], { duration: 620, easing: EASE, fill: 'forwards' }).finished.then(() => e.el.remove()).catch(() => e.el.remove());
     }
     if (!stack.length) frame.classList.remove('has-panel');
     renderActions();
