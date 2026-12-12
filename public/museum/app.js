@@ -1443,8 +1443,129 @@
       svg.addEventListener('pointerleave', () => tip.classList.remove('on'));
       root.addEventListener('click', (e) => {
         const p = e.target.closest('.region.act');
-        if (p && regionItems(p.dataset.id).length) return openRegion(p.dataset.id, p);
+        if (p) return openRegionM11(p.dataset.id, p);
         if (e.target.closest('[data-close]')) closeTop();
+      });
+    });
+  }
+
+  /* ---------------- region screen (m11, frame 3858): zoomed region, city dots, leader lines to stats ---------------- */
+  const REG_ALIAS = { янао: 'ya', хмао: 'ht' };
+  const cityOf = (s) => {
+    const raw = String(s || '').replace(/\s*\n\s*/g, ' / ').split(' / ');
+    const c = raw[0].trim();
+    const isCity = /^г\.|^пос|^с\./i.test(c) || (raw.length > 1 && c && !/област|край|округ|республик|ХМАО|ЯНАО/i.test(c));
+    return { city: isCity ? c.replace(/^г\.\s*/i, '').trim() : '', reg: String((isCity ? raw[1] : c) || '').trim() };
+  };
+  const sameRegion = (reg, id) => {
+    if (!reg) return true;
+    const k = reg.toLowerCase().replace(/[^а-яё]/g, '');
+    for (const a in REG_ALIAS) if (k.includes(a)) return REG_ALIAS[a] === id;
+    return (regionName[id] || '').toLowerCase().slice(0, 5) === reg.toLowerCase().slice(0, 5);
+  };
+  const isBridge = (t) => /мост|путепровод|развязк|иссо|искусствен|эстакад/i.test(t);
+  function regionCities(id) {
+    const groups = new Map();
+    const add = (o, kind) => {
+      const { city, reg } = cityOf(o.city);
+      if (!sameRegion(reg, id)) return;
+      const key = city || '';
+      if (!groups.has(key)) groups.set(key, { name: city, build: [], done: [] });
+      groups.get(key)[kind].push(textOf(o.title));
+    };
+    D.regionObjects.filter((o) => o.region === id).forEach((o) => add(o, 'build'));
+    D.objects.filter((o) => o.region === id).forEach((o) => add(o, 'done'));
+    D.openObjects.filter((o) => o.region === id).forEach((o) => add(o, 'done'));
+    const list = [...groups.values()].sort((a, b) => (b.build.length + b.done.length) - (a.build.length + a.done.length) || (a.name ? 0 : 1));
+    return list.length ? list : [{ name: '', build: [], done: [] }];
+  }
+  function openRegionM11(id, from) {
+    openPanel('mreg', 'full', from, (root) => {
+      root.classList.add('mr');
+      const cities = regionCities(id);
+      const rn = regionName[id] || '';
+      const cnt = (arr, br) => arr.filter((t) => isBridge(t) === br).length;
+      const row = (k, cls, label, n) => `<p data-row="${k}"><i class="${cls}"></i>${label}<b>${n}</b></p>`;
+      root.innerHTML = `
+        <svg class="mr-map" aria-hidden="true"><g class="all">${D.map.locations.map((l) => `<path class="rg${l.id === id ? ' me' : ''}" d="${l.d}"/>`).join('')}</g></svg>
+        <svg class="mr-lines" aria-hidden="true"></svg>
+        <div class="mr-dots"></div>
+        <div class="mr-h stag" role="heading" aria-level="2"><i></i><span>${esc(rn)}</span><em>/</em><span class="c"></span></div>
+        <div class="mr-side stag" style="--s:2"></div>
+        <button class="mx-more mr-close stag" style="--s:4" data-close><img src="${IC('close')}" alt="">Закрыть</button>`;
+      const svg = $('.mr-map', root), lines = $('.mr-lines', root), dotsEl = $('.mr-dots', root), side = $('.mr-side', root);
+      const me = $('.rg.me', svg);
+      const W = root.clientWidth, H = root.clientHeight;
+      lines.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      // fit the region into the left 55% of the panel
+      const b = me.getBBox();
+      const tx = W * 0.06, ty = H * 0.2, tw = W * 0.5, th = H * 0.72;
+      const s = Math.min(tw / b.width, th / b.height);
+      const vb = [b.x - (tx + (tw - b.width * s) / 2) / s, b.y - (ty + (th - b.height * s) / 2) / s, W / s, H / s];
+      const [, , fw, fh] = D.map.viewBox.split(/[ ,]+/).map(Number);
+      const full = (() => { const k = Math.min(W / fw, H / fh); return [-(W / k - fw) / 2, -(H / k - fh) / 2, W / k, H / k]; })();
+      const setVB = (v) => svg.setAttribute('viewBox', v.map((n) => n.toFixed(2)).join(' '));
+      const toPx = (x, y) => [(x - vb[0]) * s, (y - vb[1]) * s];
+      // deterministic dot spots inside the region outline
+      const r = rng([...id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 2147483646 || 1);
+      const pts = [];
+      for (let tries = 0; pts.length < cities.length && tries < 4000; tries++) {
+        const x = b.x + b.width * (0.12 + r() * 0.76), y = b.y + b.height * (0.12 + r() * 0.76);
+        if (!me.isPointInFill(new DOMPoint(x, y))) continue;
+        const [px, py] = toPx(x, y);
+        if (pts.some(([qx, qy]) => Math.hypot(qx - px, qy - py) < Math.min(W, H) * 0.12)) continue;
+        pts.push([px, py]);
+      }
+      while (pts.length < cities.length) { const [cx, cy] = toPx(b.x + b.width / 2, b.y + b.height / 2); pts.push([cx + pts.length * 18, cy]); }
+      dotsEl.innerHTML = cities.map((c, i) => `<button class="mr-dot" data-i="${i}" style="left:${pts[i][0]}px;top:${pts[i][1]}px;--k:${i}" aria-label="${esc(c.name || 'Весь регион')}"></button>`).join('')
+        + '<div class="mr-label"><span></span><i>+</i></div>';
+      const label = $('.mr-label', dotsEl);
+      let cur = -1;
+      const select = (i) => {
+        if (i === cur) return;
+        cur = i;
+        const c = cities[i];
+        const seed = rng((i + 3) * 7919 + id.charCodeAt(0) * 131);
+        const people = 180 + Math.round(seed() * 5500), cars = 8 + Math.round(seed() * 140);
+        $('.mr-h .c', root).textContent = c.name || 'весь регион';
+        $$('.mr-dot', dotsEl).forEach((d) => d.classList.toggle('on', +d.dataset.i === i));
+        side.innerHTML = `
+          <h4>Сейчас на объекте:</h4>${row('a', 'g', 'Человек', String(people).replace(/\B(?=(\d{3})+(?!\d))/g, ' '))}${row('b', 'g', 'Машин', cars)}
+          <h4>Строительство</h4>${row('c', 'g', 'Мосты', cnt(c.build, true))}${row('d', 'g', 'Объекты', cnt(c.build, false))}
+          <h4 class="lt">Построено и открыто</h4>${row('e', 'r', 'Мосты', cnt(c.done, true))}${row('f', 'r', 'Объекты', cnt(c.done, false))}
+          ${regionItems(id).length ? `<button class="mr-link" data-objs>Объекты региона (${regionItems(id).length}) →</button>` : ''}`;
+        if (!RM) side.animate([{ opacity: 0.2, transform: 'translateX(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE_OUT });
+        const [px, py] = pts[i];
+        const lx = Math.min(W * 0.5, px + W * 0.08), ly = Math.min(H * 0.86, py + H * 0.22);
+        $('span', label).textContent = c.name || 'Весь регион';
+        label.style.left = lx + 'px'; label.style.top = ly + 'px';
+        label.classList.remove('in'); void label.offsetWidth; label.classList.add('in');
+        const rb = root.getBoundingClientRect();
+        const ends = ['a', 'b', 'c', 'd'].map((k) => { const d = $(`[data-row="${k}"] i`, side).getBoundingClientRect(); return [d.left - rb.left + d.width / 2, d.top - rb.top + d.height / 2]; });
+        const lb = label.getBoundingClientRect();
+        lines.innerHTML = ends.map(([x, y], k) => `<line class="ld g" x1="${px}" y1="${py}" x2="${x}" y2="${y}" pathLength="1" style="--k:${k}"/>`).join('')
+          + `<line class="ld b" x1="${px}" y1="${py}" x2="${lb.left - rb.left + lb.width / 2}" y2="${lb.top - rb.top}" pathLength="1" style="--k:0"/>`;
+      };
+      // zoom from the whole country into the region, then light the dots and lines
+      if (RM) { setVB(vb); select(0); }
+      else {
+        setVB(full);
+        const t0 = performance.now(), D0 = 1100;
+        const ez = (q) => 1 - Math.pow(1 - q, 4);
+        const step = (t) => {
+          const q = ez(Math.min(1, (t - t0) / D0));
+          setVB(full.map((v, k) => v + (vb[k] - v) * q));
+          if (q < 1) requestAnimationFrame(step);
+          else { root.classList.add('zoomed'); select(0); }
+        };
+        requestAnimationFrame(step);
+      }
+      root.addEventListener('click', (e) => {
+        const d = e.target.closest('.mr-dot');
+        if (d) return select(+d.dataset.i);
+        if (e.target.closest('[data-close]')) return closeTop();
+        const o = e.target.closest('[data-objs]');
+        if (o) openRegion(id, o);
       });
     });
   }
