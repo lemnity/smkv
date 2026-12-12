@@ -10,14 +10,14 @@
 
   /* ---------- data ---------- */
   const BRANCHES = [
-    { city: "Сургут", role: "Аппарат управления и Филиал №3", addr: "ул. Промышленная, 5", tel: "+7 (3462) 22-49-10", x: 558, y: 295, lx: 14, ly: -12 },
-    { city: "Нижневартовск", role: "Филиал №1", addr: "п/о № 6, а/я 210", tel: "+7 (3466) 61-39-54", x: 711, y: 326, lx: -150, ly: 36 },
-    { city: "Нефтеюганск", role: "Филиал №4", addr: "Промзона «Левый берег Юганской Оби»", tel: "+7 (3463) 25-04-12", x: 520, y: 310, lx: -148, ly: -14 },
-    { city: "Ханты-Мансийск", role: "Филиал №5", addr: "ул. Мира, 116", tel: "+7 (3467) 38-80-24", x: 346, y: 320, lx: -50, ly: 30 },
-    { city: "Урай", role: "Филиал №6", addr: "п. Электросети, производственная база", tel: "+7 (3467) 62-89-36", x: 141, y: 407, lx: 14, ly: 5 },
-    { city: "Нягань", role: "Филиал №7", addr: "ул. Южная, 1", tel: "+7 (3467) 22-62-07", x: 169, y: 206, lx: 14, ly: 4 },
-    { city: "Югорск", role: "Филиал №9", addr: "ул. Славянская, 6", tel: "+7 (3467) 57-59-99", x: 69, y: 289, lx: -26, ly: 28 },
-    { city: "Белоярский", role: "Филиал №10", addr: "ул. Центральная, 30", tel: "+7 (34670) 2-14-10", x: 201, y: 50, lx: 14, ly: 5 },
+    { city: "Сургут", role: "Аппарат управления и Филиал №3", addr: "ул. Промышленная, 5", tel: "+7 (3462) 22-49-10", x: 558, y: 295, lx: 16, ly: -16 },
+    { city: "Нижневартовск", role: "Филиал №1", addr: "п/о № 6, а/я 210", tel: "+7 (3466) 61-39-54", x: 711, y: 326, lx: -96, ly: 40 },
+    { city: "Нефтеюганск", role: "Филиал №4", addr: "Промзона «Левый берег Юганской Оби»", tel: "+7 (3463) 25-04-12", x: 520, y: 310, lx: -40, ly: 42 },
+    { city: "Ханты-Мансийск", role: "Филиал №5", addr: "ул. Мира, 116", tel: "+7 (3467) 38-80-24", x: 346, y: 320, lx: -80, ly: 42 },
+    { city: "Урай", role: "Филиал №6", addr: "п. Электросети, производственная база", tel: "+7 (3467) 62-89-36", x: 141, y: 407, lx: 16, ly: 6 },
+    { city: "Нягань", role: "Филиал №7", addr: "ул. Южная, 1", tel: "+7 (3467) 22-62-07", x: 169, y: 206, lx: 16, ly: 6 },
+    { city: "Югорск", role: "Филиал №9", addr: "ул. Славянская, 6", tel: "+7 (3467) 57-59-99", x: 69, y: 289, lx: -30, ly: 36 },
+    { city: "Белоярский", role: "Филиал №10", addr: "ул. Центральная, 30", tel: "+7 (34670) 2-14-10", x: 201, y: 50, lx: 16, ly: 6 },
   ];
   // Schematic Yugra network in a 780×500 box (x = (lon − 62.3)·48.5 + 20, y = (64.2 − lat)·100).
   const RIVERS = [
@@ -129,23 +129,34 @@
   RIVERS.forEach((d) => el("path", { d }, gR));
   WINTERS.forEach((d) => el("path", { d, pathLength: 1 }, gW));
   ROADS.forEach((d) => el("path", { d, pathLength: 1 }, gRd));
-  const list = $("#branchList");
+  const list = $("#branchList"), pop = $("#netPop");
+  const telHref = (t) => "tel:" + t.replace(/[^\d+]/g, "");
   BRANCHES.forEach((b, i) => {
     const g = el("g", { "data-i": i }, gN);
-    el("circle", { cx: b.x, cy: b.y, r: 9 }, g);
+    el("circle", { cx: b.x, cy: b.y, r: 22, class: "halo" }, g);
+    el("circle", { cx: b.x, cy: b.y, r: 9, class: "dotn" }, g);
     el("text", { x: b.x + b.lx, y: b.y + b.ly }, g).textContent = b.city;
     const li = document.createElement("li");
     li.dataset.i = i;
-    li.innerHTML = `<small>${b.role}</small><b>${b.city}</b><span>${b.addr}</span><a href="tel:${b.tel.replace(/[^\d+]/g, "")}">${b.tel}</a>`;
+    li.innerHTML = `<button type="button" class="br__pick" aria-pressed="false"><small>${b.role}</small><b>${b.city}</b><span>${b.addr}</span></button><a class="br__tel" href="${telHref(b.tel)}">${b.tel}</a>`;
     list.appendChild(li);
   });
+  let brCur = -1;
   const focusBranch = (i) => {
-    $$("g", gN).forEach((g) => g.classList.toggle("on", g.dataset.i == i));
-    $$("li", list).forEach((li) => li.classList.toggle("on", li.dataset.i == i));
+    i = +i;
+    if (i === brCur) return;
+    brCur = i;
+    const b = BRANCHES[i];
+    $$("g", gN).forEach((g) => g.classList.toggle("on", +g.dataset.i === i));
+    $$("li", list).forEach((li) => { const on = +li.dataset.i === i; li.classList.toggle("on", on); $(".br__pick", li).setAttribute("aria-pressed", String(on)); });
+    pop.innerHTML = `<small>${b.role}</small><b>${b.city}</b><span>${b.addr}</span><a href="${telHref(b.tel)}">${b.tel}</a>`;
+    pop.classList.remove("is-on"); void pop.offsetWidth; pop.classList.add("is-on");
   };
   gN.addEventListener("mouseover", (e) => { const g = e.target.closest("g"); if (g) focusBranch(g.dataset.i); });
-  gN.addEventListener("click", (e) => { const g = e.target.closest("g"); if (!g) return; focusBranch(g.dataset.i); $(`li[data-i="${g.dataset.i}"]`, list).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); });
-  list.addEventListener("mouseover", (e) => { const li = e.target.closest("li"); if (li) focusBranch(li.dataset.i); });
+  gN.addEventListener("click", (e) => { const g = e.target.closest("g"); if (g) focusBranch(g.dataset.i); });
+  list.addEventListener("mouseover", (e) => { const li = e.target.closest("li"); if (li && finePointer) focusBranch(li.dataset.i); });
+  list.addEventListener("click", (e) => { const btn = e.target.closest(".br__pick"); if (btn) focusBranch(btn.parentElement.dataset.i); });
+  focusBranch(0);
 
   /* ---------- winter board ---------- */
   const nowList = $("#nowList");
