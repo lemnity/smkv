@@ -461,20 +461,18 @@
   $$(".sg, .mr").forEach((n) => mio.observe(n));
 
   // the bento follows the hero copy on load
-  // mini status map in the winter card: same routes as the board map, no interaction
-  const bmap = $("#bmap");
-  if (bmap) {
-    const g1 = el("g", { class: "wm__river" }, bmap), g2 = el("g", { class: "wm__roads" }, bmap), g3 = el("g", { class: "wm__routes" }, bmap);
-    RIVERS.forEach((d) => el("path", { d }, g1));
-    ROADS.forEach((d) => el("path", { d }, g2));
-    WINTER.forEach((w) => {
-      const g = el("g", { class: `wm__rt wm--${w.s}` }, g3);
-      el("path", { d: w.d, class: "ln" }, g);
-      const [x, y] = w.pin;
-      el("circle", { cx: x, cy: y, r: 12, class: "pin" }, g);
+  // bento mini map of the branch network
+  const mini = $("#mini");
+  if (mini) {
+    RIVERS.forEach((d) => el("path", { d, class: "riv" }, mini));
+    ROADS.forEach((d) => el("path", { d, class: "r" }, mini));
+    WINTERS.forEach((d) => el("path", { d, class: "w" }, mini));
+    BRANCHES.forEach((b, i) => {
+      if (i < 4) el("circle", { cx: b.x, cy: b.y, r: 12, class: "np" }, mini);
+      el("circle", { cx: b.x, cy: b.y, r: 12, class: "n" }, mini);
     });
   }
-  const bento = $(".bento2 .bg");
+  const bento = $(".bento .grid");
   if (bento) {
     bento.classList.add("sg");
     [...bento.children].forEach((ch, i) => ch.style.setProperty("--i", i));

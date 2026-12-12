@@ -60,38 +60,53 @@
   </div>
 </section>
 
-<div class="bento2 wrap">
-  <div class="bg">
-    <a class="b-win" href="#winter">
-      <div class="b-head"><h3>Зимники сейчас</h3><span class="b-live"><span class="dot" aria-hidden="true"></span>11 декабря, 08:00</span></div>
-      <svg class="b-map" id="bmap" viewBox="0 0 780 500" aria-hidden="true"></svg>
-      <ul class="now-list" id="nowList"></ul>
-      <span class="b-more">Все участки на карте <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></span>
+<div class="bento wrap">
+  <div class="grid">
+    <a class="card c-net" href="#contacts">
+      <h3>Филиалы<br>и дорожные пункты</h3>
+      <p class="small">8 филиалов, 26 дорожно-ремонтных пунктов</p>
+      <span class="btn-s mini-go">Карта филиалов <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
+      <svg class="mini" id="mini" viewBox="0 0 780 500" aria-hidden="true"></svg>
     </a>
-    <div class="b-figs">
-      <h3>Сеть дорог округа</h3>
-      <dl>
-        <div><dd>3296</dd><dt>км дорог содержим</dt></div>
-        <div><dd>2474</dd><dt>км зимников и переправ</dt></div>
-        <div><dd>8</dd><dt>филиалов</dt></div>
-        <div><dd>26</dd><dt>дорожно-ремонтных пунктов</dt></div>
-      </dl>
-      <a class="b-more" href="#contacts">Карта филиалов <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a>
-    </div>
-    <div class="b-news">
+
+    <a class="card c-now" href="#winter">
+      <div class="head"><h3>Зимники сейчас</h3><span class="live"><span class="dot" aria-hidden="true"></span>онлайн</span></div>
+      <ul class="now-list" id="nowList"></ul>
+    </a>
+
+    <a class="card c-about" href="#directions">
+      <h3>О компании</h3>
+      <p class="small">Генподрядчик дорог Югры</p>
+    </a>
+
+    <a class="card cx c-act" href="#directions" style="--img:url(img/paving.jpg)">
+      <span class="cx-bg" aria-hidden="true"></span>
+      <div class="cx-top">
+        <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M12 32 16 4M24 32 20 4"/><path d="M18 8v3M18 16v3M18 24v4"/></svg></span>
+        <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M5 3h6v6"/></svg></span>
+      </div>
+      <div class="cx-bot"><h3>Деятельность</h3><span class="cx-tick" data-tick="Строительство дорог и мостов|Ремонт и капремонт|Содержание круглый год|Автозимники и ледовые переправы"></span></div>
+    </a>
+
+    <a class="card cx c-prod" href="#production" style="--img:url(img/machines.jpg)">
+      <span class="cx-bg" aria-hidden="true"></span>
+      <div class="cx-top">
+        <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 32V16l8 5v-5l8 5V8h10v24z"/><path d="M24 8V4M28 8V5"/></svg></span>
+        <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M5 3h6v6"/></svg></span>
+      </div>
+      <div class="cx-bot"><h3>Производство</h3><span class="cx-tick" data-tick="Асфальтобетонные смеси|Дорожные знаки и ограждения|Товарный бетон|Битумная эмульсия"></span></div>
+    </a>
+
+    <div class="card c-news">
       <h3>Новости</h3>
-      <ul>
-        <li><a href="#winter"><time datetime="2026-12-09">9 декабря</time>Открыто движение по зимнику Былино — Зайцева речка</a></li>
-        <li><a href="#main"><time datetime="2026-02-17">17 февраля</time>Генеральным директором назначен Роман Тудачков</a></li>
-        <li><a href="#objects"><time>18 мая</time>Отремонтируем дорогу по улице Мира в Нижневартовске</a></li>
-      </ul>
+      <div class="news">
+        <a href="#winter"><img src="img/winter-road.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-12-09">9 декабря 2026</time>Открыто движение по зимнику Былино — Зайцева речка</span></a>
+        <a href="#main"><img src="img/team.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-02-17">17 февраля 2026</time>Генеральным директором назначен Роман Тудачков</span></a>
+        <a href="#objects"><img src="img/roller.jpg" alt="" width="96" height="72" loading="lazy"><span><time>18 мая</time>Отремонтируем дорогу по улице Мира в Нижневартовске</span></a>
+        <a href="#objects"><img src="img/machines.jpg" alt="" width="96" height="72" loading="lazy"><span><time>15 мая</time>В Нефтеюганске отремонтируем объездную дорогу</span></a>
+      </div>
+      <a class="more" href="#chronicle">Фотохроника <span aria-hidden="true">→</span></a>
     </div>
-    <nav class="b-idx" aria-label="Разделы">
-      <a href="#directions"><img src="img/paving.jpg" alt="" loading="lazy"><b>Деятельность <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span>Стройка, ремонт, содержание</span></a>
-      <a href="#production"><img src="img/machines.jpg" alt="" loading="lazy"><b>Производство <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span>Асфальт, знаки, бетон</span></a>
-      <a href="#objects"><img src="img/roller.jpg" alt="" loading="lazy"><b>Объекты <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span>Дороги и мосты округа</span></a>
-      <a href="#vacancies"><img src="img/team.jpg" alt="" loading="lazy"><b>Вакансии <svg class="cs-ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></b><span>Водители, инженеры</span></a>
-    </nav>
   </div>
 </div>
 
