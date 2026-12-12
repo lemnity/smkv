@@ -39,12 +39,12 @@
 
   // First row is from the real 10.12.2026 bulletin; the rest are sample rows.
   const WINTER = [
-    { name: "с. Былино — п. Зайцева речка", area: "Нижневартовский", km: "14,2 км", load: "до 30 т", s: "open", real: true },
-    { name: "Ледовая переправа через Обь", area: "Октябрьский", km: "1,2 км", load: "до 15 т", s: "limit" },
-    { name: "Автозимник к п. Ванзеват", area: "Белоярский", km: "48 км", load: "—", s: "closed" },
-    { name: "Ледовая переправа через Иртыш", area: "Ханты-Мансийский", km: "0,9 км", load: "до 10 т", s: "limit" },
-    { name: "Автозимник к д. Сартынья", area: "Берёзовский", km: "62 км", load: "до 25 т", s: "open" },
-    { name: "Автозимник к п. Кышик", area: "Ханты-Мансийский", km: "37 км", load: "—", s: "closed" },
+    { name: "с. Былино — п. Зайцева речка", area: "Нижневартовский", km: "14,2 км", load: "до 30 т", s: "open", real: true, d: "M722 318 C738 300 748 282 766 262", pin: [766, 262] },
+    { name: "Ледовая переправа через Обь", area: "Октябрьский", km: "1,2 км", load: "до 15 т", s: "limit", d: "M146 136 L186 122", pin: [166, 129] },
+    { name: "Автозимник к п. Ванзеват", area: "Белоярский", km: "48 км", load: "—", s: "closed", d: "M201 50 C190 36 172 22 154 14", pin: [154, 14] },
+    { name: "Ледовая переправа через Иртыш", area: "Ханты-Мансийский", km: "0,9 км", load: "до 10 т", s: "limit", d: "M356 402 L398 384", pin: [377, 393] },
+    { name: "Автозимник к д. Сартынья", area: "Берёзовский", km: "62 км", load: "до 25 т", s: "open", d: "M169 206 C130 180 80 140 30 96", pin: [30, 96] },
+    { name: "Автозимник к п. Кышик", area: "Ханты-Мансийский", km: "37 км", load: "—", s: "closed", d: "M352 316 C368 296 384 278 402 258", pin: [402, 258] },
   ];
   const ST = { open: "Открыто", limit: "Ограничение", closed: "Закрыто" };
 
@@ -170,12 +170,59 @@
     ice: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21c3 0 3-2 6.5-2S13 21 16 21s3-2 6.5-2S26 21 29 21M3 26c3 0 3-2 6.5-2S13 26 16 26s3-2 6.5-2S26 26 29 26"/><path d="M6 15h20M10 15V9h12v6"/></svg>',
     road: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 29 14 3M21 29 18 3"/><path d="M16 7v3M16 14v3M16 21v4"/></svg>',
   };
+  // winter map: same schematic projection as the contacts map, routes coloured by status
+  const wMap = $("#wmap"), wPop = $("#wPop");
+  const wgR = el("g", { class: "wm__river" }, wMap), wgD = el("g", { class: "wm__roads" }, wMap), wgC = el("g", { class: "wm__cities" }, wMap), wgT = el("g", { class: "wm__routes" }, wMap);
+  RIVERS.forEach((d) => el("path", { d }, wgR));
+  ROADS.forEach((d) => el("path", { d }, wgD));
+  BRANCHES.forEach((b) => {
+    el("circle", { cx: b.x, cy: b.y, r: 5 }, wgC);
+    el("text", { x: b.x + b.lx * 0.8, y: b.y + b.ly * 0.8 }, wgC).textContent = b.city;
+  });
+  const wRoutes = WINTER.map((w, i) => {
+    const g = el("g", { class: `wm__rt wm--${w.s}`, "data-i": i, style: `--k:${i}` }, wgT);
+    el("path", { d: w.d, class: "hit" }, g);
+    el("path", { d: w.d, class: "glow" }, g);
+    el("path", { d: w.d, class: "ln" }, g);
+    if (w.s === "open") el("path", { d: w.d, class: "flow" }, g);
+    const [x, y] = w.pin;
+    if (w.s === "closed") el("circle", { cx: x, cy: y, r: 10, class: "ring" }, g);
+    el("circle", { cx: x, cy: y, r: 10, class: "pin" }, g);
+    if (w.s === "closed") el("path", { d: `M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x + 4} ${y - 4}L${x - 4} ${y + 4}`, class: "x" }, g);
+    return g;
+  });
+  let wCur = -1;
+  const focusWinter = (i, fromMap) => {
+    i = +i;
+    if (i < 0 || i === wCur) return;
+    wCur = i;
+    const w = WINTER[i];
+    wRoutes.forEach((g, k) => g.classList.toggle("on", k === i));
+    wgT.appendChild(wRoutes[i]);
+    $$(".wr", wList).forEach((li) => li.classList.toggle("on", +li.dataset.i === i));
+    wPop.className = `wm__pop wm__pop--${w.s}`;
+    wPop.innerHTML = `<span class="st st--${w.s}">${ST[w.s]}</span><b>${w.name}</b><span>${w.area} район · ${w.km} · ${w.load === "—" ? "нет проезда" : w.load}</span>`;
+    void wPop.offsetWidth; wPop.classList.add("is-on");
+    if (fromMap) {
+      const card = $(`.wr[data-i="${i}"]`, wList);
+      if (card && getComputedStyle(wList).overflowY === "auto") wList.scrollTo({ top: card.offsetTop - wList.offsetTop - 8, behavior: reduced ? "auto" : "smooth" });
+    }
+  };
+  wgT.addEventListener("mouseover", (e) => { const g = e.target.closest(".wm__rt"); if (g && finePointer) focusWinter(g.dataset.i, true); });
+  wgT.addEventListener("click", (e) => { const g = e.target.closest(".wm__rt"); if (g) focusWinter(g.dataset.i, true); });
+  wList.addEventListener("mouseover", (e) => { const li = e.target.closest(".wr"); if (li && finePointer) focusWinter(li.dataset.i); });
+  wList.addEventListener("click", (e) => { const li = e.target.closest(".wr"); if (li) focusWinter(li.dataset.i); });
+  wList.addEventListener("keydown", (e) => { const li = e.target.closest(".wr"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); focusWinter(li.dataset.i); } });
+
   const renderBoard = (f) => {
     wList.innerHTML = "";
+    wRoutes.forEach((g, k) => g.classList.toggle("dim", f !== "all" && WINTER[k].s !== f));
     WINTER.filter((w) => f === "all" || w.s === f).forEach((w, i) => {
       const ice = /переправа/i.test(w.name);
       const li = document.createElement("li");
       li.className = `wr wr--${w.s}`;
+      li.dataset.i = WINTER.indexOf(w);
+      li.tabIndex = 0;
       li.style.setProperty("--d", i * 60 + "ms");
       li.innerHTML = `
         <div class="wr__top"><span class="wr__ic">${ICON[ice ? "ice" : "road"]}</span><span class="wr__type">${ice ? "Ледовая переправа" : "Автозимник"}</span><span class="st st--${w.s}">${ST[w.s]}</span></div>
@@ -184,6 +231,10 @@
         <dl class="wr__data"><div><dt>Длина</dt><dd>${w.km}</dd></div><div><dt>Нагрузка</dt><dd>${w.load === "—" ? "нет проезда" : w.load}</dd></div></dl>`;
       wList.appendChild(li);
     });
+    const keep = wCur >= 0 && (f === "all" || WINTER[wCur].s === f);
+    const target = keep ? wCur : WINTER.findIndex((w) => f === "all" || w.s === f);
+    wCur = -1;
+    focusWinter(target);
   };
   renderBoard("all");
   $$(".wb__f button").forEach((b) => b.addEventListener("click", () => {

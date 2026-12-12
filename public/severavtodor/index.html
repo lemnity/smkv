@@ -172,8 +172,17 @@
         <button type="button" data-f="closed" aria-pressed="false" class="f--closed"><b id="cClosed">0</b><span><i aria-hidden="true"></i>Закрыто</span></button>
       </div>
     </div>
-    <ul class="wb__list" id="wtList" aria-live="polite"></ul>
-    <p class="wb__note">Первый участок — из сводки компании от 10 декабря. Остальные отмечены как образец: так будет выглядеть табло с данными диспетчерской.</p>
+    <div class="wb__body">
+      <figure class="wm">
+        <svg id="wmap" viewBox="0 0 780 500" role="img" aria-label="Схема Югры: автозимники и ледовые переправы, окрашенные по статусу"></svg>
+        <div class="wm__pop" id="wPop" aria-live="polite"></div>
+        <figcaption class="wm__key">
+          <span class="k k--open">Открыто</span><span class="k k--limit">С ограничением</span><span class="k k--closed">Закрыто</span><span class="k k--road">Дороги с покрытием</span>
+        </figcaption>
+      </figure>
+      <ul class="wb__list" id="wtList" aria-live="polite"></ul>
+    </div>
+    <p class="wb__note">Первый участок — из сводки компании от 10 декабря. Остальные отмечены как образец: так будет выглядеть табло с данными диспетчерской. Положение участков на схеме условное.</p>
   </div>
 
   <div class="rep" id="report">
