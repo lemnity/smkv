@@ -4,369 +4,366 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0A3F78">
 <title>Северавтодор — концепт редизайна</title>
 <meta name="description" content="Концепт нового сайта АО «ГК «Северавтодор»: строительство, ремонт и содержание дорог Ханты-Мансийского автономного округа — Югры.">
 <link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preload" href="fonts/eurostile_black-extended-plus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Gilroy-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Gilroy-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-bridge.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <a class="skip" href="#main">Перейти к содержанию</a>
 
-<header class="top">
-  <a class="brand" href="#main" aria-label="Северавтодор, в начало">
-    <img src="img/logo.png" width="40" height="36" alt="">
-    <span>Северавтодор</span>
-  </a>
-  <nav class="nav" aria-label="Основное меню">
-    <a href="#company">Компания</a>
-    <a href="#drivers">Водителям</a>
-    <a href="#production">Производство</a>
-    <a href="#objects">Объекты</a>
-    <a href="#career">Карьера</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
-  <a class="top__tel" href="tel:+73462224849"><span class="dot" aria-hidden="true"></span><span><small>Диспетчерская 24/7</small>(3462) 22-48-49</span></a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню"><span></span><span></span></button>
-  <nav class="drawer" id="drawer" aria-label="Мобильное меню" hidden>
-    <a href="#company">Компания</a>
-    <a href="#drivers">Водителям</a>
-    <a href="#production">Производство</a>
-    <a href="#objects">Объекты</a>
-    <a href="#career">Карьера</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="Северавтодор, наверх"><span class="brand__mark"><img src="img/logo.png" alt="" width="38" height="34"></span>Северавтодор</a>
+    <div class="top-right">
+      <a class="pill" href="#report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Сообщить о проблеме</span></a>
+      <a class="top-phone" href="tel:+73462224849"><small>Диспетчерская 24/7</small><b>(3462) 22-48-49</b></a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+  <i class="top__bar" aria-hidden="true"></i>
 </header>
 
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <button class="drawer__x" type="button" data-close aria-label="Закрыть меню">×</button>
+    <nav aria-label="Разделы">
+      <a href="#directions">Направления</a>
+      <a href="#winter">Зимники и переправы</a>
+      <a href="#report">Сообщить о проблеме</a>
+      <a href="#production">Производство и техника</a>
+      <a href="#chronicle">Фотохроника</a>
+      <a href="#objects">Объекты</a>
+      <a href="#vacancies">Вакансии</a>
+      <a href="#contacts">Контакты и филиалы</a>
+    </nav>
+    <p class="drawer__tel"><small>Диспетчерская, круглосуточно</small><a href="tel:+73462224849">(3462) 22-48-49</a></p>
+  </div>
+</div>
+
 <main id="main">
-  <!-- the centre line that runs through the page; it gets painted as you read -->
-  <div class="line" aria-hidden="true"><i id="paint"></i></div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-copy">
+    <p class="chip-live"><span class="dot" aria-hidden="true"></span><span>В Сургуте <time id="clock">--:--</time>, диспетчерская на связи</span></p>
+    <h1 id="hero-title">Дороги Югры<br>круглый год</h1>
+    <p class="sub">Строим, ремонтируем и содержим дороги, мосты и зимники округа с 1987 года</p>
+  </div>
+</section>
 
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
-    <svg class="hero__road" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path class="hero__edge" d="M610 0 L120 600 M650 0 L1180 600"/>
-      <path class="hero__dash" d="M630 0 L650 600"/>
-    </svg>
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="chip"><span class="dot" aria-hidden="true"></span><span>В Сургуте <time id="clock">--:--</time>, диспетчерская на связи</span></p>
-        <h1 class="h1" id="hero-title"><span class="h1__l">Дороги Югры</span> <span class="h1__l">круглый год</span></h1>
-        <p class="lead">Строим, ремонтируем и содержим дороги, мосты, автозимники и ледовые переправы Ханты-Мансийского округа с 1987 года.</p>
-        <div class="hero__cta">
-          <a class="btn btn--green" href="#winter">Ситуация на зимниках</a>
-          <a class="btn btn--line" href="#report">Сообщить о проблеме</a>
+<div class="bento wrap">
+  <div class="grid">
+    <a class="card c-net" href="#contacts">
+      <h3>Филиалы<br>и дорожные пункты</h3>
+      <p class="small">8 филиалов, 26 дорожно-ремонтных пунктов</p>
+      <span class="btn-s mini-go">Карта филиалов <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
+      <svg class="mini" id="mini" viewBox="0 0 780 500" aria-hidden="true"></svg>
+    </a>
+
+    <a class="card c-now" href="#winter">
+      <div class="head"><h3>Зимники сейчас</h3><span class="live"><span class="dot" aria-hidden="true"></span>онлайн</span></div>
+      <ul class="now-list" id="nowList"></ul>
+    </a>
+
+    <a class="card c-about" href="#directions">
+      <h3>О компании</h3>
+      <p class="small">Генподрядчик дорог Югры</p>
+    </a>
+
+    <a class="card cx c-act" href="#directions" style="--img:url(img/dorozn.jpg)">
+      <span class="cx-bg" aria-hidden="true"></span>
+      <div class="cx-top">
+        <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M12 32 16 4M24 32 20 4"/><path d="M18 8v3M18 16v3M18 24v4"/></svg></span>
+        <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M5 3h6v6"/></svg></span>
+      </div>
+      <div class="cx-bot"><h3>Деятельность</h3><span class="cx-tick" data-tick="Строительство дорог и мостов|Ремонт и капремонт|Содержание круглый год|Автозимники и ледовые переправы"></span></div>
+    </a>
+
+    <a class="card cx c-prod" href="#production" style="--img:url(img/asfalto.jpg)">
+      <span class="cx-bg" aria-hidden="true"></span>
+      <div class="cx-top">
+        <span class="cx-ic" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 32V16l8 5v-5l8 5V8h10v24z"/><path d="M24 8V4M28 8V5"/></svg></span>
+        <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 11 3M5 3h6v6"/></svg></span>
+      </div>
+      <div class="cx-bot"><h3>Производство</h3><span class="cx-tick" data-tick="Асфальтобетонные смеси|Дорожные знаки и ограждения|Товарный бетон|Битумная эмульсия"></span></div>
+    </a>
+
+    <div class="card c-news">
+      <h3>Новости</h3>
+      <div class="news">
+        <a href="#winter"><img src="img/w7.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-12-09">9 декабря 2026</time>Открыто движение по зимнику Былино — Зайцева речка</span></a>
+        <a href="#main"><img src="img/hero-bridge.jpg" alt="" width="96" height="72" loading="lazy"><span><time datetime="2026-02-17">17 февраля 2026</time>Генеральным директором назначен Роман Тудачков</span></a>
+        <a href="#objects"><img src="img/w2.jpg" alt="" width="96" height="72" loading="lazy"><span><time>18 мая</time>Отремонтируем дорогу по улице Мира в Нижневартовске</span></a>
+        <a href="#objects"><img src="img/w4.jpg" alt="" width="96" height="72" loading="lazy"><span><time>15 мая</time>В Нефтеюганске отремонтируем объездную дорогу</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIRECTIONS -->
+<section class="block wrap" id="directions" aria-labelledby="dir-title">
+  <div class="head2">
+    <h2 class="title rv" id="dir-title">Основные направления деятельности</h2>
+    <p class="lead rv">АО «ГК «Северавтодор» — генподрядчик дорог Югры. Содержим территориальные, федеральные и промысловые дороги, мосты и автозимники округа, делаем все виды дорожных работ.</p>
+  </div>
+  <div class="dx dx-auto" id="dx">
+    <ol class="dx-list" role="tablist" aria-label="Направления">
+      <li><button class="dx-i" role="tab" type="button"><span class="dx-n">01</span><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M2 20h22M5 20V12M21 20V12M2 12h22M8 12c0-4 2-7 5-7s5 3 5 7"/></svg></span><span class="dx-t">Строительство дорог и мостов</span><span class="dx-a" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span></button></li>
+      <li><button class="dx-i" role="tab" type="button"><span class="dx-n">02</span><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 21h20M6 21l3-14h8l3 14M12 10v2M12 15v3"/></svg></span><span class="dx-t">Ремонт и капитальный ремонт</span><span class="dx-a" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span></button></li>
+      <li><button class="dx-i" role="tab" type="button"><span class="dx-n">03</span><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3v20M4.3 8l17.4 10M4.3 18 21.7 8"/></svg></span><span class="dx-t">Содержание дорог круглый год</span><span class="dx-a" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span></button></li>
+      <li><button class="dx-i" role="tab" type="button"><span class="dx-n">04</span><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 22V12l6 4v-4l6 4V6h8v16z"/></svg></span><span class="dx-t">Асфальтобетон и материалы</span><span class="dx-a" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span></button></li>
+      <li><button class="dx-i" role="tab" type="button"><span class="dx-n">05</span><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 3 3 20h20L13 3z"/><path d="M13 20v4"/></svg></span><span class="dx-t">Дорожные знаки и ограждения</span><span class="dx-a" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span></button></li>
+      <li><button class="dx-i" role="tab" type="button"><span class="dx-n">06</span><span class="dx-ic" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M10 3h6M11 3v7l-6 11h16l-6-11V3"/></svg></span><span class="dx-t">Проектирование и лаборатория</span><span class="dx-a" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span></button></li>
+    </ol>
+    <div class="dx-stage" aria-live="polite">
+      <div class="dx-s" role="tabpanel"><img src="img/most-4.jpg" alt="Вантовый Югорский мост через Обь" width="1797" height="400" loading="lazy" style="object-position:40% 90%"><span class="dx-big" aria-hidden="true">01</span><div class="dx-c"><span class="dx-k"><b>01</b> / 06, направление</span><h3>Строительство дорог и мостов</h3><p>Дороги, развязки, мосты, здания и сооружения. Например, дорога Устье-Аха — Урай протяжённостью 110 км.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/proizvod.jpg" alt="Самосвалы компании в фирменной сине-зелёной окраске" width="1920" height="413" loading="lazy"><span class="dx-big" aria-hidden="true">02</span><div class="dx-c"><span class="dx-k"><b>02</b> / 06, направление</span><h3>Ремонт и капитальный ремонт</h3><p>В том числе по нацпроекту «Безопасные качественные дороги». Капремонт Северного широтного коридора сдан в 2020 году.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/dorozn.jpg" alt="Дорожно-ремонтный пункт с боксами для техники" width="1920" height="401" loading="lazy"><span class="dx-big" aria-hidden="true">03</span><div class="dx-c"><span class="dx-k"><b>03</b> / 06, направление</span><h3>Содержание дорог круглый год</h3><p>26 дорожно-ремонтных пунктов содержат 3296 км дорог и 2474 км автозимников и ледовых переправ.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/asfalto.jpg" alt="Асфальтобетонный завод компании" width="1920" height="663" loading="lazy"><span class="dx-big" aria-hidden="true">04</span><div class="dx-c"><span class="dx-k"><b>04</b> / 06, направление</span><h3>Асфальтобетон и материалы</h3><p>20 асфальтобетонных установок, до 1130 тонн смеси в час. Продаём смеси, бетон, эмульсию и герметик другим подрядчикам.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/czex-zn.jpg" alt="Сотрудник цеха держит только что напечатанный дорожный знак" width="1620" height="1080" loading="lazy"><span class="dx-big" aria-hidden="true">05</span><div class="dx-c"><span class="dx-k"><b>05</b> / 06, направление</span><h3>Дорожные знаки и ограждения</h3><p>Цех работает больше 30 лет. В 2019 году выпустил 125 000 единиц продукции.</p></div></div>
+      <div class="dx-s" role="tabpanel"><img src="img/hero-bridge.jpg" alt="Мост с баннером «25 лет на дорогах Югры»" width="1620" height="1080" loading="lazy"><span class="dx-big" aria-hidden="true">06</span><div class="dx-c"><span class="dx-k"><b>06</b> / 06, направление</span><h3>Проектирование и лаборатория</h3><p>Своя проектная группа и центральная лаборатория контроля качества материалов.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WINTER ROADS -->
+<section class="block wrap" id="winter" aria-labelledby="win-title">
+  <div class="head2">
+    <h2 class="title rv" id="win-title">Зимники и ледовые переправы</h2>
+    <p class="lead rv">Ситуация на дорогах по данным диспетчерской. Яма, занос, сбитый знак — звоните или оставьте сообщение, дежурный мастер выедет.</p>
+  </div>
+  <div class="wz">
+    <div class="wz-call rv">
+      <small>Диспетчерская, круглосуточно</small>
+      <a class="wz-tel" href="tel:+73462224849">(3462) 22-48-49</a>
+      <p>Принимаем сообщения о состоянии дорог, зимников и переправ в любое время.</p>
+      <div class="wz-tags">
+        <a class="tag" href="#report">Написать диспетчеру</a>
+        <a class="tag" href="https://pos.gosuslugi.ru/" target="_blank" rel="noopener">Через Госуслуги</a>
+      </div>
+    </div>
+    <div class="wz-num rv" aria-label="Сводка по участкам">
+      <span class="live"><span class="dot" aria-hidden="true"></span>Сейчас</span>
+      <div><b id="cOpen">0</b><span>открыто</span></div>
+      <div><b id="cLimit">0</b><span>с ограничением</span></div>
+      <div><b id="cClosed">0</b><span>закрыто</span></div>
+      <p class="note">Счёт по таблице справа</p>
+    </div>
+    <div class="board rv">
+      <div class="board__head">
+        <div><h3>Участки</h3><p id="wtLive">Обновлено 11 декабря в 08:00</p></div>
+        <div class="seg" role="group" aria-label="Фильтр по статусу">
+          <button type="button" data-f="all" aria-pressed="true">Все</button>
+          <button type="button" data-f="open" aria-pressed="false">Открыто</button>
+          <button type="button" data-f="limit" aria-pressed="false">Ограничение</button>
+          <button type="button" data-f="closed" aria-pressed="false">Закрыто</button>
         </div>
       </div>
+      <table class="tb">
+        <thead><tr><th scope="col">Участок</th><th scope="col">Район</th><th scope="col">Длина</th><th scope="col">Нагрузка</th><th scope="col">Статус</th></tr></thead>
+        <tbody id="wtBody"></tbody>
+      </table>
+      <p class="board__note">Первая строка — из сводки компании от 10 декабря. Остальные строки — образец, как будет выглядеть таблица.</p>
+    </div>
+  </div>
 
-      <aside class="now" aria-labelledby="now-title">
-        <h2 class="now__t" id="now-title">Зимники сейчас</h2>
-        <ul class="now__list" id="nowList"></ul>
-        <a class="now__more" href="#winter">Все участки</a>
-      </aside>
+  <div class="rep" id="report">
+    <div class="rep-intro rv">
+      <h3>Сообщить о проблеме на дороге</h3>
+      <p>Опишите, что случилось и где. Сообщение уйдёт дежурному диспетчеру.</p>
+      <p>Срочно — звоните: <a href="tel:+73462224849" class="nw">(3462) 22-48-49</a></p>
+    </div>
+    <form class="rep-form rv" id="repForm" novalidate>
+      <fieldset>
+        <legend>Что случилось</legend>
+        <div class="kinds">
+          <label><input type="radio" name="kind" value="Яма" checked><span>Яма</span></label>
+          <label><input type="radio" name="kind" value="Снег, колея"><span>Снег, колея</span></label>
+          <label><input type="radio" name="kind" value="Знак или ограждение"><span>Знак или ограждение</span></label>
+          <label><input type="radio" name="kind" value="Другое"><span>Другое</span></label>
+        </div>
+      </fieldset>
+      <label class="full"><span>Где</span><input class="field" id="place" name="place" placeholder="Например: Сургут — Лянтор, 32 км" autocomplete="off"><button class="geo" type="button" id="geoBtn">Определить моё место</button></label>
+      <label><span>Фото, если есть</span><input class="field" type="file" name="photo" accept="image/*"></label>
+      <label><span>Ваш телефон</span><input class="field" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      <p class="err" id="repErr" role="alert"></p>
+      <div class="full"><button class="btn btn--green" type="submit">Отправить диспетчеру</button></div>
+      <p class="done" id="repDone" hidden>Сообщение принято в <span id="doneTime"></span>. Диспетчер перезвонит, если понадобится уточнить. Это концепт: на самом деле сообщение никуда не отправлено.</p>
+    </form>
+  </div>
+</section>
+
+<!-- PRODUCTION (navy) -->
+<section class="navy on-dark" id="production" aria-labelledby="prod-title">
+  <div class="wrap">
+    <div class="head2">
+      <h2 class="title rv" id="prod-title">Производство и техника</h2>
+      <p class="lead rv">Сами производим материалы для своих дорог и продаём их другим подрядчикам. Цены — в отделе продаж.</p>
     </div>
 
-    <!-- the green band from the trucks' livery -->
-    <div class="band">
-      <div class="wrap band__in">
-        <span>Диспетчерская круглосуточно</span>
-        <a class="band__tel" href="tel:+73462224849">(3462) 22-48-49</a>
-        <span>Яма, занос, сбитый знак: звоните в любое время</span>
+    <div class="show" id="show" aria-roledescription="слайдер" aria-label="Производство">
+      <div class="sh-slide"><img src="img/asfalto.jpg" alt="Асфальтобетонный завод компании" width="1920" height="663" loading="lazy"></div>
+      <div class="sh-slide"><img src="img/czex-zn.jpg" alt="Цех дорожных знаков" width="1620" height="1080" loading="lazy"></div>
+      <div class="sh-slide"><img src="img/proizvod.jpg" alt="Самосвалы компании в ряд" width="1920" height="413" loading="lazy"></div>
+      <div class="sh-slide"><img src="img/dorozn.jpg" alt="Дорожно-ремонтный пункт" width="1920" height="401" loading="lazy"></div>
+      <div class="sh-copy" aria-live="polite">
+        <div class="sh-meta"><span class="sh-num" id="shNum">01 <em>/ 04</em></span><span class="sh-tag" id="shTag">Асфальтобетон</span></div>
+        <h3 id="shTitle">20 асфальтобетонных установок</h3>
+        <p id="shText">До 1130 тонн смеси в час и 1,8 млн тонн в год: смеси для строительства, ремонта и ямочного ремонта.</p>
+      </div>
+      <button class="sh-play" id="shPlay" type="button" aria-label="Пауза"><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg></button>
+      <div class="sh-tabs" role="tablist" aria-label="Слайды">
+        <button class="sh-tab" role="tab" type="button"><i></i><b>01</b>Асфальтобетон</button>
+        <button class="sh-tab" role="tab" type="button"><i></i><b>02</b>Дорожные знаки</button>
+        <button class="sh-tab" role="tab" type="button"><i></i><b>03</b>Парк техники</button>
+        <button class="sh-tab" role="tab" type="button"><i></i><b>04</b>Дорожные пункты</button>
       </div>
     </div>
 
-    <div class="hero__photo">
-      <div class="wrap">
-        <figure class="strip strip--hero">
-          <img src="img/proizvod.jpg" alt="Самосвалы «Северавтодора» в фирменной сине-зелёной окраске стоят в ряд" width="1920" height="413" fetchpriority="high">
-        </figure>
+    <div class="nums">
+      <div class="num rv"><b data-count="20">20</b><small>асфальтобетонных установок</small></div>
+      <div class="num rv"><b data-count="1130">1130</b><small>тонн смеси в час</small></div>
+      <div class="num rv"><b>1,8 млн</b><small>тонн смеси в год</small></div>
+      <div class="num rv"><b data-count="125000">125 000</b><small>знаков и ограждений выпустил цех в 2019 году</small></div>
+      <div class="num rv"><b data-count="1025">1025</b><small>единиц техники</small></div>
+    </div>
+
+    <div class="row2">
+      <div class="fleet rv">
+        <h3>Парк техники</h3>
+        <p>По каталогу техники компании</p>
+        <ul class="bars" id="fleet"></ul>
+      </div>
+      <div class="divs">
+        <a class="div" href="http://www.severznak.ru/" target="_blank" rel="noopener"><img src="img/czex-zn.jpg" alt="" loading="lazy"><b>Интернет-магазин знаков</b><p>Знаки, аншлаги, ограждения и информационные щиты собственного производства.</p><span class="btn-s go">severznak.ru</span></a>
+        <a class="div" href="#contacts"><img src="img/asfalto.jpg" alt="" loading="lazy"><b>Продажа смесей и бетона</b><p>Асфальтобетонные смеси, товарный бетон, битумная эмульсия и битумно-полимерный герметик.</p><span class="btn-s go">Отдел продаж</span></a>
+        <a class="div" href="#chronicle"><img src="img/most-4.jpg" alt="" loading="lazy"><b>Музей моста</b><p>Наследие мостостроителей и дорожников Югры. Югорский мост через Обь: 2110 м, пилон 149,1 м.</p><span class="btn-s go">Фотохроника</span></a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- QUICK HELP -->
-  <section class="help" aria-labelledby="help-title">
-    <div class="wrap">
-      <h2 class="h3" id="help-title">Чем можем помочь</h2>
-      <ul class="help__grid">
-        <li><a class="plate plate--green" href="tel:+73462224849">
-          <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span>
-          <span><span class="plate__t">Позвонить диспетчеру</span><span class="plate__s">Круглосуточно: <span class="nw">(3462) 22-48-49</span></span></span></a></li>
-        <li><a class="plate plate--amber" href="#report">
-          <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span>
-          <span><span class="plate__t">Сообщить о проблеме на дороге</span><span class="plate__s">Яма, снежный вал, сбитый знак</span></span></a></li>
-        <li><a class="plate" href="#winter">
-          <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></svg></span>
-          <span><span class="plate__t">Открыт ли зимник</span><span class="plate__s">Автозимники и ледовые переправы</span></span></a></li>
-        <li><a class="plate" href="#career">
-          <span class="plate__pic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
-          <span><span class="plate__t">Работа в компании</span><span class="plate__s">Вакансии в восьми городах округа</span></span></a></li>
-      </ul>
+<!-- CHRONICLE -->
+<section class="block wrap" id="chronicle" aria-labelledby="chr-title">
+  <div class="head2">
+    <h2 class="title rv" id="chr-title">Фотохроника</h2>
+    <p class="lead rv">Ремонт покрытия Югорского моста через Обь, август 2013 года. Работали в том числе ночью, чтобы не перекрывать движение днём.</p>
+  </div>
+  <div class="gallery" id="gallery">
+    <div class="g rv"><button type="button" data-i="0" aria-label="Открыть фото: самосвал под пилоном ночью"><img src="img/w1.jpg" alt="Самосвал «Северавтодора» ночью под освещённым пилоном моста" width="500" height="750" loading="lazy"></button><div class="g-cap"><span class="g-k">Ночная смена</span><span>Самосвал под пилоном моста</span></div></div>
+    <div class="g rv"><button type="button" data-i="1" aria-label="Открыть фото: фреза снимает старое покрытие"><img src="img/w2.jpg" alt="Дорожная фреза снимает старое покрытие на мосту" width="500" height="333" loading="lazy"></button><div class="g-cap"><span class="g-k">Фрезерование</span><span>Снимаем старое покрытие</span></div></div>
+    <div class="g rv"><button type="button" data-i="2" aria-label="Открыть фото: укладка асфальта ночью"><img src="img/w7.jpg" alt="Асфальтоукладчик работает на мосту ночью" width="500" height="333" loading="lazy"></button><div class="g-cap"><span class="g-k">Укладка</span><span>Асфальтоукладчик на мосту</span></div></div>
+    <div class="g rv"><button type="button" data-i="3" aria-label="Открыть фото: вид из кабины"><img src="img/w4.jpg" alt="Вид на мост из кабины дорожной машины" width="500" height="333" loading="lazy"></button><div class="g-cap"><span class="g-k">Из кабины</span><span>Вид с рабочего места</span></div></div>
+    <div class="g rv"><button type="button" data-i="4" aria-label="Открыть фото: катки ночью"><img src="img/w6.jpg" alt="Катки уплотняют покрытие на мосту ночью" width="500" height="750" loading="lazy"></button><div class="g-cap"><span class="g-k">Уплотнение</span><span>Катки на свежем асфальте</span></div></div>
+    <div class="g rv"><button type="button" data-i="5" aria-label="Открыть фото: самосвал и рабочие ночью"><img src="img/w5.jpg" alt="Самосвал и рабочие на мосту ночью" width="500" height="333" loading="lazy"></button><div class="g-cap"><span class="g-k">Ночная смена</span><span>Подвоз смеси</span></div></div>
+    <div class="g rv"><button type="button" data-i="6" aria-label="Открыть фото: легковая машина проезжает мимо работ"><img src="img/w3.jpg" alt="Легковая машина проезжает по мосту мимо дорожных работ" width="500" height="750" loading="lazy" style="object-position:center 70%"></button><div class="g-cap"><span class="g-k">Без перекрытия</span><span>Движение по мосту не останавливали</span></div></div>
+  </div>
+</section>
+
+<!-- OBJECTS -->
+<section class="block wrap" id="objects" aria-labelledby="obj-title">
+  <div class="head2">
+    <h2 class="title rv" id="obj-title">Объекты</h2>
+    <p class="lead rv">Крупные объекты компании последних лет: строительство, реконструкция и ремонт.</p>
+  </div>
+  <ul class="objs" id="objs"></ul>
+</section>
+
+<!-- VACANCIES -->
+<section class="block wrap" id="vacancies" aria-labelledby="vac-title">
+  <h2 class="title rv" id="vac-title">Вакансии</h2>
+  <div class="vac">
+    <div class="vac-hero rv">
+      <img src="img/team.jpg" alt="Сотрудники компании на юбилейном вечере с грамотами" width="1562" height="1080" loading="lazy">
+      <h3>Кадровая политика</h3>
+      <p>Больше 1500 человек в восьми филиалах. Целевое обучение, практика для студентов, кадровый резерв.</p>
+      <a class="btn btn--green" href="#jobs">Смотреть вакансии <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg></a>
     </div>
-  </section>
+    <div class="vac-side">
+      <div class="vac-stats">
+        <div class="vac-stat rv"><b data-count="1532">1532</b><span>сотрудника в компании</span></div>
+        <div class="vac-stat vac-stat--money rv"><b>106 039 ₽</b><span>средняя зарплата в 2023 году</span></div>
+        <div class="vac-stat rv"><b data-count="8">8</b><span>филиалов в городах округа</span></div>
+      </div>
+      <div class="perks">
+        <div class="perk rv"><i aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M3 11 15 5l12 6-12 6z"/><path d="M8 13.5V20c3 3 11 3 14 0v-6.5M27 11v7"/></svg></i>Целевое обучение</div>
+        <div class="perk rv"><i aria-hidden="true"><svg viewBox="0 0 30 30"><rect x="5" y="9" width="20" height="16" rx="2"/><path d="M11 9V6h8v3M5 16h20"/></svg></i>Практика для студентов</div>
+        <div class="perk rv"><i aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M5 24V14M12 24V9M19 24v-7M26 24V5"/></svg></i>Кадровый резерв и рост</div>
+        <div class="perk rv"><i aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M15 27s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="15" cy="12" r="3"/></svg></i>Работа рядом с домом в 8 городах</div>
+      </div>
+    </div>
+  </div>
+  <div class="jobs" id="jobs">
+    <h3>Открытые вакансии</h3>
+    <div class="job rv"><b>Машинист крана</b><span>Сургут</span><a class="btn btn--line" href="mailto:ok@severavtodor.ru?subject=Отклик:%20машинист%20крана">Откликнуться</a></div>
+    <div class="job rv"><b>Тракторист</b><span>Нижневартовск</span><a class="btn btn--line" href="mailto:ok@severavtodor.ru?subject=Отклик:%20тракторист">Откликнуться</a></div>
+    <div class="job rv"><b>Дорожный рабочий</b><span>Нефтеюганск</span><a class="btn btn--line" href="mailto:ok@severavtodor.ru?subject=Отклик:%20дорожный%20рабочий">Откликнуться</a></div>
+    <div class="job rv"><b>Инженер</b><span>Сургут</span><a class="btn btn--line" href="mailto:ok@severavtodor.ru?subject=Отклик:%20инженер">Откликнуться</a></div>
+    <p class="hr">Условия и зарплата — в отделе кадров: <a href="tel:+73462224910" class="nw">(3462) 22-49-10</a>, <a href="mailto:ok@severavtodor.ru">ok@severavtodor.ru</a></p>
+  </div>
+</section>
 
-  <!-- 1 COMPANY -->
-  <section class="sec" id="company" aria-labelledby="company-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">1</span>
-      <h2 class="h2" id="company-title">Компания</h2>
-      <p class="lead">АО «ГК «Северавтодор» — генподрядчик дорог Югры. Содержим территориальные, федеральные и промысловые дороги, мосты и автозимники округа. Делаем все виды дорожных работ: от проекта и лабораторного контроля до зимнего содержания трасс.</p>
-
-      <dl class="facts">
-        <div><dt>км дорог в содержании</dt><dd><span class="odo">3296</span></dd></div>
-        <div><dt>км автозимников и ледовых переправ</dt><dd><span class="odo">2474</span></dd></div>
-        <div><dt>сотрудника</dt><dd><span class="odo">1532</span></dd></div>
-        <div><dt>единиц техники</dt><dd><span class="odo">1025</span></dd></div>
+<!-- CONTACTS -->
+<section class="block wrap" id="contacts" aria-labelledby="ct-title">
+  <h2 class="title rv" id="ct-title">Контакты и филиалы</h2>
+  <div class="ct">
+    <div class="ct-card rv">
+      <small>Диспетчерская, круглосуточно</small>
+      <a class="ct-tel" href="tel:+73462224849">(3462) 22-48-49</a>
+      <p class="ct-addr">628422, Сургут, ул. Промышленная, 5</p>
+      <dl class="phones">
+        <div><dt>Приёмная</dt><dd><a href="tel:+73462225172">+7 (3462) 22-51-72</a></dd></div>
+        <div><dt>Почта</dt><dd><a href="mailto:gp@severavtodor.ru">gp@severavtodor.ru</a></dd></div>
+        <div><dt>Лаборатория</dt><dd><a href="tel:+73462225744">22-57-44</a></dd></div>
+        <div><dt>Закупки</dt><dd><a href="tel:+73462225654">22-56-54</a></dd></div>
+        <div><dt>Отдел кадров</dt><dd><a href="tel:+73462224910">22-49-10</a></dd></div>
       </dl>
-
-      <h3 class="h3 sub">Полный цикл дороги</h3>
-      <ol class="road" id="road">
-        <li><b>Проектирование</b><span>Своя проектная группа и центральная лаборатория.</span></li>
-        <li><b>Строительство</b><span>Дороги, развязки, мосты, здания и сооружения.</span></li>
-        <li><b>Ремонт</b><span>Капитальный ремонт, в том числе по нацпроекту «Безопасные качественные дороги».</span></li>
-        <li><b>Содержание</b><span>Круглый год силами 26 дорожно-ремонтных пунктов.</span></li>
-      </ol>
+      <img class="ct-photo" src="img/dorozn.jpg" alt="Дорожно-ремонтный пункт компании" width="1920" height="401" loading="lazy">
     </div>
-  </section>
-
-  <figure class="chapter">
-    <img src="img/dorozn.jpg" alt="Дорожно-ремонтный пункт: здание в фирменных цветах и боксы для техники с номерами от 1 до 5" width="1920" height="401" loading="lazy">
-    <figcaption class="wrap"><b>26 дорожно-ремонтных пунктов</b><span>держат дороги округа круглый год</span></figcaption>
-  </figure>
-
-  <!-- 2 DRIVERS -->
-  <section class="sec sec--tint" id="drivers" aria-labelledby="drivers-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">2</span>
-      <h2 class="h2" id="drivers-title">Водителям</h2>
-
-      <div class="board" id="winter">
-        <div class="board__head">
-          <div>
-            <h3 class="h3">Автозимники и ледовые переправы</h3>
-            <p class="muted">Обновлено 11 декабря в 08:00, по данным диспетчерской</p>
-          </div>
-          <div class="seg" role="group" aria-label="Показать участки">
-            <button type="button" aria-pressed="true" data-f="all">Все</button>
-            <button type="button" aria-pressed="false" data-f="open">Открыто</button>
-            <button type="button" aria-pressed="false" data-f="limit">Ограничение</button>
-            <button type="button" aria-pressed="false" data-f="closed">Закрыто</button>
-          </div>
-        </div>
-        <table class="tb">
-          <caption class="visually-hidden">Состояние автозимников и ледовых переправ</caption>
-          <thead><tr><th scope="col">Участок</th><th scope="col">Район</th><th scope="col">Длина</th><th scope="col">Нагрузка</th><th scope="col">Статус</th></tr></thead>
-          <tbody id="wtBody"></tbody>
-        </table>
-        <p class="muted small" id="wtLive" aria-live="polite">В концепте только первая строка взята из реальной сводки, остальные — пример.</p>
+    <div class="ct-map rv">
+      <div>
+        <svg class="map" id="map" viewBox="0 0 780 500" role="img" aria-label="Схема дорог Югры с филиалами компании в восьми городах"></svg>
+        <p class="map__key"><span><span class="key"></span>Дороги</span><span><span class="key key--winter"></span>Автозимники</span></p>
       </div>
-
-      <div class="call">
-        <div>
-          <h3 class="h3">Яма, снежный вал, сбитый знак?</h3>
-          <p>Если опасно прямо сейчас, звоните. Диспетчер передаст заявку бригаде ближайшего дорожно-ремонтного пункта.</p>
-          <a class="bigtel" href="tel:+73462224849">(3462) 22-48-49</a>
-          <p class="muted">Или напишите через <a href="https://pos.gosuslugi.ru/" rel="noopener" target="_blank">платформу обратной связи Госуслуг</a>.</p>
-        </div>
-
-        <div>
-          <form class="form" id="report" novalidate>
-            <fieldset class="kinds">
-              <legend>Что случилось</legend>
-              <label><input type="radio" name="kind" value="pit" checked><span>Яма</span></label>
-              <label><input type="radio" name="kind" value="snow"><span>Снег, наледь</span></label>
-              <label><input type="radio" name="kind" value="sign"><span>Знак, ограждение</span></label>
-              <label><input type="radio" name="kind" value="other"><span>Другое</span></label>
-            </fieldset>
-            <label class="fld"><span>Где: дорога и километр</span><input name="place" required placeholder="Например, Сургут — Лянтор, 32 км" autocomplete="off"></label>
-            <button type="button" class="textbtn" id="geoBtn">Определить моё место</button>
-            <label class="fld"><span>Фото, если есть</span><input type="file" name="photo" accept="image/*"></label>
-            <label class="fld"><span>Ваш телефон</span><input name="tel" type="tel" required placeholder="+7 900 000-00-00" autocomplete="tel"></label>
-            <p class="err" id="reportErr" role="alert"></p>
-            <button class="btn btn--green" type="submit">Отправить диспетчеру</button>
-          </form>
-          <div class="done" id="reportDone" hidden tabindex="-1">
-            <b>Отправлено диспетчеру в <time id="doneTime"></time></b>
-            <p>Заявку передадут бригаде ближайшего дорожно-ремонтного пункта. Если понадобятся уточнения, мы позвоним.</p>
-          </div>
-        </div>
-      </div>
+      <ul class="branches" id="branchList"></ul>
     </div>
-  </section>
-
-  <!-- 3 PRODUCTION -->
-  <section class="sec" id="production" aria-labelledby="prod-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">3</span>
-      <h2 class="h2" id="prod-title">Производство</h2>
-      <p class="lead">Сами производим материалы для своих дорог и продаём их другим подрядчикам.</p>
-
-      <figure class="strip"><img src="img/asfalto.jpg" alt="Асфальтобетонный завод компании" width="1920" height="663" loading="lazy"></figure>
-
-      <dl class="facts facts--3">
-        <div><dt>асфальтобетонных установок</dt><dd><span class="odo">20</span></dd></div>
-        <div><dt>тонн смеси в час</dt><dd><span class="odo">1130</span></dd></div>
-        <div><dt>млн тонн смеси в год</dt><dd>1,8</dd></div>
-      </dl>
-
-      <ul class="goods">
-        <li><b>Асфальтобетонные смеси</b><span>Для строительства, ремонта и ямочного ремонта покрытий.</span></li>
-        <li><b>Товарный бетон</b><span>Для мостовых и дорожных конструкций, зданий и сооружений.</span></li>
-        <li><b>Битумная эмульсия</b><span>Для подгрунтовки, поверхностной обработки и ремонта.</span></li>
-        <li><b>Битумно-полимерный герметик</b><span>Для заливки трещин и швов в асфальтобетоне и бетоне.</span></li>
-      </ul>
-      <a class="textlink" href="#contacts">Узнать цену в отделе продаж</a>
-
-      <div class="split">
-        <img class="photo" src="img/czex-zn.jpg" alt="Сотрудник цеха держит только что напечатанный знак «Парковка запрещена»" width="1620" height="1080" loading="lazy">
-        <div>
-          <h3 class="h3">Цех дорожных знаков</h3>
-          <p>Знаки, аншлаги, ограждения, информационные щиты. Цех работает больше 30 лет. В 2019 году выпустил 125 000 единиц продукции.</p>
-          <a class="btn btn--line" href="http://www.severznak.ru/" rel="noopener" target="_blank">Интернет-магазин знаков</a>
-        </div>
-      </div>
-
-      <h3 class="h3 sub">Парк техники: 1025 единиц</h3>
-      <ul class="bars" id="fleet"></ul>
-    </div>
-  </section>
-
-  <!-- 4 OBJECTS -->
-  <section class="sec sec--tint" id="objects" aria-labelledby="obj-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">4</span>
-      <h2 class="h2" id="obj-title">Объекты</h2>
-      <p class="lead">Полоса показывает протяжённость объекта.</p>
-      <ol class="segs" id="segs"></ol>
-    </div>
-  </section>
-
-  <figure class="chapter">
-    <img src="img/most-4.jpg" alt="Вантовый Югорский мост через Обь: жёлтое пролётное строение и красный пилон" width="1797" height="400" loading="lazy">
-    <figcaption class="wrap"><b>2110 метров через Обь</b><span>Югорский мост у Сургута</span></figcaption>
-  </figure>
-
-  <!-- 5 BRIDGE MUSEUM -->
-  <section class="sec" id="bridge" aria-labelledby="mus-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">5</span>
-      <h2 class="h2" id="mus-title">Музей моста</h2>
-      <div class="split split--text split--bridge">
-        <div>
-          <p class="lead">Югорский мост через Обь — гордость Сургута и Сургутского района. В музее собрано наследие мостостроителей и дорожников Югры.</p>
-          <dl class="facts facts--3 facts--small">
-          <div><dt>длина моста</dt><dd>2110 м</dd></div>
-          <div><dt>высота пилона</dt><dd>149,1 м</dd></div>
-          <div><dt>длина вант</dt><dd>26 км</dd></div>
-          </dl>
-        </div>
-        <svg class="bridge" id="bridgeSvg" viewBox="0 0 600 400" aria-hidden="true">
-          <g class="bridge__cables" id="cables"></g>
-          <line class="bridge__deck" x1="0" y1="360" x2="600" y2="360"/>
-          <path class="bridge__pylon" d="M292 362 L300 40 L308 362"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 NEWS -->
-  <section class="sec sec--tint" id="press" aria-labelledby="press-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">6</span>
-      <h2 class="h2" id="press-title">Новости</h2>
-      <ul class="news">
-        <li><a href="#press"><time datetime="2026-12-09">9 декабря</time><span>Открыто движение по зимнику Былино — Зайцева речка</span></a></li>
-        <li><a href="#press"><time datetime="2026-02-17">17 февраля</time><span>Генеральным директором назначен Роман Тудачков</span></a></li>
-        <li><a href="#press"><time>18 мая</time><span>Отремонтируем дорогу по улице Мира в Нижневартовске</span></a></li>
-        <li><a href="#press"><time>15 мая</time><span>В Нефтеюганске отремонтируем объездную дорогу</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 7 CAREER -->
-  <section class="sec" id="career" aria-labelledby="career-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">7</span>
-      <h2 class="h2" id="career-title">Карьера</h2>
-      <div class="split split--text">
-        <div>
-          <p class="lead">Больше 1500 человек в восьми филиалах. Средняя зарплата в 2023 году — 106 039 ₽ в месяц. Целевое обучение, практика для студентов, кадровый резерв.</p>
-          <a class="textlink" href="tel:+73462224910">Отдел кадров: <span class="nw">(3462) 22-49-10</span></a>
-        </div>
-        <div class="jobs">
-          <details><summary><b>Машинист крана</b><span>Сургут</span></summary><p>Условия и отклик — в отделе кадров.</p><a class="btn btn--green" href="mailto:ok@severavtodor.ru?subject=Отклик:%20машинист%20крана">Откликнуться</a></details>
-          <details><summary><b>Тракторист</b><span>Нижневартовск</span></summary><p>Условия и отклик — в отделе кадров.</p><a class="btn btn--green" href="mailto:ok@severavtodor.ru?subject=Отклик:%20тракторист">Откликнуться</a></details>
-          <details><summary><b>Дорожный рабочий</b><span>Нефтеюганск</span></summary><p>Условия и отклик — в отделе кадров.</p><a class="btn btn--green" href="mailto:ok@severavtodor.ru?subject=Отклик:%20дорожный%20рабочий">Откликнуться</a></details>
-          <details><summary><b>Инженер</b><span>Сургут</span></summary><p>Условия и отклик — в отделе кадров.</p><a class="btn btn--green" href="mailto:ok@severavtodor.ru?subject=Отклик:%20инженер">Откликнуться</a></details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 CONTACTS -->
-  <section class="sec sec--tint" id="contacts" aria-labelledby="cont-title">
-    <div class="wrap km">
-      <span class="km__plate" aria-hidden="true">8</span>
-      <h2 class="h2" id="cont-title">Контакты</h2>
-      <div class="split split--text">
-        <div>
-          <p class="muted">Диспетчерская, круглосуточно</p>
-          <a class="bigtel" href="tel:+73462224849">(3462) 22-48-49</a>
-          <p class="addr">628422, Сургут, ул. Промышленная, 5</p>
-          <dl class="phones">
-            <div><dt>Приёмная</dt><dd><a href="tel:+73462225172">+7 (3462) 22-51-72</a></dd></div>
-            <div><dt>Почта</dt><dd><a href="mailto:gp@severavtodor.ru">gp@severavtodor.ru</a></dd></div>
-            <div><dt>Лаборатория</dt><dd><a href="tel:+73462225744">22-57-44</a></dd></div>
-            <div><dt>Закупки</dt><dd><a href="tel:+73462225654">22-56-54</a></dd></div>
-          </dl>
-        </div>
-        <div>
-          <h3 class="h3">Филиалы</h3>
-          <svg class="map" id="map" viewBox="0 0 780 500" role="img" aria-label="Схема дорог Югры с филиалами компании в восьми городах">
-            <g class="map__river">
-              <path d="M790 338 C760 336 735 334 711 336 C680 330 660 310 640 306 C610 300 585 306 558 306 C520 310 500 330 470 332 C430 336 380 334 346 332 C320 326 310 312 300 300 C275 275 250 258 230 240 C205 214 192 200 185 180 C175 150 165 120 160 90 C156 60 165 30 175 -10"/>
-              <path d="M346 332 C360 360 378 395 380 420 C382 450 370 475 362 510"/>
-            </g>
-            <g class="map__winter">
-              <path pathLength="1" d="M201 50 C215 30 232 15 250 -10"/>
-              <path pathLength="1" d="M180 170 C170 120 160 70 153 26"/>
-              <path pathLength="1" d="M711 326 C735 318 758 306 790 296"/>
-              <path pathLength="1" d="M756 210 C765 170 770 140 790 110"/>
-            </g>
-            <g class="map__roads">
-              <path pathLength="1" d="M558 295 L646 295 L689 317 L711 326"/>
-              <path pathLength="1" d="M558 295 L520 310 L524 345 L430 345 L346 320"/>
-              <path pathLength="1" d="M346 320 L389 415 L395 510"/>
-              <path pathLength="1" d="M346 320 L260 270 L169 206"/>
-              <path pathLength="1" d="M69 289 L82 284 L169 206 L180 170"/>
-              <path pathLength="1" d="M169 206 L185 130 L201 50"/>
-              <path pathLength="1" d="M82 284 L141 407 L195 460 L199 487 L205 510"/>
-              <path pathLength="1" d="M558 295 L498 258"/>
-              <path pathLength="1" d="M558 295 L615 194 L630 -10"/>
-              <path pathLength="1" d="M711 326 L740 260 L756 210"/>
-              <path pathLength="1" d="M646 295 L652 246 L615 194"/>
-            </g>
-            <g class="map__nodes" id="mapNodes"></g>
-          </svg>
-          <p class="map__key"><span class="key key--road"></span>Дороги <span class="key key--winter"></span>Автозимники</p>
-          <ul class="branches" id="branchList"></ul>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p>© 1987–2026 АО «Государственная компания «Северавтодор»</p>
-    <p>Концепт редизайна. Не официальный сайт компании. <a href="analogi/">Аналоги</a></p>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="#main"><span class="brand__mark"><img src="img/logo.png" alt="" width="38" height="34"></span>Северавтодор</a>
+        <a class="f-tel" href="tel:+73462224849">(3462) 22-48-49</a>
+        <p>Диспетчерская, круглосуточно</p>
+      </div>
+      <div><h5>Компания</h5><ul><li><a href="#directions">Направления</a></li><li><a href="#objects">Объекты</a></li><li><a href="#chronicle">Фотохроника</a></li><li><a href="#vacancies">Вакансии</a></li></ul></div>
+      <div><h5>Водителям</h5><ul><li><a href="#winter">Зимники и переправы</a></li><li><a href="#report">Сообщить о проблеме</a></li><li><a href="https://pos.gosuslugi.ru/" target="_blank" rel="noopener">Госуслуги</a></li></ul></div>
+      <div><h5>Производство</h5><ul><li><a href="#production">Асфальтобетон</a></li><li><a href="http://www.severznak.ru/" target="_blank" rel="noopener">Дорожные знаки</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <p>© 1987–2026 АО «Государственная компания «Северавтодор»</p>
+      <p>Концепт редизайна. Не официальный сайт компании. <a href="analogi/">Аналоги</a></p>
+    </div>
   </div>
 </footer>
 
 <a class="dock" href="tel:+73462224849"><span class="dot" aria-hidden="true"></span>Диспетчерская 24/7<b>Позвонить</b></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото крупно" aria-hidden="true">
+  <span class="lb-n" id="lbN"></span>
+  <button class="lb-x" type="button" aria-label="Закрыть">×</button>
+  <button class="lb-prev" type="button" aria-label="Предыдущее фото">‹</button>
+  <button class="lb-next" type="button" aria-label="Следующее фото">›</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
 
 <script src="app.js" defer></script>
 </body>

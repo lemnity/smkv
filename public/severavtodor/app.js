@@ -2,9 +2,11 @@
   "use strict";
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const telHref = (t) => "tel:" + t.replace(/[^\d+]/g, "");
+  const SVG = "http://www.w3.org/2000/svg";
+  const nf = new Intl.NumberFormat("ru-RU");
 
   /* ---------- data ---------- */
   const BRANCHES = [
@@ -17,29 +19,32 @@
     { city: "Югорск", role: "Филиал №9", addr: "ул. Славянская, 6", tel: "+7 (3467) 57-59-99", x: 69, y: 289, lx: -26, ly: 28 },
     { city: "Белоярский", role: "Филиал №10", addr: "ул. Центральная, 30", tel: "+7 (34670) 2-14-10", x: 201, y: 50, lx: 14, ly: 5 },
   ];
-
-  // Counts from the company's equipment catalogue; the rest of the 1025 units
-  // (cars, buses, semi-trailers, crushing plant) are listed there without numbers.
-  const FLEET = [
-    ["Комбинированные дорожные машины", 234, "#6DBE45"],
-    ["Универсальные дорожные машины", 94, "#4C9BFF"],
-    ["Автогрейдеры", 58, "#FFB020"],
-    ["Катки", 59, "#7FD6CB"],
-    ["Бульдозеры и экскаваторы", 49, "#E0714C"],
-    ["Снегоочистители", 40, "#E8EDF1"],
-    ["Краны, спецавтомобили, гусеничная", 44, "#B79CFF"],
-    ["Асфальтовые установки, укладчики, фрезы", 41, "#F2D16B"],
+  // Schematic Yugra network in a 780×500 box (x = (lon − 62.3)·48.5 + 20, y = (64.2 − lat)·100).
+  const RIVERS = [
+    "M790 338 C760 336 735 334 711 336 C680 330 660 310 640 306 C610 300 585 306 558 306 C520 310 500 330 470 332 C430 336 380 334 346 332 C320 326 310 312 300 300 C275 275 250 258 230 240 C205 214 192 200 185 180 C175 150 165 120 160 90 C156 60 165 30 175 -10",
+    "M346 332 C360 360 378 395 380 420 C382 450 370 475 362 510",
   ];
-  FLEET.push(["Прочая: легковые, автобусы, полуприцепы", 1025 - FLEET.reduce((s, f) => s + f[1], 0), "#33404D"]);
+  const WINTERS = ["M201 50 C215 30 232 15 250 -10", "M180 170 C170 120 160 70 153 26", "M711 326 C735 318 758 306 790 296", "M756 210 C765 170 770 140 790 110"];
+  const ROADS = [
+    "M558 295 L646 295 L689 317 L711 326", "M558 295 L520 310 L524 345 L430 345 L346 320", "M346 320 L389 415 L395 510",
+    "M346 320 L260 270 L169 206", "M69 289 L82 284 L169 206 L180 170", "M169 206 L185 130 L201 50", "M82 284 L141 407 L195 460 L199 487 L205 510",
+    "M558 295 L498 258", "M558 295 L615 194 L630 -10", "M711 326 L740 260 L756 210", "M646 295 L652 246 L615 194",
+  ];
+
+  // Counts from the company's equipment catalogue; the rest of the 1025 units are listed there without numbers.
+  const FLEET = [
+    ["Комбинированные дорожные машины", 234], ["Универсальные дорожные машины", 94], ["Катки", 59], ["Автогрейдеры", 58],
+    ["Бульдозеры и экскаваторы", 49], ["Краны, спецавтомобили, гусеничная", 44], ["Асфальтовые установки, укладчики, фрезы", 41], ["Снегоочистители", 40],
+  ];
 
   // First row is from the real 10.12.2026 bulletin; the rest are sample rows.
   const WINTER = [
-    { name: "с. Былино — п. Зайцева речка", area: "Нижневартовский", km: "14,2", load: "до 30 т", s: "open" },
-    { name: "Ледовая переправа через Обь", area: "Октябрьский", km: "1,2", load: "до 15 т", s: "limit" },
-    { name: "Автозимник к п. Ванзеват", area: "Белоярский", km: "48", load: "—", s: "closed" },
-    { name: "Ледовая переправа через Иртыш", area: "Ханты-Мансийский", km: "0,9", load: "до 10 т", s: "limit" },
-    { name: "Автозимник к д. Сартынья", area: "Берёзовский", km: "62", load: "до 25 т", s: "open" },
-    { name: "Автозимник к п. Кышик", area: "Ханты-Мансийский", km: "37", load: "—", s: "closed" },
+    { name: "с. Былино — п. Зайцева речка", area: "Нижневартовский", km: "14,2 км", load: "до 30 т", s: "open", real: true },
+    { name: "Ледовая переправа через Обь", area: "Октябрьский", km: "1,2 км", load: "до 15 т", s: "limit" },
+    { name: "Автозимник к п. Ванзеват", area: "Белоярский", km: "48 км", load: "—", s: "closed" },
+    { name: "Ледовая переправа через Иртыш", area: "Ханты-Мансийский", km: "0,9 км", load: "до 10 т", s: "limit" },
+    { name: "Автозимник к д. Сартынья", area: "Берёзовский", km: "62 км", load: "до 25 т", s: "open" },
+    { name: "Автозимник к п. Кышик", area: "Ханты-Мансийский", km: "37 км", load: "—", s: "closed" },
   ];
   const ST = { open: "Открыто", limit: "Ограничение", closed: "Закрыто" };
 
@@ -52,167 +57,281 @@
     { name: "Сургут — Лянтор", what: "Ремонт", km: 0 },
   ];
 
+  const SLIDES = [
+    { tag: "Асфальтобетон", title: "20 асфальтобетонных установок", text: "До 1130 тонн смеси в час и 1,8 млн тонн в год: смеси для строительства, ремонта и ямочного ремонта." },
+    { tag: "Дорожные знаки", title: "Цех знаков работает больше 30 лет", text: "Знаки, аншлаги, ограждения и информационные щиты. В 2019 году цех выпустил 125 000 единиц продукции." },
+    { tag: "Парк техники", title: "1025 единиц техники", text: "Комбинированные и универсальные дорожные машины, грейдеры, катки, снегоочистители, укладчики и фрезы." },
+    { tag: "Дорожные пункты", title: "26 дорожно-ремонтных пунктов", text: "Содержат дороги округа круглый год: летом ремонт и разметка, зимой расчистка, подсыпка и зимники." },
+  ];
+
   /* ---------- clock (Surgut, UTC+5) ---------- */
   const fmt = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Yekaterinburg" });
   const clock = $("#clock");
   const tick = () => { clock.textContent = fmt.format(new Date()); };
   tick(); setInterval(tick, 15000);
 
-  /* ---------- winter roads: hero card and full board ---------- */
-  const stSpan = (s) => `<span class="st st--${s}">${ST[s]}</span>`;
-  $("#nowList").innerHTML = WINTER.slice(0, 3).map((w) => `<li><span>${w.name}</span>${stSpan(w.s)}</li>`).join("");
-  const wtBody = $("#wtBody");
-  wtBody.innerHTML = WINTER.map((w) =>
-    `<tr data-s="${w.s}"><th scope="row">${w.name}</th><td>${w.area}</td><td>${w.km} км</td><td>${w.load}</td><td>${stSpan(w.s)}</td></tr>`).join("");
-  const segBtns = $$(".seg button");
-  const wtLive = $("#wtLive");
-  segBtns.forEach((b) => b.addEventListener("click", () => {
-    const f = b.dataset.f;
-    segBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    let n = 0;
-    $$("tr[data-s]", wtBody).forEach((tr) => { const on = f === "all" || tr.dataset.s === f; tr.hidden = !on; if (on) n++; });
-    wtLive.textContent = `Показано участков: ${n}. В концепте только первая строка взята из реальной сводки.`;
-  }));
+  /* ---------- header: solid on scroll + progress ---------- */
+  const top = $("#top");
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    top.classList.toggle("solid", y > 40);
+    top.style.setProperty("--p", h > 0 ? (y / h).toFixed(4) : 0);
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 
-  /* ---------- fleet bars ---------- */
-  const fleetMax = Math.max(...FLEET.map((f) => f[1]));
-  $("#fleet").innerHTML = FLEET.map(([name, n], k) =>
-    `<li style="--k:${k}"><span>${name}</span><i style="--w:${(n / fleetMax * 100).toFixed(1)}%" aria-hidden="true"></i><b>${n}</b></li>`).join("");
+  /* ---------- drawer ---------- */
+  const drawer = $("#drawer"), burger = $("#burger");
+  const setDrawer = (open) => {
+    drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) $(".drawer__x").focus(); else burger.focus();
+  };
+  burger.addEventListener("click", () => setDrawer(true));
+  $$("[data-close]", drawer).forEach((b) => b.addEventListener("click", () => setDrawer(false)));
+  $$(".drawer nav a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("open")) setDrawer(false); });
 
-  /* ---------- objects ---------- */
-  const maxKm = Math.max(...OBJECTS.map((o) => o.km));
-  $("#segs").innerHTML = OBJECTS.map((o, k) => `
-    <li style="--k:${k}"><div><b>${o.name}</b><small>${o.what}</small></div>
-    <div class="segs__bar"><span class="segs__track" aria-hidden="true"><i style="--w:${o.km ? Math.max(o.km / maxKm * 100, 1.5).toFixed(1) : 0}%"></i></span><span class="segs__km">${o.km ? String(o.km).replace(".", ",") + " км" : "—"}</span></div></li>`).join("");
+  /* ---------- maps ---------- */
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(SVG, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
 
-  /* ---------- branches ---------- */
-  $("#branchList").innerHTML = BRANCHES.map((b) =>
-    `<li><small>${b.role}</small><b>${b.city}</b><span>${b.addr}</span><a href="${telHref(b.tel)}">${b.tel}</a></li>`).join("");
-
-  /* ---------- odometer digits ---------- */
-  function buildOdo(el) {
-    const txt = el.textContent.trim();
-    el.textContent = "";
-    const sr = document.createElement("span"); sr.className = "visually-hidden"; sr.textContent = txt; el.appendChild(sr);
-    [...txt].forEach((ch, k) => {
-      const d = document.createElement("span"); d.className = "d"; d.setAttribute("aria-hidden", "true");
-      const col = document.createElement("span"); col.className = "d__col"; col.style.setProperty("--k", k);
-      col.innerHTML = "0123456789".split("").map((n) => `<span>${n}</span>`).join("");
-      col.dataset.v = ch;
-      d.appendChild(col); el.appendChild(d);
-    });
-  }
-  const runOdo = (el) => $$(".d__col", el).forEach((c) => { c.style.transform = `translateY(-${(+c.dataset.v * 1.05).toFixed(2)}em)`; });
-  $$(".odo").forEach((el) => { buildOdo(el); if (reduced) runOdo(el); });
-
-  /* ---------- bridge cables ---------- */
-  let cab = "";
-  for (let i = 0; i < 12; i++) {
-    const y = 60 + i * 14, dx = 40 + i * 21;
-    cab += `<line pathLength="1" style="--i:${i}" x1="300" y1="${y}" x2="${300 - dx}" y2="360"/><line pathLength="1" style="--i:${i}" x1="300" y1="${y}" x2="${300 + dx}" y2="360"/>`;
-  }
-  $("#cables").innerHTML = cab;
-
-  /* ---------- branch map nodes ---------- */
-  const SVGNS = "http://www.w3.org/2000/svg";
+  // bento mini map
+  const mini = $("#mini");
+  RIVERS.forEach((d) => el("path", { d, class: "riv" }, mini));
+  ROADS.forEach((d) => el("path", { d, class: "r" }, mini));
+  WINTERS.forEach((d) => el("path", { d, class: "w" }, mini));
   BRANCHES.forEach((b, i) => {
-    const g = document.createElementNS(SVGNS, "g");
-    g.style.setProperty("--i", i);
-    g.innerHTML = `<circle cx="${b.x}" cy="${b.y}" r="9"/><text x="${b.x + b.lx}" y="${b.y + b.ly}">${b.city}</text>`;
-    $("#mapNodes").appendChild(g);
+    if (i < 4) el("circle", { cx: b.x, cy: b.y, r: 12, class: "np" }, mini);
+    el("circle", { cx: b.x, cy: b.y, r: 12, class: "n" }, mini);
   });
 
-  /* ---------- gentle reveals: the road, bars, segments ---------- */
+  // contacts map + branch list
+  const map = $("#map");
+  const gR = el("g", { class: "map__river" }, map), gW = el("g", { class: "map__winter" }, map), gRd = el("g", { class: "map__roads" }, map), gN = el("g", { class: "map__nodes" }, map);
+  RIVERS.forEach((d) => el("path", { d }, gR));
+  WINTERS.forEach((d) => el("path", { d, pathLength: 1 }, gW));
+  ROADS.forEach((d) => el("path", { d, pathLength: 1 }, gRd));
+  const list = $("#branchList");
+  BRANCHES.forEach((b, i) => {
+    const g = el("g", { "data-i": i }, gN);
+    el("circle", { cx: b.x, cy: b.y, r: 9 }, g);
+    el("text", { x: b.x + b.lx, y: b.y + b.ly }, g).textContent = b.city;
+    const li = document.createElement("li");
+    li.dataset.i = i;
+    li.innerHTML = `<small>${b.role}</small><b>${b.city}</b><span>${b.addr}</span><a href="tel:${b.tel.replace(/[^\d+]/g, "")}">${b.tel}</a>`;
+    list.appendChild(li);
+  });
+  const focusBranch = (i) => {
+    $$("g", gN).forEach((g) => g.classList.toggle("on", g.dataset.i == i));
+    $$("li", list).forEach((li) => li.classList.toggle("on", li.dataset.i == i));
+  };
+  gN.addEventListener("mouseover", (e) => { const g = e.target.closest("g"); if (g) focusBranch(g.dataset.i); });
+  gN.addEventListener("click", (e) => { const g = e.target.closest("g"); if (!g) return; focusBranch(g.dataset.i); $(`li[data-i="${g.dataset.i}"]`, list).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); });
+  list.addEventListener("mouseover", (e) => { const li = e.target.closest("li"); if (li) focusBranch(li.dataset.i); });
+
+  /* ---------- winter board ---------- */
+  const nowList = $("#nowList");
+  WINTER.slice(0, 3).forEach((w) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${w.name}</span><span class="st st--${w.s}">${ST[w.s]}</span>`;
+    nowList.appendChild(li);
+  });
+  const body = $("#wtBody");
+  const renderBoard = (f) => {
+    body.innerHTML = "";
+    WINTER.filter((w) => f === "all" || w.s === f).forEach((w) => {
+      const tr = document.createElement("tr");
+      if (!w.real) tr.className = "sample";
+      tr.innerHTML = `<td>${w.name}</td><td data-l="Район">${w.area}</td><td class="tn" data-l="Длина">${w.km}</td><td class="tn" data-l="Нагрузка">${w.load}</td><td><span class="st st--${w.s}">${ST[w.s]}</span></td>`;
+      body.appendChild(tr);
+    });
+  };
+  renderBoard("all");
+  $$(".seg button").forEach((b) => b.addEventListener("click", () => {
+    $$(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderBoard(b.dataset.f);
+  }));
+  const counts = { open: 0, limit: 0, closed: 0 };
+  WINTER.forEach((w) => counts[w.s]++);
+  $("#cOpen").dataset.count = counts.open; $("#cLimit").dataset.count = counts.limit; $("#cClosed").dataset.count = counts.closed;
+  $("#cOpen").textContent = counts.open; $("#cLimit").textContent = counts.limit; $("#cClosed").textContent = counts.closed;
+
+  /* ---------- fleet bars, objects ---------- */
+  const max = Math.max(...FLEET.map((f) => f[1]));
+  const fleet = $("#fleet");
+  FLEET.forEach(([name, n], k) => {
+    const li = document.createElement("li");
+    li.style.setProperty("--w", (n / max * 100).toFixed(1) + "%");
+    li.style.setProperty("--k", k);
+    li.innerHTML = `<span>${name}</span><b>${n}</b><i></i>`;
+    fleet.appendChild(li);
+  });
+  const objs = $("#objs");
+  OBJECTS.forEach((o) => {
+    const li = document.createElement("li");
+    li.className = "obj rv";
+    li.innerHTML = `<span class="obj-w">${o.what}</span><b>${o.name}</b><span class="obj-k">${o.km ? `<strong>${String(o.km).replace(".", ",")}</strong><small>км</small>` : `<span class="none">Протяжённость уточняется</span>`}</span>`;
+    objs.appendChild(li);
+  });
+
+  /* ---------- count-up ---------- */
+  const countUp = (b) => {
+    const to = +b.dataset.count;
+    if (!to || reduced) { b.textContent = nf.format(to).replace(/ /g, " "); return; }
+    const t0 = performance.now(), dur = 1400, suffix = b.dataset.suffix || "";
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      b.textContent = nf.format(Math.round(to * e)).replace(/ /g, " ") + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* ---------- reveal ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add("in");
-    $$(".odo", e.target).forEach(runOdo);
+    $$("[data-count]", e.target).forEach(countUp);
+    if (e.target.matches("[data-count]")) countUp(e.target);
     io.unobserve(e.target);
-  }), { threshold: 0.3 });
-  $$("#road, #fleet, #segs, #bridgeSvg, #map, .facts").forEach((el) => io.observe(el));
+  }), { rootMargin: "0px 0px -10% 0px", threshold: .12 });
+  $$(".rv, .title, .bars, .map, .num, .vac-stat, .wz-num").forEach((n) => io.observe(n));
 
-  /* ---------- the centre line: spans the kilometre posts, painted as you read ---------- */
-  const line = $(".line");
-  const plates = $$(".km__plate");
-  const main = $("#main");
-  let ticking = false;
-  function paint() {
-    ticking = false;
-    const r = line.getBoundingClientRect();
-    if (!r.height) return;
-    const k = reduced ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
-    line.style.setProperty("--paint", k.toFixed(4));
+  /* ---------- bento tilt + glow ---------- */
+  if (finePointer && !reduced) {
+    $$(".card").forEach((c) => {
+      c.addEventListener("pointermove", (e) => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.classList.add("tilt");
+        c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
+        c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 4}deg) rotateY(${(x - .5) * 5}deg) translateY(-3px)`;
+      });
+      c.addEventListener("pointerleave", () => { c.classList.remove("tilt"); c.style.transform = ""; });
+    });
   }
-  function layoutLine() {
-    if (!plates.length || getComputedStyle(line).display === "none") return;
-    const m = main.getBoundingClientRect().top + scrollY;
-    const first = plates[0].getBoundingClientRect().top + scrollY - m;
-    const last = plates[plates.length - 1].getBoundingClientRect().top + scrollY - m;
-    line.style.setProperty("--l-top", `${first}px`);
-    line.style.setProperty("--l-h", `${last - first + 40}px`);
-    paint();
+
+  /* ---------- tickers in the bento ---------- */
+  $$("[data-tick]").forEach((t, n) => {
+    const words = t.dataset.tick.split("|");
+    words.forEach((w, i) => { const s = document.createElement("span"); s.textContent = w; if (i) s.className = "wait"; t.appendChild(s); });
+    if (reduced) return;
+    let i = 0;
+    setTimeout(() => setInterval(() => {
+      if (document.hidden) return;
+      const spans = t.children, cur = spans[i], next = spans[(i + 1) % spans.length];
+      cur.className = "out";
+      next.className = "wait"; next.getBoundingClientRect();
+      next.className = "";
+      setTimeout(() => { cur.className = "wait"; }, 650);
+      i = (i + 1) % spans.length;
+    }, 2600), n * 1300);
+  });
+
+  /* ---------- directions: list + stage ---------- */
+  const dx = $("#dx"), dxBtns = $$(".dx-i", dx), dxSl = $$(".dx-s", dx);
+  let dxCur = -1, dxTimer = null;
+  dxBtns.forEach((b, i) => { b.id = "dx-t" + i; dxSl[i].id = "dx-p" + i; b.setAttribute("aria-controls", dxSl[i].id); dxSl[i].setAttribute("aria-labelledby", b.id); });
+  const dxGo = (i) => {
+    if (i === dxCur) return;
+    dxSl.forEach((s) => s.classList.remove("dx-was"));
+    if (dxCur >= 0) { dxSl[dxCur].classList.remove("dx-on"); dxSl[dxCur].classList.add("dx-was"); }
+    dxSl[i].classList.add("dx-on");
+    dxBtns.forEach((b, k) => { b.classList.toggle("dx-act", k === i); b.setAttribute("aria-selected", String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    dxCur = i;
+    if (dx.classList.contains("dx-auto")) { const a = dxBtns[i]; a.classList.remove("dx-act"); a.offsetWidth; a.classList.add("dx-act"); }
+  };
+  const dxStop = () => { dx.classList.remove("dx-auto"); clearInterval(dxTimer); };
+  dxBtns.forEach((b, i) => {
+    b.addEventListener("click", () => { dxStop(); dxGo(i); });
+    b.addEventListener("mouseenter", () => { if (finePointer) { dxStop(); dxGo(i); } });
+    b.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (!d) return; e.preventDefault(); dxStop();
+      const n = (dxCur + d + dxBtns.length) % dxBtns.length; dxGo(n); dxBtns[n].focus();
+    });
+  });
+  dxGo(0);
+  if (reduced) dxStop();
+  else {
+    const dxio = new IntersectionObserver(([e]) => {
+      clearInterval(dxTimer);
+      if (e.isIntersecting && dx.classList.contains("dx-auto")) dxTimer = setInterval(() => { if (!document.hidden) dxGo((dxCur + 1) % dxBtns.length); }, 6000);
+    }, { threshold: .3 });
+    dxio.observe(dx);
   }
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
-  addEventListener("resize", layoutLine);
-  addEventListener("load", layoutLine);
-  if (document.fonts) document.fonts.ready.then(layoutLine);
-  layoutLine();
+
+  /* ---------- production slider ---------- */
+  const show = $("#show"), shSl = $$(".sh-slide", show), shTabs = $$(".sh-tab", show), shPlay = $("#shPlay");
+  let shCur = -1, shPaused = reduced, shRaf = 0, shP = 0, shLast = 0;
+  const SH_DUR = 7000;
+  const shGo = (i) => {
+    shSl.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("out", k === shCur && k !== i); });
+    shTabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.firstElementChild.style.transform = k < i ? "scaleX(1)" : "scaleX(0)"; });
+    shCur = i; shP = 0;
+    const s = SLIDES[i];
+    $("#shNum").innerHTML = `${String(i + 1).padStart(2, "0")} <em>/ ${String(SLIDES.length).padStart(2, "0")}</em>`;
+    $("#shTag").textContent = s.tag; $("#shTitle").textContent = s.title; $("#shText").textContent = s.text;
+  };
+  const shLoop = (t) => {
+    const dt = shLast ? t - shLast : 0; shLast = t;
+    if (!shPaused && !document.hidden) {
+      shP += dt / SH_DUR;
+      shTabs[shCur].firstElementChild.style.transform = `scaleX(${Math.min(1, shP)})`;
+      if (shP >= 1) shGo((shCur + 1) % shSl.length);
+    }
+    shRaf = requestAnimationFrame(shLoop);
+  };
+  shTabs.forEach((t, i) => t.addEventListener("click", () => shGo(i)));
+  const setPaused = (p) => { shPaused = p; shPlay.classList.toggle("paused", p); shPlay.setAttribute("aria-label", p ? "Продолжить" : "Пауза"); };
+  shPlay.addEventListener("click", () => setPaused(!shPaused));
+  shGo(0); setPaused(shPaused);
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(shRaf); if (e.isIntersecting) { shLast = 0; shRaf = requestAnimationFrame(shLoop); } }).observe(show);
+
+  /* ---------- lightbox ---------- */
+  const gBtns = $$("#gallery button"), lb = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap"), lbN = $("#lbN");
+  let lbI = 0, lbFrom = null;
+  const lbShow = (i) => {
+    lbI = (i + gBtns.length) % gBtns.length;
+    const img = $("img", gBtns[lbI]);
+    lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = img.alt; lbN.textContent = `${lbI + 1} / ${gBtns.length}`;
+  };
+  const lbOpen = (i) => { lbFrom = document.activeElement; lbShow(i); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; $(".lb-x", lb).focus(); };
+  const lbClose = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; lbFrom && lbFrom.focus(); };
+  gBtns.forEach((b, i) => b.addEventListener("click", () => lbOpen(i)));
+  $(".lb-x", lb).addEventListener("click", lbClose);
+  $(".lb-prev", lb).addEventListener("click", () => lbShow(lbI - 1));
+  $(".lb-next", lb).addEventListener("click", () => lbShow(lbI + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) lbClose(); });
+  addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") lbClose();
+    if (e.key === "ArrowLeft") lbShow(lbI - 1);
+    if (e.key === "ArrowRight") lbShow(lbI + 1);
+  });
 
   /* ---------- report form ---------- */
-  const form = $("#report"), err = $("#reportErr"), done = $("#reportDone");
-  $("#geoBtn").addEventListener("click", (e) => {
-    const btn = e.currentTarget;
-    if (!navigator.geolocation) { err.textContent = "Браузер не даёт определить место. Укажите дорогу и километр вручную."; return; }
-    btn.textContent = "Определяем…";
+  const form = $("#repForm"), err = $("#repErr");
+  $("#geoBtn").addEventListener("click", () => {
+    if (!navigator.geolocation) { err.textContent = "Браузер не умеет определять место. Опишите его словами."; return; }
+    $("#geoBtn").textContent = "Определяем…";
     navigator.geolocation.getCurrentPosition(
-      (p) => { form.place.value = `${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}`; form.place.removeAttribute("aria-invalid"); btn.textContent = "Место определено"; },
-      () => { btn.textContent = "Определить моё место"; err.textContent = "Не удалось определить место. Укажите дорогу и километр вручную."; },
-      { timeout: 8000 });
+      (p) => { $("#place").value = `${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}`; $("#geoBtn").textContent = "Место определено"; err.textContent = ""; },
+      () => { $("#geoBtn").textContent = "Определить моё место"; err.textContent = "Не удалось определить место. Опишите его словами: дорога и километр."; },
+      { timeout: 10000 }
+    );
   });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const bad = [];
-    if (!form.place.value.trim()) bad.push(form.place);
-    if (form.tel.value.replace(/\D/g, "").length < 10) bad.push(form.tel);
-    [form.place, form.tel].forEach((f) => (bad.includes(f) ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid")));
-    if (bad.length) {
-      err.textContent = bad[0] === form.place ? "Укажите, где проблема: дорогу и километр." : "Укажите телефон из 10–11 цифр, чтобы диспетчер мог уточнить детали.";
-      bad[0].focus();
-      return;
-    }
+    const place = $("#place").value.trim(), tel = $("#tel").value.replace(/\D/g, "");
+    if (!place) { err.textContent = "Укажите, где проблема: дорога и километр или адрес."; $("#place").focus(); return; }
+    if (tel.length < 10) { err.textContent = "Укажите телефон, чтобы диспетчер мог перезвонить."; $("#tel").focus(); return; }
     err.textContent = "";
     $("#doneTime").textContent = fmt.format(new Date());
-    form.hidden = true; done.hidden = false; done.focus();
+    $("#repDone").hidden = false;
+    $("#repDone").scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   });
-
-  /* ---------- mobile menu ---------- */
-  const burger = $(".burger"), drawer = $("#drawer");
-  const setOpen = (open) => { burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню"); drawer.hidden = !open; };
-  burger.addEventListener("click", () => setOpen(drawer.hidden));
-  drawer.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !drawer.hidden) { setOpen(false); burger.focus(); } });
-
-  /* ---------- current section in the menu ---------- */
-  const links = $$(".nav a");
-  const so = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id));
-  }), { rootMargin: "-45% 0px -50% 0px" });
-  $$("main > section").forEach((s) => so.observe(s));
-  // v3c: gentle parallax on the photo chapters
-  const chapters = [...document.querySelectorAll(".chapter img")];
-  if (chapters.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let ticking = false;
-    const drift = () => {
-      ticking = false;
-      const vh = innerHeight;
-      for (const img of chapters) {
-        const r = img.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) continue;
-        const k = (r.top + r.height / 2 - vh / 2) / vh;
-        img.style.setProperty("--py", (k * -40).toFixed(1) + "px");
-      }
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
-    drift();
-  }
 })();
