@@ -284,6 +284,177 @@
     $('#dimmer').addEventListener('click', () => closeTop());
   }
 
+  /* ---------------- home · layout "m11" (MStroy × Мостострой-11 panel, frame 15) ---------------- */
+  const LAYOUT = document.body.dataset.layout || '';
+  if (LAYOUT) document.documentElement.classList.add(LAYOUT);
+  const dmy = (d) => { const [y, m, dd] = String(d).split('-'); return `${String(dd || 1).padStart(2, '0')}.${String(m || 1).padStart(2, '0')}.${y}`; };
+  const ARW = (dir) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 ${dir === 'up' ? '20V5M5 11.5 12 4.5l7 7' : '4v15M5 12.5l7 7 7-7'}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+  const PEOPLE = [
+    { name: 'Руссу Николай Александрович', pos: 'Генеральный директор', img: 'img/CompanyHistoryPage/NikolaiRussuLeadersPhoto.png' },
+    { name: D.subCompanies[0].person.name, pos: D.subCompanies[0].person.desc, img: D.subCompanies[0].person.img },
+    { name: D.subCompanies[1].person.name, pos: D.subCompanies[1].person.desc, img: D.subCompanies[1].person.img },
+    { name: 'Солохин Валентин Фёдорович', pos: 'Руководитель треста в 1975–2005 гг.', img: 'img/CompanyHistoryPage/ValentinSolohinLeadersPhoto.png' },
+    { name: 'Дядькин Сергей Николаевич', pos: 'Руководитель компании в 2005–2008 гг.', img: 'img/CompanyHistoryPage/SergeyDyadkinLeadersPhoto.png' },
+  ];
+  const STATS = [['> ', 3200, ''], ['> ', 800, ' к. км']];
+  function buildHomeM11() {
+    const NEWS = [...D.openObjects].sort((a, b) => String(b.dates.open).localeCompare(String(a.dates.open)));
+    const prod = D.directions.find((d) => /ПРОИЗВОДСТВ/.test(d.label));
+    const SERV = (prod ? prod.sections : []).filter((x) => typeof x === 'string').map((t, i) => ({ t, img: `img/company/${(i % 5) + 1}.jpg` }));
+    const statCol = (i) => `<div class="m-stat" style="--s:${i}"><h6>Количество объектов</h6>${STATS.map(([p, n, sfx]) => `<p>Всего с 1975 года <b data-n="${n}" data-p="${p}" data-sfx="${sfx}">${p}0${sfx}</b></p>`).join('')}</div>`;
+    const newsCard = (cls, i) => `<button class="tile m-news ${cls}" style="--i:${i}" data-slot="${i}"><div class="ph"></div><div class="m-cap"><div class="m-meta"><span class="m-tag">Открытия</span><span class="m-date"></span></div><div class="m-ttl"></div></div></button>`;
+    stage.innerHTML = `
+    <div class="home m11-home" id="home">
+      <div class="m-left">
+        <h2 class="m-h" style="--i:0">Информационная карта</h2>
+        <div class="tile m-map" data-open="map" style="--i:1" role="button" tabindex="0" aria-label="Информационная карта — география деятельности">
+          <div class="mini-map">${mapSvg()}</div>
+          <div class="m-stats">${[0, 1, 2].map(statCol).join('')}</div>
+        </div>
+        <div class="m-btns">
+          <button class="tile m-btn" data-open="history" style="--i:2">45 лет Мостострой-11<i>${ARW('down')}</i></button>
+          <button class="tile m-btn" data-open="team" style="--i:3">Руководство<i>${ARW('down')}</i></button>
+        </div>
+        <h2 class="m-h m-h2" style="--i:4"><button class="u" data-open="company">Мостострой-11</button><span class="x">×</span><button data-open="directions">MStroy</button></h2>
+        <div class="tile m-team" style="--i:5">
+          <div class="m-lead"><div class="m-av big"></div><div class="m-who"><b></b><span></span></div></div>
+          <div class="m-avs">${PEOPLE.map((p, i) => `<button class="m-av" data-p="${i}" aria-label="${esc(p.name)}" style="background-image:url('${p.img}')"></button>`).join('')}<button class="m-av more" data-open="team" aria-label="Вся команда">${ARW('down')}</button></div>
+        </div>
+      </div>
+      <div class="m-right">
+        <div class="m-newsgrid">${newsCard('big', 0)}${newsCard('sm', 1)}${newsCard('sm', 2)}</div>
+        <div class="m-pager" aria-label="Лента новостей"><button class="pg up" data-nav="-1" aria-label="Предыдущая новость">${ARW('up')}</button><div class="dots2">${NEWS.map((_, i) => `<button data-go="${i}" aria-label="Новость ${i + 1}"></button>`).join('')}</div><button class="pg dn" data-nav="1" aria-label="Следующая новость">${ARW('down')}</button></div>
+        <div class="m-arrows"><button class="sq" data-row="-1" aria-label="Назад">${ARW('up')}</button><button class="sq" data-row="1" aria-label="Вперёд">${ARW('down')}</button></div>
+        <div class="m-row">
+          <button class="tile m-card m-obj" style="--i:6"><div class="ph"></div><div class="m-cap"><span class="m-tag">Объекты</span><div class="m-ttl"></div></div></button>
+          <button class="tile m-card m-srv" data-open="directions" style="--i:7"><div class="ph"></div><div class="m-cap"><span class="m-tag">Услуги и продукция</span><div class="m-ttl caps"></div></div></button>
+        </div>
+      </div>
+    </div>
+    <div class="dimmer" id="dimmer"></div>`;
+    const home = $('#home');
+    decorateMap($('.m-map svg'), 4);
+    $('#dimmer').addEventListener('click', () => closeTop());
+
+    /* people: featured portrait + switchable avatars */
+    const lead = $('.m-lead', home);
+    let cur = 0;
+    const setPerson = (i, anim = true) => {
+      cur = i;
+      const p = PEOPLE[i];
+      const [sur, ...rest] = p.name.split(' ');
+      const fill = () => {
+        $('.m-av.big', lead).style.backgroundImage = `url('${p.img}')`;
+        $('.m-who b', lead).innerHTML = `${esc(sur)}<br>${esc(rest.join(' '))}`;
+        $('.m-who span', lead).textContent = p.pos;
+      };
+      $$('.m-avs [data-p]', home).forEach((b) => b.classList.toggle('on', +b.dataset.p === i));
+      if (!anim || RM) return fill();
+      lead.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-2%)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' })
+        .finished.then(() => { fill(); lead.animate([{ opacity: 0, transform: 'translateX(3%)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: EASE_OUT, fill: 'forwards' }); });
+    };
+    setPerson(0, false);
+
+    /* news feed: 3 visible cards, vertical pager, autoplay */
+    const slots = $$('.m-news', home);
+    const dots = $$('.dots2 button', home);
+    let ni = 0, auto;
+    const fillNews = (el, o) => {
+      el.dataset.id = o.id;
+      $('.ph', el).style.backgroundImage = `url('${o.img}')`;
+      $('.m-date', el).textContent = dmy(o.dates.open);
+      $('.m-ttl', el).textContent = textOf(o.title);
+    };
+    const showNews = (i, dir = 0) => {
+      ni = (i + NEWS.length) % NEWS.length;
+      dots.forEach((d, k) => d.classList.toggle('on', k === ni));
+      slots.forEach((el, k) => {
+        const o = NEWS[(ni + k) % NEWS.length];
+        if (!dir || RM) return fillNews(el, o);
+        const cap = $('.m-cap', el), ph = $('.ph', el);
+        setTimeout(() => {
+          cap.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-dir * 18}px)` }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+          ph.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: dir > 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)' }], { duration: 380, easing: EASE, fill: 'forwards' }).finished.then(() => {
+            fillNews(el, o);
+            ph.animate([{ clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', transform: 'scale(1.12)' }, { clipPath: 'inset(0 0 0 0)', transform: 'scale(1)' }], { duration: 900, easing: EASE_OUT, fill: 'forwards' });
+            cap.animate([{ opacity: 0, transform: `translateY(${dir * 22}px)` }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 200, easing: EASE_OUT, fill: 'both' });
+          });
+        }, k * 90);
+      });
+    };
+    const kick = () => { clearInterval(auto); if (!RM) auto = setInterval(() => { if (!frame.classList.contains('has-panel') && home.isConnected) showNews(ni + 1, 1); }, 7000); };
+    showNews(0);
+    kick();
+
+    /* bottom row: objects + products, stepped by the square arrows */
+    const OBJ = D.objects;
+    let ri = 0;
+    const objC = $('.m-obj', home), srvC = $('.m-srv', home);
+    const sqs = $$('.m-arrows .sq', home);
+    const fillRow = () => {
+      const o = OBJ[ri % OBJ.length], s = SERV[ri % SERV.length];
+      objC.dataset.id = o.id;
+      $('.ph', objC).style.backgroundImage = `url('${o.img}')`;
+      const parts = (Array.isArray(o.title) ? o.title : [o.title]).map((x) => textOf([x])).filter(Boolean);
+      $('.m-ttl', objC).textContent = parts.join(' — ') + (o.city ? ` (${objCity(o)})` : '');
+      if (s) { $('.ph', srvC).style.backgroundImage = `url('${s.img}')`; $('.m-ttl', srvC).textContent = s.t; }
+      sqs[0].disabled = ri === 0;
+    };
+    const stepRow = (d) => {
+      const n = Math.max(OBJ.length, SERV.length);
+      const next = Math.min(n - 1, Math.max(0, ri + d));
+      if (next === ri) return;
+      ri = next;
+      if (RM) return fillRow();
+      [objC, srvC].forEach((c, k) => {
+        const kids = [$('.ph', c), $('.m-cap', c)];
+        Promise.all(kids.map((x) => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: k * 80, fill: 'forwards' }).finished)).then(() => {
+          fillRow();
+          $('.ph', c).animate([{ opacity: 0, transform: `translateY(${d * 6}%) scale(1.08)` }, { opacity: 1, transform: 'none' }], { duration: 800, easing: EASE_OUT, fill: 'forwards' });
+          $('.m-cap', c).animate([{ opacity: 0, transform: `translateY(${d * 20}px)` }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 120, easing: EASE_OUT, fill: 'forwards' });
+        });
+      });
+    };
+    fillRow();
+
+    home.addEventListener('click', (e) => {
+      const nav = e.target.closest('[data-nav]'), go = e.target.closest('[data-go]');
+      if (nav) { showNews(ni + +nav.dataset.nav, +nav.dataset.nav); kick(); return; }
+      if (go) { const t = +go.dataset.go; if (t !== ni) showNews(t, t > ni ? 1 : -1); kick(); return; }
+      const row = e.target.closest('[data-row]');
+      if (row) return stepRow(+row.dataset.row);
+      const av = e.target.closest('[data-p]');
+      if (av) { if (+av.dataset.p !== cur) setPerson(+av.dataset.p); return; }
+      const nc = e.target.closest('.m-news');
+      if (nc) return openOpenDetail(NEWS, +nc.dataset.id, nc);
+      const oc = e.target.closest('.m-obj');
+      if (oc) return openObjectDetail(OBJ, +oc.dataset.id, oc);
+      if (e.target.closest('.m-lead')) openTeam(lead);
+    });
+    home.addEventListener('wheel', (e) => {
+      if (!e.target.closest('.m-newsgrid, .m-pager')) return;
+      e.preventDefault();
+      if (home._w) return;
+      home._w = setTimeout(() => (home._w = 0), 700);
+      const d = e.deltaY > 0 ? 1 : -1;
+      showNews(ni + d, d); kick();
+    }, { passive: false });
+    return {
+      reveal() {
+        const fmt = (b, v) => { b.textContent = b.dataset.p + v.toLocaleString('ru-RU') + b.dataset.sfx; };
+        $$('.m-stat b', home).forEach((b, k) => {
+          const to = +b.dataset.n;
+          if (RM) return fmt(b, to);
+          setTimeout(() => {
+            const t0 = performance.now();
+            const st = (t) => { const q = Math.min(1, (t - t0) / 1600); fmt(b, Math.round(to * (1 - Math.pow(1 - q, 3)))); if (q < 1) requestAnimationFrame(st); };
+            requestAnimationFrame(st);
+          }, 700 + k * 120);
+        });
+      },
+    };
+  }
+
   stage.addEventListener('click', (e) => {
     if (e.target.closest('.panel')) return;
     const o = e.target.closest('[data-open]');
@@ -1171,6 +1342,8 @@
     objects: openObjects,
     openObjects: openOpenObjects,
     partners: openPartners,
+    history: openHistory,
+    team: openTeam,
   };
 
   /* ---------------- idle → back home ---------------- */
@@ -1181,9 +1354,11 @@
   bump();
 
   /* ---------------- boot ---------------- */
-  buildHome();
+  const homeApi = LAYOUT === 'm11' ? buildHomeM11() : (buildHome(), null);
   const intro = $('#intro'), introBar = $('#introBar');
-  const pre = ['img/main-bg.jpg', 'img/company-block.jpg', 'img/objects/1.jpg', 'img/open-object-block.jpg', 'img/people-block.jpg', 'img/social-events-block.jpg'];
+  const pre = LAYOUT === 'm11'
+    ? ['img/logo/mstroy.svg', 'img/CompanyHistoryPage/NikolaiRussuLeadersPhoto.png', ...[...D.openObjects].sort((a, b) => String(b.dates.open).localeCompare(String(a.dates.open))).slice(0, 3).map((o) => o.img), D.objects[0].img, 'img/company/1.jpg']
+    : ['img/main-bg.jpg', 'img/company-block.jpg', 'img/objects/1.jpg', 'img/open-object-block.jpg', 'img/people-block.jpg', 'img/social-events-block.jpg'];
   let loaded = 0;
   const t0 = performance.now();
   const done = () => {
@@ -1191,7 +1366,8 @@
     setTimeout(() => {
       intro.classList.add('done');
       $('#home').classList.add('reveal');
-      $('.t-map .mini-map').classList.add('map-in');
+      $('.mini-map').classList.add('map-in');
+      homeApi?.reveal?.();
     }, wait);
   };
   pre.forEach((src) => {
