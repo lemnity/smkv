@@ -154,24 +154,34 @@
     li.innerHTML = `<span>${w.name}</span><span class="st st--${w.s}">${ST[w.s]}</span>`;
     nowList.appendChild(li);
   });
-  const body = $("#wtBody");
+  const wList = $("#wtList");
+  const ICON = {
+    ice: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21c3 0 3-2 6.5-2S13 21 16 21s3-2 6.5-2S26 21 29 21M3 26c3 0 3-2 6.5-2S13 26 16 26s3-2 6.5-2S26 26 29 26"/><path d="M6 15h20M10 15V9h12v6"/></svg>',
+    road: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 29 14 3M21 29 18 3"/><path d="M16 7v3M16 14v3M16 21v4"/></svg>',
+  };
   const renderBoard = (f) => {
-    body.innerHTML = "";
-    WINTER.filter((w) => f === "all" || w.s === f).forEach((w) => {
-      const tr = document.createElement("tr");
-      if (!w.real) tr.className = "sample";
-      tr.innerHTML = `<td>${w.name}</td><td data-l="Район">${w.area}</td><td class="tn" data-l="Длина">${w.km}</td><td class="tn" data-l="Нагрузка">${w.load}</td><td><span class="st st--${w.s}">${ST[w.s]}</span></td>`;
-      body.appendChild(tr);
+    wList.innerHTML = "";
+    WINTER.filter((w) => f === "all" || w.s === f).forEach((w, i) => {
+      const ice = /переправа/i.test(w.name);
+      const li = document.createElement("li");
+      li.className = `wr wr--${w.s}`;
+      li.style.setProperty("--d", i * 60 + "ms");
+      li.innerHTML = `
+        <div class="wr__top"><span class="wr__ic">${ICON[ice ? "ice" : "road"]}</span><span class="wr__type">${ice ? "Ледовая переправа" : "Автозимник"}</span><span class="st st--${w.s}">${ST[w.s]}</span></div>
+        <div><h4 class="wr__name">${w.name}${w.real ? "" : '<span class="wr__smp">образец</span>'}</h4><p class="wr__area">${w.area} район</p></div>
+        <span class="wr__line" aria-hidden="true"><i></i></span>
+        <dl class="wr__data"><div><dt>Длина</dt><dd>${w.km}</dd></div><div><dt>Нагрузка</dt><dd>${w.load === "—" ? "нет проезда" : w.load}</dd></div></dl>`;
+      wList.appendChild(li);
     });
   };
   renderBoard("all");
-  $$(".seg button").forEach((b) => b.addEventListener("click", () => {
-    $$(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  $$(".wb__f button").forEach((b) => b.addEventListener("click", () => {
+    $$(".wb__f button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     renderBoard(b.dataset.f);
   }));
   const counts = { open: 0, limit: 0, closed: 0 };
   WINTER.forEach((w) => counts[w.s]++);
-  $("#cOpen").dataset.count = counts.open; $("#cLimit").dataset.count = counts.limit; $("#cClosed").dataset.count = counts.closed;
+  $("#cAll").textContent = WINTER.length;
   $("#cOpen").textContent = counts.open; $("#cLimit").textContent = counts.limit; $("#cClosed").textContent = counts.closed;
 
   /* ---------- fleet bars, objects ---------- */
@@ -213,7 +223,7 @@
     if (e.target.matches("[data-count]")) countUp(e.target);
     io.unobserve(e.target);
   }), { rootMargin: "0px 0px -10% 0px", threshold: .12 });
-  $$(".rv, .title, .bars, .map, .num, .vac-stat, .wz-num").forEach((n) => io.observe(n));
+  $$(".rv, .title, .bars, .map, .num, .vac-stat").forEach((n) => io.observe(n));
 
   /* ---------- videos play only while on screen ---------- */
   const vids = $$("video");
@@ -227,6 +237,9 @@
     vids.forEach((v) => vio.observe(v));
   }
   if (reduced && film) $$("[data-count]", film).forEach((n) => io.observe(n));
+
+  const photo = $("#photo"), photoName = $("#photoName");
+  if (photo) photo.addEventListener("change", () => { photoName.textContent = photo.files[0] ? photo.files[0].name : "Выбрать фото"; });
 
   /* ---------- bento tilt + glow ---------- */
   if (finePointer && !reduced) {

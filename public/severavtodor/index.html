@@ -155,46 +155,32 @@
     <h2 class="title rv" id="win-title">Зимники и ледовые переправы</h2>
     <p class="lead rv">Ситуация на дорогах по данным диспетчерской. Яма, занос, сбитый знак — звоните или оставьте сообщение, дежурный мастер выедет.</p>
   </div>
-  <div class="wz">
-    <div class="wz-call rv">
-      <small>Диспетчерская, круглосуточно</small>
-      <a class="wz-tel" href="tel:+73462224849">(3462) 22-48-49</a>
-      <p>Принимаем сообщения о состоянии дорог, зимников и переправ в любое время.</p>
-      <div class="wz-tags">
-        <a class="tag" href="#report">Написать диспетчеру</a>
-        <a class="tag" href="https://pos.gosuslugi.ru/" target="_blank" rel="noopener">Через Госуслуги</a>
+  <div class="wb rv">
+    <div class="wb__head">
+      <div class="wb__now">
+        <span class="wb__live"><span class="dot" aria-hidden="true"></span>Сейчас</span>
+        <p class="wb__upd" id="wtLive"><small>Обновлено</small>11 декабря, 08:00</p>
+      </div>
+      <div class="wb__f" role="group" aria-label="Показать участки">
+        <button type="button" data-f="all" aria-pressed="true"><b id="cAll">0</b><span>Все участки</span></button>
+        <button type="button" data-f="open" aria-pressed="false" class="f--open"><b id="cOpen">0</b><span><i aria-hidden="true"></i>Открыто</span></button>
+        <button type="button" data-f="limit" aria-pressed="false" class="f--limit"><b id="cLimit">0</b><span><i aria-hidden="true"></i>С ограничением</span></button>
+        <button type="button" data-f="closed" aria-pressed="false" class="f--closed"><b id="cClosed">0</b><span><i aria-hidden="true"></i>Закрыто</span></button>
       </div>
     </div>
-    <div class="wz-num rv" aria-label="Сводка по участкам">
-      <span class="live"><span class="dot" aria-hidden="true"></span>Сейчас</span>
-      <div><b id="cOpen">0</b><span>открыто</span></div>
-      <div><b id="cLimit">0</b><span>с ограничением</span></div>
-      <div><b id="cClosed">0</b><span>закрыто</span></div>
-      <p class="note">Счёт по таблице справа</p>
-    </div>
-    <div class="board rv">
-      <div class="board__head">
-        <div><h3>Участки</h3><p id="wtLive">Обновлено 11 декабря в 08:00</p></div>
-        <div class="seg" role="group" aria-label="Фильтр по статусу">
-          <button type="button" data-f="all" aria-pressed="true">Все</button>
-          <button type="button" data-f="open" aria-pressed="false">Открыто</button>
-          <button type="button" data-f="limit" aria-pressed="false">Ограничение</button>
-          <button type="button" data-f="closed" aria-pressed="false">Закрыто</button>
-        </div>
-      </div>
-      <table class="tb">
-        <thead><tr><th scope="col">Участок</th><th scope="col">Район</th><th scope="col">Длина</th><th scope="col">Нагрузка</th><th scope="col">Статус</th></tr></thead>
-        <tbody id="wtBody"></tbody>
-      </table>
-      <p class="board__note">Первая строка — из сводки компании от 10 декабря. Остальные строки — образец, как будет выглядеть таблица.</p>
-    </div>
+    <ul class="wb__list" id="wtList" aria-live="polite"></ul>
+    <p class="wb__note">Первый участок — из сводки компании от 10 декабря. Остальные отмечены как образец: так будет выглядеть табло с данными диспетчерской.</p>
   </div>
 
   <div class="rep" id="report">
     <div class="rep-intro rv">
       <h3>Сообщить о проблеме на дороге</h3>
       <p>Опишите, что случилось и где. Сообщение уйдёт дежурному диспетчеру.</p>
-      <p>Срочно — звоните: <a href="tel:+73462224849" class="nw">(3462) 22-48-49</a></p>
+      <div class="rep-call">
+        <small>Срочно — звоните, круглосуточно</small>
+        <a class="rep-tel" href="tel:+73462224849">(3462) 22-48-49</a>
+        <a class="rep-gu" href="https://pos.gosuslugi.ru/" target="_blank" rel="noopener">Или через Госуслуги</a>
+      </div>
     </div>
     <form class="rep-form rv" id="repForm" novalidate>
       <fieldset>
@@ -207,7 +193,7 @@
         </div>
       </fieldset>
       <label class="full"><span>Где</span><input class="field" id="place" name="place" placeholder="Например: Сургут — Лянтор, 32 км" autocomplete="off"><button class="geo" type="button" id="geoBtn">Определить моё место</button></label>
-      <label><span>Фото, если есть</span><input class="field" type="file" name="photo" accept="image/*"></label>
+      <label class="drop"><span>Фото, если есть</span><input type="file" name="photo" accept="image/*" id="photo"><em id="photoName">Выбрать фото</em></label>
       <label><span>Ваш телефон</span><input class="field" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
       <p class="err" id="repErr" role="alert"></p>
       <div class="full"><button class="btn btn--green" type="submit">Отправить диспетчеру</button></div>
