@@ -1401,7 +1401,7 @@
       const stars = (lit) => Array.from({ length: 5 }, (_, i) => `<span class="st${i < lit ? '' : ' dim'}" style="--k:${i}">${ICO.star}</span>`).join('');
       root.innerHTML = `
         <div class="mx-l">
-          <h2 class="mx-h stag"><i></i>Мы на карте</h2>
+          <div class="mx-h stag" role="heading" aria-level="2"><i></i>Мы на карте</div>
           <div class="mx-map map-in">${mapSvg()}<div class="mx-tip"></div></div>
           <div class="mx-foot stag" style="--s:3">
             ${now('sm')}
