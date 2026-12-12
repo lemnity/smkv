@@ -821,7 +821,6 @@ body{color:#fff}
 .sc-tl .tl-item .yr{font-size:calc(1.7*var(--u))}
 .metric b{font-size:calc(4*var(--u))}
 .stats b{font-size:calc(4*var(--u))}
-.big-link img{filter:brightness(0) invert(1)}
 .cp-badge b{font-family:Eurostile,Gilroy,sans-serif;font-weight:700;font-size:calc(1.9*var(--u))}
 .link:disabled{text-decoration-color:var(--line);color:#a9b4bb}
 .metric{padding:calc(1.6*var(--u)) calc(2.4*var(--u));justify-content:center}
@@ -894,3 +893,10 @@ body{color:#fff}
 
 @media (prefers-reduced-motion:reduce){.fx-cur{display:none}.fx-tilt{transform:none!important}}
 .tl-item .yr::before{left:calc(-.5*var(--u))}
+/* sub-company: lock the single grid row to the panel height so long text scrolls instead of stretching the photo column */
+.sc{grid-template-rows:minmax(0,1fr)}
+.sc>*{min-height:0;overflow:hidden}
+/* sub-company person column: photo takes the free height, name card and team link sit under it */
+.sc-person .ph{flex:1 1 auto;min-height:0;background-position:50% 20%}
+.sc-person .sp{display:none}
+.sc-person .big-link{flex:0 0 calc(8.5*var(--u));font-size:calc(2.2*var(--u));padding-right:calc(3*var(--u))}

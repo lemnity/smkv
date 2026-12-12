@@ -691,7 +691,7 @@
             <div class="pos">Генеральный директор АО «Мостострой-11»</div>
             <p>В 2008 году компанию «Мостострой-11» возглавил Николай Александрович Руссу. На протяжении всех этих лет, вместе с опытной командой грамотных специалистов, он уверенно ведет предприятие к новым рубежам и достижениям.</p>
           </div>
-          <button class="big-link" data-go="team">Команда <img src="${IC('right-arrow--blue-main')}" alt=""></button>
+          <button class="big-link" data-go="team">Команда <img src="${IC('right-arrow--white')}" alt=""></button>
         </div>`;
       slideshow($('#cpSlides', root), [3, 4, 5].map((i) => `img/company/${i}.jpg`), 4000);
       root.addEventListener('click', (e) => {
@@ -834,7 +834,7 @@
           <div class="ph" style="background-image:url('${c.person.img}')"></div>
           <div class="sp"></div>
           <div class="card2 stag" style="--s:2"><h4>${esc(c.person.name)}</h4><p>${esc(c.person.desc)}</p></div>
-          <button class="big-link gray" data-go="team">Команда <img src="${IC('right-arrow--blue-main')}" alt=""></button>
+          <button class="big-link gray" data-go="team">Команда <img src="${IC('right-arrow--white')}" alt=""></button>
         </div>
         <div class="sc-hist">
           <h3 class="stag" style="--s:1">${esc(c.history.title)}</h3>
