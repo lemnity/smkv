@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Северавтодор — концепт редизайна</title>
+<meta name="description" content="Концепт нового сайта АО «ГК «Северавтодор»: строительство, ремонт и содержание дорог Ханты-Мансийского автономного округа — Югры.">
+<link rel="preload" href="fonts/eurostile_black-extended-plus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Gilroy-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="top" id="top">
+  <div class="top__in">
+    <a class="brand" href="#top" aria-label="Северавтодор, на главную">
+      <img src="img/logo.png" width="44" height="40" alt="">
+      <span class="brand__name">Северавтодор</span>
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#company">Компания</a>
+      <a href="#production">Производство</a>
+      <a href="#drivers">Водителям</a>
+      <a href="#objects">Объекты</a>
+      <a href="#press">Пресс-центр</a>
+      <a href="#career">Карьера</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="dispatch" href="tel:+73462224849">
+      <span class="dispatch__dot" aria-hidden="true"></span>
+      <span class="dispatch__txt"><small>Диспетчерская, круглосуточно</small>(3462) 22-48-49</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Мобильное меню" hidden>
+    <a href="#company">Компания</a>
+    <a href="#production">Производство</a>
+    <a href="#drivers">Водителям</a>
+    <a href="#objects">Объекты</a>
+    <a href="#press">Пресс-центр</a>
+    <a href="#career">Карьера</a>
+    <a href="#contacts">Контакты</a>
+    <a class="drawer__tel" href="tel:+73462224849">Диспетчерская 24/7: (3462) 22-48-49</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO: network map -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__in">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title">Дороги Югры. Круглый год.</h1>
+      <p class="hero__lead">Строим, ремонтируем и содержим региональные и федеральные дороги, мосты, автозимники и ледовые переправы Ханты-Мансийского автономного округа с 1987 года.</p>
+      <div class="hero__cta">
+        <a class="btn btn--white" href="#drivers">Ситуация на дорогах</a>
+        <a class="btn btn--line" href="#feedback">Сообщить о проблеме</a>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>в содержании</dt><dd>3296 км</dd></div>
+        <div><dt>зимников и переправ</dt><dd>2474 км</dd></div>
+        <div><dt>филиалов</dt><dd>8</dd></div>
+      </dl>
+    </div>
+
+    <figure class="map" aria-labelledby="map-cap">
+      <svg class="map__svg" viewBox="0 0 780 500" role="img" aria-labelledby="map-title map-desc">
+        <title id="map-title">Схема сети дорог ХМАО — Югры с филиалами компании</title>
+        <desc id="map-desc">Схематичная карта: основные автодороги, автозимники, река Обь, Югорский мост в Сургуте и восемь городов, где работают филиалы.</desc>
+        <defs>
+          <pattern id="grid" width="48.5" height="50" patternUnits="userSpaceOnUse">
+            <path d="M48.5 0V50M0 50H48.5" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="780" height="500" fill="url(#grid)"/>
+        <!-- rivers -->
+        <g class="river">
+          <path d="M790 338 C760 336 735 334 711 336 C680 330 660 310 640 306 C610 300 585 306 558 306 C520 310 500 330 470 332 C430 336 380 334 346 332 C320 326 310 312 300 300 C275 275 250 258 230 240 C205 214 192 200 185 180 C175 150 165 120 160 90 C156 60 165 30 175 -10"/>
+          <path d="M346 332 C360 360 378 395 380 420 C382 450 370 475 362 510"/>
+        </g>
+        <!-- winter roads -->
+        <g class="winter">
+          <path pathLength="1" d="M201 50 C215 30 232 15 250 -10"/>
+          <path pathLength="1" d="M180 170 C170 120 160 70 153 26"/>
+          <path pathLength="1" d="M711 326 C735 318 758 306 790 296"/>
+          <path pathLength="1" d="M756 210 C765 170 770 140 790 110"/>
+        </g>
+        <!-- roads -->
+        <g class="roads">
+          <path pathLength="1" d="M558 295 L646 295 L689 317 L711 326"/>
+          <path pathLength="1" d="M558 295 L520 310 L524 345 L430 345 L346 320"/>
+          <path pathLength="1" d="M346 320 L389 415 L395 510"/>
+          <path pathLength="1" d="M346 320 L260 270 L169 206"/>
+          <path pathLength="1" d="M69 289 L82 284 L169 206 L180 170"/>
+          <path pathLength="1" d="M169 206 L185 130 L201 50"/>
+          <path pathLength="1" d="M82 284 L141 407 L195 460 L199 487 L205 510"/>
+          <path pathLength="1" d="M558 295 L498 258"/>
+          <path pathLength="1" d="M558 295 L615 194 L630 -10"/>
+          <path pathLength="1" d="M711 326 L740 260 L756 210"/>
+          <path pathLength="1" d="M646 295 L652 246 L615 194"/>
+        </g>
+        <!-- Yugorsky bridge -->
+        <g class="bridge" transform="translate(566 306)">
+          <path d="M-12 0H12M0 0V-16M0 -16L-11 0M0 -16L11 0M0 -16L-6 0M0 -16L6 0"/>
+        </g>
+        <text class="map__note" x="582" y="322">Югорский мост</text>
+        <!-- minor towns -->
+        <g class="town">
+          <circle cx="498" cy="258" r="3"/><circle cx="615" cy="194" r="3"/><circle cx="524" cy="345" r="3"/>
+          <circle cx="689" cy="317" r="3"/><circle cx="646" cy="295" r="3"/><circle cx="652" cy="246" r="3"/>
+          <circle cx="756" cy="210" r="3"/><circle cx="195" cy="460" r="3"/><circle cx="82" cy="284" r="3"/>
+        </g>
+        <g class="town-lbl">
+          <text x="470" y="250">Лянтор</text><text x="624" y="190">Когалым</text>
+          <text x="530" y="362">Пыть-Ях</text><text x="660" y="244">Покачи</text>
+          <text x="712" y="200">Радужный</text><text x="205" y="464">Междуреченский</text>
+        </g>
+        <!-- branches (interactive) -->
+        <g class="branches" id="branches"></g>
+      </svg>
+      <figcaption id="map-cap" class="map__cap">
+        <span class="legend"><i class="lg lg--road"></i>Дороги</span>
+        <span class="legend"><i class="lg lg--winter"></i>Автозимники</span>
+        <span class="legend"><i class="lg lg--node"></i>Филиалы</span>
+        <span class="map__scale">Схема, не в масштабе</span>
+      </figcaption>
+      <div class="map__card" id="mapCard" aria-live="polite">
+        <b id="mcName">Сургут</b>
+        <span id="mcRole">Аппарат управления и Филиал №3</span>
+        <a id="mcTel" href="tel:+73462224910">+7 (3462) 22-49-10</a>
+      </div>
+    </figure>
+  </div>
+
+  <div class="status">
+    <div class="status__in">
+      <span class="status__tag"><span class="pulse" aria-hidden="true"></span>Открыто движение</span>
+      <p class="status__msg">Автозимник «с. Былино — п. Зайцева речка», Нижневартовский район, 14,2 км. С 10 декабря 2026.</p>
+      <a class="status__link" href="#winter">Все зимники сезона 2026–2027</a>
+    </div>
+  </div>
+</section>
+
+<nav class="paths" aria-label="Разделы для посетителей">
+  <div class="paths__in">
+    <a class="path" href="#drivers"><b>Водителям</b><span>Зимники, ограничения, сообщить о проблеме</span></a>
+    <a class="path" href="#production"><b>Заказчикам</b><span>Асфальт, бетон, эмульсия, знаки, лаборатория</span></a>
+    <a class="path" href="#career"><b>Соискателям</b><span>Вакансии в восьми филиалах</span></a>
+    <a class="path" href="#contacts"><b>Закупки</b><span>Отдел закупок: (3462) 22-56-54</span></a>
+  </div>
+</nav>
+
+<!-- COMPANY -->
+<section class="sec" id="company" aria-labelledby="company-title">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="h2" id="company-title">Государственная компания с 39-летней историей</h2>
+      <div class="prose">
+        <p class="lead">АО «ГК «Северавтодор» — генеральный подрядчик по содержанию территориальных, федеральных и промысловых дорог, мостов и автозимников Югры.</p>
+        <p>Мы выполняем все виды дорожных работ: от проектирования и лабораторного контроля до зимнего содержания трасс, где на сотни километров нет другого пути. Наша задача — чтобы по дорогам округа можно было проехать безопасно в любой сезон.</p>
+      </div>
+    </div>
+
+    <dl class="figures">
+      <div class="fig"><dt>км дорог в содержании</dt><dd data-count="3296">3296</dd><p>2844 км региональных и 423 км муниципальных и частных дорог</p></div>
+      <div class="fig"><dt>км автозимников и ледовых переправ</dt><dd data-count="2474">2474</dd><p>Прокладываем каждый сезон, когда встают реки и болота</p></div>
+      <div class="fig"><dt>сотрудника</dt><dd data-count="1532">1532</dd><p>Среднесписочная численность за 2023 год</p></div>
+      <div class="fig"><dt>единицы техники</dt><dd data-count="1025">1025</dd><p>В том числе 16 асфальтоукладочных комплексов</p></div>
+    </dl>
+
+    <ol class="cycle" aria-label="Жизненный цикл дороги">
+      <li><h3>Проектирование</h3><p>Собственная проектная группа и центральная лаборатория.</p></li>
+      <li><h3>Строительство</h3><p>Строительство и реконструкция дорог, развязок, мостов и зданий.</p></li>
+      <li><h3>Ремонт</h3><p>Капитальный ремонт и ремонт по нацпроекту «Безопасные качественные дороги».</p></li>
+      <li><h3>Содержание</h3><p>Круглогодичное содержание силами 26 дорожно-ремонтных пунктов.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DRP -->
+<section class="drp" aria-labelledby="drp-title">
+  <img class="drp__img" src="img/dorozn.jpg" alt="Здание дорожно-ремонтного пункта с пятью пронумерованными боксами для техники" loading="lazy" width="1920" height="401">
+  <div class="wrap drp__body">
+    <h2 class="h2" id="drp-title">Сеть дорожно-ремонтных пунктов</h2>
+    <p>ДРП стоят вдоль трасс через каждые десятки километров: здесь база техники, склад реагентов и дежурные бригады. Концепция сети разработана для Югры и готова к применению в других регионах России.</p>
+    <ul class="drp__list">
+      <li><b>ДРП «Ульт-Ягун»</b><span>км 62+925, Сургут — Нижневартовск</span><span>2054 м²</span></li>
+      <li><b>ДРП «Приобское»</b><span>885 км, Тюмень — Ханты-Мансийск</span><span>854 м²</span></li>
+      <li><b>ДРП «Междуреченский»</b><span>266 км, автодорога «Юг»</span><span>838 м²</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section class="sec sec--concrete" id="production" aria-labelledby="prod-title">
+  <div class="wrap">
+    <h2 class="h2" id="prod-title">Производство</h2>
+    <p class="sub">Сами производим материалы для своих дорог и продаём их другим подрядчикам.</p>
+  </div>
+
+  <div class="plant">
+    <img src="img/asfalto.jpg" alt="Асфальтобетонный завод компании: смесительная башня, силосы и склад щебня" loading="lazy" width="1920" height="663">
+    <div class="plant__panel">
+      <h3>Асфальтобетонные заводы</h3>
+      <dl>
+        <div><dt>установок</dt><dd>20</dd></div>
+        <div><dt>тонн в час</dt><dd>1130</dd></div>
+        <div><dt>млн тонн смеси в год</dt><dd>1,8</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="products">
+      <article class="product"><h3>Асфальтобетонные смеси</h3><p>Для строительства, ремонта и ямочного ремонта покрытий.</p><a href="#contacts">Запросить цену</a></article>
+      <article class="product"><h3>Товарный бетон</h3><p>Для мостовых и дорожных конструкций, зданий и сооружений.</p><a href="#contacts">Запросить цену</a></article>
+      <article class="product"><h3>Битумная эмульсия</h3><p>Для подгрунтовки, поверхностной обработки и ремонта.</p><a href="#contacts">Запросить цену</a></article>
+      <article class="product"><h3>Битумно-полимерный герметик</h3><p>Для заливки трещин и швов в асфальтобетоне и бетоне.</p><a href="#contacts">Запросить цену</a></article>
+    </div>
+
+    <div class="signs">
+      <img src="img/czex-zn.jpg" alt="Сотрудник цеха держит только что напечатанный знак «Парковка запрещена»" loading="lazy" width="1620" height="1080">
+      <div class="signs__body">
+        <h3 class="h3">Цех дорожных знаков</h3>
+        <p>Изготавливаем дорожные знаки, аншлаги, ограждения, информационные и рекламные щиты. Цех работает больше 30 лет, в 2019 году выпустил 125 000 единиц продукции.</p>
+        <a class="btn btn--blue" href="https://severznak.ru" rel="noopener" target="_blank">Интернет-магазин знаков</a>
+      </div>
+    </div>
+
+    <div class="fleet" id="fleet">
+      <div class="fleet__head">
+        <h3 class="h3">Парк техники</h3>
+        <p>Основные категории, единиц. Часть списанной техники продаём, список уточняйте у главного механика.</p>
+      </div>
+      <ul class="bars" id="bars"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- DRIVERS -->
+<section class="sec" id="drivers" aria-labelledby="drivers-title">
+  <div class="wrap">
+    <h2 class="h2" id="drivers-title">Водителям</h2>
+
+    <div class="board" id="winter">
+      <div class="board__head">
+        <div>
+          <h3 class="h3">Автозимники и ледовые переправы</h3>
+          <p class="board__upd">Обновлено <time id="boardTime" datetime="2026-12-11T08:00">11 декабря, 08:00</time>. Источник: региональный диспетчерский центр.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Фильтр по статусу">
+          <button type="button" class="seg__b" aria-pressed="true" data-f="all">Все</button>
+          <button type="button" class="seg__b" aria-pressed="false" data-f="open">Открыто</button>
+          <button type="button" class="seg__b" aria-pressed="false" data-f="limit">Ограничение</button>
+          <button type="button" class="seg__b" aria-pressed="false" data-f="closed">Закрыто</button>
+        </div>
+      </div>
+      <table class="wt">
+        <caption class="visually-hidden">Состояние автозимников и ледовых переправ</caption>
+        <thead><tr><th scope="col">Участок</th><th scope="col">Район</th><th scope="col">Длина</th><th scope="col">Нагрузка</th><th scope="col">Статус</th></tr></thead>
+        <tbody id="wtBody"></tbody>
+      </table>
+      <p class="board__note">В концепте только первая строка взята из реальной сводки, остальные — пример. В рабочей версии табло читает данные диспетчерской и PDF-сводку.</p>
+    </div>
+
+    <div class="drivers">
+      <div class="drivers__col">
+        <h3 class="h3">Ограничения и ремонты</h3>
+        <ul class="feed">
+          <li><time>18 мая</time><p>Ремонт дороги по улице Мира в Нижневартовске: движение по одной полосе на участке работ.</p><span class="chip chip--off">Завершено</span></li>
+          <li><time datetime="2026-12-11">11.12.2026</time><p>Сводка по автозимникам и ледовым переправам округа на 11 декабря.</p><a class="chip" href="#winter">PDF-сводка</a></li>
+          <li><time datetime="2026-07-15">15.07.2026</time><p>Югорск — Таёжный: временное ограничение движения с 16 по 20 июля, гидроиспытание газопровода.</p><span class="chip chip--off">Завершено</span></li>
+        </ul>
+      </div>
+      <aside class="hotline" id="feedback" aria-labelledby="hot-title">
+        <h3 id="hot-title">Яма, снежный вал, сбитый знак?</h3>
+        <p>Если опасно прямо сейчас, звоните. Диспетчерская работает круглосуточно и передаёт заявку бригаде ближайшего ДРП.</p>
+        <a class="hotline__tel" href="tel:+73462224849">(3462) 22-48-49</a>
+
+        <form class="report" id="report" novalidate>
+          <fieldset class="report__kind">
+            <legend>Что случилось</legend>
+            <label><input type="radio" name="kind" value="pit" checked><span>Яма</span></label>
+            <label><input type="radio" name="kind" value="snow"><span>Снег, наледь</span></label>
+            <label><input type="radio" name="kind" value="sign"><span>Знак, ограждение</span></label>
+            <label><input type="radio" name="kind" value="other"><span>Другое</span></label>
+          </fieldset>
+          <label class="fld"><span>Где: дорога и километр</span><input name="place" required placeholder="Сургут — Лянтор, 32 км" autocomplete="off"></label>
+          <button type="button" class="geo" id="geoBtn">Определить моё место</button>
+          <label class="fld"><span>Фото, если есть</span><input type="file" name="photo" accept="image/*"></label>
+          <label class="fld"><span>Телефон для обратной связи</span><input name="tel" type="tel" required placeholder="+7 900 000-00-00" autocomplete="tel"></label>
+          <p class="report__err" id="reportErr" role="alert"></p>
+          <button class="btn btn--white" type="submit">Отправить сообщение</button>
+          <p class="report__alt">Или через <a href="https://pos.gosuslugi.ru/" rel="noopener" target="_blank">платформу обратной связи Госуслуг</a></p>
+        </form>
+        <div class="report__done" id="reportDone" hidden tabindex="-1">
+          <b>Сообщение отправлено</b>
+          <p>Диспетчер передаст его бригаде ближайшего ДРП. Если понадобятся уточнения, мы позвоним.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTS -->
+<section class="sec sec--concrete" id="objects" aria-labelledby="obj-title">
+  <div class="wrap">
+    <h2 class="h2" id="obj-title">Объекты</h2>
+    <table class="objects">
+      <caption class="visually-hidden">Объекты компании</caption>
+      <thead><tr><th scope="col">Объект</th><th scope="col">Работы</th><th scope="col">Параметры</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Северный широтный коридор, 101–103 км, Советский — Ловинское месторождение</th><td>Капитальный ремонт, сдан в 2020</td><td>3,5 км, 4 полосы</td></tr>
+        <tr><th scope="row">Транспортная развязка: Нефтеюганское шоссе и ул. Грибоедова, Сургут</th><td>Строительство</td><td>4,2 км</td></tr>
+        <tr><th scope="row">Сургут — Нефтеюганск</th><td>Реконструкция с переводом в I категорию</td><td>6 км</td></tr>
+        <tr><th scope="row">Устье-Аха — Урай</th><td>Строительство</td><td>110 км</td></tr>
+        <tr><th scope="row">Сургут — Аэропорт</th><td>Реконструкция, подземный переход</td><td>—</td></tr>
+        <tr><th scope="row">Сургут — Лянтор</th><td>Ремонт</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MUSEUM -->
+<section class="museum" aria-labelledby="mus-title">
+  <img src="img/most-4.jpg" alt="Пролёт и пилон Югорского моста через Обь" loading="lazy" width="1797" height="400">
+  <div class="wrap museum__body">
+    <div>
+      <h2 class="h2" id="mus-title">Музей моста</h2>
+      <p>Югорский мост — гордость Сургута и Сургутского района. В музее собрано наследие мостостроителей и дорожников Югры.</p>
+    </div>
+    <dl class="museum__nums">
+      <div><dt>длина моста</dt><dd>2110 м</dd></div>
+      <div><dt>высота пилона</dt><dd>149,1 м</dd></div>
+      <div><dt>общая длина вант</dt><dd>26 км</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="sec" id="press" aria-labelledby="press-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 class="h2" id="press-title">Новости</h2>
+      <a class="more" href="#press">Все новости</a>
+    </div>
+    <div class="news">
+      <article class="news__item"><time datetime="2026-12-09">9 декабря 2026</time><h3><a href="#press">Открыто движение по зимнику Былино — Зайцева речка</a></h3></article>
+      <article class="news__item"><time datetime="2026-02-17">17 февраля 2026</time><h3><a href="#press">Генеральным директором назначен Роман Тудачков</a></h3></article>
+      <article class="news__item"><time>18 мая</time><h3><a href="#press">Отремонтируем дорогу по улице Мира в Нижневартовске</a></h3></article>
+      <article class="news__item"><time>15 мая</time><h3><a href="#press">В Нефтеюганске отремонтируем объездную дорогу</a></h3></article>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section class="career" id="career" aria-labelledby="career-title">
+  <img src="img/proizvod.jpg" alt="Ряд синих самосвалов КамАЗ с зелёной надписью «Северавтодор»" loading="lazy" width="1920" height="413">
+  <div class="wrap career__body">
+    <div>
+      <h2 class="h2" id="career-title">Работа в Северавтодоре</h2>
+      <p>Больше 1500 человек в восьми филиалах. Средняя зарплата в 2023 году — 106 039 ₽ в месяц.</p>
+    </div>
+    <ul class="career__list">
+      <li><b>Вакансии</b><span>Машинисты, водители, дорожные рабочие, инженеры</span></li>
+      <li><b>Целевое обучение</b><span>Оплачиваем учёбу будущим специалистам</span></li>
+      <li><b>Студентам</b><span>Практика и стажировки на объектах</span></li>
+      <li><b>Кадровый резерв</b><span>Рост внутри компании</span></li>
+    </ul>
+    <div class="vac">
+      <h3 class="vac__t">Сейчас ищем</h3>
+      <ul class="vac__list">
+        <li><b>Машинист крана</b><span>Сургут</span></li>
+        <li><b>Тракторист</b><span>Нижневартовск</span></li>
+        <li><b>Дорожный рабочий</b><span>Нефтеюганск</span></li>
+        <li><b>Инженер</b><span>Сургут, аппарат управления</span></li>
+      </ul>
+      <div class="vac__cta">
+        <a class="btn btn--blue" href="mailto:ok@severavtodor.ru?subject=Отклик%20на%20вакансию">Откликнуться и прислать резюме</a>
+        <a class="vac__tel" href="tel:+73462224910">Отдел кадров: (3462) 22-49-10</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="sec sec--asphalt" id="contacts" aria-labelledby="cont-title">
+  <div class="wrap">
+    <h2 class="h2" id="cont-title">Контакты</h2>
+    <div class="contacts">
+      <div class="contacts__main">
+        <p class="addr">628422, Сургут,<br>ул. Промышленная, 5</p>
+        <dl class="phones">
+          <div><dt>Приёмная</dt><dd><a href="tel:+73462225172">+7 (3462) 22-51-72</a></dd></div>
+          <div><dt>Диспетчерская, 24/7</dt><dd><a href="tel:+73462224849">(3462) 22-48-49</a></dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:gp@severavtodor.ru">gp@severavtodor.ru</a></dd></div>
+          <div><dt>Центральная лаборатория</dt><dd><a href="tel:+73462225744">22-57-44</a></dd></div>
+          <div><dt>Отдел закупок</dt><dd><a href="tel:+73462225654">22-56-54</a></dd></div>
+        </dl>
+      </div>
+      <ul class="branch-list" id="branchList"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>© 1987–2026 АО «Государственная компания «Северавтодор». Все виды дорожных работ.</p>
+    <nav aria-label="Дополнительно">
+      <a href="#company">Раскрытие информации</a>
+      <a href="#objects">Закупки</a>
+      <a href="#company">Недвижимость</a>
+    </nav>
+    <p class="foot__concept">Концепт редизайна. Не официальный сайт компании.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
