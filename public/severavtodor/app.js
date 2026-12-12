@@ -461,15 +461,34 @@
   $$(".sg, .mr").forEach((n) => mio.observe(n));
 
   // the bento follows the hero copy on load
-  // bento mini map of the branch network
+  // bento mini map of the branch network: smoothed roads, soft river, labelled hubs
+  const smooth = (d) => {
+    const pts = d.replace(/^M/, "").split(/\s*L\s*/).map((s) => s.trim().split(/\s+/).map(Number));
+    if (pts.length < 3) return d;
+    let out = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      out += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+    }
+    return out;
+  };
   const mini = $("#mini");
   if (mini) {
-    RIVERS.forEach((d) => el("path", { d, class: "riv" }, mini));
-    ROADS.forEach((d) => el("path", { d, class: "r" }, mini));
-    WINTERS.forEach((d) => el("path", { d, class: "w" }, mini));
+    const defs = el("defs", {}, mini);
+    const lg = el("linearGradient", { id: "mRiv", x1: 0, y1: 0, x2: 1, y2: 0 }, defs);
+    [[0, .04], [.5, .3], [1, .1]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#6FB2F2", "stop-opacity": a }, lg));
+    const gRv = el("g", { class: "m-riv" }, mini), gRd = el("g", { class: "m-rd" }, mini), gWt = el("g", { class: "m-w" }, mini), gNd = el("g", { class: "m-n" }, mini);
+    RIVERS.forEach((d) => el("path", { d, stroke: "url(#mRiv)" }, gRv));
+    ROADS.forEach((d, i) => el("path", { d: smooth(d), pathLength: 1, style: `--d:${i * 80}ms` }, gRd));
+    WINTERS.forEach((d) => el("path", { d }, gWt));
+    const LABEL = { 0: -26, 3: 46 };
     BRANCHES.forEach((b, i) => {
-      if (i < 4) el("circle", { cx: b.x, cy: b.y, r: 12, class: "np" }, mini);
-      el("circle", { cx: b.x, cy: b.y, r: 12, class: "n" }, mini);
+      const g = el("g", { class: i === 0 ? "hq" : "", style: `--d:${1300 + i * 110}ms`, transform: `translate(${b.x} ${b.y})` }, gNd);
+      el("circle", { r: i === 0 ? 28 : 18, class: "halo" }, g);
+      el("circle", { r: i === 0 ? 10 : 7, class: "nd" }, g);
+      if (i in LABEL) el("text", { y: LABEL[i] }, g).textContent = b.city;
     });
   }
   const bento = $(".bento .grid");

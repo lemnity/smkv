@@ -920,3 +920,33 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 /* news stays a white list */
 .bento .c-news { box-shadow: 0 10px 40px -18px rgba(11,23,38,.35); }
 .bento .c-news h3 { font-weight: 500; }
+
+/* ---------- v16: smoother branch mini map ---------- */
+.c-net .mini { left: -34%; bottom: -1%; width: 170%; -webkit-mask-image: radial-gradient(60% 58% at 50% 54%, #000 55%, transparent 100%); mask-image: radial-gradient(60% 58% at 50% 54%, #000 55%, transparent 100%); }
+.mini .m-riv path { fill: none; stroke-width: 24; stroke-linecap: round; }
+.mini .m-rd path { fill: none; stroke: rgba(211,224,236,.55); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.mini .m-w path { fill: none; stroke: var(--sky); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 10; opacity: .75; }
+.mini .halo { fill: rgba(109,190,69,.16); }
+.mini .nd { fill: var(--green); stroke: #fff; stroke-width: 3; }
+.mini .hq .nd { fill: #fff; stroke: var(--green); stroke-width: 5; }
+.mini text { font: 600 26px Gilroy, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: var(--abyss); stroke-width: 7px; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .mini .m-rd path { stroke-dashoffset: 1; animation: mDraw 1.8s var(--ease-out) forwards; animation-delay: calc(550ms + var(--d, 0ms)); }
+  .mini .m-n g { opacity: 0; animation: mFade .7s var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
+  .mini .hq .halo { transform-box: fill-box; transform-origin: center; animation: mHalo 3.2s ease-in-out 2.4s infinite; }
+}
+@keyframes mDraw { to { stroke-dashoffset: 0; } }
+@keyframes mFade { to { opacity: 1; } }
+@keyframes mHalo { 50% { transform: scale(1.4); opacity: .45; } }
+@media (max-width: 900px) { .c-net .mini { left: 6%; width: 100%; bottom: -6%; } }
+@media (max-width: 600px) { .c-net .mini { left: -14%; width: 128%; bottom: -3%; } }
+.c-net .mini { left: -14%; width: 132%; bottom: 0; -webkit-mask-image: radial-gradient(72% 70% at 50% 54%, #000 62%, transparent 100%); mask-image: radial-gradient(72% 70% at 50% 54%, #000 62%, transparent 100%); }
+.mini .m-rd path { stroke: rgba(211,224,236,.7); stroke-width: 5.5; }
+.mini .m-w path { stroke-width: 5; stroke-dasharray: 2 14; }
+.mini .m-riv path { stroke-width: 30; }
+.mini .nd { stroke-width: 4; }
+.mini text { font-size: 30px; stroke-width: 8px; }
+@media (max-width: 900px) { .c-net .mini { left: 6%; width: 100%; bottom: -6%; } }
+@media (max-width: 600px) { .c-net .mini { left: -8%; width: 116%; bottom: -3%; } }
+@media (max-width: 900px) { .bento .c-net { min-height: 520px; } }
+@media (max-width: 600px) { .bento .c-net { min-height: 480px; } .c-net .mini { left: -6%; width: 112%; bottom: -2%; } }
