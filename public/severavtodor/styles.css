@@ -950,3 +950,11 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 @media (max-width: 600px) { .c-net .mini { left: -8%; width: 116%; bottom: -3%; } }
 @media (max-width: 900px) { .bento .c-net { min-height: 520px; } }
 @media (max-width: 600px) { .bento .c-net { min-height: 480px; } .c-net .mini { left: -6%; width: 112%; bottom: -2%; } }
+
+/* ---------- v17: header report button — solid, saturated, always visible ---------- */
+.top .pill { border: 0; background: #78D03F; color: #06200C; font-weight: 600; box-shadow: 0 10px 26px -12px rgba(70,160,30,.9), inset 0 1px 0 rgba(255,255,255,.35); }
+.top .pill svg { stroke-width: 2.2; }
+.top .pill:hover { background: #fff; color: var(--navy); box-shadow: 0 10px 26px -12px rgba(4,27,53,.6); }
+.top.solid .pill { border: 0; }
+.btn--green { background: #78D03F; color: #06200C; font-weight: 600; box-shadow: 0 10px 26px -12px rgba(70,160,30,.9); }
+.btn--green:hover { background: #fff; color: var(--navy); }
