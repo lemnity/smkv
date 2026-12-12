@@ -1534,17 +1534,18 @@
           <h4>Строительство</h4>${row('c', 'g', 'Мосты', cnt(c.build, true))}${row('d', 'g', 'Объекты', cnt(c.build, false))}
           <h4 class="lt">Построено и открыто</h4>${row('e', 'r', 'Мосты', cnt(c.done, true))}${row('f', 'r', 'Объекты', cnt(c.done, false))}
           ${regionItems(id).length ? `<button class="mr-link" data-objs>Объекты региона (${regionItems(id).length}) →</button>` : ''}`;
-        if (!RM) side.animate([{ opacity: 0.2, transform: 'translateX(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE_OUT });
         const [px, py] = pts[i];
         const lx = Math.min(W * 0.5, px + W * 0.08), ly = Math.min(H * 0.86, py + H * 0.22);
         $('span', label).textContent = c.name || 'Весь регион';
         label.style.left = lx + 'px'; label.style.top = ly + 'px';
         label.classList.remove('in'); void label.offsetWidth; label.classList.add('in');
         const rb = root.getBoundingClientRect();
-        const ends = ['a', 'b', 'c', 'd'].map((k) => { const d = $(`[data-row="${k}"] i`, side).getBoundingClientRect(); return [d.left - rb.left + d.width / 2, d.top - rb.top + d.height / 2]; });
+        // measured before the side column animates, ending at the bullet's left edge
+        const ends = ['a', 'b', 'c', 'd'].map((k) => { const d = $(`[data-row="${k}"] i`, side).getBoundingClientRect(); return [d.left - rb.left, d.top - rb.top + d.height / 2]; });
         const lb = label.getBoundingClientRect();
         lines.innerHTML = ends.map(([x, y], k) => `<line class="ld g" x1="${px}" y1="${py}" x2="${x}" y2="${y}" pathLength="1" style="--k:${k}"/>`).join('')
           + `<line class="ld b" x1="${px}" y1="${py}" x2="${lb.left - rb.left + lb.width / 2}" y2="${lb.top - rb.top}" pathLength="1" style="--k:0"/>`;
+        if (!RM) $$('p, h4, .mr-link', side).forEach((x, k) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: k * 35, easing: 'ease-out', fill: 'backwards' }));
       };
       // zoom from the whole country into the region, then light the dots and lines
       if (RM) { setVB(vb); select(0); }
