@@ -385,4 +385,45 @@
     $("#repDone").hidden = false;
     $("#repDone").scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   });
+  /* ---------- v8 motion system: one vocabulary for the whole page ---------- */
+  // 1. Display headings rise word by word from under a mask.
+  const splitWords = (h) => {
+    const nodes = [...h.childNodes]; let i = 0;
+    h.textContent = "";
+    nodes.forEach((n) => {
+      if (n.nodeType !== 3) { h.appendChild(n); return; }
+      n.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { h.appendChild(document.createTextNode(" ")); return; }
+        const w = document.createElement("span"), s = document.createElement("span");
+        w.className = "w"; s.textContent = part; s.style.setProperty("--wi", i++);
+        w.appendChild(s); h.appendChild(w);
+      });
+    });
+  };
+  $$(".title, .ice__t, .hero h1").forEach(splitWords);
+
+  // 2. Groups of cards come in one after another.
+  const SG = [".ct-desk", ".objs", ".perks", ".vac-stats", ".nums", ".jobs", ".divs", ".gallery", ".f-grid", ".wb__f", ".dx-list", ".rep", ".ct-top", ".row2"];
+  SG.forEach((s) => $$(s).forEach((g) => {
+    g.classList.add("sg");
+    [...g.children].forEach((ch, i) => { ch.classList.remove("rv"); ch.style.setProperty("--i", i); });
+  }));
+  // 3. Big photo, video and data panels open out of a frame.
+  $$(".dx-stage, .show, .vac-hero, .wb, .net").forEach((m) => m.classList.add("mr"));
+
+  const mio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    mio.unobserve(e.target);
+  }), { rootMargin: "0px 0px -12% 0px", threshold: .08 });
+  $$(".sg, .mr").forEach((n) => mio.observe(n));
+
+  // the bento follows the hero copy on load
+  const bento = $(".bento .grid");
+  if (bento) {
+    bento.classList.add("sg");
+    [...bento.children].forEach((ch, i) => ch.style.setProperty("--i", i));
+    setTimeout(() => bento.classList.add("in"), reduced ? 0 : 450);
+  }
 })();

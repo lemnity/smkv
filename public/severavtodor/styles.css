@@ -688,3 +688,94 @@ footer a:hover { color: #fff; }
   .map__roads path, .map__winter path { stroke-dashoffset: 0; transition: none; }
   .map__nodes g { opacity: 1; transition: none; }
 }
+
+
+/* =====================================================================
+   v8: one system. Surfaces, radii, type and motion shared by every block.
+   ===================================================================== */
+:root {
+  --r: 20px; --r-lg: 28px; --r-s: 14px;
+  --grad: linear-gradient(150deg, #0B5CAB 0%, #0A3F78 100%);
+  --glass: rgba(255,255,255,.06); --glass-b: rgba(255,255,255,.11);
+  --sh: 0 22px 44px -22px rgba(10,63,120,.45);
+  --mr-r: var(--r-lg);
+}
+
+/* surfaces: one dark, one brand gradient, one light, glass on dark */
+section.navy, footer, .drawer__panel { background: var(--abyss-2); }
+.dx-stage, .show { background-color: var(--abyss-2); }
+.c-net, .c-now, .cx, .c-prod.cx, .ct-main, .rep-intro, .vac-stat { background: var(--grad); color: #fff; }
+.fleet { background: var(--glass); border: 1px solid var(--glass-b); }
+.fleet::before { color: rgba(255,255,255,.04); }
+.obj:hover { background: var(--grad); }
+.perk i { background: var(--grad); }
+
+/* radii */
+.dx-stage, .show, .wb, .net, .vac-hero { border-radius: var(--r-lg); }
+.card, .obj, .perk, .jobs, .vac-stat, .fleet, .div, .g, .ct-main, .rep-intro, .rep-form { border-radius: var(--r); }
+.ct-desk div, .wr, .wb__f button, .job, .branches li, .br__pick, .net__pop, .field, .drop em, .news a, .dx-ic, .cx-ic, .wr__ic, .perk i { border-radius: var(--r-s); }
+
+/* type: Euro Ext for section titles and figures, Gilroy for everything else */
+.card h3, .dx-c h3, .sh-copy h3, .vac-hero h3, .jobs h3, .c-news h3 { font-weight: 500; letter-spacing: -.01em; }
+.fleet h3, .obj b, .wr__name, .br__pick b, .net__pop b, .job b, .perk { font-weight: 600; letter-spacing: -.005em; }
+.rep-intro h3 { font: 500 clamp(24px, 2.1vw, 32px)/1.15 Gilroy, sans-serif; text-transform: none; letter-spacing: -.01em; }
+.rep-intro p { color: var(--on-dark); }
+.rep-call { border-top-color: rgba(255,255,255,.2); }
+.rep-call small { color: var(--on-dark); }
+.rep-gu { color: var(--sky); text-decoration: underline; text-underline-offset: 4px; }
+.dx-k, .sh-meta, .g-k, .c-now .live, .wr__smp { text-transform: none; letter-spacing: 0; }
+.dx-k, .sh-meta { font-size: 14px; }
+.vac-hero::before { background: linear-gradient(180deg, rgba(4,27,53,0) 25%, rgba(4,27,53,.92) 78%); }
+.vac-stat span, .ct-main small, .ct-addr { color: var(--on-dark); }
+
+/* one hover for every card: lift and a soft brand shadow */
+a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), background .3s, color .3s; }
+@media (hover: hover) {
+  a.card:hover, .obj:hover, .ct-desk div:hover, .perk:hover, .job:hover, .vac-stat:hover, .g:hover { transform: translateY(-4px); box-shadow: var(--sh); }
+  .wr:hover { transform: translateY(-4px); background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.05)); }
+}
+.btn { transition: background .25s, color .25s, border-color .25s, transform .35s var(--ease-out), box-shadow .35s; }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(11,23,38,.5); } }
+
+/* ---------- livery band: the green stripe from the company trucks ---------- */
+.band { margin-top: clamp(48px, 5vw, 80px); background: var(--green); color: var(--ink); overflow: hidden; border-block: 4px solid var(--abyss-2); }
+.band__track { display: flex; width: max-content; }
+.band ul { display: flex; flex: none; }
+.band li { display: flex; align-items: center; white-space: nowrap; padding: 18px 0; font: 400 clamp(16px, 1.4vw, 22px)/1 "Euro Ext", sans-serif; text-transform: uppercase; }
+.band li::after { content: ""; width: 34px; height: 5px; margin: 0 clamp(22px, 2.4vw, 40px); border-radius: 3px; background: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .band__track { animation: band 46s linear infinite; }
+  .band:hover .band__track { animation-play-state: paused; }
+}
+@keyframes band { to { transform: translateX(-50%); } }
+.band + .block { padding-top: clamp(56px, 6vw, 96px); }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* headings: words rise from under a mask */
+  .title.rv, .ice__t.rv { opacity: 1; transform: none; }
+  .title .w, .ice__t .w, .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .title .w > span, .ice__t .w > span { display: inline-block; transform: translateY(110%); transition: transform 1s var(--ease-out); transition-delay: calc(var(--wi) * 70ms); }
+  .title.in .w > span, .ice__t.in .w > span { transform: none; }
+  .hero h1 { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hero h1 .w > span { display: inline-block; transform: translateY(110%); animation: wordup 1.1s var(--ease-out) forwards; animation-delay: calc(.15s + var(--wi) * 90ms); }
+  .lead.rv { transition-delay: .25s; }
+
+  /* groups: children rise one after another */
+  .sg:not(.in) > * { opacity: 0; }
+  .sg.in > * { animation: rise .9s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+
+  /* panels open out of a frame */
+  .mr { clip-path: inset(7% 5% round var(--mr-r)); transition: clip-path 1.4s var(--ease-out); }
+  .mr.in { clip-path: inset(0 round var(--mr-r)); }
+  .mr > img, .mr .sh-slide img { scale: 1.12; transition: scale 1.8s var(--ease-out); }
+  .mr.in > img, .mr.in .sh-slide img { scale: 1; }
+  .mr .wb__head, .mr .wb__list, .mr .net__map, .mr .branches, .mr > h3, .mr > p, .mr > .btn { opacity: 0; transform: translateY(20px); transition: opacity .9s .35s var(--ease-out), transform .9s .35s var(--ease-out); }
+  .mr.in .wb__head, .mr.in .wb__list, .mr.in .net__map, .mr.in .branches, .mr.in > h3, .mr.in > p, .mr.in > .btn { opacity: 1; transform: none; }
+  .mr.in .wb__list, .mr.in .branches { transition-delay: .5s; }
+}
+@keyframes wordup { to { transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+@media (max-width: 620px) { :root { --mr-r: 0px; } .dx-stage, .show, .vac-hero { --mr-r: var(--r); } }
+
+.fleet::before { content: none; }
