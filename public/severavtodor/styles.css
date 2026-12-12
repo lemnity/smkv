@@ -145,7 +145,7 @@ a.card:hover { box-shadow: 0 18px 40px -16px rgba(10,63,120,.55); }
 .on-dark .st--closed, .card .st--closed { color: #FF9C8F; }
 .st--open { color: var(--green-t); } .st--limit { color: var(--amber-t); } .st--closed { color: var(--red-t); }
 
-.c-about { background: #4b7db0 url(img/plows.jpg) 60% 50%/cover; justify-content: flex-end; }
+.c-about { background: #4b7db0 url(img/hero-bridge.jpg) 50% 40%/cover; justify-content: flex-end; }
 .c-about::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(6,40,76,.82)); }
 .c-about > * { position: relative; }
 
@@ -549,7 +549,7 @@ footer a:hover { color: #fff; }
 
 /* ---------- v6: winter dispatch board ---------- */
 .wb { position: relative; margin-top: clamp(28px, 3vw, 44px); border-radius: calc(var(--r) + 6px); padding: clamp(22px, 3vw, 44px); background: var(--abyss-2); color: #fff; overflow: hidden; isolation: isolate; }
-.wb::before { content: ""; position: absolute; top: 0; right: 0; width: 70%; height: 380px; z-index: -1; background: url(img/winter-road.jpg) center 60%/cover; opacity: .4; -webkit-mask-image: radial-gradient(120% 100% at 100% 0%, #000 30%, transparent 75%); mask-image: radial-gradient(120% 100% at 100% 0%, #000 30%, transparent 75%); }
+.wb::before { content: ""; position: absolute; top: 0; right: 0; width: 70%; height: 380px; z-index: -1; background: url(img/aerial-alley.jpg) center 60%/cover; opacity: .4; -webkit-mask-image: radial-gradient(120% 100% at 100% 0%, #000 30%, transparent 75%); mask-image: radial-gradient(120% 100% at 100% 0%, #000 30%, transparent 75%); }
 .wb__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; }
 .wb__live { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--sky); }
 .wb__upd { margin-top: 10px; font: 400 clamp(22px, 2.2vw, 34px)/1.15 "Euro Ext", sans-serif; max-width: 16ch; }
@@ -1108,3 +1108,8 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
   .ct-desk dd { margin: 0; text-align: right; }
 }
 @media (max-width: 620px) { .ct-desk div { flex-direction: row; } .ct-desk dt { flex: none; } }
+
+/* ============ v24: hero melts into the page under the bento ============ */
+@media (min-width: 901px) {
+  .hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(160px, 14vw, 220px); z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.6) 60%, #fff 100%); }
+}
