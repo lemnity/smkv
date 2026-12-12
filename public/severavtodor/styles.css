@@ -85,7 +85,7 @@ ul, ol { list-style: none; }
 .hero__facts { margin-top: 48px; display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,.25); }
 .hero__facts > div { flex: 1; padding: 16px 16px 0 0; }
 .hero__facts > div + div { padding-left: 16px; border-left: 1px solid rgba(255,255,255,.25); }
-.hero__facts dt { font-size: 13px; color: rgba(255,255,255,.7); }
+.hero__facts dt { font-size: 13px; color: rgba(255,255,255,.88); }
 .hero__facts dd { font: 900 clamp(20px, 2vw, 28px)/1.1 var(--display); margin-top: 6px; white-space: nowrap; }
 
 /* map */
@@ -97,7 +97,7 @@ ul, ol { list-style: none; }
 .bridge path { fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; }
 .map__note { font: 600 11px var(--text); fill: var(--green); }
 .town circle { fill: var(--blue); stroke: rgba(255,255,255,.8); stroke-width: 1.5; }
-.town-lbl text { font: 500 11px var(--text); fill: rgba(255,255,255,.6); }
+.town-lbl text { font: 500 11px var(--text); fill: rgba(255,255,255,.82); }
 
 .node { cursor: pointer; outline: none; }
 .node .hit { fill: transparent; }
@@ -108,12 +108,12 @@ ul, ol { list-style: none; }
 .node:focus-visible .ring { stroke: var(--green); stroke-width: 3; }
 .node.is-hq text { font-size: 15px; }
 
-.map__cap { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: rgba(255,255,255,.75); align-items: center; }
+.map__cap { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: rgba(255,255,255,.9); align-items: center; }
 .legend { display: inline-flex; align-items: center; gap: 8px; }
 .lg { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid var(--white); }
 .lg--winter { border-top-style: dashed; border-top-width: 2px; }
 .lg--node { width: 12px; height: 12px; border: 2px solid var(--white); border-radius: 50%; background: var(--green); }
-.map__scale { margin-left: auto; color: rgba(255,255,255,.5); }
+.map__scale { margin-left: auto; color: rgba(255,255,255,.85); }
 .map__card { margin-top: 18px; background: var(--white); color: var(--asphalt); padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; border-left: 4px solid var(--green); }
 .map__card b { font: 900 18px/1.1 var(--display); }
 .map__card span { font-size: 14px; color: var(--ink-2); }
@@ -156,7 +156,7 @@ ul, ol { list-style: none; }
 .fig + .fig { padding-left: 24px; border-left: 1px solid var(--line); }
 .fig dt { order: 2; font-weight: 600; margin-top: 8px; }
 .fig dd { order: 1; font: 900 clamp(40px, 4.6vw, 64px)/1 var(--display); color: var(--blue); font-variant-numeric: tabular-nums; }
-.fig p { order: 3; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.fig .fig__note { order: 3; margin-top: 8px; font: 500 14px/1.5 var(--text); color: var(--ink-2); }
 
 /* road lifecycle: a real sequence, drawn as a road with lane markings */
 .cycle { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: st; position: relative; }
@@ -394,7 +394,7 @@ ul, ol { list-style: none; }
 .report__err { min-height: 0; font-size: 14px; font-weight: 600; color: #FFE58A; }
 .report__err:empty { display: none; }
 .report__alt { font-size: 14px; color: rgba(255,255,255,.8); }
-.report__done { width: 100%; border-left: 4px solid var(--green); background: rgba(255,255,255,.1); padding: 16px 18px; display: grid; gap: 6px; }
+.report__done { width: 100%; border-left: 4px solid var(--green); background: var(--blue-deep); padding: 16px 18px; display: grid; gap: 6px; }
 .report__done b { font: 700 18px var(--display); }
 .report__done p { font-size: 15px; }
 
