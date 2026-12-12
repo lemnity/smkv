@@ -1081,3 +1081,9 @@ body{color:#fff}
 @media (prefers-reduced-motion:reduce){.mx-chart .ln{stroke-dashoffset:0;animation:none}.mx-chart *,.mx-rate .st{animation:none!important;opacity:1!important;transform:none!important}}
 .mx-h i{display:block;flex:none;position:static;margin:0}
 .mx-h::before,.mx-h::after{display:none}
+/* map screen: full stage height (flush with the home grid) and its own close button instead of the action bar */
+.m11 .panel[data-key="mapx"]{height:100%!important}
+.frame:has(.panel[data-key="mapx"]:last-child) .actions{display:none}
+.mx-more{gap:calc(1.6*var(--u));height:calc(5.4*var(--u));padding:0 calc(3.2*var(--u));font-size:calc(2.1*var(--u))}
+.mx-more img{width:calc(2.2*var(--u));transition:transform .5s var(--ease)}
+.mx-more:hover img{transform:rotate(180deg)}

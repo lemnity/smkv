@@ -1416,15 +1416,21 @@
             ${chartCard('', 'Загрузка техники', '5.987,34', 'По объектам', 'area', 29, 3)}
             ${chartCard('wide', 'Активность на объектах', '', 'Январь — июнь', 'bubble', 47, 4)}
           </div>
-          <button class="mx-more stag" style="--s:5" data-list>Регионы и объекты <img src="${IC('right-arrow--white')}" alt=""></button>
+          <button class="mx-more stag" style="--s:5" data-close><img src="${IC('close')}" alt="">Закрыть</button>
         </div>`;
       const svg = $('.mx-map svg', root), tip = $('.mx-tip', root), box = $('.mx-map', root);
       decorateMap(svg, 3);
-      setTimeout(() => $$('[data-n]', root).forEach((b, k) => setTimeout(() => countUp(b, +b.dataset.n, 1500), k * 90)), 450);
-      // group thousands like the mockup: 5 689
-      const sp = () => $$('[data-n]', root).forEach((b) => { b.textContent = b.textContent.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); });
-      const spT = setInterval(() => { if (!root.isConnected) return clearInterval(spT); sp(); }, 40);
-      setTimeout(() => clearInterval(spT), 2600);
+      // count up, grouping thousands like the mockup: 5 689
+      const grp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      $$('[data-n]', root).forEach((b, k) => {
+        const to = +b.dataset.n;
+        if (RM) { b.textContent = grp(to); return; }
+        setTimeout(() => {
+          const t0 = performance.now();
+          const st = (t) => { const q = Math.min(1, (t - t0) / 1500); b.textContent = grp(Math.round(to * (1 - Math.pow(1 - q, 3)))); if (q < 1) requestAnimationFrame(st); };
+          requestAnimationFrame(st);
+        }, 450 + k * 90);
+      });
       svg.addEventListener('pointermove', (e) => {
         const p = e.target.closest('.region');
         if (!p) { tip.classList.remove('on'); return; }
@@ -1438,7 +1444,7 @@
       root.addEventListener('click', (e) => {
         const p = e.target.closest('.region.act');
         if (p && regionItems(p.dataset.id).length) return openRegion(p.dataset.id, p);
-        if (e.target.closest('[data-list]')) openMap(e.target.closest('[data-list]'));
+        if (e.target.closest('[data-close]')) closeTop();
       });
     });
   }
