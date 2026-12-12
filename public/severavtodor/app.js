@@ -80,7 +80,8 @@
     top.style.setProperty("--p", h > 0 ? (y / h).toFixed(4) : 0);
     if (reduced) return;
     const vh = innerHeight;
-    if (y < vh * 1.2) heroEl.style.setProperty("--hs", Math.min(1, y / vh).toFixed(3));
+    const hs = Math.min(1, y / (vh * .85)).toFixed(3);
+    if (heroEl.style.getPropertyValue("--hs") !== hs) heroEl.style.setProperty("--hs", hs);
     if (film) {
       const r = film.getBoundingClientRect(), run = r.height - vh;
       const k = Math.max(0, Math.min(1, -r.top / (run * .6)));

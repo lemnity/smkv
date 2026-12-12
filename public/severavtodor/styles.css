@@ -930,3 +930,28 @@ a.b-more:hover .cs-ar, .b-win:hover .b-more .cs-ar { transform: translateX(4px);
 .b-idx b { font-size: clamp(16px, 1.25vw, 19px); }
 .b-idx span { font-size: 13px; line-height: 1.35; }
 .b-idx a::before { background: linear-gradient(180deg, rgba(4,27,53,0) 15%, rgba(4,27,53,.92) 85%); }
+
+/* ---------- v12: hero scroll animation (driven by --hs, 0 → 1 over one screen) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-video {
+    transform: scale(calc(1.04 + var(--hs, 0) * .22));
+    filter: brightness(calc(1 - var(--hs, 0) * .5)) saturate(calc(1 - var(--hs, 0) * .3));
+    clip-path: inset(calc(var(--hs, 0) * 7%) calc(var(--hs, 0) * 4%) calc(var(--hs, 0) * 2%) round calc(var(--hs, 0) * 48px));
+    will-change: transform, clip-path;
+  }
+  .hero-copy { opacity: clamp(0, calc(1 - var(--hs, 0) * 1.6), 1); }
+  .hero .chip-live { translate: 0 calc(var(--hs, 0) * -150px); }
+  .hero h1 { translate: 0 calc(var(--hs, 0) * -110px); letter-spacing: calc(var(--hs, 0) * .04em); }
+  .hero p.sub { translate: 0 calc(var(--hs, 0) * -70px); }
+  .hero-act { translate: 0 calc(var(--hs, 0) * -40px); }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .hero-video { clip-path: inset(calc(var(--hs, 0) * 5%) calc(var(--hs, 0) * 3%) 0 round calc(var(--hs, 0) * 28px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero { background: #fff; }
+  .hero::after { clip-path: inset(calc(var(--hs, 0) * 7%) calc(var(--hs, 0) * 4%) calc(var(--hs, 0) * 2%) round calc(var(--hs, 0) * 48px)); }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .hero::after { clip-path: inset(calc(var(--hs, 0) * 5%) calc(var(--hs, 0) * 3%) 0 round calc(var(--hs, 0) * 28px)); }
+}
