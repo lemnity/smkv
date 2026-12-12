@@ -984,3 +984,20 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 .bento .c-news .news a { grid-template-columns: 88px 1fr; align-items: center; }
 .bento .c-news .news img { width: 88px; height: 88px; }
 .bento .c-news .news span { -webkit-line-clamp: 4; font-size: 15px; line-height: 1.35; }
+
+/* ---------- v20: vacancy row hover — navy sweep from the left ---------- */
+.job { position: relative; isolation: isolate; overflow: hidden; transition: color .35s; }
+.job::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease-out); }
+.job b, .job span { transition: color .35s, transform .45s var(--ease-out); }
+.job .btn { position: relative; transition: background .3s, color .3s, border-color .3s, padding .35s var(--ease-out); }
+.job .btn::after { content: "→"; content: "→" / ""; display: inline-block; width: 0; opacity: 0; overflow: hidden; transition: width .35s var(--ease-out), opacity .25s, margin .35s var(--ease-out); }
+@media (hover: hover) {
+  .job:hover { transform: none; box-shadow: none; }
+  .job:hover::before { transform: scaleX(1); }
+  .job:hover b { color: #fff; transform: translateX(6px); }
+  .job:hover span { color: var(--sky); }
+  .job:hover .btn { background: var(--green); border-color: var(--green); color: var(--ink); }
+  .job:hover .btn::after { width: 1em; opacity: 1; margin-left: 8px; }
+}
+.job:focus-within::before { transform: scaleX(1); }
+.job:focus-within b { color: #fff; } .job:focus-within span { color: var(--sky); }
