@@ -215,9 +215,8 @@
       li.tabIndex = 0;
       li.style.setProperty("--d", i * 60 + "ms");
       li.innerHTML = `
-        <div class="wr__top"><span class="wr__ic">${ICON[ice ? "ice" : "road"]}</span><span class="wr__type">${ice ? "Ледовая переправа" : "Автозимник"}</span><span class="st st--${w.s}">${ST[w.s]}</span></div>
-        <div><h4 class="wr__name">${w.name}${w.real ? "" : '<span class="wr__smp">образец</span>'}</h4><p class="wr__area">${w.area} район</p></div>
-        <span class="wr__line" aria-hidden="true"><i></i></span>
+        <div class="wr__main"><h4 class="wr__name">${w.name}</h4><p class="wr__area">${ice ? "Ледовая переправа" : "Автозимник"}, ${w.area} район${w.real ? "" : '<span class="wr__smp"> · образец</span>'}</p></div>
+        <span class="wr__plate">${ST[w.s]}</span>
         <dl class="wr__data"><div><dt>Длина</dt><dd>${w.km}</dd></div><div><dt>Нагрузка</dt><dd>${w.load === "—" ? "нет проезда" : w.load}</dd></div></dl>`;
       wList.appendChild(li);
     });
@@ -461,12 +460,23 @@
   $$(".sg, .mr").forEach((n) => mio.observe(n));
 
   // the bento follows the hero copy on load
-  const bento = $(".console");
-  if (bento) {
-    $$(".cs-row, .cs-idx", bento).forEach((g, n) => {
-      g.classList.add("sg");
-      [...g.children].forEach((ch, i) => ch.style.setProperty("--i", i + n * 3));
+  // mini status map in the winter card: same routes as the board map, no interaction
+  const bmap = $("#bmap");
+  if (bmap) {
+    const g1 = el("g", { class: "wm__river" }, bmap), g2 = el("g", { class: "wm__roads" }, bmap), g3 = el("g", { class: "wm__routes" }, bmap);
+    RIVERS.forEach((d) => el("path", { d }, g1));
+    ROADS.forEach((d) => el("path", { d }, g2));
+    WINTER.forEach((w) => {
+      const g = el("g", { class: `wm__rt wm--${w.s}` }, g3);
+      el("path", { d: w.d, class: "ln" }, g);
+      const [x, y] = w.pin;
+      el("circle", { cx: x, cy: y, r: 12, class: "pin" }, g);
     });
-    setTimeout(() => $$(".sg", bento).forEach((g) => g.classList.add("in")), reduced ? 0 : 650);
+  }
+  const bento = $(".bento2 .bg");
+  if (bento) {
+    bento.classList.add("sg");
+    [...bento.children].forEach((ch, i) => ch.style.setProperty("--i", i));
+    setTimeout(() => bento.classList.add("in"), reduced ? 0 : 450);
   }
 })();
