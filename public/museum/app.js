@@ -1619,10 +1619,11 @@
         const sub = rest.map((x) => (typeof x === 'string' ? x : x.text)).join(' ').trim();
         const pics = objectPics(o);
         const place = it.city ? `г. ${it.city}` : regionName[regionId] || '';
+        const bridge3d = isBridge(it.t);
         root.innerHTML = `
           <div class="mr-h stag" role="heading" aria-level="2"><i></i><span>${esc(regionName[regionId] || '')}</span><em>/</em><span class="c">${esc(it.city || 'весь регион')}</span></div>
-          <div class="mo-hero stag" style="--s:1"><div class="mo-tilt"><div class="slides"></div></div>
-            ${pics.length ? `<button class="mo-3d" data-gal aria-label="Галерея объекта (${pics.length} фото)">${CUBE_SVG}<small>${pics.length}</small></button>` : ''}</div>
+          <div class="mo-hero stag${bridge3d ? ' is3d' : ''}" style="--s:1"><div class="mo-tilt"><div class="slides"></div></div><div class="mo-3dv"></div>
+            <button class="mo-3d" data-mode aria-label="3D-модель или фото">${CUBE_SVG}<small class="m3">3D</small><small class="mp">${pics.length}</small></button></div>
           <div class="mo-meta stag" style="--s:2">
             <p><img src="${IC('map-marker--white')}" alt="">${esc(place)}</p>
             <p class="nm"><span class="br">${BRIDGE_SVG}</span><span>${esc([textOf(main), sub].filter(Boolean).join(' '))}</span></p>
@@ -1651,13 +1652,22 @@
         });
         hero.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
         root._pics = pics;
+        if (bridge3d) mount3d(hero);
+      };
+      // illustrative 3D bridge, loaded on demand (WebGL; falls back to photos if it fails)
+      const mount3d = (hero) => {
+        const host = $('.mo-3dv', hero);
+        if (!host || host._on) return;
+        host._on = true;
+        import('./bridge3d.js').then((m) => { if (host.isConnected) m.mount(host); }).catch(() => hero.classList.remove('is3d'));
       };
       render();
       root.addEventListener('click', (e) => {
         if (e.target.closest('[data-close]')) return closeTop();
         const s = e.target.closest('[data-step]');
         if (s) { const d = +s.dataset.step; idx = (idx + d + items.length) % items.length; return render(d); }
-        if (e.target.closest('[data-gal]') || e.target.closest('.mo-tilt')) { const p = root._pics || []; if (p.length) lightbox(p.map((src) => ({ src })), 0); }
+        if (e.target.closest('[data-mode]')) { const h = $('.mo-hero', root); h.classList.toggle('is3d'); if (h.classList.contains('is3d')) mount3d(h); return; }
+        if (e.target.closest('.mo-tilt')) { const p = root._pics || []; if (p.length) lightbox(p.map((src) => ({ src })), 0); }
       });
     });
   }
