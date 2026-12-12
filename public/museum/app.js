@@ -1471,7 +1471,7 @@
       if (!sameRegion(reg, id)) return;
       const key = city || '';
       if (!groups.has(key)) groups.set(key, { name: city, build: [], done: [] });
-      groups.get(key)[kind].push(textOf(o.title));
+      groups.get(key)[kind].push({ t: textOf(o.title), o, kind, city });
     };
     D.regionObjects.filter((o) => o.region === id).forEach((o) => add(o, 'build'));
     D.objects.filter((o) => o.region === id).forEach((o) => add(o, 'done'));
@@ -1484,7 +1484,9 @@
       root.classList.add('mr');
       const cities = regionCities(id);
       const rn = regionName[id] || '';
-      const cnt = (arr, br) => arr.filter((t) => isBridge(t) === br).length;
+      const pick = (arr, br) => arr.filter((x) => isBridge(x.t) === br);
+      const cnt = (arr, br) => pick(arr, br).length;
+      const allItems = cities.flatMap((c) => [...c.build, ...c.done]);
       const row = (k, cls, label, n) => `<p data-row="${k}"><i class="${cls}"></i>${label}<b>${n}</b></p>`;
       root.innerHTML = `
         <svg class="mr-map" aria-hidden="true"><g class="all">${D.map.locations.map((l) => `<path class="rg${l.id === id ? ' me' : ''}" d="${l.d}"/>`).join('')}</g></svg>
@@ -1533,7 +1535,12 @@
           <h4>Сейчас на объекте:</h4>${row('a', 'g', 'Человек', String(people).replace(/\B(?=(\d{3})+(?!\d))/g, ' '))}${row('b', 'g', 'Машин', cars)}
           <h4>Строительство</h4>${row('c', 'g', 'Мосты', cnt(c.build, true))}${row('d', 'g', 'Объекты', cnt(c.build, false))}
           <h4 class="lt">Построено и открыто</h4>${row('e', 'r', 'Мосты', cnt(c.done, true))}${row('f', 'r', 'Объекты', cnt(c.done, false))}
-          ${regionItems(id).length ? `<button class="mr-link" data-objs>Объекты региона (${regionItems(id).length}) →</button>` : ''}`;
+          ${allItems.length ? `<button class="mr-link" data-objs>Объекты региона (${allItems.length}) →</button>` : ''}`;
+        // rows with objects open the object screen for that slice
+        const slices = { c: pick(c.build, true), d: pick(c.build, false), e: pick(c.done, true), f: pick(c.done, false) };
+        Object.entries(slices).forEach(([k, arr]) => { const p = $(`[data-row="${k}"]`, side); if (arr.length) { p.classList.add('go'); p._items = arr; } });
+        label._items = [...c.build, ...c.done];
+        label.classList.toggle('go', label._items.length > 0);
         const [px, py] = pts[i];
         const lx = Math.min(W * 0.5, px + W * 0.08), ly = Math.min(H * 0.86, py + H * 0.22);
         $('span', label).textContent = c.name || 'Весь регион';
@@ -1566,7 +1573,91 @@
         if (d) return select(+d.dataset.i);
         if (e.target.closest('[data-close]')) return closeTop();
         const o = e.target.closest('[data-objs]');
-        if (o) openRegion(id, o);
+        if (o) return openObjectM11(id, allItems, 0, o);
+        const g = e.target.closest('.go');
+        if (g && g._items?.length) openObjectM11(id, g._items, 0, g);
+      });
+    });
+  }
+
+  /* ---------------- object screen (m11): hero photo, place/name/MStroy badges, dates + parameters column ---------------- */
+  const BRIDGE_SVG = '<svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 13h30M3 13V8M29 13V8M3 8c4 0 8-6 13-6s9 6 13 6M8 13V6.5M12 13V4M16 13V2.6M20 13V4M24 13V6.5M6 13l-2 6M26 13l2 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const CUBE_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 13.5v21L24 44 7 34.5v-21zM7 13.5 24 23l17-9.5M24 23v21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15.5 8.7 32.5 18.2M32.5 8.7 15.5 18.2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>';
+  const when = (d) => (d == null || d === '' ? '' : typeof d === 'number' || /^\d{4}$/.test(String(d)) ? `${d} г.` : `${fmtISO(d)} г.`);
+  function objectPics(o) {
+    const out = [];
+    [o.image, o.img, ...(o.images || []).map((im) => (typeof im === 'string' ? im : im.src))].forEach((s) => { if (s && !out.includes(s)) out.push(s); });
+    return out;
+  }
+  function objectText(it) {
+    const o = it.o;
+    const lines = (arr) => (arr || []).map((p) => `<li>${Array.isArray(p) ? joinRuns(p) : span(p)}</li>`).join('');
+    let h = '<dl class="mo-dates">';
+    if (o.dates?.from) h += `<div><dt>Начало работ:</dt><dd>${esc(when(o.dates.from))}</dd></div>`;
+    if (o.dates?.to) h += `<div><dt>${it.kind === 'build' ? 'Завершение работ:' : 'Завершение:'}</dt><dd>${esc(when(o.dates.to))}</dd></div>`;
+    if (o.dates?.open) h += `<div><dt>Открытие:</dt><dd>${esc(String(o.dateLabel || fmtISO(o.dates.open)).replace(/\s*\n\s*/g, ' '))}</dd></div>`;
+    h += '</dl>';
+    h += paras(o.topDescs);
+    (o.details || []).forEach((d) => {
+      if (d.title) h += `<h6>${esc(d.title)}:</h6>`;
+      h += paras(d.topDescs);
+      if (d.params?.length) h += `<ul>${lines(d.params)}</ul>`;
+      if (d.materials?.length) h += `<h6>Расход основных материалов:</h6><ul>${lines(d.materials)}</ul>`;
+      h += paras(d.descs);
+    });
+    h += paras(o.descs);
+    return h;
+  }
+  function openObjectM11(regionId, items, start, from) {
+    if (!items.length) return;
+    openPanel('mobj', 'full', from, (root) => {
+      root.classList.add('mo');
+      let idx = start, stopShow = null;
+      const render = (dir = 0) => {
+        const it = items[idx], o = it.o;
+        const [main, ...rest] = Array.isArray(o.title) ? o.title : [o.title];
+        const sub = rest.map((x) => (typeof x === 'string' ? x : x.text)).join(' ').trim();
+        const pics = objectPics(o);
+        const place = it.city ? `г. ${it.city}` : regionName[regionId] || '';
+        root.innerHTML = `
+          <div class="mr-h stag" role="heading" aria-level="2"><i></i><span>${esc(regionName[regionId] || '')}</span><em>/</em><span class="c">${esc(it.city || 'весь регион')}</span></div>
+          <div class="mo-hero stag" style="--s:1"><div class="mo-tilt"><div class="slides"></div></div>
+            ${pics.length ? `<button class="mo-3d" data-gal aria-label="Галерея объекта (${pics.length} фото)">${CUBE_SVG}<small>${pics.length}</small></button>` : ''}</div>
+          <div class="mo-meta stag" style="--s:2">
+            <p><img src="${IC('map-marker--white')}" alt="">${esc(place)}</p>
+            <p class="nm"><span class="br">${BRIDGE_SVG}</span><span>${esc([textOf(main), sub].filter(Boolean).join(' '))}</span></p>
+            <p class="ms"><span class="ring"></span>MStroy на объекте<span class="st ${it.kind === 'build' ? 'b' : 'd'}">${it.kind === 'build' ? 'строится' : 'построен'}</span></p>
+          </div>
+          <div class="mo-text scroll stag" style="--s:3">${objectText(it)}</div>
+          <div class="mo-nav stag" style="--s:4">
+            ${items.length > 1 ? `<button class="pg" data-step="-1" aria-label="Предыдущий объект">${ARW('up')}</button><span><b>${String(idx + 1).padStart(2, '0')}</b> / ${String(items.length).padStart(2, '0')}</span><button class="pg" data-step="1" aria-label="Следующий объект">${ARW('down')}</button>` : ''}
+            <button class="mx-more" data-close><img src="${IC('close')}" alt="">Закрыть</button>
+          </div>`;
+        stopShow = null;
+        slideshow($('.slides', root), pics.length ? pics : ['img/objects/1.jpg'], 4200);
+        if (dir && !RM) {
+          $$('.stag', root).forEach((s) => s.classList.remove('stag'));
+          $('.mo-hero', root).animate([{ opacity: 0, transform: `translateX(${-dir * 60}px) scale(.96)` }, { opacity: 1, transform: 'none' }], { duration: 700, easing: EASE_OUT });
+          $('.mo-text', root).animate([{ opacity: 0, transform: `translateY(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 80, easing: EASE_OUT, fill: 'backwards' });
+          $('.mo-meta', root).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 120, fill: 'backwards' });
+        }
+        // pointer tilt on the hero, like turning a model
+        const hero = $('.mo-hero', root), tilt = $('.mo-tilt', root);
+        hero.addEventListener('pointermove', (e) => {
+          if (RM) return;
+          const r = hero.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          tilt.style.transform = `perspective(1200px) rotateY(${x * 10}deg) rotateX(${-y * 7}deg) scale(1.02)`;
+        });
+        hero.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+        root._pics = pics;
+      };
+      render();
+      root.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close]')) return closeTop();
+        const s = e.target.closest('[data-step]');
+        if (s) { const d = +s.dataset.step; idx = (idx + d + items.length) % items.length; return render(d); }
+        if (e.target.closest('[data-gal]') || e.target.closest('.mo-tilt')) { const p = root._pics || []; if (p.length) lightbox(p.map((src) => ({ src })), 0); }
       });
     });
   }
