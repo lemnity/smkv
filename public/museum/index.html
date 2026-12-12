@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Музей Мостострой-11</title>
+<meta name="description" content="Интерактивная панель музея АО «Мостострой-11»: история, объекты, открытия, география и партнёры.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030a4a">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="fonts/Gilroy-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Gilroy-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/main-bg.jpg" as="image">
+<link rel="stylesheet" href="styles.css">
+<!-- Yandex.Metrika counter (same counter as simakoov.ru) -->
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106950026', 'ym');
+  ym(106950026, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/106950026" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="lg"><img src="img/logo/header-logo.svg" alt=""></div>
+  <div class="bar2"><i id="introBar"></i></div>
+  <small>Музей · интерактивная панель</small>
+</div>
+
+<div class="bg" id="bg" aria-hidden="true">
+  <canvas id="net"></canvas>
+  <div class="dots" id="dots"></div>
+  <div class="scan"></div>
+</div>
+
+<main class="frame" id="frame">
+  <header class="header">
+    <button class="logo" id="logo" aria-label="На главный экран"><img src="img/logo/header-logo.svg" alt="НПС // Мостострой-11"></button>
+    <div class="clock" aria-live="off">
+      <div class="clock-time" id="clockTime"></div>
+      <div class="clock-date" id="clockDate"></div>
+    </div>
+  </header>
+  <section class="stage" id="stage" aria-label="Разделы музея"></section>
+  <div class="actions" id="actions"></div>
+  <p class="hint">Для начала работы с панелью нажмите на интересующий раздел</p>
+</main>
+
+<div class="rotate"><i>⟳</i>Поверните устройство горизонтально — панель музея рассчитана на широкий экран</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
