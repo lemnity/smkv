@@ -154,9 +154,7 @@
     pop.innerHTML = `<b>${b.city}</b><small>${b.role}</small><span>${b.addr}</span><a href="${telHref(b.tel)}">${b.tel}</a>`;
     pop.classList.remove("is-on"); void pop.offsetWidth; pop.classList.add("is-on");
   };
-  gN.addEventListener("mouseover", (e) => { const g = e.target.closest("g"); if (g) focusBranch(g.dataset.i); });
   gN.addEventListener("click", (e) => { const g = e.target.closest("g"); if (g) focusBranch(g.dataset.i); });
-  list.addEventListener("mouseover", (e) => { const li = e.target.closest("li"); if (li && finePointer) focusBranch(li.dataset.i); });
   list.addEventListener("click", (e) => { const btn = e.target.closest(".br__pick"); if (btn) focusBranch(btn.parentElement.dataset.i); });
   focusBranch(0);
 
@@ -228,9 +226,7 @@
       if (card && getComputedStyle(wList).overflowY === "auto") wList.scrollTo({ top: card.offsetTop - wList.offsetTop - 8, behavior: reduced ? "auto" : "smooth" });
     }
   };
-  wgT.addEventListener("mouseover", (e) => { const g = e.target.closest(".wm__rt"); if (g && finePointer) focusWinter(g.dataset.i, true); });
   wgT.addEventListener("click", (e) => { const g = e.target.closest(".wm__rt"); if (g) focusWinter(g.dataset.i, true); });
-  wList.addEventListener("mouseover", (e) => { const li = e.target.closest(".wr"); if (li && finePointer) focusWinter(li.dataset.i); });
   wList.addEventListener("click", (e) => { const li = e.target.closest(".wr"); if (li) focusWinter(li.dataset.i); });
   wList.addEventListener("keydown", (e) => { const li = e.target.closest(".wr"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); focusWinter(li.dataset.i); } });
 
