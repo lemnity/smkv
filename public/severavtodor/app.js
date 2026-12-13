@@ -232,6 +232,20 @@
     focusWinter(target);
   };
   renderBoard("all");
+  /* keep the board height steady while filtering: on phones the list sits under the map, so lock it to the full list height */
+  const mqNarrow = matchMedia("(max-width: 900px)");
+  const lockList = () => {
+    const on = $(".wb__f button[aria-pressed='true']");
+    const f = on ? on.dataset.f : "all";
+    wList.style.minHeight = "";
+    if (!mqNarrow.matches) return;
+    if (f !== "all") renderBoard("all");
+    wList.style.minHeight = wList.offsetHeight + "px";
+    if (f !== "all") renderBoard(f);
+  };
+  lockList();
+  let lockT;
+  addEventListener("resize", () => { clearTimeout(lockT); lockT = setTimeout(lockList, 200); });
   $$(".wb__f button").forEach((b) => b.addEventListener("click", () => {
     $$(".wb__f button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     renderBoard(b.dataset.f);

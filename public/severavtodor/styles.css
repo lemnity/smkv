@@ -1113,3 +1113,30 @@ a.card, .obj, .ct-desk div, .perk, .job, .vac-stat, .wr, .g { transition: transf
 @media (min-width: 901px) {
   .hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(160px, 14vw, 220px); z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.6) 60%, #fff 100%); }
 }
+
+/* ============ v25: winter board edge to edge, no jumps while filtering ============ */
+html { overflow-x: clip; }
+.wb { margin-inline: calc(50% - 50vw); border-radius: 0; padding-block: clamp(36px, 4.4vw, 72px); padding-inline: calc((100vw - min(var(--max), 100vw)) / 2 + var(--gut)); }
+.wb::before { width: 60%; height: 100%; }
+@media (min-width: 901px) {
+  .wb__body .wb__list { contain: size; max-height: none; overflow-y: auto; }
+  .wb__body { grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr); }
+}
+@media (max-width: 900px) {
+  .wm__pop { min-height: 118px; }
+}
+.wb { --mr-r: 0px; }
+@media (prefers-reduced-motion: no-preference) { .wb.mr { clip-path: inset(0 0 0 0); } .wb.mr.in { clip-path: none; } }
+@media (min-width: 901px) {
+  .wb__body .wb__list { -webkit-mask: linear-gradient(180deg, #000 calc(100% - 56px), transparent); mask: linear-gradient(180deg, #000 calc(100% - 56px), transparent); padding-bottom: 40px; }
+}
+
+/* ============ v26: winter is one dark section — title and board on the same ground ============ */
+#winter { position: relative; isolation: isolate; color: #fff; }
+#winter::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -2; background: var(--abyss-2); }
+#winter .lead { color: var(--on-dark); }
+#winter .title { color: #fff; }
+#winter .wb { margin-top: clamp(20px, 2.4vw, 36px); padding-top: 0; background: transparent; overflow: visible; }
+#winter .wb::before { top: calc(-1 * clamp(160px, 14vw, 240px)); height: calc(100% + clamp(160px, 14vw, 240px)); }
+#winter .wb::before { display: none; }
+#winter::after { content: ""; position: absolute; top: 0; right: calc(50% - 50vw); width: 62vw; height: min(760px, 75%); z-index: -1; pointer-events: none; background: url(img/aerial-alley.jpg) center 60%/cover; opacity: .32; -webkit-mask-image: radial-gradient(110% 100% at 100% 0, #000 25%, transparent 72%); mask-image: radial-gradient(110% 100% at 100% 0, #000 25%, transparent 72%); }
