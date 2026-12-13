@@ -1158,3 +1158,5 @@ html { overflow-x: clip; }
 #chronicle .title { color: #fff; }
 #chronicle .lead { color: var(--on-dark); }
 #winter { padding-bottom: 0; }
+/* 2474 km film opens the winter chapter: short lead-in from Directions, framed end before the dark board */
+#directions:has(+ .film) { padding-bottom: clamp(24px, 3vw, 48px); }
