@@ -37,8 +37,8 @@
       <a href="#winter">Зимники и переправы</a>
       <a href="#report">Сообщить о проблеме</a>
       <a href="#production">Производство и техника</a>
-      <a href="#chronicle">Фотохроника</a>
       <a href="#objects">Объекты</a>
+      <a href="#chronicle">Фотохроника</a>
       <a href="#vacancies">Вакансии</a>
       <a href="#contacts">Контакты и филиалы</a>
     </nav>
@@ -142,7 +142,7 @@
 <section class="block wrap" id="winter" aria-labelledby="win-title">
   <div class="head2">
     <h2 class="title rv" id="win-title">Зимники и ледовые переправы</h2>
-    <p class="lead rv">Ситуация на дорогах по данным диспетчерской. Яма, занос, сбитый знак — звоните или оставьте сообщение, дежурный мастер выедет.</p>
+    <p class="lead rv">Компания содержит 2474&nbsp;км автозимников и ледовых переправ — для многих посёлков Югры это единственная дорога до весны. Состояние участков — по данным диспетчерской.</p>
   </div>
   <div class="wb">
     <div class="wb__head">
@@ -167,15 +167,23 @@
       </figure>
       <ul class="wb__list" id="wtList" aria-live="polite"></ul>
     </div>
+    <p class="wb__ice">Ледовые переправы через Обь и Иртыш намораживаем, проверяем толщину льда и держим открытыми, пока это безопасно.</p>
     <p class="wb__note">Первый участок — из сводки компании от 10 декабря. Остальные отмечены как образец: так будет выглядеть табло с данными диспетчерской. Положение участков на схеме условное.</p>
   </div>
+</section>
 
-  <div class="rep" id="report">
+<!-- REPORT -->
+<section class="block wrap" id="report" aria-labelledby="rep-title">
+  <div class="head2">
+    <h2 class="title rv" id="rep-title">Сообщить о проблеме на дороге</h2>
+    <p class="lead rv">Яма, занос, сбитый знак — опишите, что случилось и где. Сообщение уйдёт дежурному диспетчеру, мастер выедет на место.</p>
+  </div>
+  <div class="rep">
     <div class="rep-intro">
-      <h3>Сообщить о проблеме на дороге</h3>
-      <p>Опишите, что случилось и где. Сообщение уйдёт дежурному диспетчеру.</p>
+      <h3>Срочно — по телефону</h3>
+      <p>Если на дороге опасно, звоните: дежурный диспетчер на связи круглосуточно.</p>
       <div class="rep-call">
-        <small>Срочно — звоните, круглосуточно</small>
+        <small>Диспетчерская, круглосуточно</small>
         <a class="rep-tel" href="tel:+73462224849">+7 (3462) 22-48-49</a>
         <a class="rep-gu" href="https://pos.gosuslugi.ru/" target="_blank" rel="noopener">Или через Госуслуги</a>
       </div>
@@ -197,20 +205,6 @@
       <div class="full"><button class="btn btn--green" type="submit">Отправить диспетчеру</button></div>
       <p class="done" id="repDone" hidden>Сообщение принято в <span id="doneTime"></span>. Диспетчер перезвонит, если понадобится уточнить. Это концепт: на самом деле сообщение никуда не отправлено.</p>
     </form>
-  </div>
-</section>
-
-<!-- CHAPTER: winter roads film -->
-<section class="film" id="film" aria-label="Автозимники">
-  <div class="film__pin">
-    <div class="film__frame">
-      <video muted loop playsinline preload="none" poster="video/forest.jpg" aria-hidden="true"><source src="video/forest.mp4" type="video/mp4"></video>
-    </div>
-    <div class="film__copy wrap">
-      <p class="film__k">Когда приходит зима</p>
-      <p class="film__big"><b data-count="2474">2474</b> км</p>
-      <p class="film__t">автозимников и ледовых переправ содержит компания. Для многих посёлков Югры это единственная дорога до весны.</p>
-    </div>
   </div>
 </section>
 
@@ -264,10 +258,19 @@
   </div>
 </section>
 
+<!-- OBJECTS -->
+<section class="block wrap" id="objects" aria-labelledby="obj-title">
+  <div class="head2">
+    <h2 class="title rv" id="obj-title">Объекты</h2>
+    <p class="lead rv">Крупные объекты компании последних лет: строительство, реконструкция и ремонт.</p>
+  </div>
+  <ul class="objs" id="objs"></ul>
+</section>
+
 <!-- CHRONICLE -->
 <section class="block wrap" id="chronicle" aria-labelledby="chr-title">
   <div class="head2">
-    <h2 class="title rv" id="chr-title">Фотохроника</h2>
+    <h2 class="title rv" id="chr-title">Фотохроника: Югорский мост</h2>
     <p class="lead rv">Ремонт покрытия Югорского моста через Обь, август 2013 года. Работали в том числе ночью, чтобы не перекрывать движение днём.</p>
   </div>
   <div class="gallery strip" id="gallery">
@@ -278,24 +281,6 @@
     <div class="g"><button type="button" data-i="4" aria-label="Открыть фото: катки ночью"><img src="img/w6.jpg" alt="Катки уплотняют покрытие на мосту ночью" width="500" height="750" loading="lazy"></button><div class="g-cap"><span class="g-k">Уплотнение</span><span>Катки на свежем асфальте</span></div></div>
     <div class="g"><button type="button" data-i="5" aria-label="Открыть фото: самосвал и рабочие ночью"><img src="img/w5.jpg" alt="Самосвал и рабочие на мосту ночью" width="500" height="333" loading="lazy"></button><div class="g-cap"><span class="g-k">Ночная смена</span><span>Подвоз смеси</span></div></div>
     <div class="g"><button type="button" data-i="6" aria-label="Открыть фото: легковая машина проезжает мимо работ"><img src="img/w3.jpg" alt="Легковая машина проезжает по мосту мимо дорожных работ" width="500" height="750" loading="lazy" style="object-position:center 70%"></button><div class="g-cap"><span class="g-k">Без перекрытия</span><span>Движение по мосту не останавливали</span></div></div>
-  </div>
-</section>
-
-<!-- OBJECTS -->
-<section class="block wrap" id="objects" aria-labelledby="obj-title">
-  <div class="head2">
-    <h2 class="title rv" id="obj-title">Объекты</h2>
-    <p class="lead rv">Крупные объекты компании последних лет: строительство, реконструкция и ремонт.</p>
-  </div>
-  <ul class="objs" id="objs"></ul>
-</section>
-
-<!-- CHAPTER: ice -->
-<section class="ice" aria-labelledby="ice-title">
-  <img src="img/ice.jpg" alt="" width="1600" height="981" loading="lazy">
-  <div class="wrap ice__copy">
-    <h2 class="ice__t rv" id="ice-title">Реки зимой становятся дорогами</h2>
-    <p class="rv">Ледовые переправы через Обь и Иртыш намораживаем, проверяем толщину льда и держим открытыми, пока это безопасно.</p>
   </div>
 </section>
 
