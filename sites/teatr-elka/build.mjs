@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '../../public/teatr-elka');
-const ORDER = ['header', 'hero', 'pushka', 'afisha', 'team', 'partner', 'footer'];
+const ORDER = ['header', 'hero', 'afisha', 'pushka', 'team', 'partner', 'footer'];
 // superseded engines stay on disk but are never loaded (the journey world replaces them)
 const SKIP = new Set(['hero.module.js', 'world.module.js']);
 

@@ -3,8 +3,10 @@
    A festive New Year's night. One fixed canvas (.world-canvas) sits behind the
    page; scroll flies the camera through six locations, one per DOM section:
      0 #hero     Заснеженный лес          3 #team     Фойе и гардероб
-     1 #pushka   Театральная площадь      4 #partner  Зрительный зал
-     2 #afisha   Улица пяти площадок      5 #contact  Сцена
+     1 #afisha   Театральная площадь      4 #partner  Зрительный зал
+     2 #pushka   Улица пяти площадок      5 #contact  Сцена
+   (the afisha comes right after the hero; its venue stage sits at its end, so the camera is already
+    flying into the street of five venues while the globes light their buildings)
    API   window.Journey = { ready: Promise, ok, progress (0..5), location (0..5) }
          window 'journey:location' {index, name} on every change
          listens to window 'te:venue' {index} (the street building lights up)
@@ -16,8 +18,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const LOCS = [
   { id: 'hero', name: 'Заснеженный лес' },
-  { id: 'pushka', name: 'Театральная площадь' },
-  { id: 'afisha', name: 'Улица пяти площадок' },
+  { id: 'afisha', name: 'Театральная площадь' },
+  { id: 'pushka', name: 'Улица пяти площадок' },
   { id: 'team', name: 'Фойе' },
   { id: 'partner', name: 'Зрительный зал' },
   { id: 'contact', name: 'Сцена' },
@@ -125,7 +127,7 @@ async function World(THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPas
   const rr = (a, b) => a + R() * (b - a);
   const FY = 1.2;                         // interior floor level (top of the theatre steps)
   const small = innerWidth < 760;
-  const Q = { snow: small ? 3200 : 6500, bokeh: small ? 70 : 140, fw: small ? 2600 : 4200 };
+  const Q = { snow: small ? 3200 : 6500, bokeh: small ? 34 : 64, fw: small ? 2600 : 4200 };   // calmer air: fewer bokeh orbs
 
   /* ---------------------------------------------------------------- renderer */
   const canvas = document.createElement('canvas');
@@ -1571,10 +1573,10 @@ async function World(THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPas
     }
     return { update };
   }
-  const confetti = makeConfetti({ n: small ? 260 : 480, box: [115, 145, 3, 20, -201, -184], floor: FY + 1.35, parent: G.stage,
+  const confetti = makeConfetti({ n: small ? 120 : 220, box: [115, 145, 3, 20, -201, -184], floor: FY + 1.35, parent: G.stage,
     cols: ['#E8384F', '#1FA36B', '#FFC94D', '#FFE7B0', '#5AA8FF', '#FF7AA8'] });
   // gold confetti drifting near the hero camera; DOF turns the closest into bokeh
-  const heroConfetti = makeConfetti({ n: small ? 120 : 220, box: [-11, 11, 0.3, 11, -52, -38], parent: G.outdoor, fall: 0.6, w: 0.13, h: 0.08,
+  const heroConfetti = makeConfetti({ n: small ? 40 : 80, box: [-11, 11, 0.3, 11, -52, -38], parent: G.outdoor, fall: 0.6, w: 0.13, h: 0.08,
     glow: '#FFC266', emi: 0.9, cols: ['#FFD27A', '#F4B640', '#FFE9B8', '#E8A030', '#FFF2D0', '#D9A441'] });
   /* sparklers stuck in snow drifts at the stage edge */
   const sparkPts = [[124.5, FY + 1.3 + 1.1, -184.8], [135.5, FY + 1.3 + 1.1, -184.8], [120.5, FY + 1.3 + 1.0, -189.5], [139.5, FY + 1.3 + 1.0, -189.5]];
@@ -1944,19 +1946,18 @@ async function World(THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPas
     // fireworks
     if (!reduce) {
       if (introAt != null && introQ.length && cur < 1 && time - introAt > introQ[0][0]) { const [, x, z, y, sc] = introQ.shift(); FW.launch(x, z, y, sc); }
-      if (cur < 2.6) {
+      if (cur < 1.6) {   // auto salute over the hero and the square only; the street stays calm
         if (introAt != null) nextAuto -= dt;
         if (nextAuto <= 0) {
           const L = clamp(Math.round(cur), 0, 2), [xr, zr] = AUTO_SPOTS[L];
           if (cur < 0.6) {   // hero: bursts flank the title lockup over the roof, alternating sides
             heroSide = -heroSide; const x = heroSide * rr(18, 48);
             FW.launch(x, rr(zr[0], zr[1]), rr(36, 54), 1.9);
-            if (Math.random() < 0.25) FW.launch(-x * rr(0.6, 1), rr(zr[0], zr[1]), rr(44, 60), 1.5);
-            nextAuto = rr(1.5, 3.0);
+            if (Math.random() < 0.1) FW.launch(-x * rr(0.6, 1), rr(zr[0], zr[1]), rr(44, 60), 1.5);
+            nextAuto = rr(3.5, 6.5);
           } else {
             FW.launch(rr(xr[0], xr[1]), rr(zr[0], zr[1]), rr(32, 50), 1.3);
-            if (Math.random() < 0.3) FW.launch(rr(xr[0], xr[1]), rr(zr[0], zr[1]), rr(30, 46));
-            nextAuto = rr(1.3, 2.8);
+            nextAuto = rr(5, 9);
           }
         }
       }

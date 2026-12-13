@@ -35,14 +35,14 @@ html.te-loading,html.te-loading body{overflow:hidden}
 @keyframes teFade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.te-loader__title,.te-loader__pct{animation:none;opacity:1}.te-loader__line,.te-loader__star,.te-loader__lights circle{transition:none}}
 </style>
-<link rel="stylesheet" href="css/base.css?v=mxm2rqnk">
-<link rel="stylesheet" href="css/header.css?v=mxm2rqnk">
-<link rel="stylesheet" href="css/hero.css?v=mxm2rqnk">
-<link rel="stylesheet" href="css/pushka.css?v=mxm2rqnk">
-<link rel="stylesheet" href="css/afisha.css?v=mxm2rqnk">
-<link rel="stylesheet" href="css/team.css?v=mxm2rqnk">
-<link rel="stylesheet" href="css/partner.css?v=mxm2rqnk">
-<link rel="stylesheet" href="css/footer.css?v=mxm2rqnk">
+<link rel="stylesheet" href="css/base.css?v=mxm5cac4">
+<link rel="stylesheet" href="css/header.css?v=mxm5cac4">
+<link rel="stylesheet" href="css/hero.css?v=mxm5cac4">
+<link rel="stylesheet" href="css/afisha.css?v=mxm5cac4">
+<link rel="stylesheet" href="css/pushka.css?v=mxm5cac4">
+<link rel="stylesheet" href="css/team.css?v=mxm5cac4">
+<link rel="stylesheet" href="css/partner.css?v=mxm5cac4">
+<link rel="stylesheet" href="css/footer.css?v=mxm5cac4">
 </head>
 <body>
 <div class="te-loader" id="teLoader" role="status" aria-live="polite" aria-label="Загрузка">
@@ -96,8 +96,8 @@ html.te-loading,html.te-loading body{overflow:hidden}
     <a class="hdr__mark" href="#main" aria-label="Театральная Ёлка 2027, в начало страницы"><b>Театральная Ёлка</b><span>2027</span></a>
     <nav class="hdr__nav" aria-label="Разделы">
       <ul>
-        <li><a href="#pushka" data-hdr-link>Пушкинская карта</a></li>
         <li><a href="#afisha" data-hdr-link>Афиша</a></li>
+        <li><a href="#pushka" data-hdr-link>Пушкинская карта</a></li>
         <li><a href="#team" data-hdr-link>Командам</a></li>
         <li><a href="#partner" data-hdr-link>Партнёрам</a></li>
         <li><a href="#contact" data-hdr-link>Контакты</a></li>
@@ -110,15 +110,12 @@ html.te-loading,html.te-loading body{overflow:hidden}
   </div>
   <div class="hdr__menu" id="hdr-menu" inert data-hdr-menu>
     <nav class="hdr__menu-in" aria-label="Разделы">
-      <a href="#pushka" style="--i:0" data-hdr-link>Пушкинская карта</a>
-      <a href="#afisha" style="--i:1" data-hdr-link>Пять сцен</a>
+      <a href="#afisha" style="--i:0" data-hdr-link>Афиша</a>
+      <a href="#pushka" style="--i:1" data-hdr-link>Пушкинская карта</a>
       <a href="#team" style="--i:2" data-hdr-link>Командам</a>
       <a href="#partner" style="--i:3" data-hdr-link>Партнёрам</a>
       <a href="#contact" style="--i:4" data-hdr-link>Контакты</a>
     </nav>
-    <div class="hdr__menu-foot">
-      <a class="cta" href="https://kto72.ru/" target="_blank" rel="noopener">Купить билеты на kto72.ru</a>
-    </div>
   </div>
 </header>
 <main id="main">
@@ -160,7 +157,7 @@ html.te-loading,html.te-loading body{overflow:hidden}
     <p class="hero__lead">Встречаем Новый год с&nbsp;ТКТО. Большие события, самые яркие встречи, эмоции и&nbsp;праздник на&nbsp;пяти сценах Тюмени и&nbsp;Тобольска.</p>
     <div class="hero__actions">
       <a class="cta" href="#afisha">Смотреть афишу</a>
-      <a class="hero__link" href="#team">Праздник для команды</a>
+      <a class="link hero__link" href="#team">Праздник для команды</a>
     </div>
     <div class="hero__count" role="timer" aria-label="Обратный отсчёт до Нового 2027 года" data-hero-count>
       <p class="hero__count-label">До Нового года</p>
@@ -174,61 +171,11 @@ html.te-loading,html.te-loading body{overflow:hidden}
     </div>
   </div>
 </section>
-<section class="pushka" id="pushka" aria-labelledby="pushkaTitle" data-pushka>
-  <div class="pushka__inner wrap">
-    <h2 class="pushka__title" id="pushkaTitle" data-pushka-title>
-      <span class="pushka__t1">Просто</span>
-      <span class="pushka__t2">пушка!</span>
-    </h2>
-
-    <div class="pushka__stage" data-pushka-stage>
-      <button class="pushka__card" type="button" data-pushka-card aria-pressed="false" aria-label="Пушкинская карта. Нажмите, чтобы перевернуть">
-        <span class="pushka__shadow" aria-hidden="true"></span>
-        <span class="pushka__tilt" data-pushka-tilt>
-          <span class="pushka__face pushka__face--front">
-            <canvas class="pushka__art" data-pushka-face aria-hidden="true"></canvas>
-            <span class="pushka__glare" aria-hidden="true"></span>
-          </span>
-          <span class="pushka__face pushka__face--back">
-            <span class="pushka__stripe" aria-hidden="true"></span>
-            <span class="pushka__zero">0&nbsp;₽</span>
-            <span class="pushka__back-main">Билеты за&nbsp;счёт федерального бюджета</span>
-            <span class="pushka__back-sub">Для молодёжи от&nbsp;14 до&nbsp;22&nbsp;лет</span>
-            <span class="pushka__stamp" aria-hidden="true">Бесплатно!</span>
-            <span class="pushka__glare" aria-hidden="true"></span>
-          </span>
-        </span>
-      </button>
-      <p class="pushka__hint" aria-hidden="true">Нажмите на&nbsp;карту, чтобы перевернуть</p>
-    </div>
-
-    <div class="pushka__copy ice">
-      <p class="pushka__lead">Для молодёжи от&nbsp;14 до&nbsp;22&nbsp;лет новогодние спектакли и&nbsp;концерты ТКТО идут по&nbsp;Пушкинской карте. Билеты за&nbsp;счёт федерального бюджета, для вас&nbsp;— бесплатно.</p>
-
-      <ol class="pushka__steps" data-pushka-steps>
-        <li class="pushka__step">
-          <span class="pushka__num" aria-hidden="true">1</span>
-          <p>Оформите Пушкинскую карту в&nbsp;«Госуслугах»</p>
-        </li>
-        <li class="pushka__step">
-          <span class="pushka__num" aria-hidden="true">2</span>
-          <p>Выберите спектакль, концерт или шоу на&nbsp;одной из&nbsp;пяти сцен ТКТО</p>
-        </li>
-        <li class="pushka__step">
-          <span class="pushka__num" aria-hidden="true">3</span>
-          <p>Оплатите билет картой</p>
-        </li>
-      </ol>
-
-      <a class="cta pushka__buy" data-confetti href="https://kto72.ru/" target="_blank" rel="noopener">Купить билет на kto72.ru<span class="vh"> (откроется в новой вкладке)</span></a>
-    </div>
-  </div>
-</section>
 <section class="afisha" id="afisha" aria-labelledby="afishaTitle" data-afisha>
   <div class="afisha__inner wrap">
-    <header class="afisha__head">
-      <h2 class="afisha__title" id="afishaTitle"><span class="afisha__t1">Пять</span> <span class="afisha__t2">сцен</span></h2>
-      <p class="afisha__lead">Ёлка идёт сразу в&nbsp;пяти залах Тюмени и&nbsp;Тобольска. Выберите свою сцену&nbsp;— новогоднее расписание и&nbsp;билеты ждут на&nbsp;<a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">kto72.ru</a>.</p>
+    <header class="afisha__head sec-head">
+      <h2 class="afisha__title sec-h" id="afishaTitle"><span class="sec-h__a">Новогодняя</span> <span class="sec-h__b">афиша</span></h2>
+      <p class="afisha__lead sec-lead">Спектакли, концерты и&nbsp;шоу на&nbsp;пяти сценах Тюмени и&nbsp;Тобольска. Выберите площадку и&nbsp;дату, билеты&nbsp;— на&nbsp;kto72.ru.</p>
     </header>
 
     <div class="afisha__bill" data-afisha-bill>
@@ -265,17 +212,16 @@ html.te-loading,html.te-loading body{overflow:hidden}
       <ul class="afisha__grid" data-afisha-grid></ul>
       <p class="afisha__empty" hidden data-afisha-empty>На эти даты здесь ничего нет: выберите другую площадку или дату.</p>
       <div class="afisha__foot">
-        <button type="button" class="afisha__more" hidden data-afisha-more>Показать ещё</button>
+        <button type="button" class="afisha__more btn2" hidden data-afisha-more>Показать ещё</button>
         <a class="link afisha__all" href="https://kto72.ru/" target="_blank" rel="noopener">Всё расписание на kto72.ru</a>
       </div>
       <p class="afisha__note" data-afisha-note></p>
     </div>
 
-    <h3 class="afisha__sub">Площадки</h3>
+    <h3 class="afisha__sub sub-h">Пять сцен Ёлки</h3>
     <div class="scenes" data-venues>
       <svg class="scenes__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="gArc" d="M24.5 124 A80 80 0 1 1 175.5 124"/></defs></svg>
       <div class="scenes__stage">
-        <div class="scenes__bokeh scenes__bokeh--far" aria-hidden="true"></div>
         <div class="scenes__beam" aria-hidden="true"></div>
         <div class="scenes__floor" aria-hidden="true"></div>
         <div class="scenes__ring" role="tablist" aria-label="Площадки">
@@ -286,7 +232,6 @@ html.te-loading,html.te-loading body{overflow:hidden}
           <button type="button" class="sglobe" role="tab" id="venueTab4" aria-selected="false" aria-controls="venueInfo4" tabindex="-1" data-venue="4"><img class="sglobe__img" src="img/venues/4-tobolsk.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><img class="sglobe__mirror" src="img/venues/4-tobolsk.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><span class="sglobe__name"><span class="sglobe__full">Тобольский драматический</span><span class="sglobe__short" aria-hidden="true">Тобольск</span></span></button>
         </div>
         <div class="scenes__front" aria-hidden="true"><div class="scenes__dome"><canvas class="scenes__snow"></canvas><svg class="scenes__lettering" viewBox="0 0 200 200" focusable="false"><text class="scenes__arc is-on" data-scene="0" style="font-size:10.6px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТЮМЕНСКИЙ БОЛЬШОЙ ДРАМАТИЧЕСКИЙ</textPath></text><text class="scenes__arc" data-scene="1" style="font-size:12.4px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТЮМЕНСКАЯ ФИЛАРМОНИЯ</textPath></text><text class="scenes__arc" data-scene="2" style="font-size:12.4px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТЮМЕНСКИЙ ТЕАТР КУКОЛ</textPath></text><text class="scenes__arc" data-scene="3" style="font-size:11.8px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ДВОРЕЦ КУЛЬТУРЫ «НЕФТЯНИК»</textPath></text><text class="scenes__arc" data-scene="4" style="font-size:12.0px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТОБОЛЬСКИЙ ДРАМАТИЧЕСКИЙ</textPath></text></svg></div></div>
-        <div class="scenes__bokeh scenes__bokeh--near" aria-hidden="true"></div>
         <button type="button" class="scenes__arrow scenes__arrow--prev" aria-label="Предыдущая площадка" data-step="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="scenes__arrow scenes__arrow--next" aria-label="Следующая площадка" data-step="1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
@@ -296,7 +241,7 @@ html.te-loading,html.te-loading body{overflow:hidden}
             <h4 class="vcard__name">Большой драматический</h4>
             <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Тюменский Большой драматический театр: драма на&nbsp;большой сцене.</p>
             <p class="vcard__sum" data-venue-sum="0"></p>
-            <div class="vcard__acts" data-venue-acts="0"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/teatrtkto" target="_blank" rel="noopener">ВКонтакте</a></p></div>
+            <div class="vcard__acts" data-venue-acts="0"></div>
           </div>
           <ul class="vcard__posters" data-venue-posters="0"></ul>
         </div>
@@ -305,7 +250,7 @@ html.te-loading,html.te-loading body{overflow:hidden}
             <h4 class="vcard__name">Филармония</h4>
             <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Тюменская филармония: музыка, концерты в&nbsp;зале филармонии.</p>
             <p class="vcard__sum" data-venue-sum="1"></p>
-            <div class="vcard__acts" data-venue-acts="1"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/tyumenphilharmonic" target="_blank" rel="noopener">ВКонтакте</a></p></div>
+            <div class="vcard__acts" data-venue-acts="1"></div>
           </div>
           <ul class="vcard__posters" data-venue-posters="1"></ul>
         </div>
@@ -314,7 +259,7 @@ html.te-loading,html.te-loading body{overflow:hidden}
             <h4 class="vcard__name">Театр кукол</h4>
             <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Тюменский театр кукол: кукольные спектакли.</p>
             <p class="vcard__sum" data-venue-sum="2"></p>
-            <div class="vcard__acts" data-venue-acts="2"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/kukli.kto72" target="_blank" rel="noopener">ВКонтакте</a></p></div>
+            <div class="vcard__acts" data-venue-acts="2"></div>
           </div>
           <ul class="vcard__posters" data-venue-posters="2"></ul>
         </div>
@@ -323,7 +268,7 @@ html.te-loading,html.te-loading body{overflow:hidden}
             <h4 class="vcard__name">ДК «Нефтяник»</h4>
             <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Дворец культуры «Нефтяник»: концерты и&nbsp;шоу-программы.</p>
             <p class="vcard__sum" data-venue-sum="3"></p>
-            <div class="vcard__acts" data-venue-acts="3"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club112508757" target="_blank" rel="noopener">ВКонтакте</a></p></div>
+            <div class="vcard__acts" data-venue-acts="3"></div>
           </div>
           <ul class="vcard__posters" data-venue-posters="3"></ul>
         </div>
@@ -332,7 +277,7 @@ html.te-loading,html.te-loading body{overflow:hidden}
             <h4 class="vcard__name">Тобольский драматический</h4>
             <p class="vcard__desc"><span class="vcard__city">Тобольск</span> Тобольский драматический театр: драма в&nbsp;Тобольске.</p>
             <p class="vcard__sum" data-venue-sum="4"></p>
-            <div class="vcard__acts" data-venue-acts="4"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club20278120" target="_blank" rel="noopener">ВКонтакте</a></p></div>
+            <div class="vcard__acts" data-venue-acts="4"></div>
           </div>
           <ul class="vcard__posters" data-venue-posters="4"></ul>
         </div>
@@ -340,15 +285,64 @@ html.te-loading,html.te-loading body{overflow:hidden}
     </div>
   </div>
 </section>
-<section class="team" id="team" aria-labelledby="teamTitle">
-  <div class="wrap">
-    <header class="team__head">
-      <h2 class="team__title" id="teamTitle"><span class="team__t1">Незабываемый праздник</span> <span class="team__t2">для&nbsp;вашей команды</span></h2>
-      <p class="team__lead">Поход на&nbsp;спектакль, концерт, шоу&#8209;программу и&nbsp;экскурсию&nbsp;— досуг премиум&#8209;класса. Групповые заявки принимаем от&nbsp;10&nbsp;человек.</p>
+<section class="pushka" id="pushka" aria-labelledby="pushkaTitle" data-pushka>
+  <div class="pushka__inner wrap">
+    <header class="pushka__head sec-head">
+      <h2 class="pushka__title sec-h" id="pushkaTitle" data-pushka-title><span class="sec-h__a">Просто</span> <span class="sec-h__b">пушка!</span></h2>
+      <p class="pushka__lead sec-lead">Для молодёжи от&nbsp;14 до&nbsp;22&nbsp;лет новогодние спектакли и&nbsp;концерты ТКТО идут по&nbsp;Пушкинской карте. Билеты за&nbsp;счёт федерального бюджета, для вас&nbsp;— бесплатно.</p>
     </header>
 
-    <form class="team__form" novalidate data-team-form>
-      <div class="team__count ice">
+    <div class="pushka__stage" data-pushka-stage>
+      <button class="pushka__card" type="button" data-pushka-card aria-pressed="false" aria-label="Пушкинская карта. Нажмите, чтобы перевернуть">
+        <span class="pushka__shadow" aria-hidden="true"></span>
+        <span class="pushka__tilt" data-pushka-tilt>
+          <span class="pushka__face pushka__face--front">
+            <canvas class="pushka__art" data-pushka-face aria-hidden="true"></canvas>
+            <span class="pushka__glare" aria-hidden="true"></span>
+          </span>
+          <span class="pushka__face pushka__face--back">
+            <span class="pushka__stripe" aria-hidden="true"></span>
+            <span class="pushka__zero">0&nbsp;₽</span>
+            <span class="pushka__back-main">Билеты за&nbsp;счёт федерального бюджета</span>
+            <span class="pushka__back-sub">Для молодёжи от&nbsp;14 до&nbsp;22&nbsp;лет</span>
+            <span class="pushka__stamp" aria-hidden="true">Бесплатно!</span>
+            <span class="pushka__glare" aria-hidden="true"></span>
+          </span>
+        </span>
+      </button>
+      <p class="pushka__hint" aria-hidden="true">Нажмите на&nbsp;карту, чтобы перевернуть</p>
+    </div>
+
+    <div class="pushka__copy ice">
+      <h3 class="sub-h">Как купить билет</h3>
+      <ol class="pushka__steps" data-pushka-steps>
+        <li class="pushka__step">
+          <span class="pushka__num" aria-hidden="true">1</span>
+          <p>Оформите Пушкинскую карту в&nbsp;«Госуслугах»</p>
+        </li>
+        <li class="pushka__step">
+          <span class="pushka__num" aria-hidden="true">2</span>
+          <p>Выберите спектакль, концерт или шоу в&nbsp;<a class="link" href="#afisha">афише</a></p>
+        </li>
+        <li class="pushka__step">
+          <span class="pushka__num" aria-hidden="true">3</span>
+          <p>Оплатите билет картой</p>
+        </li>
+      </ol>
+
+      <a class="cta pushka__buy" href="https://kto72.ru/" target="_blank" rel="noopener">Купить билет на kto72.ru<span class="vh"> (откроется в новой вкладке)</span></a>
+    </div>
+  </div>
+</section>
+<section class="team" id="team" aria-labelledby="teamTitle">
+  <div class="wrap">
+    <header class="team__head sec-head">
+      <h2 class="team__title sec-h" id="teamTitle"><span class="sec-h__a">Незабываемый праздник</span> <span class="sec-h__b">для&nbsp;вашей команды</span></h2>
+      <p class="team__lead sec-lead">Поход на&nbsp;спектакль, концерт, шоу&#8209;программу и&nbsp;экскурсию&nbsp;— досуг премиум&#8209;класса. Групповые заявки принимаем от&nbsp;10&nbsp;человек.</p>
+    </header>
+
+    <form class="team__form ice" novalidate data-team-form>
+      <div class="team__count">
         <div class="team__dial">
           <label class="team__ask" for="teamGuests">Сколько вас будет?</label>
           <div class="team__numrow" aria-hidden="true">
@@ -369,8 +363,7 @@ html.te-loading,html.te-loading body{overflow:hidden}
       </div>
 
       <div class="team__body">
-        <div class="team__card ice" data-team-card>
-          <h3 class="team__card-title">Корпоративные заявки</h3>
+        <div class="team__card" data-team-card>
           <div class="team__fields">
             <div class="team__field team__field--wide">
               <label for="teamVenue">Площадка</label>
@@ -417,17 +410,11 @@ html.te-loading,html.te-loading body{overflow:hidden}
             </div>
             <div class="team__send">
               <button class="cta team__submit" type="submit">Отправить заявку</button>
+              <p class="team__note">Заявка уйдёт письмом из&nbsp;вашей почты&nbsp;— у&nbsp;вас останется копия переписки.</p>
               <p class="team__status" role="status" aria-live="polite" data-team-status></p>
             </div>
           </div>
         </div>
-
-        <aside class="team__aside" aria-label="Контакт по групповым заявкам">
-          <p class="team__aside-lead">По вопросам сотрудничества&nbsp;— Лилия Плетнева</p>
-          <a class="team__tel" href="tel:+79129206888">+7 912 920-68-88</a>
-          <a class="link team__mail" href="mailto:liliyapletneva@mail.ru">liliyapletneva@mail.ru</a>
-          <p class="team__aside-note">Заявка уходит письмом из&nbsp;вашей почты&nbsp;— так у&nbsp;вас останется копия переписки.</p>
-        </aside>
       </div>
     </form>
   </div>
@@ -442,23 +429,30 @@ html.te-loading,html.te-loading body{overflow:hidden}
       <span class="partner__line" data-rest="700" aria-hidden="true">Вас увидят!</span>
     </h2>
 
-    <div class="partner__try">
-      <label class="partner__try-label" for="partnerName">Как называется ваша компания?</label>
-      <input class="partner__input" id="partnerName" type="text" maxlength="60" autocomplete="organization" placeholder="Напишите — и оно появится на занавесе" spellcheck="false" lang="ru">
-    </div>
+    <p class="partner__lead sec-lead">И&nbsp;конечно же, предложение, от&nbsp;которого невозможно отказаться…</p>
 
-    <div class="partner__offer">
-      <p class="partner__offer-text">И&nbsp;конечно же, предложение, от&nbsp;которого невозможно отказаться…</p>
+    <div class="partner__act">
+      <div class="partner__try">
+        <label class="partner__try-label" for="partnerName">Как называется ваша компания?</label>
+        <input class="partner__input" id="partnerName" type="text" maxlength="60" autocomplete="organization" placeholder="Напишите — и оно появится на занавесе" spellcheck="false" lang="ru">
+      </div>
       <button class="cta partner__cta" type="button" data-partner-open>Стать партнёром</button>
     </div>
 
-    <p class="partner__hem">Наши партнёры: здесь будет ваше имя. <button class="partner__link" type="button" data-partner-open>Написать Лилии</button></p>
+    <div class="partner__hem">
+      <h3 class="partner__hem-title sub-h">Наши партнёры</h3>
+      <ul class="partner__logos">
+        <li><img src="img/partners/media-trust.png" alt="Медиа Траст Тюмень" width="313" height="209" loading="lazy" decoding="async"></li>
+        <li><img src="img/partners/tyumenskoe-vremya.png" alt="Тюменское время" width="314" height="209" loading="lazy" decoding="async"></li>
+        <li class="partner__logos-you"><button class="partner__plus" type="button" data-partner-open aria-label="Стать партнёром"><span aria-hidden="true">+</span></button></li>
+      </ul>
+    </div>
   </div>
 
   <dialog class="partner__dlg" id="partnerDlg" aria-labelledby="partnerDlgTitle">
     <div class="partner__dlg-in">
       <form method="dialog"><button class="partner__x" type="submit" aria-label="Закрыть окно">×</button></form>
-      <p class="partner__dlg-wow" id="partnerDlgTitle">Вот это да! Настоящее волшебство! Чудеса существуют! Бегом за&nbsp;билетами!</p>
+      <p class="partner__dlg-wow" id="partnerDlgTitle">Вот это да! Настоящее волшебство! Чудеса существуют!</p>
       <p class="partner__dlg-text">Расскажите о&nbsp;своей компании Лилии Плетневой&nbsp;— она ответит на&nbsp;вопросы о&nbsp;партнёрстве с&nbsp;Театральной Ёлкой.</p>
       <div class="partner__dlg-act">
         <a class="cta partner__dlg-mailbtn" href="mailto:liliyapletneva@mail.ru" data-partner-mail autofocus>Написать Лилии</a>
@@ -472,11 +466,6 @@ html.te-loading,html.te-loading body{overflow:hidden}
 <footer class="foot" id="contact" aria-labelledby="footBye">
   <div class="foot__stage wrap">
     <p class="foot__bye" id="footBye"><span class="vh">До встречи в театре</span><span class="foot__kin" aria-hidden="true" data-foot-kin><span class="foot__k1">До встречи</span> <span class="foot__k2">в театре</span></span></p>
-    <a class="foot__game ice" href="http://newyeartkto.tilda.ws/game" target="_blank" rel="noopener">
-      <span class="foot__ball" aria-hidden="true"></span>
-      <span class="foot__game-text">Для самых любопытных и&nbsp;любящих подарки</span>
-      <span class="foot__game-go">Открыть игру<span class="vh"> (откроется в новой вкладке)</span></span>
-    </a>
   </div>
 
   <div class="foot__base">
@@ -485,28 +474,28 @@ html.te-loading,html.te-loading body{overflow:hidden}
         <div class="foot__col foot__col--brand">
           <p class="foot__brand"><b>Театральная Ёлка</b> <span>2027</span></p>
           <p class="foot__tag">Встречаем Новый год с&nbsp;ТКТО. Большие события, самые яркие встречи, эмоции и&nbsp;праздник.</p>
-          <a class="cta foot__cta" href="https://kto72.ru/" target="_blank" rel="noopener">Смотреть расписание на kto72.ru<span class="vh"> (откроется в новой вкладке)</span></a>
+          <a class="foot__game" href="http://newyeartkto.tilda.ws/game" target="_blank" rel="noopener"><span class="foot__ball" aria-hidden="true"></span><span><span class="foot__game-text">Для самых любопытных и&nbsp;любящих подарки</span> <span class="link foot__game-go">Открыть игру</span><span class="vh"> (откроется в новой вкладке)</span></span></a>
         </div>
         <nav class="foot__col" aria-label="Площадки во ВКонтакте">
           <p class="foot__h">Пять сцен Ёлки во&nbsp;ВКонтакте</p>
           <ul class="foot__list">
-            <li><a class="foot__a" href="https://vk.com/teatrtkto" target="_blank" rel="noopener">Тюменский Большой драматический театр</a></li>
-            <li><a class="foot__a" href="https://vk.com/tyumenphilharmonic" target="_blank" rel="noopener">Тюменская филармония</a></li>
-            <li><a class="foot__a" href="https://vk.com/kukli.kto72" target="_blank" rel="noopener">Тюменский театр кукол</a></li>
-            <li><a class="foot__a" href="https://vk.com/club112508757" target="_blank" rel="noopener">Дворец культуры «Нефтяник»</a></li>
-            <li><a class="foot__a" href="https://vk.com/club20278120" target="_blank" rel="noopener">Тобольский драматический театр</a></li>
+            <li><a class="link foot__a" href="https://vk.com/teatrtkto" target="_blank" rel="noopener">Тюменский Большой драматический театр</a></li>
+            <li><a class="link foot__a" href="https://vk.com/tyumenphilharmonic" target="_blank" rel="noopener">Тюменская филармония</a></li>
+            <li><a class="link foot__a" href="https://vk.com/kukli.kto72" target="_blank" rel="noopener">Тюменский театр кукол</a></li>
+            <li><a class="link foot__a" href="https://vk.com/club112508757" target="_blank" rel="noopener">Дворец культуры «Нефтяник»</a></li>
+            <li><a class="link foot__a" href="https://vk.com/club20278120" target="_blank" rel="noopener">Тобольский драматический театр</a></li>
           </ul>
         </nav>
         <div class="foot__col">
-          <p class="foot__h">Мы в&nbsp;сети</p>
+          <p class="foot__h">По&nbsp;вопросам сотрудничества&nbsp;— Лилия Плетнева</p>
+          <p class="foot__coop"><a class="foot__tel" href="tel:+79129206888">+7 912 920-68-88</a><br><a class="link foot__a" href="mailto:liliyapletneva@mail.ru">liliyapletneva@mail.ru</a></p>
+          <p class="foot__h foot__h--soc">Мы в&nbsp;сети</p>
           <ul class="foot__list foot__list--soc">
-            <li><a class="foot__a" href="https://vk.com/ktotyumen" target="_blank" rel="noopener">ВКонтакте</a></li>
-            <li><a class="foot__a" href="https://t.me/tktotyumen" target="_blank" rel="noopener">Telegram</a></li>
-            <li><a class="foot__a" href="https://max.ru/id7203308040_gos" target="_blank" rel="noopener">MAX</a></li>
-            <li><a class="foot__a" href="https://kto72.ru/" target="_blank" rel="noopener">kto72.ru</a></li>
+            <li><a class="link foot__a" href="https://vk.com/ktotyumen" target="_blank" rel="noopener">ВКонтакте</a></li>
+            <li><a class="link foot__a" href="https://t.me/tktotyumen" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a class="link foot__a" href="https://max.ru/id7203308040_gos" target="_blank" rel="noopener">MAX</a></li>
+            <li><a class="link foot__a" href="https://kto72.ru/" target="_blank" rel="noopener">kto72.ru</a></li>
           </ul>
-          <p class="foot__h foot__h--coop">По&nbsp;вопросам сотрудничества&nbsp;— Лилия Плетнева</p>
-          <p class="foot__coop"><a class="foot__tel" href="tel:+79129206888">+7 912 920-68-88</a><br><a class="foot__a" href="mailto:liliyapletneva@mail.ru">liliyapletneva@mail.ru</a></p>
         </div>
       </div>
 
@@ -517,15 +506,15 @@ html.te-loading,html.te-loading body{overflow:hidden}
     </div>
   </div>
 </footer>
-<script src="js/core.js?v=mxm2rqnk"></script>
+<script src="js/core.js?v=mxm5cac4"></script>
 <script src="js/swell.js"></script>
-<script type="module" src="js/journey.module.js?v=mxm2rqnk"></script>
-<script src="js/header.js?v=mxm2rqnk"></script>
-<script src="js/hero.js?v=mxm2rqnk"></script>
-<script src="js/pushka.js?v=mxm2rqnk"></script>
-<script src="js/afisha.js?v=mxm2rqnk"></script>
-<script src="js/team.js?v=mxm2rqnk"></script>
-<script src="js/partner.js?v=mxm2rqnk"></script>
-<script src="js/footer.js?v=mxm2rqnk"></script>
+<script type="module" src="js/journey.module.js?v=mxm5cac4"></script>
+<script src="js/header.js?v=mxm5cac4"></script>
+<script src="js/hero.js?v=mxm5cac4"></script>
+<script src="js/afisha.js?v=mxm5cac4"></script>
+<script src="js/pushka.js?v=mxm5cac4"></script>
+<script src="js/team.js?v=mxm5cac4"></script>
+<script src="js/partner.js?v=mxm5cac4"></script>
+<script src="js/footer.js?v=mxm5cac4"></script>
 </body>
 </html>

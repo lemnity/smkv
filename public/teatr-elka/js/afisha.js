@@ -76,7 +76,7 @@
   const bill = document.querySelector('[data-afisha-bill]');
   if (!bill) return;
   const me = document.currentScript && document.currentScript.src;
-  const PAGE = 12;
+  const PAGE = 15; // three full rows of five tiles on desktop
   const MONTH_RU = { dec: 'декабре', jan: 'январе' };
 
   const $ = (sel) => bill.querySelector(sel);
@@ -97,10 +97,20 @@
     return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
   };
 
+  // poster tile: the poster fills the card; venue, title, date range, price and a gold «Билеты» sit on a shade at the bottom;
+  // the whole tile is one link (abonement sessions keep their own list above the link)
+  const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  function range(days) {
+    if (!days || !days.length) return '';
+    const p = (d) => { const [y, m, dd] = d.split('-').map(Number); return { m: m - 1, d: dd }; };
+    const a = p(days[0]), b = p(days[days.length - 1]);
+    if (days.length === 1) return `${a.d} ${MON[a.m]}`;
+    return a.m === b.m ? `${a.d} — ${b.d} ${MON[b.m]}` : `${a.d} ${MON[a.m]} — ${b.d} ${MON[b.m]}`;
+  }
   function card(it, i) {
     const li = el('li', 'afisha__card');
     li.style.setProperty('--i', String(i % PAGE));
-    const art = el('article', 'afisha__poster');
+    const art = el('article', 'afisha__poster afisha__tile');
     const frame = el('div', 'afisha__frame');
     const img = el('img', 'afisha__img');
     img.alt = '';
@@ -112,12 +122,18 @@
     if (it.remote && it.img !== it.remote) img.addEventListener('error', () => { img.src = it.remote; }, { once: true });
     frame.appendChild(img);
     art.appendChild(frame);
+    art.appendChild(el('div', 'afisha__shade'));
+
+    const hit = el('a', 'afisha__hit');
+    hit.href = it.sessions ? it.sessions[0].url : it.url; hit.target = '_blank'; hit.rel = 'noopener';
+    hit.setAttribute('aria-label', `${it.title}. Подробнее и билеты`);
+    art.appendChild(hit);
 
     const body = el('div', 'afisha__body');
     body.appendChild(el('p', 'afisha__venue', (venueById[it.venue] || {}).name || ''));
-    body.appendChild(el('h3', 'afisha__show', it.title));
-    const when = el('p', 'afisha__when');
-    it.dates.forEach((d, k) => { if (k) when.appendChild(el('br')); when.appendChild(document.createTextNode(d)); });
+    body.appendChild(el('h3', 'afisha__show', it.title.replace(/^Спектакль\s+(?=«)/, '')));
+    const when = el('p', 'afisha__when', it.sessions ? `${it.sessions.length} сеансов · ${range(it.days)}` : (range(it.days) || it.dates.join(', ')));
+    when.title = it.dates.join('; ');
     body.appendChild(when);
     if (it.sessions) {
       const det = el('details', 'afisha__sessions');
@@ -131,13 +147,9 @@
       det.appendChild(ul);
       body.appendChild(det);
     }
-    if (it.text) body.appendChild(el('p', 'afisha__text', it.text.split(/\n+/)[0]));
     const row = el('div', 'afisha__buy');
     if (it.price) row.appendChild(el('span', 'afisha__price', it.price));
-    const a = el('a', 'cta afisha__go', 'Подробнее и билеты');
-    a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', `Подробнее и билеты: ${it.title}`);
-    row.appendChild(a);
+    row.appendChild(el('span', 'afisha__go', 'Билеты'));
     body.appendChild(row);
     art.appendChild(body);
     li.appendChild(art);
@@ -649,7 +661,7 @@
       all.addEventListener('click', () => toAfisha(vs[0].v.id));
       acts.insertBefore(all, acts.firstChild);
       vs.slice(1).forEach((x) => {
-        const b = el('button', 'vcard__also', x.v.name); b.type = 'button';
+        const b = el('button', 'link vcard__also', x.v.name); b.type = 'button';
         b.setAttribute('aria-label', `События: ${x.v.name}`);
         b.addEventListener('click', () => toAfisha(x.v.id));
         acts.insertBefore(b, all.nextSibling);

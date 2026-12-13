@@ -1,63 +1,70 @@
-/* Партнёрам — the auditorium, in front of the closed red curtain under a follow-spot.
-   No panel: big cream type straight on the velvet, anchored left so the curtain and its light stay in view. */
-.partner{position:relative;min-height:100svh;padding:var(--sec-pad) 0 clamp(110px,14vh,180px);color:var(--cream)}
+/* Партнёрам — the auditorium, in front of the red curtain. One job: «Стать партнёром».
+   The kinetic lines (with the company's name set between them like a credit) are the section title; then the offer line,
+   one row with the name field and the button, and the strip of real partners with a free «+» slot. */
+.partner{position:relative;padding:var(--sec-pad) 0 var(--sec-end);color:var(--cream)}
 .partner__in{display:block}
-.partner__in>*{max-width:820px}
+.partner__kin,.partner__lead,.partner__act{max-width:760px}
 
-/* kinetic lines: size, weight and spacing come from partner.js */
-.partner__kin{margin:0;font-weight:inherit;letter-spacing:0;line-height:1;color:var(--cream);text-shadow:0 2px 34px rgba(40,4,10,.55)}
-.partner__line{display:block;white-space:nowrap;font-family:var(--f-display);font-size:clamp(2.4rem,7vw,7rem);line-height:1.04;font-weight:400}
+/* kinetic lines: size, weight and spacing come from partner.js (each line fills the column) */
+.partner__kin{margin:0;font-weight:inherit;letter-spacing:0;line-height:1;color:var(--cream);text-shadow:var(--halo)}
+.partner__line{display:block;white-space:nowrap;font-family:var(--f-display);font-size:clamp(2.4rem,6vw,5.6rem);line-height:1.04;font-weight:400}
 .partner__l{display:inline-block;transform-origin:50% 85%;will-change:transform}
 .partner__l:last-child{letter-spacing:0!important}
 
 /* the name, set between the lines like a credit */
-.partner__stencil{display:block;margin:.14em 0 .18em;padding:.2em 0 .12em;border-top:1px solid rgba(255,241,222,.4);border-bottom:1px solid rgba(255,241,222,.4)}
-.partner__name{display:block;font-family:var(--f-display);font-weight:900;font-size:64px;line-height:1.02;letter-spacing:-.035em;color:var(--gold);white-space:nowrap;text-shadow:0 0 40px rgba(255,201,77,.45);
-  transition:font-size .28s var(--ease)}
+.partner__stencil{display:block;margin:.14em 0 .18em;padding:.2em 0 .12em;border-top:1px solid rgba(255,241,222,.35);border-bottom:1px solid rgba(255,241,222,.35)}
+.partner__name{display:block;font-family:var(--f-display);font-weight:900;font-size:64px;line-height:1.02;letter-spacing:-.035em;color:var(--gold);white-space:nowrap;transition:font-size .28s var(--ease)}
 .partner__name.is-wrap{white-space:normal;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal;word-break:normal}
-.partner__name.is-empty{color:rgba(255,241,222,.42);font-weight:200;text-shadow:none}
+.partner__name.is-empty{color:rgba(255,241,222,.42);font-weight:300}
 .partner__ch{display:inline}
 .partner__ch.is-new{animation:partner-ch .5s var(--ease) both}
 @keyframes partner-ch{0%{opacity:0;filter:blur(3px)}100%{opacity:1;filter:none}}
 .partner__ghost{position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:var(--f-display);font-weight:900;letter-spacing:-.035em;font-size:100px}
 
-.partner__try{display:grid;gap:12px;margin-top:clamp(40px,5vw,64px)}
-.partner__try-label{font-family:var(--f-display);font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:300;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
-.partner__input{width:100%;margin:0;padding:12px 0 14px;border:0;border-bottom:1.5px solid rgba(255,241,222,.6);border-radius:0;background:transparent;color:var(--cream);font:500 1.375rem/1.3 var(--f-text);transition:border-color .2s,box-shadow .2s}
-.partner__input::placeholder{color:rgba(255,241,222,.72);opacity:1;font-weight:400}
+.partner .sec-lead{color:var(--cream)}
+
+/* one action row: the name field, then the button */
+.partner__act{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--gap-2) 32px;margin-top:var(--gap-3)}
+.partner__try{flex:1 1 320px;display:grid;gap:8px}
+.partner__try-label{font-weight:500;color:var(--cream-2)}
+.partner__input{width:100%;margin:0;padding:10px 0 12px;border:0;border-bottom:1.5px solid rgba(255,241,222,.55);border-radius:0;background:transparent;color:var(--cream);font:500 1.25rem/1.3 var(--f-text);transition:border-color .2s,box-shadow .2s}
+.partner__input::placeholder{color:rgba(255,241,222,.6);opacity:1;font-weight:400}
 .partner__input:hover{border-bottom-color:var(--cream)}
-.partner__input:focus{outline:none;border-bottom-color:var(--amber);box-shadow:0 2px 0 var(--amber)}
+.partner__input:focus{outline:none;border-bottom-color:var(--gold);box-shadow:0 2px 0 var(--gold)}
+.partner__cta{flex:none}
 
-.partner__offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:clamp(48px,6vw,80px)}
-.partner__offer-text{margin:0;max-width:26ch;font-family:var(--f-display);font-size:clamp(1.3rem,2vw,1.9rem);font-weight:300;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+/* our partners: real logos and an empty slot for the next one */
+.partner__hem{margin-top:clamp(64px,8vw,104px)}
+.partner__logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.partner__logos li{display:grid;place-items:center;min-height:clamp(104px,9vw,136px);padding:12px 18px;border-radius:var(--r-tile);
+  background:var(--glass);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));box-shadow:inset 0 0 0 1px var(--glass-line)}
+.partner__logos img{display:block;width:100%;max-width:240px;height:auto;max-height:110px;object-fit:contain}
+.partner__logos-you{padding:0!important;background:rgba(12,16,44,.4)!important;box-shadow:inset 0 0 0 1.5px rgba(255,201,77,.4)!important}
+.partner__plus{display:grid;place-items:center;width:100%;height:100%;min-height:inherit;border:0;border-radius:inherit;background:none;cursor:pointer;color:var(--gold)}
+.partner__plus span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font:300 2rem/1 var(--f-display);box-shadow:inset 0 0 0 1.5px rgba(255,201,77,.6);transition:transform .35s var(--spring),background-color .25s,color .25s}
+.partner__plus:hover span,.partner__plus:focus-visible span{transform:rotate(90deg);background:var(--gold);color:#1B1206}
+.partner__plus:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--gold)}
 
-.partner__link{padding:4px 0;border:0;background:none;color:var(--cream);font:600 1.0625rem/1.3 var(--f-text);cursor:pointer;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:.28em;transition:color .2s,text-decoration-thickness .2s}
-.partner__link:hover{color:var(--amber-2);text-decoration-thickness:3px}
-
-.partner__hem{margin:clamp(48px,6vw,80px) 0 0;padding-top:18px;border-top:1px solid rgba(255,241,222,.28);font-size:1.0625rem;font-weight:500;color:var(--cream-2)}
-
-/* dialog: deep velvet glass */
-.partner__dlg{width:min(640px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:var(--r-media);color:var(--cream);
-  background:rgba(70,14,24,.78);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);
-  box-shadow:inset 0 1px 0 rgba(255,226,190,.3),inset 0 0 0 1px rgba(255,214,170,.18),0 40px 120px -30px rgba(20,0,4,.8)}
-.partner__dlg::backdrop{background:rgba(20,6,16,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.partner__dlg[open]{animation:partner-dlg .5s var(--spring)}
+/* dialog: the same night glass */
+.partner__dlg{width:min(600px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:var(--r-panel);color:var(--cream);
+  background:rgba(14,18,48,.92);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-line),0 40px 120px -30px rgba(0,0,10,.85)}
+.partner__dlg::backdrop{background:rgba(5,7,26,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.partner__dlg[open]{animation:partner-dlg .45s var(--spring)}
 @keyframes partner-dlg{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-.partner__dlg-in{position:relative;padding:clamp(32px,5vw,56px)}
-.partner__x{position:absolute;right:18px;top:18px;width:48px;height:48px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(255,241,222,.3);background:transparent;color:var(--cream);font:300 1.75rem/1 var(--f-text);cursor:pointer;display:grid;place-items:center;padding:0 0 .1em;transition:box-shadow .2s,transform .3s var(--spring)}
-.partner__x:hover{box-shadow:inset 0 0 0 1px var(--cream);transform:rotate(90deg)}
-.partner__dlg-wow{margin:0 48px 20px 0;font-family:var(--f-display);font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.partner__dlg-in{position:relative;padding:clamp(32px,5vw,52px)}
+.partner__x{position:absolute;right:18px;top:18px;width:48px;height:48px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(255,241,222,.3);background:transparent;color:var(--cream);font:300 1.75rem/1 var(--f-text);cursor:pointer;display:grid;place-items:center;padding:0 0 .1em;transition:box-shadow .2s}
+.partner__x:hover{box-shadow:inset 0 0 0 1px var(--cream)}
+.partner__dlg-wow{margin:0 48px 16px 0;font-family:var(--f-display);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 .partner__dlg-text{margin:0 0 28px;max-width:46ch;font-size:1.0625rem;color:var(--cream-2)}
 .partner__dlg-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
-.partner__dlg-tel{font-family:var(--f-display);font-weight:700;font-size:1.35rem;letter-spacing:-.03em;color:var(--cream);text-decoration:none}
-.partner__dlg-tel:hover{color:var(--amber-2)}
+.partner__dlg-tel{font-family:var(--f-display);font-weight:700;font-size:1.35rem;letter-spacing:-.02em;color:var(--cream);text-decoration:none}
+.partner__dlg-tel:hover{color:var(--gold-2)}
 .partner__dlg-mail{margin:20px 0 0}
 
 @media (max-width:640px){
   .partner__input{font-size:1.125rem}
   .partner__cta{width:100%}
+  .partner__logos{grid-template-columns:1fr 1fr}
+  .partner__logos-you{grid-column:1/-1}
 }
-
-/* same night-blue glass as the rest of the page */
-.partner__dlg{background:rgba(14,18,48,.88);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-line),0 40px 120px -30px rgba(0,0,10,.85)}
-.partner__dlg::backdrop{background:rgba(5,7,26,.6)}

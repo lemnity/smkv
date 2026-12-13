@@ -8,23 +8,30 @@
       <span class="partner__line" data-rest="700" aria-hidden="true">Вас увидят!</span>
     </h2>
 
-    <div class="partner__try">
-      <label class="partner__try-label" for="partnerName">Как называется ваша компания?</label>
-      <input class="partner__input" id="partnerName" type="text" maxlength="60" autocomplete="organization" placeholder="Напишите — и оно появится на занавесе" spellcheck="false" lang="ru">
-    </div>
+    <p class="partner__lead sec-lead">И&nbsp;конечно же, предложение, от&nbsp;которого невозможно отказаться…</p>
 
-    <div class="partner__offer">
-      <p class="partner__offer-text">И&nbsp;конечно же, предложение, от&nbsp;которого невозможно отказаться…</p>
+    <div class="partner__act">
+      <div class="partner__try">
+        <label class="partner__try-label" for="partnerName">Как называется ваша компания?</label>
+        <input class="partner__input" id="partnerName" type="text" maxlength="60" autocomplete="organization" placeholder="Напишите — и оно появится на занавесе" spellcheck="false" lang="ru">
+      </div>
       <button class="cta partner__cta" type="button" data-partner-open>Стать партнёром</button>
     </div>
 
-    <p class="partner__hem">Наши партнёры: здесь будет ваше имя. <button class="partner__link" type="button" data-partner-open>Написать Лилии</button></p>
+    <div class="partner__hem">
+      <h3 class="partner__hem-title sub-h">Наши партнёры</h3>
+      <ul class="partner__logos">
+        <li><img src="img/partners/media-trust.png" alt="Медиа Траст Тюмень" width="313" height="209" loading="lazy" decoding="async"></li>
+        <li><img src="img/partners/tyumenskoe-vremya.png" alt="Тюменское время" width="314" height="209" loading="lazy" decoding="async"></li>
+        <li class="partner__logos-you"><button class="partner__plus" type="button" data-partner-open aria-label="Стать партнёром"><span aria-hidden="true">+</span></button></li>
+      </ul>
+    </div>
   </div>
 
   <dialog class="partner__dlg" id="partnerDlg" aria-labelledby="partnerDlgTitle">
     <div class="partner__dlg-in">
       <form method="dialog"><button class="partner__x" type="submit" aria-label="Закрыть окно">×</button></form>
-      <p class="partner__dlg-wow" id="partnerDlgTitle">Вот это да! Настоящее волшебство! Чудеса существуют! Бегом за&nbsp;билетами!</p>
+      <p class="partner__dlg-wow" id="partnerDlgTitle">Вот это да! Настоящее волшебство! Чудеса существуют!</p>
       <p class="partner__dlg-text">Расскажите о&nbsp;своей компании Лилии Плетневой&nbsp;— она ответит на&nbsp;вопросы о&nbsp;партнёрстве с&nbsp;Театральной Ёлкой.</p>
       <div class="partner__dlg-act">
         <a class="cta partner__dlg-mailbtn" href="mailto:liliyapletneva@mail.ru" data-partner-mail autofocus>Написать Лилии</a>

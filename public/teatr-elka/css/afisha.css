@@ -1,186 +1,51 @@
-/* Пять сцен — the festive street of five venues. One smoky-glass playbill column on the left, the street stays open on the right.
-   The open venue's name lights up warm, like its windows in the 3D street. */
-.afisha{position:relative;min-height:100svh;padding:var(--sec-pad) 0 clamp(96px,12vh,160px);color:var(--snow)}
-.afisha__inner{display:flex;flex-direction:column;align-items:flex-start}
-.afisha__head{max-width:640px;margin-bottom:clamp(28px,3.4vw,44px)}
-.afisha__title{font-size:clamp(3rem,7vw,7.4rem);line-height:.9;letter-spacing:-.03em;text-shadow:var(--halo)}
-.afisha__t1{font-weight:200}
-.afisha__t2{font-weight:800}
-.afisha__lead{margin:clamp(18px,2vw,26px) 0 0;max-width:40ch;font-size:1.1875rem;line-height:1.5;color:var(--snow-2);text-shadow:var(--halo)}
+/* Афиша — the first stop after the hero: the real programme as poster tiles, a sticky filter bar
+   (venues + «Фильтры»: calendar, age, time), then «Пять сцен Ёлки» — the venues as snow globes on a night stage,
+   each with its own events and a way back into the filtered afisha. */
+.afisha{position:relative;padding:var(--sec-pad) 0 var(--sec-end);color:var(--snow);overflow-x:clip}
+.afisha__inner{display:flex;flex-direction:column;align-items:stretch}
 
-.afisha__slab{width:min(100%,640px);padding:clamp(8px,1vw,12px) clamp(22px,2.6vw,36px)}
-.afisha__list{list-style:none;margin:0;padding:0}
-.afisha__row{position:relative;border-top:1px solid var(--hair)}
-.afisha__row:first-child{border-top:0}
-
-.afisha__name{margin:0;font-size:inherit;line-height:inherit;letter-spacing:inherit}
-.afisha__btn{position:relative;display:block;width:100%;padding:clamp(16px,1.6vw,22px) 56px clamp(16px,1.6vw,22px) 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--snow);-webkit-tap-highlight-color:transparent}
-.afisha__label{display:inline;font-family:var(--f-display);font-size:clamp(1.35rem,2.1vw,2rem);font-weight:200;line-height:1.08;letter-spacing:-.035em;text-wrap:balance;
-  transition:font-weight .55s var(--ease),color .35s var(--ease),text-shadow .45s var(--ease)}
-.afisha__btn:focus-visible{outline-offset:2px;border-radius:12px}
-.afisha__list.has-open .afisha__label{color:var(--snow-2)}
-.afisha__row.is-open .afisha__label{color:var(--warm);font-weight:800;text-shadow:0 0 30px rgba(255,201,77,.5)}
-
-/* the open venue gets its own garland bulb, in the colour of its building's lights */
-.afisha__row{--bc:var(--warm)}
-.afisha__row:nth-child(1){--bc:var(--red)}.afisha__row:nth-child(2){--bc:var(--gold)}.afisha__row:nth-child(3){--bc:var(--emerald)}.afisha__row:nth-child(4){--bc:var(--blue)}.afisha__row:nth-child(5){--bc:var(--warm)}
-.afisha__label::before{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--bc);box-shadow:0 0 10px 2px var(--bc);transform:scale(0);opacity:0;transition:transform .45s var(--spring),opacity .3s}
-.afisha__row.is-open .afisha__label::before{transform:none;opacity:1}
-
-/* + / × */
-.afisha__plus{position:absolute;right:0;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--hair);transition:transform .5s var(--spring),box-shadow .3s,background-color .3s}
-.afisha__plus::before,.afisha__plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--snow);border-radius:2px}
-.afisha__plus::after{transform:rotate(90deg)}
-.afisha__btn:hover .afisha__plus{box-shadow:inset 0 0 0 1px var(--snow-3)}
-.afisha__row.is-open .afisha__plus{transform:rotate(135deg);background:var(--amber);box-shadow:0 0 18px rgba(255,201,77,.6)}
-.afisha__row.is-open .afisha__plus::before,.afisha__row.is-open .afisha__plus::after{background:var(--amber-ink)}
-
-/* smooth height via grid rows */
-.afisha__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease),visibility 0s .5s;visibility:hidden}
-.afisha__row.is-open .afisha__panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s var(--ease),visibility 0s}
-.afisha__panel-in{min-height:0;overflow:hidden}
-.afisha__desc{margin:0 0 14px;max-width:46ch;font-size:1.0625rem;line-height:1.5;color:var(--snow);opacity:0;transition:opacity .3s}
-.afisha__city{margin-right:.5em;font-weight:600;color:var(--amber-2)}
-.afisha__links{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 clamp(20px,2vw,26px);font-weight:500;opacity:0;transition:opacity .3s}
-.afisha__row.is-open .afisha__desc,.afisha__row.is-open .afisha__links{opacity:1;transition-delay:.12s}
-
-@media (max-width:640px){
-  .afisha__lead{font-size:1.0625rem}
-  .afisha__slab{padding:4px 18px 4px 24px}
-  .afisha__label::before{left:-15px;width:7px;height:7px;margin-top:-3.5px}
-  .afisha__label{font-size:clamp(1.3rem,6.4vw,1.8rem)}
-  .afisha__btn{padding:18px 52px 18px 0}
-  .afisha__links{gap:12px 22px}
-}
-
-/* ---------- the bill: real programme as lit posters ---------- */
-.afisha__bill{width:100%;margin:0 0 clamp(56px,7vw,96px)}
-.afisha__filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-bottom:14px}
-.afisha__chips{display:flex;flex-wrap:wrap;gap:8px}
-.afisha__chip{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(14,18,48,.62);box-shadow:inset 0 0 0 1px var(--glass-line,rgba(255,255,255,.14));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--snow);font:500 .9375rem/1 var(--f-text);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
-.afisha__chip:hover{box-shadow:inset 0 0 0 1px rgba(255,201,77,.6)}
-.afisha__chip[aria-pressed="true"]{background:var(--gold);color:#1B1206;box-shadow:0 0 22px rgba(255,201,77,.35)}
-.afisha__count{min-height:1.4em;margin:0 0 clamp(18px,2vw,26px);font-size:.9375rem;color:var(--snow-2);text-shadow:var(--halo)}
-
-.afisha__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(18px,2vw,28px)}
-.afisha__card{display:flex;perspective:900px}
-.afisha__grid.is-in .afisha__card{animation:afPost .6s calc(var(--i,0) * 40ms) var(--ease) both}
-@keyframes afPost{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.afisha__poster{--rx:0deg;--ry:0deg;--gx:50%;position:relative;display:flex;flex-direction:column;width:100%;border-radius:18px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(24,28,70,.86),rgba(12,14,40,.92));box-shadow:0 0 0 1px rgba(255,231,176,.16),0 18px 40px rgba(2,4,18,.55);
-  transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease),box-shadow .4s var(--ease)}
-.afisha__poster::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-  background:radial-gradient(60% 40% at var(--gx) 0%,rgba(255,231,176,.22),transparent 70%);transition:opacity .4s}
-.afisha__poster:hover{box-shadow:0 0 0 1px rgba(255,201,77,.55),0 0 36px rgba(255,201,77,.22),0 24px 50px rgba(2,4,18,.6);transition:transform .15s linear,box-shadow .4s var(--ease)}
-.afisha__poster:hover::after{opacity:1}
-/* the frame: a thin gilt mat around the poster, lit from above */
-.afisha__frame{position:relative;margin:10px 10px 0;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:radial-gradient(80% 60% at 50% 0%,rgba(255,201,77,.16),transparent 70%),linear-gradient(160deg,#1A2052,#0B0E2A);box-shadow:inset 0 0 0 1px rgba(255,201,77,.35)}
-.afisha__frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,201,77,.35),inset 0 30px 40px -30px rgba(255,231,176,.35);pointer-events:none}
-.afisha__img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:transform .8s var(--ease),opacity .6s}
-.afisha__img.is-on{opacity:1}
-.afisha__poster:hover .afisha__img{transform:scale(1.04)}
-.afisha__body{display:flex;flex-direction:column;flex:1;gap:8px;padding:16px 18px 18px}
-.afisha__venue{margin:0;font-size:.8125rem;color:var(--warm)}
-.afisha__show{margin:0;font-family:var(--f-display);font-size:1.18rem;font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--snow);text-wrap:balance}
-.afisha__when{margin:0;font-size:.9375rem;line-height:1.4;color:var(--snow)}
-.afisha__text{margin:0;font-size:.875rem;line-height:1.45;color:var(--snow-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.afisha__sessions{font-size:.875rem}
-.afisha__sessions summary{cursor:pointer;color:var(--gold);min-height:32px;display:flex;align-items:center}
-.afisha__sessions ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
-.afisha__buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
-.afisha__price{font-family:var(--f-display);font-weight:600;font-size:1rem;color:var(--gold);white-space:nowrap}
-.afisha__go{min-height:44px;padding:0 18px;font-size:.875rem}
-.afisha__empty{margin:8px 0 0;color:var(--snow-2)}
-.afisha__foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:clamp(22px,2.6vw,34px)}
-.afisha__more{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:rgba(14,18,48,.62);box-shadow:inset 0 0 0 1px rgba(255,201,77,.55);color:var(--snow);font:600 1rem/1 var(--f-text);cursor:pointer;transition:background .25s,color .25s}
-.afisha__more:hover{background:var(--gold);color:#1B1206}
-.afisha__all{font-weight:500}
-.afisha__note{max-width:60ch;margin:14px 0 0;font-size:.8125rem;line-height:1.45;color:var(--snow-2)}
-.afisha__sub{margin:0 0 14px;font-size:clamp(1.3rem,1.8vw,1.7rem);font-weight:300;letter-spacing:-.01em;text-shadow:var(--halo)}
-
-/* phones: a swipeable strip of posters */
-@media (max-width:760px){
-  .afisha__filters{display:block}
-  .afisha__chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 10px;padding:2px 18px;scrollbar-width:none;scroll-snap-type:x proximity}
-  .afisha__chips::-webkit-scrollbar{display:none}
-  .afisha__chip{flex:none;scroll-snap-align:start}
-  .afisha__grid{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:4px 18px 14px;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .afisha__grid::-webkit-scrollbar{display:none}
-  .afisha__card{flex:0 0 min(78vw,300px);scroll-snap-align:start}
-  .afisha__poster{transform:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .afisha__grid.is-in .afisha__card{animation:none}
-  .afisha__poster,.afisha__img{transition:none;transform:none}
-}
-
-/* filters stay pinned under the header while the poster grid scrolls */
-.afisha__filters{position:sticky;top:calc(var(--hdr-h,76px) + 30px);z-index:20;margin-left:-14px;margin-right:-14px;padding:10px 14px;border-radius:999px;
-  transition:background .35s var(--ease,ease),box-shadow .35s var(--ease,ease),backdrop-filter .35s}
-.afisha__filters.is-stuck{background:rgba(9,12,34,.72);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
-  box-shadow:inset 0 0 0 1px rgba(255,231,176,.14),0 14px 40px rgba(0,0,0,.45)}
-@media (max-width:860px){
-  .afisha__filters{top:calc(var(--hdr-h,64px) + 18px);border-radius:20px;margin-left:-18px;margin-right:-18px;padding:8px 0 2px}
-}
-/* one compact row: venues, then a hairline, then months; scrolls sideways if it doesn't fit */
-.afisha__filters{flex-wrap:nowrap;justify-content:flex-start;gap:0;overflow-x:auto;scrollbar-width:none;top:calc(var(--hdr-h,76px) + 22px)}
-.afisha__filters::-webkit-scrollbar{display:none}
-.afisha__filters .afisha__chips{flex-wrap:nowrap;flex:none}
-.afisha__filters .afisha__chips--month{margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,231,176,.2)}
-.afisha__filters .afisha__chip{white-space:nowrap}
-@media (max-width:860px){
-  .afisha__filters{display:flex;padding:8px 18px;border-radius:0;top:var(--hdr-h,64px)}
-  .afisha__filters .afisha__chips{margin:0;padding:0;overflow:visible}
-}
-@media (min-width:861px){
-  .afisha__filters .afisha__chips{gap:6px}
-  .afisha__filters .afisha__chip{font-size:clamp(.8rem,.95vw,1rem);padding-left:1em;padding-right:1em}
-}
+/* ---------- the bill ---------- */
+.afisha__bill{width:100%;margin:0 0 clamp(88px,10vw,136px)}
 .afisha__stickzone{position:relative}
-/* stuck = a solid full-width band fused to the header (the header garland drapes over its top edge), so posters never show behind it */
-.afisha__filters{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:10px calc(50vw - 50%);border-radius:0;top:var(--hdr-h,76px)}
-.afisha__filters.is-stuck{padding-top:34px;padding-bottom:14px;background:linear-gradient(to bottom,#0A0E28 0%,#0B1030 100%);
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:0 1px 0 rgba(255,231,176,.14),0 18px 36px -10px rgba(3,5,18,.85)}
-.afisha__filters.is-stuck .afisha__chip{background:rgba(255,255,255,.06)}
-.afisha__filters.is-stuck .afisha__chip[aria-pressed="true"]{background:var(--gold,#FFC94D)}
-@media (max-width:860px){
-  .afisha__filters{padding:8px 18px;top:var(--hdr-h,64px)}
-  .afisha__filters.is-stuck{padding-top:26px;padding-bottom:10px}
-}
-/* no snap: the bar keeps one size in both states (top room for the garland is always there, pulled back with a negative margin),
-   and the band fades in by scroll distance (--stick 0..1 from afisha.js) instead of switching on a class */
-.afisha__filters,.afisha__filters.is-stuck{--stick:0;padding-top:12px;padding-bottom:12px;margin-top:0;margin-bottom:12px;pointer-events:none;
-  background:rgba(10,14,42,var(--stick));-webkit-backdrop-filter:none;backdrop-filter:none;transition:none;
-  box-shadow:0 1px 0 rgba(255,231,176,calc(.14*var(--stick))),0 18px 36px -10px rgba(3,5,18,calc(.85*var(--stick)))}
-.afisha__filters .afisha__chips{pointer-events:auto}
-.afisha__filters .afisha__chip{transition:background-color .35s var(--ease,ease),color .25s,border-color .35s}
-@media (max-width:860px){
-  .afisha__filters,.afisha__filters.is-stuck{padding-top:10px;padding-bottom:10px;margin-top:0;margin-bottom:8px}
-}
 
-/* «Дата и возраст»: the button in the bar and its panel (calendar of event days, age and time chips) */
+/* filter bar: one row (venues | Фильтры), pinned under the header while the grid scrolls; it becomes a solid band fused to the
+   header as it pins (--stick 0..1 from afisha.js), so posters never show behind it */
+.afisha__filters{--stick:0;position:sticky;top:var(--hdr-h,76px);z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;
+  margin:0 calc(50% - 50vw) 12px;padding:12px calc(50vw - 50%);pointer-events:none;
+  background:rgba(10,14,42,var(--stick));
+  box-shadow:0 1px 0 rgba(255,231,176,calc(.14*var(--stick))),0 18px 36px -10px rgba(3,5,18,calc(.85*var(--stick)))}
+.afisha__filters::-webkit-scrollbar{display:none}
+.afisha__chips{display:flex;flex-wrap:nowrap;flex:none;gap:6px;pointer-events:auto}
+.afisha__chips--month{margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,231,176,.2)}
+.afisha__chip{flex:none;min-height:44px;padding:0 1em;border:0;border-radius:999px;white-space:nowrap;cursor:pointer;
+  background:rgba(12,16,44,.62);box-shadow:inset 0 0 0 1px var(--glass-line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:var(--snow);font:500 clamp(.8125rem,.95vw,.9375rem)/1 var(--f-text);transition:background-color .3s var(--ease),color .25s,box-shadow .25s}
+.afisha__chip:hover{box-shadow:inset 0 0 0 1px rgba(255,201,77,.6)}
+.afisha__chip[aria-pressed="true"]{background:var(--gold);color:#1B1206;box-shadow:none}
+.afisha__filters.is-stuck .afisha__chip:not([aria-pressed="true"]){background:rgba(255,255,255,.06)}
+.afisha__count{min-height:1.4em;margin:0 0 var(--gap-2);font-size:.875rem;color:var(--snow-2);text-shadow:var(--halo)}
+
+/* «Фильтры»: the button in the bar and its panel */
 .afisha__fbtn{display:inline-flex;align-items:center;gap:.5em}
 .afisha__fbtn svg{flex:none;opacity:.85}
-.afisha__fbtn.is-set{box-shadow:inset 0 0 0 1.5px var(--gold,#FFC94D)}
+.afisha__fbtn.is-set{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .afisha__fbtn[aria-expanded="true"]{background:rgba(255,231,176,.16)}
-.afisha__fcount{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .35em;border-radius:999px;background:var(--gold,#FFC94D);color:#1B1206;font-size:.78em;font-weight:700}
+.afisha__fcount{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .35em;border-radius:999px;background:var(--gold);color:#1B1206;font-size:.78em;font-weight:700}
 .afisha__fcount[hidden]{display:none}
 .afisha__fpanel{position:fixed;z-index:60;width:min(640px,calc(100vw - 32px));max-height:min(78svh,720px);overflow:auto;overscroll-behavior:contain;padding:24px 26px 20px;
-  border-radius:24px;background:linear-gradient(to bottom,#11163A,#0B1030);box-shadow:inset 0 0 0 1px rgba(255,231,176,.16),0 30px 70px -20px rgba(2,3,14,.9);
-  opacity:0;transform:translateY(-8px) scale(.985);transform-origin:90% 0;transition:opacity .2s var(--ease,ease),transform .32s var(--spring,ease)}
+  border-radius:var(--r-panel);background:linear-gradient(to bottom,#11163A,#0B1030);box-shadow:inset 0 0 0 1px rgba(255,231,176,.16),0 30px 70px -20px rgba(2,3,14,.9);
+  opacity:0;transform:translateY(-8px) scale(.985);transform-origin:90% 0;transition:opacity .2s var(--ease),transform .32s var(--spring)}
 .afisha__fpanel.is-on{opacity:1;transform:none}
 .afisha__fpanel[hidden]{display:none}
 .afisha__fgroup:not([hidden]) ~ .afisha__fgroup:not([hidden]){margin-top:22px}
 .afisha__fgroup[hidden]{display:none}
-.afisha__flabel{margin:0 0 12px;font-family:var(--f-display);font-weight:600;font-size:1.05rem;color:var(--cream,#FFF6EA)}
+.afisha__flabel{margin:0 0 12px;font-family:var(--f-display);font-weight:600;font-size:1.05rem;color:var(--cream)}
 .afisha__fchips{display:flex;flex-wrap:wrap;gap:8px}
-.afisha__fchip,.afisha__day{border:0;cursor:pointer;color:var(--cream,#FFF6EA);font:500 .95rem/1 var(--f-text);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,231,176,.18);
-  transition:background-color .2s,color .2s,box-shadow .2s,transform .25s var(--spring,ease)}
+.afisha__fchip,.afisha__day{border:0;cursor:pointer;color:var(--cream);font:500 .95rem/1 var(--f-text);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,231,176,.18);
+  transition:background-color .2s,color .2s,box-shadow .2s,transform .25s var(--spring)}
 .afisha__fchip{min-height:40px;padding:0 16px;border-radius:999px}
 .afisha__fchip:hover,.afisha__day:hover{box-shadow:inset 0 0 0 1px rgba(255,201,77,.7)}
-.afisha__fchip[aria-pressed="true"],.afisha__day[aria-pressed="true"]{background:var(--gold,#FFC94D);color:#1B1206;box-shadow:0 0 18px rgba(255,201,77,.35)}
+.afisha__fchip[aria-pressed="true"],.afisha__day[aria-pressed="true"]{background:var(--gold);color:#1B1206;box-shadow:none}
 .afisha__fchip:active,.afisha__day:active{transform:scale(.94)}
 .afisha__cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px 28px}
 .afisha__mname{margin:0 0 8px;font-weight:600;font-size:.95rem;color:rgba(255,231,176,.85)}
@@ -190,85 +55,98 @@
 .afisha__day.is-off{display:grid;place-items:center;background:none;box-shadow:none;color:rgba(255,246,234,.22);cursor:default}
 .afisha__factions{position:sticky;bottom:-20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px -26px -20px;padding:14px 26px 18px;
   background:linear-gradient(to bottom,rgba(11,16,48,.85),#0B1030 40%);border-top:1px solid rgba(255,231,176,.1)}
-.afisha__freset{border:0;background:none;padding:8px 0;color:var(--cream,#FFF6EA);font:500 1rem var(--f-text);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,231,176,.4);cursor:pointer}
+.afisha__freset{border:0;background:none;padding:8px 0;color:var(--cream);font:500 1rem var(--f-text);text-decoration:underline;text-underline-offset:.26em;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,201,77,.75);cursor:pointer}
 .afisha__freset:disabled{opacity:.4;cursor:default}
 .afisha__fapply{padding:.9em 1.6em}
 .afisha__fapply:disabled{opacity:.55;cursor:default}
+
+/* poster tiles: the poster is the card, the info on a deep shade at the bottom, one link per tile */
+.afisha__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(14px,1.4vw,22px)}
+.afisha__card{display:flex}
+.afisha__grid.is-in .afisha__card{animation:afPost .45s calc(var(--i,0) * 30ms) var(--ease) both}
+@keyframes afPost{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.afisha__tile{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:var(--r-tile);overflow:hidden;background:#0B0E2A;
+  box-shadow:0 0 0 1px rgba(255,231,176,.12),0 18px 40px -14px rgba(2,4,18,.8);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.afisha__tile:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,201,77,.5),0 24px 44px -14px rgba(2,4,18,.85)}
+.afisha__frame{position:absolute;inset:0;background:linear-gradient(160deg,#1A2052,#0B0E2A)}
+.afisha__img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:transform .8s var(--ease),opacity .6s}
+.afisha__img.is-on{opacity:1}
+.afisha__tile:hover .afisha__img{transform:scale(1.03)}
+.afisha__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(6,8,26,.97) 0%,rgba(6,8,26,.9) 26%,rgba(6,8,26,.55) 44%,rgba(6,8,26,0) 62%)}
+.afisha__hit{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.afisha__hit:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--gold)}
+.afisha__body{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:4px;padding:14px;pointer-events:none}
+.afisha__venue{margin:0;font-size:.75rem;font-weight:500;color:var(--gold-2)}
+.afisha__show{margin:0;font-family:var(--f-display);font-size:1.02rem;font-weight:700;line-height:1.14;letter-spacing:-.01em;color:var(--snow);text-wrap:balance;text-shadow:0 1px 10px rgba(0,0,0,.6);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.afisha__when{margin:0;font-size:.8125rem;line-height:1.35;color:var(--snow-2)}
+.afisha__sessions{position:relative;z-index:3;pointer-events:auto;font-size:.8rem}
+.afisha__sessions summary{cursor:pointer;color:var(--gold);min-height:32px;display:flex;align-items:center}
+.afisha__sessions[open]{max-height:9.5em;overflow:auto}
+.afisha__sessions ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.afisha__buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.afisha__price{font-family:var(--f-display);font-weight:600;font-size:.95rem;color:var(--gold);white-space:nowrap}
+.afisha__go{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--gold);color:#1B1206;font:600 .78rem/1 var(--f-text)}
+.afisha__empty{margin:8px 0 0;color:var(--snow-2)}
+.afisha__foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:var(--gap-3)}
+.afisha__all{font-weight:500}
+.afisha__note{max-width:60ch;margin:14px 0 0;font-size:.8125rem;line-height:1.45;color:var(--snow-2)}
+
+@media (max-width:860px){
+  .afisha__filters{top:var(--hdr-h,64px);margin-bottom:8px;padding:10px 18px}
+}
+/* phones: a swipeable strip of posters */
+@media (max-width:760px){
+  .afisha__grid{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:4px 18px 14px;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .afisha__grid::-webkit-scrollbar{display:none}
+  .afisha__card{flex:0 0 min(60vw,230px);scroll-snap-align:start}
+  .afisha__chip{scroll-snap-align:start}
+}
 @media (max-width:640px){
-  .afisha__fpanel{left:0;right:0;bottom:0;top:auto;width:auto;max-height:82svh;border-radius:24px 24px 0 0;padding:22px 18px 18px;transform:translateY(24px);transform-origin:50% 100%}
+  .afisha__fpanel{left:0;right:0;bottom:0;top:auto;width:auto;max-height:82svh;border-radius:var(--r-panel) var(--r-panel) 0 0;padding:22px 18px 18px;transform:translateY(24px);transform-origin:50% 100%}
   .afisha__factions{margin:20px -18px -18px;padding:14px 18px max(18px,env(safe-area-inset-bottom))}
 }
-@media (prefers-reduced-motion:reduce){.afisha__fpanel{transition:opacity .15s;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .afisha__grid.is-in .afisha__card{animation:none}
+  .afisha__tile,.afisha__img{transition:none;transform:none}
+  .afisha__fpanel{transition:opacity .15s;transform:none}
+}
 
-/* «Площадки»: the same dense night-blue glass as the poster cards and the rest of the page, and sturdier type */
-.afisha__slab{--gl:rgba(10,14,40,.9);width:min(100%,720px)}
-.afisha__sub{position:relative;z-index:1;font-weight:600;color:var(--snow)}
-.afisha__label{font-weight:400}
-.afisha__row.is-open .afisha__label{font-weight:700}
-
-
-
-/* «Площадки» — a night stage for the five snow globes (the venues' own ТКТО artwork). No panel: a deep night falls around the stage
-   and fades into the street at its edges. The globes stand in an arc on a glossy black floor that mirrors them; the chosen one
-   turns to the front, large, under a warm spotlight, with live snow and its name in gold along the dome; the far ones sink into
-   soft focus. Gold bokeh hangs in two depths and drifts with the turn. Under the floor, quietly: the venue, its real programme
-   from the afisha data (how many events, the dates, the nearest posters) and the way to its events in the afisha above. */
-.afisha{overflow-x:clip}
+/* ---------- «Пять сцен Ёлки»: the venues' own snow-globe artwork on a night stage ----------
+   The globes stand in an arc on a glossy black floor that mirrors them; the chosen one turns to the front with live snow and
+   its name in gold along the dome. Under the floor: the venue, its real programme from the afisha data and «Все события площадки». */
+.afisha__sub{position:relative;z-index:1;align-self:flex-start}
 .scenes{--G:clamp(250px,23vw,340px);position:relative;isolation:isolate;width:100%;padding:0 0 clamp(20px,2.4vw,36px)}
 .scenes__defs{position:absolute;width:0;height:0;overflow:hidden}
 /* the night around the stage: dense in the middle, gone at the edges */
 .scenes::before{content:"";position:absolute;inset:-110px calc((100% - 100vw) / 2) -140px;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(ellipse 30% 36% at 50% 38%,rgba(70,46,130,.32),transparent 70%),
+    radial-gradient(ellipse 30% 36% at 50% 38%,rgba(70,46,130,.26),transparent 70%),
     linear-gradient(180deg,rgba(5,7,24,0) 0,rgba(5,7,24,.9) 16%,rgba(5,7,24,.96) 40%,rgba(5,7,24,.96) 82%,rgba(5,7,24,0) 100%);
   -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 
-/* ---- the stage */
 .scenes__stage{--base:calc(var(--G) * .24);position:relative;height:calc(var(--G) * 1.24);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .scenes__stage.is-drag{cursor:grabbing}
+.scenes__beam{display:none}
 
-/* gold bokeh (spans made by the script): a far layer behind the globes, a few large soft ones in front */
-.scenes__bokeh{position:absolute;inset:-10% -6% 30%;pointer-events:none;will-change:transform}
-.scenes__bokeh--near{inset:-14% -10% 0;z-index:40}
-.scenes__bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);border-radius:50%;
-  background:radial-gradient(circle,var(--c) 0,var(--c) 38%,transparent 72%);opacity:var(--o);filter:blur(var(--b));mix-blend-mode:screen;
-  animation:scenes-twinkle var(--t) ease-in-out var(--dl) infinite alternate}
-@keyframes scenes-twinkle{from{opacity:var(--o)}to{opacity:calc(var(--o) * .35)}}
-
-/* the spotlight, and the warm halo it leaves behind the front globe */
-.scenes__beam{position:absolute;left:50%;top:calc(var(--G) * -.5);bottom:calc(var(--base) - var(--G) * .06);width:calc(var(--G) * 1.7);margin-left:calc(var(--G) * -.85);pointer-events:none;
-  transform-origin:50% 0;transform:rotate(var(--lean,0deg))}
-.scenes__beam::before{content:"";position:absolute;inset:0;opacity:.9;
-  background:linear-gradient(180deg,rgba(255,240,205,.36),rgba(255,214,130,.16) 50%,rgba(255,201,77,.08));clip-path:polygon(42% 0,58% 0,96% 100%,4% 100%);filter:blur(26px);
-  -webkit-mask:linear-gradient(180deg,transparent,#000 38%,#000 80%,rgba(0,0,0,.6));mask:linear-gradient(180deg,transparent,#000 38%,#000 80%,rgba(0,0,0,.6))}
-.scenes__beam::after{content:"";position:absolute;left:50%;bottom:calc(var(--G) * .1);width:calc(var(--G) * 1.5);height:calc(var(--G) * 1.1);transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,206,110,.34),rgba(255,190,80,.12) 55%,transparent)}
-
-/* the music-box platform the globes stand on: black lacquer seen at a low angle, a warm pool under the front globe, a gold rim
-   along its front edge and a dark lacquered side below it. JS sets --pw (its width) from the arc. */
+/* the music-box platform: black lacquer at a low angle, a warm pool under the front globe, a gold rim. JS sets --pw from the arc. */
 .scenes__floor{position:absolute;left:50%;bottom:calc(var(--base) - var(--G) * .2);width:var(--pw,calc(var(--G) * 3.4));height:calc(var(--G) * .56);transform:translateX(-50%);border-radius:50%;pointer-events:none;
   background:
-    radial-gradient(ellipse 22% 42% at 50% 62%,rgba(255,206,110,.38),rgba(255,190,80,.1) 60%,transparent 100%),
-    radial-gradient(ellipse 60% 50% at 50% 10%,rgba(120,140,240,.12),transparent 70%),
+    radial-gradient(ellipse 22% 42% at 50% 62%,rgba(255,206,110,.3),rgba(255,190,80,.08) 60%,transparent 100%),
     linear-gradient(180deg,#0E1238,#070920 50%,#04050F);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 #FFE2A0,inset 0 -4px 0 #B07A22,inset 0 -10px 14px -4px rgba(255,214,130,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 #FFE2A0,inset 0 -4px 0 #B07A22;
   -webkit-mask:linear-gradient(90deg,transparent 2%,#000 30%,#000 70%,transparent 98%);mask:linear-gradient(90deg,transparent 2%,#000 30%,#000 70%,transparent 98%)}
-/* the side of the platform: a lacquered band with a gold foot */
 .scenes__floor::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;transform:translateY(calc(var(--G) * .05));
   background:linear-gradient(90deg,#04050F,#141838 35%,#1F2558 50%,#141838 65%,#04050F);
   box-shadow:0 2px 0 #C99434,0 3px 0 #5A3A0C,0 34px 50px -10px rgba(0,0,8,.95)}
-/* the gold rim along the front edge */
 .scenes__floor::after{content:"";position:absolute;inset:0;border-radius:50%;border-bottom:2px solid #FFDF9A;
-  box-shadow:0 8px 18px -8px rgba(255,201,77,.7);-webkit-mask:linear-gradient(180deg,transparent 55%,#000);mask:linear-gradient(180deg,transparent 55%,#000)}
+  -webkit-mask:linear-gradient(180deg,transparent 55%,#000);mask:linear-gradient(180deg,transparent 55%,#000)}
 
-/* ---- the globes */
 .scenes__ring{position:absolute;inset:0}
 .sglobe{position:absolute;left:calc(50% - var(--G) / 2);bottom:var(--base);width:var(--G);height:var(--G);padding:0;border:0;background:none;color:var(--cream);
   transform-origin:50% 100%;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform,filter}
 .sglobe__img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;transform-origin:50% 100%;
   filter:drop-shadow(0 calc(var(--G) * .03) calc(var(--G) * .03) rgba(0,0,10,.7))}
-.sglobe.is-on .sglobe__img{filter:drop-shadow(0 0 calc(var(--G) * .08) rgba(255,214,130,.35)) drop-shadow(0 calc(var(--G) * .03) calc(var(--G) * .03) rgba(0,0,10,.7))}
-/* the reflection in the lacquer */
 .sglobe__mirror{position:absolute;left:0;top:100%;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;transform:scaleY(-1);opacity:.4;
   filter:blur(1.2px) saturate(.9);-webkit-mask:linear-gradient(0deg,rgba(0,0,0,.85),transparent 20%);mask:linear-gradient(0deg,rgba(0,0,0,.85),transparent 20%)}
 .sglobe__name{position:absolute;z-index:2;left:50%;top:100%;width:max-content;max-width:calc(var(--G) * 1.2);margin-top:calc(var(--G) * .07);transform:translateX(-50%);
@@ -278,7 +156,7 @@
 .sglobe:focus-visible .sglobe__img{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 18px rgba(255,201,77,.9))}
 @media (hover:hover) and (pointer:fine){
   .sglobe:not(.is-on):hover .sglobe__name{color:var(--gold)}
-  .sglobe:not(.is-on):hover .sglobe__img{filter:drop-shadow(0 0 2px rgba(255,231,176,.9)) drop-shadow(0 0 22px rgba(255,201,77,.55))}
+  .sglobe:not(.is-on):hover .sglobe__img{filter:drop-shadow(0 0 2px rgba(255,231,176,.9)) drop-shadow(0 0 18px rgba(255,201,77,.45))}
 }
 .sglobe.is-shake .sglobe__img,.scenes__front.is-shake{animation:scenes-shake .9s var(--ease)}
 @keyframes scenes-shake{0%{transform:rotate(0)}18%{transform:rotate(-3deg)}40%{transform:rotate(2.2deg)}62%{transform:rotate(-1.2deg)}82%{transform:rotate(.5deg)}100%{transform:rotate(0)}}
@@ -292,50 +170,51 @@
 .scenes__arc{opacity:0;transition:opacity .5s var(--ease);font-family:var(--f-display);font-weight:600;letter-spacing:1.5px;fill:#F6D995;paint-order:stroke;stroke:rgba(20,24,60,.45);stroke-width:1.2px}
 .scenes__arc.is-on{opacity:1}
 
+/* arrows: the secondary button, round */
 .scenes__arrow{position:absolute;z-index:45;bottom:calc(var(--base) + var(--G) * .3);display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;cursor:pointer;
-  color:var(--gold-2);background:rgba(10,13,38,.55);box-shadow:inset 0 0 0 1px rgba(255,201,77,.45);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,color .25s,box-shadow .25s,transform .25s var(--ease)}
+  color:var(--gold-2);background:rgba(12,16,44,.62);box-shadow:inset 0 0 0 1px rgba(255,201,77,.5);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .25s,color .25s,transform .25s var(--ease)}
 .scenes__arrow--prev{left:clamp(4px,2vw,28px)}
 .scenes__arrow--next{right:clamp(4px,2vw,28px)}
-.scenes__arrow:hover{background:var(--gold);color:var(--amber-ink);box-shadow:0 0 30px rgba(255,201,77,.55)}
+.scenes__arrow:hover{background:var(--gold);color:var(--amber-ink)}
 .scenes__arrow:active{transform:scale(.94)}
 .scenes__arrow:focus-visible{outline:2px solid var(--snow);outline-offset:3px}
 
-/* ---- under the floor: the venue and its programme, quiet */
-.scenes__info{position:relative;z-index:50;width:min(100%,1080px);margin:calc(var(--G) * .06) auto 0;padding:0 clamp(0px,2vw,24px)}
-.vcard[hidden]{display:none}
-.vcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,4vw,64px);align-items:end;animation:vcard-in .55s var(--ease)}
+/* under the floor: the venue and its programme. All five cards share one grid cell, so the block keeps the tallest height. */
+.scenes__info{position:relative;z-index:50;display:grid;width:min(100%,1080px);margin:calc(var(--G) * .06) auto 0;padding:0 clamp(0px,2vw,24px)}
+.scenes__info>.vcard{grid-area:1/1}
+.scenes__info>.vcard[hidden]{display:grid;visibility:hidden;pointer-events:none;animation:none}
+.scenes__info>.vcard:not([hidden]){align-self:start}
+.vcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,4vw,64px);align-items:end;animation:vcard-in .5s var(--ease)}
 .vcard:focus-visible{outline:2px solid rgba(255,201,77,.6);outline-offset:10px;border-radius:12px}
-@keyframes vcard-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.vcard__name{margin:0 0 6px;font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.08;letter-spacing:-.015em;color:var(--snow);text-wrap:balance}
+@keyframes vcard-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vcard__name{margin:0 0 6px;font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,2vw,2rem);line-height:1.08;letter-spacing:-.015em;color:var(--snow);text-wrap:balance}
 .vcard__desc{margin:0;max-width:36em;font-size:1rem;line-height:1.5;color:var(--snow-2)}
 .vcard__city{margin-right:.35em;font-weight:600;color:var(--gold)}
-.vcard__sum{margin:10px 0 0;font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.4;color:var(--gold-2)}
+.vcard__sum{margin:10px 0 0;font-size:1rem;font-weight:600;line-height:1.4;color:var(--gold-2)}
 .vcard__sum:empty{display:none}
-.vcard__split{display:block;margin-top:2px;font-family:var(--f-text);font-weight:400;font-size:.9375rem;color:var(--snow-2)}
-.vcard__acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:16px}
+.vcard__split{display:block;margin-top:2px;font-weight:400;font-size:.875rem;color:var(--snow-2)}
+.vcard__acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:var(--gap-2)}
+.vcard__acts:empty{display:none}
 .vcard__acts .cta{padding:.85em 1.4em}
-.vcard__also{padding:0;border:0;background:none;color:var(--snow);font:500 1rem/1.4 var(--f-text);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em;text-decoration-thickness:2px;cursor:pointer}
-.vcard__also:hover{color:var(--gold)}
-.vcard__links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;font-size:1rem;color:var(--snow-2)}
+.vcard__also{font-weight:500}
 .vcard__posters{display:flex;gap:12px;margin:0;padding:0;list-style:none}
 .vcard__posters:empty{display:none}
 .vcard__posters li{flex:0 0 clamp(78px,6.6vw,96px)}
-.vposter{display:block;color:inherit;text-decoration:none;border-radius:10px}
-.vposter__frame{position:relative;display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#1A2052,#0B0E2A);
-  box-shadow:0 16px 26px -14px rgba(0,0,8,.95);transition:transform .45s var(--ease),box-shadow .45s}
-.vposter__frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,201,77,.4),inset 0 24px 26px -24px rgba(255,231,176,.5)}
+.vposter{display:block;color:inherit;text-decoration:none;border-radius:var(--r-thumb)}
+.vposter__frame{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r-thumb);overflow:hidden;background:linear-gradient(160deg,#1A2052,#0B0E2A);
+  box-shadow:0 0 0 1px rgba(255,231,176,.16),0 16px 26px -14px rgba(0,0,8,.95);transition:transform .4s var(--ease),box-shadow .4s}
 .vposter__frame img{display:block;width:100%;height:100%;object-fit:cover}
 .vposter__d{display:block;margin-top:7px;font-size:.8125rem;line-height:1.2;color:var(--snow-2);text-align:center;white-space:nowrap}
-.vposter:hover .vposter__frame{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,201,77,.7),0 18px 30px -12px rgba(255,190,80,.4)}
+.vposter:hover .vposter__frame{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,201,77,.6),0 18px 30px -12px rgba(0,0,8,.9)}
 .vposter:hover .vposter__d{color:var(--gold)}
 .vposter:focus-visible{outline:2px solid var(--snow);outline-offset:4px}
 
-/* ---- phones and narrow tablets: the stage runs edge to edge, the card under it */
+/* phones and narrow tablets: the stage runs edge to edge, the card under it */
 @media (max-width:860px){
   .scenes{--G:min(62vw,260px);width:100vw;margin-left:calc(50% - 50vw);padding-bottom:28px;overflow-x:clip}
   .scenes::before{inset:-70px 0 -90px;-webkit-mask:none;mask:none;
-    background:radial-gradient(ellipse 70% 30% at 50% 24%,rgba(70,46,130,.3),transparent 70%),
+    background:radial-gradient(ellipse 70% 30% at 50% 24%,rgba(70,46,130,.26),transparent 70%),
       linear-gradient(180deg,rgba(5,7,24,0) 0,rgba(5,7,24,.92) 9%,rgba(5,7,24,.96) 30%,rgba(5,7,24,.96) 88%,rgba(5,7,24,0) 100%)}
   .scenes__stage{--base:calc(var(--G) * .34);height:calc(var(--G) * 1.6)}
   .scenes__arrow{bottom:2px;width:46px;height:46px}
@@ -344,25 +223,16 @@
   .sglobe__full{display:none}
   .sglobe__short{display:inline}
   .sglobe__name{font-size:calc(.8125rem / var(--s,1))}
-  .scenes__info{margin-top:18px;padding:0 20px}
+  .scenes__info{margin-top:18px;padding:0 18px}
   .vcard{grid-template-columns:minmax(0,1fr)}
-  .vcard__posters{order:3;margin:18px -20px 0;padding:0 20px 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .vcard__posters{order:3;margin:18px -18px 0;padding:0 18px 4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   .vcard__posters::-webkit-scrollbar{display:none}
   .vcard__posters li{flex:0 0 96px}
   .vcard__acts .cta{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
   .sglobe.is-shake .sglobe__img,.scenes__front.is-shake{animation:none}
-  .scenes__bokeh i{animation:none}
   .scenes__arc,.scenes__front{transition:none}
   .vcard{animation:none}
   .vposter__frame{transition:none}
 }
-
-/* no jumping: all five cards share one grid cell, so the block always has the height of the tallest one;
-   the hidden ones keep their space but are invisible (and out of the accessibility tree / tab order via visibility) */
-.scenes__info{display:grid}
-.scenes__info>.vcard{grid-area:1/1}
-.scenes__info>.vcard[hidden]{display:grid;visibility:hidden;pointer-events:none;animation:none}
-.scenes__info>.vcard:not([hidden]){align-self:start}
-.scenes__beam{display:none}

@@ -1,12 +1,12 @@
 <section class="team" id="team" aria-labelledby="teamTitle">
   <div class="wrap">
-    <header class="team__head">
-      <h2 class="team__title" id="teamTitle"><span class="team__t1">Незабываемый праздник</span> <span class="team__t2">для&nbsp;вашей команды</span></h2>
-      <p class="team__lead">Поход на&nbsp;спектакль, концерт, шоу&#8209;программу и&nbsp;экскурсию&nbsp;— досуг премиум&#8209;класса. Групповые заявки принимаем от&nbsp;10&nbsp;человек.</p>
+    <header class="team__head sec-head">
+      <h2 class="team__title sec-h" id="teamTitle"><span class="sec-h__a">Незабываемый праздник</span> <span class="sec-h__b">для&nbsp;вашей команды</span></h2>
+      <p class="team__lead sec-lead">Поход на&nbsp;спектакль, концерт, шоу&#8209;программу и&nbsp;экскурсию&nbsp;— досуг премиум&#8209;класса. Групповые заявки принимаем от&nbsp;10&nbsp;человек.</p>
     </header>
 
-    <form class="team__form" novalidate data-team-form>
-      <div class="team__count ice">
+    <form class="team__form ice" novalidate data-team-form>
+      <div class="team__count">
         <div class="team__dial">
           <label class="team__ask" for="teamGuests">Сколько вас будет?</label>
           <div class="team__numrow" aria-hidden="true">
@@ -27,8 +27,7 @@
       </div>
 
       <div class="team__body">
-        <div class="team__card ice" data-team-card>
-          <h3 class="team__card-title">Корпоративные заявки</h3>
+        <div class="team__card" data-team-card>
           <div class="team__fields">
             <div class="team__field team__field--wide">
               <label for="teamVenue">Площадка</label>
@@ -75,17 +74,11 @@
             </div>
             <div class="team__send">
               <button class="cta team__submit" type="submit">Отправить заявку</button>
+              <p class="team__note">Заявка уйдёт письмом из&nbsp;вашей почты&nbsp;— у&nbsp;вас останется копия переписки.</p>
               <p class="team__status" role="status" aria-live="polite" data-team-status></p>
             </div>
           </div>
         </div>
-
-        <aside class="team__aside" aria-label="Контакт по групповым заявкам">
-          <p class="team__aside-lead">По вопросам сотрудничества&nbsp;— Лилия Плетнева</p>
-          <a class="team__tel" href="tel:+79129206888">+7 912 920-68-88</a>
-          <a class="link team__mail" href="mailto:liliyapletneva@mail.ru">liliyapletneva@mail.ru</a>
-          <p class="team__aside-note">Заявка уходит письмом из&nbsp;вашей почты&nbsp;— так у&nbsp;вас останется копия переписки.</p>
-        </aside>
       </div>
     </form>
   </div>

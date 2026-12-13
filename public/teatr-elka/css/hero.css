@@ -3,14 +3,6 @@
    This is the poster layer over it: lockup in the sky above the tree, actions and countdown below,
    plus the night sky the page falls back to without WebGL. */
 
-/* night behind everything (the canvas covers it once the world is up) */
-html{background:#070B1F}
-body{background:
-  radial-gradient(60% 30% at 50% 100%,rgba(42,30,92,.9),transparent 70%),
-  radial-gradient(28% 22% at 22% 14%,rgba(190,205,255,.12),transparent 70%),
-  linear-gradient(to bottom,#070B1F 0%,#0C1233 45%,#141C46 78%,#2A1E5C 100%) fixed;
-  background-color:#070B1F}
-
 .hero{--gold-hi:#FFE3A3;--gold-mid:#F5C063;--gold-deep:#D8962E;
   position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
   min-height:100svh;max-height:1100px;box-sizing:border-box;text-align:center;
@@ -43,12 +35,11 @@ body{background:
 /* ---- bottom block ---- */
 .hero__lead{max-width:38rem;margin:0;font-size:clamp(.95rem,1.1vw,1.1rem);line-height:1.5;color:rgba(255,246,234,.9);text-shadow:0 1px 16px rgba(4,6,22,.9)}
 .hero__actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 28px;margin-top:clamp(12px,2.2svh,24px)}
-.hero__link{color:#FFF6EA;font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,231,176,.6);text-underline-offset:.3em;text-decoration-thickness:1.5px;text-shadow:0 1px 14px rgba(4,6,22,.85);transition:text-decoration-color .2s,color .2s}
-.hero__link:hover{color:var(--gold-hi);text-decoration-color:var(--gold-hi)}
+.hero__link{font-weight:500;text-shadow:0 1px 14px rgba(4,6,22,.85)}
 
 /* countdown: glowing gold numerals on the night */
 .hero__count{margin-top:clamp(14px,3svh,34px)}
-.hero__count-label{margin:0 0 6px;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,231,176,.78);text-shadow:0 1px 12px rgba(4,6,22,.9)}
+.hero__count-label{margin:0 0 6px;font-size:.875rem;color:rgba(255,231,176,.85);text-shadow:0 1px 12px rgba(4,6,22,.9)}
 .hero__count-row{display:flex;justify-content:center;gap:clamp(18px,2.6vw,40px);perspective:600px}
 .hero__unit{display:flex;flex-direction:column;align-items:center;min-width:2.6ch}
 .hero__unit b{display:block;font:500 clamp(1.9rem,min(3.4vw,6svh),3.4rem)/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;
