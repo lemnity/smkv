@@ -41,7 +41,7 @@
   const WINTER = [
     { name: "с. Былино — п. Зайцева речка", area: "Нижневартовский", km: "14,2 км", load: "до 30 т", s: "open", real: true, d: "M722 318 C738 300 748 282 766 262", pin: [766, 262] },
     { name: "Ледовая переправа через Обь", area: "Октябрьский", km: "1,2 км", load: "до 15 т", s: "limit", d: "M146 136 L186 122", pin: [166, 129] },
-    { name: "Автозимник к п. Ванзеват", area: "Белоярский", km: "48 км", load: "—", s: "closed", d: "M201 50 C190 36 172 22 154 14", pin: [154, 14] },
+    { name: "Автозимник к п. Ванзеват", area: "Белоярский", km: "48 км", load: "—", s: "closed", d: "M201 50 C190 43 172 36 150 33", pin: [150, 33] },
     { name: "Ледовая переправа через Иртыш", area: "Ханты-Мансийский", km: "0,9 км", load: "до 10 т", s: "limit", d: "M356 402 L398 384", pin: [377, 393] },
     { name: "Автозимник к д. Сартынья", area: "Берёзовский", km: "62 км", load: "до 25 т", s: "open", d: "M169 206 C130 180 80 140 30 96", pin: [30, 96] },
     { name: "Автозимник к п. Кышик", area: "Ханты-Мансийский", km: "37 км", load: "—", s: "closed", d: "M352 316 C368 296 384 278 402 258", pin: [402, 258] },
@@ -128,13 +128,13 @@
   // contacts map + branch list
   const map = $("#map");
   const gR = el("g", { class: "map__river" }, map), gW = el("g", { class: "map__winter" }, map), gRd = el("g", { class: "map__roads" }, map), gN = el("g", { class: "map__nodes" }, map);
-  RIVERS.forEach((d) => el("path", { d }, gR));
-  WINTERS.forEach((d) => el("path", { d, pathLength: 1 }, gW));
-  ROADS.forEach((d) => el("path", { d, pathLength: 1 }, gRd));
+  RIVERS.forEach((d, i) => { el("path", { d, class: "bed", pathLength: 1, style: `--d:${i * 200}ms` }, gR); el("path", { d, class: "ice", pathLength: 1, style: `--d:${i * 200 + 150}ms` }, gR); });
+  WINTERS.forEach((d, i) => el("path", { d, pathLength: 1, style: `--d:${900 + i * 120}ms` }, gW));
+  ROADS.forEach((d, i) => el("path", { d: smoothD(d), pathLength: 1, style: `--d:${300 + i * 70}ms` }, gRd));
   const list = $("#branchList"), pop = $("#netPop");
   const telHref = (t) => "tel:" + t.replace(/[^\d+]/g, "");
   BRANCHES.forEach((b, i) => {
-    const g = el("g", { "data-i": i }, gN);
+    const g = el("g", { "data-i": i, class: i === 0 ? "hq" : "" }, gN);
     el("circle", { cx: b.x, cy: b.y, r: 22, class: "halo" }, g);
     el("circle", { cx: b.x, cy: b.y, r: 9, class: "dotn" }, g);
     el("text", { x: b.x + b.lx, y: b.y + b.ly }, g).textContent = b.city;
@@ -151,7 +151,7 @@
     const b = BRANCHES[i];
     $$("g", gN).forEach((g) => g.classList.toggle("on", +g.dataset.i === i));
     $$("li", list).forEach((li) => { const on = +li.dataset.i === i; li.classList.toggle("on", on); $(".br__pick", li).setAttribute("aria-pressed", String(on)); });
-    pop.innerHTML = `<small>${b.role}</small><b>${b.city}</b><span>${b.addr}</span><a href="${telHref(b.tel)}">${b.tel}</a>`;
+    pop.innerHTML = `<b>${b.city}</b><small>${b.role}</small><span>${b.addr}</span><a href="${telHref(b.tel)}">${b.tel}</a>`;
     pop.classList.remove("is-on"); void pop.offsetWidth; pop.classList.add("is-on");
   };
   gN.addEventListener("mouseover", (e) => { const g = e.target.closest("g"); if (g) focusBranch(g.dataset.i); });
@@ -187,7 +187,7 @@
     el("circle", { cx: b.x, cy: b.y, r: 4 }, wgC);
     el("text", { x: b.x + b.lx * 0.8, y: b.y + b.ly * 0.8 }, wgC).textContent = b.city;
   });
-  const WLAB = [["Зайцева речка", 758, 246, "end"], ["через Обь", 166, 108, "middle"], ["Ванзеват", 140, 19, "end"], ["через Иртыш", 408, 398, "start"], ["Сартынья", 26, 80, "start"], ["Кышик", 415, 254, "start"]];
+  const WLAB = [["Зайцева речка", 758, 246, "end"], ["через Обь", 166, 108, "middle"], ["Ванзеват", 136, 38, "end"], ["через Иртыш", 408, 398, "start"], ["Сартынья", 26, 80, "start"], ["Кышик", 415, 254, "start"]];
   const wRoutes = WINTER.map((w, i) => {
     const g = el("g", { class: `wm__rt wm--${w.s}`, "data-i": i, style: `--k:${i}` }, wgT);
     const ice = /переправа/i.test(w.name);
