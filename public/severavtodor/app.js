@@ -47,6 +47,17 @@
     { name: "Автозимник к п. Кышик", area: "Ханты-Мансийский", km: "37 км", load: "—", s: "closed", d: "M352 316 C368 296 384 278 402 258", pin: [402, 258] },
   ];
   const ST = { open: "Открыто", limit: "Ограничение", closed: "Закрыто" };
+  // Catmull-Rom smoothing for "M x y L x y …" polylines (hoisted: the winter map uses it before the bento code)
+  function smoothD(d) {
+    const pts = d.replace(/^M/, "").split(/\s*L\s*/).map((s) => s.trim().split(/\s+/).map(Number));
+    if (pts.length < 3) return d;
+    let out = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      out += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0]} ${p2[1]}`;
+    }
+    return out;
+  }
 
   const OBJECTS = [
     { name: "Устье-Аха — Урай", what: "Строительство", km: 110 },
@@ -168,25 +179,38 @@
   };
   // winter map: same schematic projection as the contacts map, routes coloured by status
   const wMap = $("#wmap"), wPop = $("#wPop");
+  // drawn like a winter terrain chart: frozen river ribbon, smooth roads, routes labelled at their far end
   const wgR = el("g", { class: "wm__river" }, wMap), wgD = el("g", { class: "wm__roads" }, wMap), wgC = el("g", { class: "wm__cities" }, wMap), wgT = el("g", { class: "wm__routes" }, wMap);
-  RIVERS.forEach((d) => el("path", { d }, wgR));
-  ROADS.forEach((d) => el("path", { d }, wgD));
+  RIVERS.forEach((d, i) => { el("path", { d, class: "bed", pathLength: 1, style: `--d:${i * 200}ms` }, wgR); el("path", { d, class: "ice", pathLength: 1, style: `--d:${i * 200 + 150}ms` }, wgR); });
+  ROADS.forEach((d, i) => el("path", { d: smoothD(d), pathLength: 1, style: `--d:${300 + i * 70}ms` }, wgD));
   BRANCHES.forEach((b) => {
-    el("circle", { cx: b.x, cy: b.y, r: 5 }, wgC);
+    el("circle", { cx: b.x, cy: b.y, r: 4 }, wgC);
     el("text", { x: b.x + b.lx * 0.8, y: b.y + b.ly * 0.8 }, wgC).textContent = b.city;
   });
+  const WLAB = [["Зайцева речка", 758, 246, "end"], ["через Обь", 166, 108, "middle"], ["Ванзеват", 140, 19, "end"], ["через Иртыш", 408, 398, "start"], ["Сартынья", 26, 80, "start"], ["Кышик", 415, 254, "start"]];
   const wRoutes = WINTER.map((w, i) => {
     const g = el("g", { class: `wm__rt wm--${w.s}`, "data-i": i, style: `--k:${i}` }, wgT);
+    const ice = /переправа/i.test(w.name);
     el("path", { d: w.d, class: "hit" }, g);
-    el("path", { d: w.d, class: "glow" }, g);
+    el("path", { d: w.d, class: "halo" }, g);
     el("path", { d: w.d, class: "ln" }, g);
-    if (w.s === "open") el("path", { d: w.d, class: "flow" }, g);
-    const [x, y] = w.pin;
-    if (w.s === "closed") el("circle", { cx: x, cy: y, r: 10, class: "ring" }, g);
-    el("circle", { cx: x, cy: y, r: 10, class: "pin" }, g);
-    if (w.s === "closed") el("path", { d: `M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x + 4} ${y - 4}L${x - 4} ${y + 4}`, class: "x" }, g);
+    if (ice) {
+      // a crossing reads as a bar laid across the ice with two shore ticks
+      const m = w.d.match(/M([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+)/).slice(1).map(Number);
+      const dx = m[2] - m[0], dy = m[3] - m[1], L = Math.hypot(dx, dy), nx = -dy / L * 7, ny = dx / L * 7;
+      [[m[0], m[1]], [m[2], m[3]]].forEach(([x, y]) => el("path", { d: `M${(x - nx).toFixed(1)} ${(y - ny).toFixed(1)}L${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)}`, class: "tick" }, g));
+    } else {
+      const [x, y] = w.pin;
+      el("circle", { cx: x, cy: y, r: 6.5, class: "pin" }, g);
+      if (w.s === "closed") el("path", { d: `M${x - 3} ${y - 3}L${x + 3} ${y + 3}M${x + 3} ${y - 3}L${x - 3} ${y + 3}`, class: "x" }, g);
+    }
+    const [t, lx, ly, a] = WLAB[i] || [];
+    if (t) el("text", { x: lx, y: ly, "text-anchor": a, class: "lab" }, g).textContent = t;
     return g;
   });
+  const wFig = wMap.closest(".wm");
+  if (reduced || !("IntersectionObserver" in window)) wFig.classList.add("is-drawn");
+  else { const wio = new IntersectionObserver((es) => { if (es[0].isIntersecting) { wFig.classList.add("is-drawn"); wio.disconnect(); } }, { threshold: .25 }); wio.observe(wFig); }
   let wCur = -1;
   const focusWinter = (i, fromMap) => {
     i = +i;
@@ -197,7 +221,7 @@
     wgT.appendChild(wRoutes[i]);
     $$(".wr", wList).forEach((li) => li.classList.toggle("on", +li.dataset.i === i));
     wPop.className = `wm__pop wm__pop--${w.s}`;
-    wPop.innerHTML = `<span class="st st--${w.s}">${ST[w.s]}</span><b>${w.name}</b><span>${w.area} район · ${w.km} · ${w.load === "—" ? "нет проезда" : w.load}</span>`;
+    wPop.innerHTML = `<span class="st st--${w.s}">${ST[w.s]}</span><b>${w.name}</b><span class="meta">${w.area} район, ${w.km}, ${w.load === "—" ? "нет проезда" : "нагрузка " + w.load}</span>`;
     void wPop.offsetWidth; wPop.classList.add("is-on");
     if (fromMap) {
       const card = $(`.wr[data-i="${i}"]`, wList);
