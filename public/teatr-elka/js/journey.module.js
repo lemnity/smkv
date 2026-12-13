@@ -1269,7 +1269,8 @@ async function World(THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPas
       c.fillStyle = gr; c.fillRect(0, 0, w, h);
       for (let i = 0; i < 420; i++) { c.fillStyle = `rgba(255,255,255,${Math.random() * 0.8})`; c.fillRect(Math.random() * w, Math.random() * h * 0.7, 2, 2); }
       const burst = (x, y, r, col) => { const cg2 = c.createRadialGradient(x, y, 0, x, y, r * 0.4); cg2.addColorStop(0, col); cg2.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = 0.5; c.fillStyle = cg2; c.beginPath(); c.arc(x, y, r * 0.4, 0, 7); c.fill(); c.globalAlpha = 1; for (let i = 0; i < 80; i++) { const a = i / 80 * 6.283, rr2 = r * (0.7 + Math.random() * 0.3); c.strokeStyle = col; c.globalAlpha = 0.65; c.lineWidth = 2; c.beginPath(); c.moveTo(x + Math.cos(a) * rr2 * 0.25, y + Math.sin(a) * rr2 * 0.25); c.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); c.stroke(); } c.globalAlpha = 1; };
-      burst(260, 220, 130, '#FFC94D'); burst(1220, 180, 150, '#E8384F'); burst(760, 120, 90, '#1FA36B'); burst(1000, 330, 80, '#FFE7B0');
+      // soft coloured glows instead of drawn fireworks — the live salute and the tree carry the finale
+      for (const [x, y, r, col] of [[260, 240, 260, 'rgba(255,201,77,.22)'], [1240, 200, 300, 'rgba(232,56,79,.18)'], [760, 140, 220, 'rgba(90,168,255,.14)']]) { const cg2 = c.createRadialGradient(x, y, 0, x, y, r); cg2.addColorStop(0, col); cg2.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = cg2; c.fillRect(x - r, y - r, r * 2, r * 2); }
       c.fillStyle = '#05060f';
       for (let i = 0; i < 26; i++) { const x = i * 62 - 20, hh = 160 + Math.random() * 180; c.beginPath(); c.moveTo(x - 46, h); c.lineTo(x, h - hh); c.lineTo(x + 46, h); c.fill(); }
     });
@@ -1280,36 +1281,18 @@ async function World(THREE, { EffectComposer }, { RenderPass }, { UnrealBloomPas
     // wings (flats) with lights
     for (const [x, z] of [[115.5, -186], [144.5, -186], [114.5, -192], [145.5, -192], [115, -199], [145, -199]]) box(2.2, 17, 0.4, new THREE.MeshStandardMaterial({ color: '#160a10', roughness: 0.9 }), x, stY, z, g);
     // the tree
-    const im = new THREE.InstancedMesh(TREE_HI[2], snowify(new THREE.MeshStandardMaterial({ color: '#235A3E', roughness: 0.8 }), { lo: 0.86, hi: 1.12, glit: 1.6, vary: 0.4 }), 1);
+    // the same tree as the hero's city tree (one style for the whole journey): fine needles, warm bulbs with gold strings, a soft starburst
+    const im = new THREE.InstancedMesh(TREE_NEAR, M.needle, 1);
     dummy.position.set(stageTree.x, stageTree.y, stageTree.z); dummy.rotation.set(0, 1.1, 0); dummy.scale.set(stageTree.s * stageTree.f, stageTree.s, stageTree.s * stageTree.f); dummy.updateMatrix();
-    im.setMatrixAt(0, dummy.matrix); g.add(im);
-    treeBulbs(stageTree, small ? 1000 : 1600, SP, SC, FEST, 0);
-    { // two thin golden strings spiralling down instead of white rings
-      for (let s2 = 0; s2 < 2; s2++) for (let i = 0; i < 260; i++) { const u = i / 260, yn = 0.12 + u * 0.8, a = s2 * 3.14 + u * 5 * 6.283; const r = treeRadius(yn) * stageTree.s * stageTree.f; SP.push(130 + Math.cos(a) * r, stageTree.y + yn * stageTree.s - 0.4, -195 + Math.sin(a) * r); pushCol(SC, [3.4, 2.2, 0.55], 0.7); }
-    }
+    im.setMatrixAt(0, dummy.matrix); im.setColorAt(0, tmpC.setRGB(0.9, 1, 0.95)); g.add(im);
+    treeBulbs(stageTree, small ? 700 : 1100, SP, SC, WARM, 3);
+    treeBulbs(stageTree, small ? 200 : 340, SP, SC, FEST, 0);
     treeBaubles(stageTree, 120, g, 0.24);
-    const st = starMesh(0.95); st.position.set(130, stY + stageTree.s + 0.3, -195); g.add(st); G.stage.userData.star = st;
-    // gifts
-    const giftCols = ['#8E1B2B', '#E8D2A6', '#0F5E3E', '#C9963E', '#2A3F8F'];
-    for (let i = 0; i < 9; i++) {
-      const a = -1.2 + i * 0.3, r = rr(4.2, 5.6), s = rr(0.7, 1.3);
-      const b = new THREE.Mesh(new RoundedBoxGeometry(s, s * rr(0.7, 1.1), s, 2, 0.06), new THREE.MeshStandardMaterial({ color: giftCols[i % 5], roughness: 0.35, metalness: 0.15 }));
-      b.position.set(130 + Math.sin(a) * r, stY + s * 0.45, -195 + Math.cos(a) * r); b.rotation.y = R() * 3; g.add(b);
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(s * 1.02, s * 1.0, s * 0.16), M.gold); rib.position.copy(b.position); rib.rotation.y = b.rotation.y; g.add(rib);
-    }
+    const st = starMesh(1.15); st.position.set(130, stY + stageTree.s + 0.3, -195); g.add(st); G.stage.userData.star = st;
+    if (starBurst) { const sb = new THREE.Sprite(starBurst.material); sb.scale.set(6, 6, 1); sb.position.set(130, stY + stageTree.s + 0.3, -194.4); g.add(sb); }
     // border lights above the stage and garland across the proscenium inside
     for (let x = 114; x < 146; x += 0.5) { SP.push(x, 17.6, -184); pushCol(SC, pick(FEST, Math.floor(x * 2))); }
     for (let i = 0; i < 4; i++) garland(new THREE.Vector3(114, 16.5 - i * 0.2, -188 - i * 4), new THREE.Vector3(146, 16.5 - i * 0.2, -188 - i * 4), 2.4, 0.45, SP, SC, FEST, i * 3);
-    // serpentine: curly ribbons hanging from the flies
-    const serpCols = ['#E8384F', '#1FA36B', '#FFC94D', '#5AA8FF', '#FFE7B0'];
-    for (let i = 0; i < 12; i++) {
-      const x = i < 6 ? rr(116, 123) : rr(137, 144), z = rr(-200, -185), y1 = rr(15, 18), len = rr(5, 10), rad = rr(0.18, 0.32), turns = rr(6, 11);
-      const pts = []; for (let k = 0; k <= 80; k++) { const t = k / 80, a = t * turns * 6.283; pts.push(new THREE.Vector3(x + Math.cos(a) * rad * (0.6 + t), y1 - t * len, z + Math.sin(a) * rad * (0.6 + t))); }
-      const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.025, 4);
-      tg.scale(1, 1, 1);
-      const m = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: serpCols[i % 5], roughness: 0.4, metalness: 0.3, emissive: serpCols[i % 5], emissiveIntensity: 0.25 }));
-      g.add(m);
-    }
     g.add(lightPoints(SP, SC, { size: 0.13, tw: 0.45, fogK: 0.2 }));
   }
 

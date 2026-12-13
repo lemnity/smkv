@@ -376,3 +376,297 @@
     });
   });
 })();
+
+/* Площадки — the night stage: five snow globes in an arc on a glossy floor (role=tablist). Choosing one (click, arrows, drag/swipe, keyboard) turns the ring
+   so it comes to the front under the spotlight; its snow swirls and its card opens. The card carries the venue's real programme from
+   window.TE_AFISHA: event count, date span, the nearest posters, and «Все события площадки», which sets the afisha venue filter above
+   and scrolls to it. Hover (fine pointer) or focus on a globe lights its building on the 3D street ('te:venue' {index});
+   while the stage is on screen the chosen venue's building stays lit. */
+(() => {
+  'use strict';
+  const root = document.querySelector('[data-venues]');
+  if (!root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = root.querySelector('.scenes__stage');
+  const ring = root.querySelector('[role="tablist"]');
+  const tabs = [...ring.querySelectorAll('[role="tab"]')];
+  const arcs = [...root.querySelectorAll('.scenes__arc')];
+  const front = root.querySelector('.scenes__front');
+  const beam = root.querySelector('.scenes__beam');
+  const bokehFar = root.querySelector('.scenes__bokeh--far'), bokehNear = root.querySelector('.scenes__bokeh--near');
+
+  /* ---- gold bokeh: soft out-of-focus lights in two depths (fixed seed, so the picture is the same on every visit) */
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const COLS = ['255,201,77', '255,231,176', '255,214,130', '255,244,220', '255,180,90'];
+  const sprinkle = (box, n, near) => {
+    if (!box) return;
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('i');
+      const d = near ? 90 + rnd() * 120 : 8 + Math.pow(rnd(), 2) * 46;
+      b.style.cssText = `--x:${(rnd() * 100).toFixed(1)}%;--y:${(near ? (rnd() < .5 ? rnd() * 25 : 75 + rnd() * 25) : Math.pow(rnd(), 1.3) * 100).toFixed(1)}%;--d:${d.toFixed(0)}px;` +
+        `--c:rgba(${COLS[Math.floor(rnd() * COLS.length)]},1);--o:${(near ? .12 + rnd() * .12 : .25 + rnd() * .55).toFixed(2)};--b:${(near ? 14 + rnd() * 10 : d > 30 ? 3 + rnd() * 4 : rnd() * 1.5).toFixed(1)}px;` +
+        `--t:${(3 + rnd() * 5).toFixed(1)}s;--dl:${(-rnd() * 6).toFixed(1)}s`;
+      box.appendChild(b);
+    }
+  };
+  sprinkle(bokehFar, innerWidth < 700 ? 22 : 46, false);
+  sprinkle(bokehNear, innerWidth < 700 ? 3 : 5, true);
+  const N = tabs.length;
+  let cur = 0, inView = false;
+
+  const cue = (index) => window.dispatchEvent(new CustomEvent('te:venue', { detail: { index } }));
+  const mod = (a, n) => ((a % n) + n) % n;
+
+  /* ---- the ring: rot is a continuous position (0 = globe 0 in front); each globe sits at angle (i - rot) · STEP */
+  let rot = 0, target = 0, vel = 0, raf = 0, lastT = 0, G = 300, RX = 260, RY = 50;
+  function measure() {
+    G = tabs[0].offsetWidth || 300;
+    const w = stage.clientWidth;
+    RX = Math.max(G * 0.5, Math.min(w / 2 - G * 0.2, G * 1.7));
+    RY = G * 0.3;
+    const floor = root.querySelector('.scenes__floor');
+    if (floor) floor.style.setProperty('--pw', `${Math.round(Math.min(w + G * 0.3, RX * 1.84 + G * 0.62))}px`);
+  }
+  function layout() {
+    tabs.forEach((t, i) => {
+      const d = mod(i - rot + N / 2, N) - N / 2;          // -2.5 … 2.5: the chosen one at 0, the rest fanned out along an arc
+      const ad = Math.abs(d);
+      const s = 1 / (1 + 0.78 * Math.pow(ad, 1.12));      // 1, .56, .36
+      const k = (s - 0.33) / 0.67;                         // 1 front … 0 far
+      const x = (RX * Math.sin(d * 0.56)) / Math.sin(1.12) * 0.92;
+      const y = RY * (1 - Math.cos(d * 0.7));
+      const fade = ad > 2 ? Math.max(0, 1 - (ad - 2) * 2) : 1; // the jump from one end of the arc to the other stays unseen
+      t.style.transform = `translate3d(${x.toFixed(1)}px,${(-y).toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+      t.style.zIndex = String(Math.round(10 - ad * 3));
+      t.style.opacity = fade.toFixed(3);
+      t.style.filter = ad < 0.02 ? '' : `brightness(${(0.5 + 0.5 * k).toFixed(3)}) saturate(${(0.7 + 0.3 * k).toFixed(3)}) blur(${(Math.max(0, ad - 0.35) * 1.6).toFixed(2)}px)`;
+      t.style.setProperty('--s', s.toFixed(3));
+      t.style.setProperty('--n', (ad < 0.5 ? Math.max(0, (ad - 0.25) * 4) : ad <= 1.3 ? 1 : Math.max(0, 1 - (ad - 1.3) * 3)).toFixed(2)); // names on the two neighbours only
+    });
+    const off = Math.abs(rot - Math.round(rot)) > 0.04;
+    front.classList.toggle('is-off', off);
+    if (bokehFar) bokehFar.style.transform = `translate3d(${(-rot * 16 % 1e4).toFixed(1)}px,0,0)`;
+    if (bokehNear) bokehNear.style.transform = `translate3d(${(-rot * 46 % 1e4).toFixed(1)}px,0,0)`;
+    beam.style.setProperty('--lean', `${Math.max(-7, Math.min(7, -vel * 2.2)).toFixed(2)}deg`);
+  }
+  function tick(t) {
+    const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
+    if (!dragging) {                                      // critically damped spring toward the target
+      const w = 9;
+      const f = -w * w * (rot - target) - 2 * w * vel;
+      vel += f * dt; rot += vel * dt;
+      if (Math.abs(rot - target) < 0.001 && Math.abs(vel) < 0.001) { rot = target; vel = 0; layout(); raf = 0; return; }
+    }
+    layout();
+    raf = requestAnimationFrame(tick);
+  }
+  const go = () => { if (reduce) { rot = target; vel = 0; layout(); return; } if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(tick); } };
+
+  /* ---- live snow in the front globe (canvas 2D, only while on screen) */
+  const cv = root.querySelector('.scenes__snow');
+  const ctx = cv && cv.getContext('2d');
+  const flakes = [];
+  let swirl = 0, sraf = 0, slast = 0;
+  const FLOOR = 0.75;
+  const spawn = (f, anywhere) => {
+    f.x = 0.1 + Math.random() * 0.8; f.y = anywhere ? Math.random() * FLOOR : -0.02;
+    f.z = Math.random(); f.r = 0.0025 + f.z * 0.0055; f.v = 0.018 + f.z * 0.03; f.p = Math.random() * 6.28;
+    return f;
+  };
+  function draw() {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.save(); ctx.beginPath(); ctx.arc(0.5, 0.5, 0.49, 0, 6.2832); ctx.clip();
+    ctx.fillStyle = '#fff';
+    for (const f of flakes) { ctx.globalAlpha = 0.45 + f.z * 0.55; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill(); }
+    ctx.restore();
+  }
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = cv.height = Math.max(1, Math.round(r.width * dpr));
+    ctx.setTransform(cv.width, 0, 0, cv.height, 0, 0);
+    draw();
+  }
+  function snow(t) {
+    const dt = Math.min(0.05, (t - slast) / 1000 || 0); slast = t;
+    for (const f of flakes) {
+      const dx = f.x - 0.5, dy = f.y - 0.45;
+      f.x += (-dy * swirl * 2.2 + Math.sin(t / 900 + f.p) * 0.012) * dt;
+      f.y += (f.v * (1 - Math.min(swirl, 1) * 0.8) + dx * swirl * 2.2 - swirl * 0.05) * dt;
+      if (f.y > FLOOR - 0.02 * (1 - f.z) || f.x < 0.04 || f.x > 0.96 || f.y < -0.05) spawn(f, swirl > 0.2);
+    }
+    swirl *= Math.exp(-dt * 1.1);
+    draw();
+    sraf = inView && !document.hidden ? requestAnimationFrame(snow) : 0;
+  }
+  const runSnow = () => { if (!reduce && ctx && !sraf && inView && !document.hidden) { slast = performance.now(); sraf = requestAnimationFrame(snow); } };
+  const shake = () => {
+    if (reduce) return;
+    const g = tabs[cur];
+    [front, g].forEach((n) => n.classList.remove('is-shake')); void front.offsetWidth;
+    [front, g].forEach((n) => n.classList.add('is-shake'));
+    swirl = 1.2; runSnow();
+  };
+  front.addEventListener('animationend', () => { front.classList.remove('is-shake'); tabs.forEach((t) => t.classList.remove('is-shake')); });
+  if (ctx) {
+    for (let i = 0; i < 70; i++) flakes.push(spawn({}, true));
+    size();
+    new ResizeObserver(size).observe(cv);
+    document.addEventListener('visibilitychange', runSnow);
+  }
+
+  /* ---- selection */
+  function select(i, opt = {}) {
+    i = mod(i, N);
+    const changed = i !== cur;
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      t.classList.toggle('is-on', on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    arcs.forEach((a) => a.classList.toggle('is-on', Number(a.dataset.scene) === i));
+    // turn the short way round from where the ring is now
+    const base = Math.round(target);
+    let delta = mod(i - mod(base, N), N); if (delta > N / 2) delta -= N;
+    target = base + delta;
+    go();
+    cur = i; cue(i);
+    if (changed) setTimeout(shake, reduce ? 0 : 420);     // the snow swirls once the globe has come round
+    if (opt.focus) tabs[i].focus({ preventScroll: true });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', (e) => {
+      if (moved) { e.preventDefault(); return; }
+      if (i === cur) shake(); else select(i);
+    });
+    t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') cue(i); });
+    t.addEventListener('focus', () => cue(i));
+  });
+  root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => select(cur + Number(b.dataset.step))));
+  ring.addEventListener('keydown', (e) => {
+    const k = e.key;
+    const i = k === 'ArrowRight' || k === 'ArrowDown' ? cur + 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? cur - 1 : k === 'Home' ? 0 : k === 'End' ? N - 1 : null;
+    if (i === null) return;
+    e.preventDefault(); select(i, { focus: true });
+  });
+
+  /* ---- drag / swipe the ring */
+  let dragging = false, moved = false, sx = 0, sy = 0, srot = 0, px = 0, pt = 0, pid = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('.scenes__arrow')) return;
+    dragging = true; moved = false; pid = e.pointerId;
+    sx = px = e.clientX; sy = e.clientY; srot = rot; pt = performance.now(); vel = 0;
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging || e.pointerId !== pid) return;
+    const dx = e.clientX - sx;
+    if (!moved) {
+      if (Math.abs(e.clientY - sy) > Math.abs(dx) && Math.abs(e.clientY - sy) > 8) { dragging = false; return; } // a vertical scroll
+      if (Math.abs(dx) < 6) return;
+      moved = true; stage.classList.add('is-drag');
+      try { stage.setPointerCapture(pid); } catch (_) {}
+    }
+    const now = performance.now(), per = RX * 0.95;
+    vel = (-(e.clientX - px) / per) / Math.max(0.008, (now - pt) / 1000) * 0.5 + vel * 0.5;
+    px = e.clientX; pt = now;
+    rot = srot - dx / per;
+    target = rot;
+    if (!reduce) { if (!raf) { lastT = now; raf = requestAnimationFrame(tick); } } else layout();
+  });
+  const end = (e) => {
+    if (!dragging || (e && e.pointerId !== pid)) return;
+    dragging = false; stage.classList.remove('is-drag');
+    if (!moved) return;
+    const land = Math.round(rot + Math.max(-1.2, Math.min(1.2, vel * 0.1)));
+    target = rot; select(mod(land, N));
+    target = land; go();
+    setTimeout(() => { moved = false; }, 0);           // the click that ends a drag is not a choice
+  };
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+
+  measure(); layout();
+  new ResizeObserver(() => { measure(); layout(); }).observe(stage);
+
+  /* ---- the programme of each venue, from the afisha data */
+  const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+  const events = (n) => `${n} ${plural(n, 'событие', 'события', 'событий')}`;
+  const dm = (iso) => { const [, m, d] = iso.split('-').map(Number); return { d, m }; };
+  const day = (iso) => { const { d, m } = dm(iso); return `${d} ${MON[m - 1]}`; };
+  const span = (a, b) => {
+    if (a === b) return day(a);
+    const A = dm(a), B = dm(b);
+    return A.m === B.m && a.slice(0, 4) === b.slice(0, 4) ? `с ${A.d} по ${B.d} ${MON[B.m - 1]}` : `с ${day(a)} по ${day(b)}`;
+  };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const toAfisha = (id) => {
+    const chip = document.querySelector(`[data-afisha-venues] .afisha__chip[data-v="${id}"]`);
+    if (!chip) return;
+    chip.click();
+    const bill = document.querySelector('[data-afisha-bill]');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!bill) return;
+      if (window.lenis) window.lenis.scrollTo(bill, { offset: -120, duration: 1.2 });
+      else scrollTo({ top: bill.getBoundingClientRect().top + scrollY - 120, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+  };
+
+  function bills(D) {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    for (let te = 0; te < N; te++) {
+      const sumEl = root.querySelector(`[data-venue-sum="${te}"]`), acts = root.querySelector(`[data-venue-acts="${te}"]`), ul = root.querySelector(`[data-venue-posters="${te}"]`);
+      if (!sumEl || !acts || !ul) continue;
+      const vs = D.venues.filter((v) => v.te === te)
+        .map((v) => ({ v, items: D.items.filter((it) => it.venue === v.id) }))
+        .filter((x) => x.items.length)
+        .sort((a, b) => b.items.length - a.items.length);
+      if (!vs.length) continue;
+      const items = vs.flatMap((x) => x.items);
+      const days = items.flatMap((it) => it.days || []).sort();
+      sumEl.textContent = events(items.length) + ' на Ёлке' + (days.length ? `, ${span(days[0], days[days.length - 1])}` : '');
+      if (vs.length > 1) sumEl.appendChild(el('span', 'vcard__split', vs.map((x) => `${x.v.name}: ${events(x.items.length)}`).join(', ')));
+
+      // the nearest posters, by the next date from today (shows that are over go last)
+      const next = (it) => { const ds = (it.days || []).slice().sort(); const up = ds.filter((d) => d >= today); return { up, at: up[0] || '9999' + (ds[0] || '') }; };
+      items.map((it) => ({ it, ...next(it) })).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)).slice(0, 4).forEach(({ it, up }) => {
+        const li = el('li');
+        const a = el('a', 'vposter'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.title = it.title;
+        const fr = el('span', 'vposter__frame');
+        const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 450; img.height = 600; img.src = it.img;
+        if (it.remote && it.img !== it.remote) img.addEventListener('error', () => { img.src = it.remote; }, { once: true });
+        fr.appendChild(img); a.appendChild(fr);
+        const when = up.length ? (up.length > 1 ? `с ${day(up[0])}` : day(up[0])) : (it.dates || [])[0];
+        if (when) a.appendChild(el('span', 'vposter__d', when));
+        a.setAttribute('aria-label', `${it.title}${when ? `, ${when}` : ''}: подробнее и билеты`);
+        li.appendChild(a); ul.appendChild(li);
+      });
+
+      const all = el('button', 'cta vcard__all', 'Все события площадки'); all.type = 'button';
+      all.addEventListener('click', () => toAfisha(vs[0].v.id));
+      acts.insertBefore(all, acts.firstChild);
+      vs.slice(1).forEach((x) => {
+        const b = el('button', 'vcard__also', x.v.name); b.type = 'button';
+        b.setAttribute('aria-label', `События: ${x.v.name}`);
+        b.addEventListener('click', () => toAfisha(x.v.id));
+        acts.insertBefore(b, all.nextSibling);
+      });
+    }
+  }
+  (function wait(n) {
+    const D = window.TE_AFISHA;
+    if (D && Array.isArray(D.items) && Array.isArray(D.venues)) bills(D);
+    else if (n < 80) setTimeout(() => wait(n + 1), 150);
+  })(0);
+
+  /* ---- while the stage is on screen: snow runs, and the chosen building on the street stays lit (its flare lasts 1.5 s) */
+  let keep = 0;
+  new IntersectionObserver(([en]) => {
+    inView = en.isIntersecting;
+    clearInterval(keep);
+    if (inView) { runSnow(); cue(cur); keep = setInterval(() => { if (!document.hidden) cue(cur); }, 1300); }
+  }, { threshold: 0.25 }).observe(root);
+})();

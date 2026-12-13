@@ -46,54 +46,71 @@
     </div>
 
     <h3 class="afisha__sub">Площадки</h3>
-    <div class="afisha__slab ice">
-    <ul class="afisha__list" data-afisha-list>
-      <li class="afisha__row" data-venue="0">
-        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p1" id="afisha-b1"><span class="afisha__label">Большой драматический</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
-        <div class="afisha__panel" id="afisha-p1" role="region" aria-labelledby="afisha-b1">
-          <div class="afisha__panel-in">
-            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Тюменский Большой драматический театр: драма на&nbsp;большой сцене.</p>
-            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/teatrtkto" target="_blank" rel="noopener">ВКонтакте</a></p>
-          </div>
+    <div class="scenes" data-venues>
+      <svg class="scenes__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="gArc" d="M24.5 124 A80 80 0 1 1 175.5 124"/></defs></svg>
+      <div class="scenes__stage">
+        <div class="scenes__bokeh scenes__bokeh--far" aria-hidden="true"></div>
+        <div class="scenes__beam" aria-hidden="true"></div>
+        <div class="scenes__floor" aria-hidden="true"></div>
+        <div class="scenes__ring" role="tablist" aria-label="Площадки">
+          <button type="button" class="sglobe is-on" role="tab" id="venueTab0" aria-selected="true" aria-controls="venueInfo0" tabindex="0" data-venue="0"><img class="sglobe__img" src="img/venues/0-bdt.webp" alt="" width="800" height="800" decoding="async"><img class="sglobe__mirror" src="img/venues/0-bdt.webp" alt="" width="800" height="800" decoding="async"><span class="sglobe__name"><span class="sglobe__full">Большой драматический</span><span class="sglobe__short" aria-hidden="true">Драмтеатр</span></span></button>
+          <button type="button" class="sglobe" role="tab" id="venueTab1" aria-selected="false" aria-controls="venueInfo1" tabindex="-1" data-venue="1"><img class="sglobe__img" src="img/venues/1-phil.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><img class="sglobe__mirror" src="img/venues/1-phil.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><span class="sglobe__name"><span class="sglobe__full">Филармония</span><span class="sglobe__short" aria-hidden="true">Филармония</span></span></button>
+          <button type="button" class="sglobe" role="tab" id="venueTab2" aria-selected="false" aria-controls="venueInfo2" tabindex="-1" data-venue="2"><img class="sglobe__img" src="img/venues/2-puppets.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><img class="sglobe__mirror" src="img/venues/2-puppets.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><span class="sglobe__name"><span class="sglobe__full">Театр кукол</span><span class="sglobe__short" aria-hidden="true">Театр кукол</span></span></button>
+          <button type="button" class="sglobe" role="tab" id="venueTab3" aria-selected="false" aria-controls="venueInfo3" tabindex="-1" data-venue="3"><img class="sglobe__img" src="img/venues/3-neftyanik.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><img class="sglobe__mirror" src="img/venues/3-neftyanik.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><span class="sglobe__name"><span class="sglobe__full">ДК «Нефтяник»</span><span class="sglobe__short" aria-hidden="true">Нефтяник</span></span></button>
+          <button type="button" class="sglobe" role="tab" id="venueTab4" aria-selected="false" aria-controls="venueInfo4" tabindex="-1" data-venue="4"><img class="sglobe__img" src="img/venues/4-tobolsk.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><img class="sglobe__mirror" src="img/venues/4-tobolsk.webp" alt="" width="800" height="800" decoding="async" loading="lazy"><span class="sglobe__name"><span class="sglobe__full">Тобольский драматический</span><span class="sglobe__short" aria-hidden="true">Тобольск</span></span></button>
         </div>
-      </li>
-      <li class="afisha__row" data-venue="1">
-        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p2" id="afisha-b2"><span class="afisha__label">Филармония</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
-        <div class="afisha__panel" id="afisha-p2" role="region" aria-labelledby="afisha-b2">
-          <div class="afisha__panel-in">
-            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Тюменская филармония: музыка, концерты в&nbsp;зале филармонии.</p>
-            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/tyumenphilharmonic" target="_blank" rel="noopener">ВКонтакте</a></p>
+        <div class="scenes__front" aria-hidden="true"><div class="scenes__dome"><canvas class="scenes__snow"></canvas><svg class="scenes__lettering" viewBox="0 0 200 200" focusable="false"><text class="scenes__arc is-on" data-scene="0" style="font-size:10.6px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТЮМЕНСКИЙ БОЛЬШОЙ ДРАМАТИЧЕСКИЙ</textPath></text><text class="scenes__arc" data-scene="1" style="font-size:12.4px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТЮМЕНСКАЯ ФИЛАРМОНИЯ</textPath></text><text class="scenes__arc" data-scene="2" style="font-size:12.4px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТЮМЕНСКИЙ ТЕАТР КУКОЛ</textPath></text><text class="scenes__arc" data-scene="3" style="font-size:11.8px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ДВОРЕЦ КУЛЬТУРЫ «НЕФТЯНИК»</textPath></text><text class="scenes__arc" data-scene="4" style="font-size:12.0px"><textPath href="#gArc" startOffset="50%" text-anchor="middle">ТОБОЛЬСКИЙ ДРАМАТИЧЕСКИЙ</textPath></text></svg></div></div>
+        <div class="scenes__bokeh scenes__bokeh--near" aria-hidden="true"></div>
+        <button type="button" class="scenes__arrow scenes__arrow--prev" aria-label="Предыдущая площадка" data-step="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="scenes__arrow scenes__arrow--next" aria-label="Следующая площадка" data-step="1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="scenes__info">
+        <div class="vcard" id="venueInfo0" role="tabpanel" aria-labelledby="venueTab0" tabindex="0">
+          <div class="vcard__text">
+            <h4 class="vcard__name">Большой драматический</h4>
+            <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Тюменский Большой драматический театр: драма на&nbsp;большой сцене.</p>
+            <p class="vcard__sum" data-venue-sum="0"></p>
+            <div class="vcard__acts" data-venue-acts="0"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/teatrtkto" target="_blank" rel="noopener">ВКонтакте</a></p></div>
           </div>
+          <ul class="vcard__posters" data-venue-posters="0"></ul>
         </div>
-      </li>
-      <li class="afisha__row" data-venue="2">
-        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p3" id="afisha-b3"><span class="afisha__label">Театр кукол</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
-        <div class="afisha__panel" id="afisha-p3" role="region" aria-labelledby="afisha-b3">
-          <div class="afisha__panel-in">
-            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Тюменский театр кукол: кукольные спектакли.</p>
-            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/kukli.kto72" target="_blank" rel="noopener">ВКонтакте</a></p>
+        <div class="vcard" id="venueInfo1" role="tabpanel" aria-labelledby="venueTab1" tabindex="0" hidden>
+          <div class="vcard__text">
+            <h4 class="vcard__name">Филармония</h4>
+            <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Тюменская филармония: музыка, концерты в&nbsp;зале филармонии.</p>
+            <p class="vcard__sum" data-venue-sum="1"></p>
+            <div class="vcard__acts" data-venue-acts="1"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/tyumenphilharmonic" target="_blank" rel="noopener">ВКонтакте</a></p></div>
           </div>
+          <ul class="vcard__posters" data-venue-posters="1"></ul>
         </div>
-      </li>
-      <li class="afisha__row" data-venue="3">
-        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p4" id="afisha-b4"><span class="afisha__label">ДК&nbsp;«Нефтяник»</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
-        <div class="afisha__panel" id="afisha-p4" role="region" aria-labelledby="afisha-b4">
-          <div class="afisha__panel-in">
-            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Дворец культуры «Нефтяник»: концерты и&nbsp;шоу-программы.</p>
-            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club112508757" target="_blank" rel="noopener">ВКонтакте</a></p>
+        <div class="vcard" id="venueInfo2" role="tabpanel" aria-labelledby="venueTab2" tabindex="0" hidden>
+          <div class="vcard__text">
+            <h4 class="vcard__name">Театр кукол</h4>
+            <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Тюменский театр кукол: кукольные спектакли.</p>
+            <p class="vcard__sum" data-venue-sum="2"></p>
+            <div class="vcard__acts" data-venue-acts="2"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/kukli.kto72" target="_blank" rel="noopener">ВКонтакте</a></p></div>
           </div>
+          <ul class="vcard__posters" data-venue-posters="2"></ul>
         </div>
-      </li>
-      <li class="afisha__row" data-venue="4">
-        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p5" id="afisha-b5"><span class="afisha__label">Тобольский драматический</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
-        <div class="afisha__panel" id="afisha-p5" role="region" aria-labelledby="afisha-b5">
-          <div class="afisha__panel-in">
-            <p class="afisha__desc"><span class="afisha__city">Тобольск</span> Тобольский драматический театр: драма в&nbsp;Тобольске.</p>
-            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club20278120" target="_blank" rel="noopener">ВКонтакте</a></p>
+        <div class="vcard" id="venueInfo3" role="tabpanel" aria-labelledby="venueTab3" tabindex="0" hidden>
+          <div class="vcard__text">
+            <h4 class="vcard__name">ДК «Нефтяник»</h4>
+            <p class="vcard__desc"><span class="vcard__city">Тюмень</span> Дворец культуры «Нефтяник»: концерты и&nbsp;шоу-программы.</p>
+            <p class="vcard__sum" data-venue-sum="3"></p>
+            <div class="vcard__acts" data-venue-acts="3"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club112508757" target="_blank" rel="noopener">ВКонтакте</a></p></div>
           </div>
+          <ul class="vcard__posters" data-venue-posters="3"></ul>
         </div>
-      </li>
-    </ul>
+        <div class="vcard" id="venueInfo4" role="tabpanel" aria-labelledby="venueTab4" tabindex="0" hidden>
+          <div class="vcard__text">
+            <h4 class="vcard__name">Тобольский драматический</h4>
+            <p class="vcard__desc"><span class="vcard__city">Тобольск</span> Тобольский драматический театр: драма в&nbsp;Тобольске.</p>
+            <p class="vcard__sum" data-venue-sum="4"></p>
+            <div class="vcard__acts" data-venue-acts="4"><p class="vcard__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club20278120" target="_blank" rel="noopener">ВКонтакте</a></p></div>
+          </div>
+          <ul class="vcard__posters" data-venue-posters="4"></ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>

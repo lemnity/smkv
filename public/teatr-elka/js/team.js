@@ -292,3 +292,44 @@
     if (sub && window.TEConfetti) { const r = sub.getBoundingClientRect(); window.TEConfetti(r.left + r.width / 2, r.top + r.height / 2); }
   });
 })();
+
+/* номерки sway when the cursor brushes past: each bauble is a little pendulum on its thread (spring + damping),
+   pushed by the pointer's horizontal speed when it passes close; settles by itself. Fine pointers only, off for reduced motion. */
+(() => {
+  'use strict';
+  const rail = document.querySelector('[data-team-rail]');
+  if (!rail || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
+  const st = new WeakMap();
+  let raf = 0, px = null, py = 0, pvx = 0, pt = 0;
+  const live = new Set();
+  function tick() {
+    raf = 0;
+    for (const el of live) {
+      const s = st.get(el);
+      s.v += (-s.a * 0.06 - s.v * 0.085);            // spring back to rest, damped
+      s.a += s.v;
+      if (Math.abs(s.a) < 0.02 && Math.abs(s.v) < 0.02) { s.a = s.v = 0; live.delete(el); }
+      el.style.rotate = s.a ? `${s.a.toFixed(2)}deg` : '';
+    }
+    if (live.size) raf = requestAnimationFrame(tick);
+  }
+  rail.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (px != null) { const dt = Math.max(8, now - pt); pvx = pvx * 0.5 + ((e.clientX - px) / dt) * 0.5; }
+    px = e.clientX; py = e.clientY; pt = now;
+    for (const tag of rail.querySelectorAll('.team__tag:not(.is-out):not(.is-gone)')) {
+      const inner = tag.querySelector('.team__tag-in'); if (!inner) continue;
+      const r = inner.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height * 0.6;
+      const dx = e.clientX - cx, dy = e.clientY - cy, rad = Math.max(r.width, 30) * 0.9;
+      const d = Math.hypot(dx, dy);
+      if (d > rad) continue;
+      let s = st.get(inner); if (!s) { s = { a: 0, v: 0 }; st.set(inner, s); }
+      const k = 1 - d / rad;
+      s.v += Math.max(-3, Math.min(3, -pvx * 2.2 * k));   // pushed the way the cursor moves (a rightward brush swings it right)
+      live.add(inner);
+    }
+    if (live.size && !raf) raf = requestAnimationFrame(tick);
+  });
+  rail.addEventListener('pointerleave', () => { px = null; pvx = 0; });
+})();

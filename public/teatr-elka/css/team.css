@@ -159,3 +159,24 @@
   .team__numrow{order:2}
   .team__cloak{min-height:clamp(220px,56vw,320px);margin-top:4px}
 }
+
+/* номерки as round Christmas baubles: a glass ball with a ridged gold cap on the thread, gloss and a soft rim light */
+.team__oval{top:calc(var(--w) * .3);bottom:auto;height:var(--w);border-width:0;overflow:visible;
+  background:
+    radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.55) 11%,rgba(255,255,255,0) 26%),
+    radial-gradient(circle at 70% 82%,rgba(255,255,255,.28),rgba(255,255,255,0) 32%),
+    radial-gradient(circle at 42% 38%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 42%,color-mix(in srgb,var(--c) 55%,#2B0A04) 100%);
+  box-shadow:inset 0 calc(var(--w) * -.06) calc(var(--w) * .14) rgba(40,8,0,.35),0 calc(var(--w) * .1) calc(var(--w) * .3) rgba(20,4,0,.45),0 0 calc(var(--w) * .3) color-mix(in srgb,var(--c) 30%,transparent)}
+.team__oval::before{content:"";position:absolute;left:50%;top:calc(var(--w) * -.12);width:calc(var(--w) * .3);height:calc(var(--w) * .17);margin-left:calc(var(--w) * -.15);border-radius:calc(var(--w) * .04) calc(var(--w) * .04) calc(var(--w) * .02) calc(var(--w) * .02);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px calc(var(--w) * .05)),linear-gradient(180deg,#FFF1C9 0%,#E2A94A 45%,#9A6420 100%);
+  box-shadow:0 1px 2px rgba(30,10,0,.5)}
+.team__oval::after{content:"";position:absolute;left:50%;top:calc(var(--w) * -.2);width:calc(var(--w) * .12);height:calc(var(--w) * .1);margin-left:calc(var(--w) * -.06);border:1.5px solid #E8B877;border-bottom:0;border-radius:50% 50% 0 0}
+.team__tag-in::before{height:calc(var(--w) * .27)}
+.team__no{margin-top:0;color:#2B1604;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.team__tag.is-small .team__oval::after{display:none}
+
+/* one material for the whole page: the same night-blue glass and gold as the hero and the afisha, also in the warm foyer */
+.team .ice{--gl:rgba(12,16,44,.74)}
+.team__cloak{background:rgba(5,8,26,.38);box-shadow:inset 0 0 0 1px rgba(255,231,176,.1)}
+.team__select option{background:#11163A}
+.team__title,.team__lead,.team__ask,.team__aside{text-shadow:0 2px 24px rgba(3,5,20,.7)}
