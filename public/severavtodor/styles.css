@@ -1254,3 +1254,6 @@ html { overflow-x: clip; }
   .map__nodes g.on text, .map__nodes g.hq text { opacity: 1; }
 }
 @media (max-width: 900px) { .map__nodes g[data-i="1"] text { text-anchor: end; transform: translateX(80px); } }
+/* no side accent bar on selected items: the selection is the soft fill and the white name */
+.branches li.on::before, .wr.on::before { display: none; }
+.wr.on, .wb__body .wr.on { box-shadow: none; }
