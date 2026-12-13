@@ -1,0 +1,92 @@
+<section class="team" id="team" aria-labelledby="teamTitle">
+  <div class="wrap">
+    <header class="team__head">
+      <h2 class="team__title" id="teamTitle"><span class="team__t1">Незабываемый праздник</span> <span class="team__t2">для&nbsp;вашей команды</span></h2>
+      <p class="team__lead">Поход на&nbsp;спектакль, концерт, шоу&#8209;программу и&nbsp;экскурсию&nbsp;— досуг премиум&#8209;класса. Групповые заявки принимаем от&nbsp;10&nbsp;человек.</p>
+    </header>
+
+    <form class="team__form" novalidate data-team-form>
+      <div class="team__count ice ice--warm">
+        <div class="team__dial">
+          <label class="team__ask" for="teamGuests">Сколько вас будет?</label>
+          <div class="team__numrow" aria-hidden="true">
+            <p class="team__num"><span data-team-num>10</span></p>
+            <p class="team__unit" data-team-unit>гостей</p>
+          </div>
+          <div class="team__ctrl">
+            <button class="team__step" type="button" data-team-step="-1" aria-label="На одного гостя меньше" aria-controls="teamGuests">−</button>
+            <input class="team__range" id="teamGuests" name="guests" type="range" min="10" max="300" step="1" value="10" aria-valuetext="10 гостей">
+            <button class="team__step" type="button" data-team-step="1" aria-label="На одного гостя больше" aria-controls="teamGuests">+</button>
+          </div>
+          <p class="team__hint">Минимум 10&nbsp;человек. Удерживайте плюс, чтобы прибавлять быстрее.</p>
+        </div>
+        <div class="team__cloak">
+          <div class="team__rail" aria-hidden="true" data-team-rail></div>
+          <p class="team__sum" aria-live="polite" data-team-sum>10 номерков в&nbsp;гардеробе</p>
+        </div>
+      </div>
+
+      <div class="team__body">
+        <div class="team__card ice ice--warm" data-team-card>
+          <h3 class="team__card-title">Корпоративные заявки</h3>
+          <div class="team__fields">
+            <div class="team__field team__field--wide">
+              <label for="teamVenue">Площадка</label>
+              <div class="team__select">
+                <select id="teamVenue" name="venue" required aria-describedby="teamVenueErr">
+                  <option value="">Выберите площадку</option>
+                  <option>Тюменский Большой драматический театр</option>
+                  <option>Тюменская филармония</option>
+                  <option>Тюменский театр кукол</option>
+                  <option>Дворец культуры «Нефтяник»</option>
+                  <option>Тобольский драматический театр</option>
+                </select>
+              </div>
+              <p class="team__err" id="teamVenueErr" hidden></p>
+            </div>
+            <div class="team__field">
+              <label for="teamOrg">Организация</label>
+              <input id="teamOrg" name="org" type="text" autocomplete="organization" required aria-describedby="teamOrgErr">
+              <p class="team__err" id="teamOrgErr" hidden></p>
+            </div>
+            <div class="team__field">
+              <label for="teamName">Контактное лицо</label>
+              <input id="teamName" name="name" type="text" autocomplete="name" required aria-describedby="teamNameErr">
+              <p class="team__err" id="teamNameErr" hidden></p>
+            </div>
+            <div class="team__field">
+              <label for="teamPhone">Телефон</label>
+              <input id="teamPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required aria-describedby="teamPhoneErr">
+              <p class="team__err" id="teamPhoneErr" hidden></p>
+            </div>
+            <div class="team__field">
+              <label for="teamEmail">E-mail</label>
+              <input id="teamEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.ru" required aria-describedby="teamEmailErr">
+              <p class="team__err" id="teamEmailErr" hidden></p>
+            </div>
+            <div class="team__field team__field--wide">
+              <label for="teamWish">Пожелания <span class="team__opt">— если есть</span></label>
+              <textarea id="teamWish" name="wish" rows="3" placeholder="Дата, время, спектакль или концерт, что важно для вашей команды"></textarea>
+            </div>
+            <div class="team__field team__field--wide team__field--check">
+              <input class="team__check" id="teamConsent" name="consent" type="checkbox" required aria-describedby="teamConsentErr">
+              <label for="teamConsent">Согласие на&nbsp;использование персональных данных</label>
+              <p class="team__err" id="teamConsentErr" hidden></p>
+            </div>
+            <div class="team__send">
+              <button class="cta team__submit" type="submit">Отправить заявку</button>
+              <p class="team__status" role="status" aria-live="polite" data-team-status></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="team__aside" aria-label="Контакт по групповым заявкам">
+          <p class="team__aside-lead">По вопросам сотрудничества&nbsp;— Лилия Плетнева</p>
+          <a class="team__tel" href="tel:+79129206888">+7 912 920-68-88</a>
+          <a class="link team__mail" href="mailto:liliyapletneva@mail.ru">liliyapletneva@mail.ru</a>
+          <p class="team__aside-note">Заявка уходит письмом из&nbsp;вашей почты&nbsp;— так у&nbsp;вас останется копия переписки.</p>
+        </aside>
+      </div>
+    </form>
+  </div>
+</section>

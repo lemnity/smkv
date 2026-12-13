@@ -1,0 +1,99 @@
+<section class="afisha" id="afisha" aria-labelledby="afishaTitle" data-afisha>
+  <div class="afisha__inner wrap">
+    <header class="afisha__head">
+      <h2 class="afisha__title" id="afishaTitle"><span class="afisha__t1">Пять</span> <span class="afisha__t2">сцен</span></h2>
+      <p class="afisha__lead">Ёлка идёт сразу в&nbsp;пяти залах Тюмени и&nbsp;Тобольска. Выберите свою сцену&nbsp;— новогоднее расписание и&nbsp;билеты ждут на&nbsp;<a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">kto72.ru</a>.</p>
+    </header>
+
+    <div class="afisha__bill" data-afisha-bill>
+      <div class="afisha__filters">
+        <div class="afisha__chips" role="group" aria-label="Площадка" data-afisha-venues>
+          <button type="button" class="afisha__chip" aria-pressed="true" data-v="">Все</button>
+        </div>
+        <div class="afisha__chips afisha__chips--month">
+          <button type="button" class="afisha__chip afisha__fbtn" aria-expanded="false" aria-controls="afishaFilters" data-afisha-fbtn>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Фильтры<span class="afisha__fcount" hidden data-afisha-fcount></span>
+          </button>
+        </div>
+      </div>
+      <div class="afisha__fpanel" id="afishaFilters" role="dialog" aria-label="Фильтры афиши" hidden data-afisha-fpanel>
+        <div class="afisha__fgroup" hidden data-afisha-fgroup="ages">
+          <p class="afisha__flabel">Возраст</p>
+          <div class="afisha__fchips" role="group" aria-label="Возраст" data-afisha-ages></div>
+        </div>
+        <div class="afisha__fgroup" data-afisha-fgroup="days">
+          <p class="afisha__flabel">Дата</p>
+          <div class="afisha__cal" data-afisha-cal></div>
+        </div>
+        <div class="afisha__fgroup" hidden data-afisha-fgroup="times">
+          <p class="afisha__flabel">Время</p>
+          <div class="afisha__fchips" role="group" aria-label="Время" data-afisha-times></div>
+        </div>
+        <div class="afisha__factions">
+          <button type="button" class="afisha__freset" data-afisha-freset>Сбросить</button>
+          <button type="button" class="cta afisha__fapply" data-afisha-fapply>Показать</button>
+        </div>
+      </div>
+      <p class="afisha__count" aria-live="polite" data-afisha-count></p>
+      <ul class="afisha__grid" data-afisha-grid></ul>
+      <p class="afisha__empty" hidden data-afisha-empty>На эти даты здесь ничего нет: выберите другую площадку или дату.</p>
+      <div class="afisha__foot">
+        <button type="button" class="afisha__more" hidden data-afisha-more>Показать ещё</button>
+        <a class="link afisha__all" href="https://kto72.ru/" target="_blank" rel="noopener">Всё расписание на kto72.ru</a>
+      </div>
+      <p class="afisha__note" data-afisha-note></p>
+    </div>
+
+    <h3 class="afisha__sub">Площадки</h3>
+    <div class="afisha__slab ice">
+    <ul class="afisha__list" data-afisha-list>
+      <li class="afisha__row" data-venue="0">
+        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p1" id="afisha-b1"><span class="afisha__label">Большой драматический</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
+        <div class="afisha__panel" id="afisha-p1" role="region" aria-labelledby="afisha-b1">
+          <div class="afisha__panel-in">
+            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Тюменский Большой драматический театр: драма на&nbsp;большой сцене.</p>
+            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/teatrtkto" target="_blank" rel="noopener">ВКонтакте</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="afisha__row" data-venue="1">
+        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p2" id="afisha-b2"><span class="afisha__label">Филармония</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
+        <div class="afisha__panel" id="afisha-p2" role="region" aria-labelledby="afisha-b2">
+          <div class="afisha__panel-in">
+            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Тюменская филармония: музыка, концерты в&nbsp;зале филармонии.</p>
+            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/tyumenphilharmonic" target="_blank" rel="noopener">ВКонтакте</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="afisha__row" data-venue="2">
+        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p3" id="afisha-b3"><span class="afisha__label">Театр кукол</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
+        <div class="afisha__panel" id="afisha-p3" role="region" aria-labelledby="afisha-b3">
+          <div class="afisha__panel-in">
+            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Тюменский театр кукол: кукольные спектакли.</p>
+            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/kukli.kto72" target="_blank" rel="noopener">ВКонтакте</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="afisha__row" data-venue="3">
+        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p4" id="afisha-b4"><span class="afisha__label">ДК&nbsp;«Нефтяник»</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
+        <div class="afisha__panel" id="afisha-p4" role="region" aria-labelledby="afisha-b4">
+          <div class="afisha__panel-in">
+            <p class="afisha__desc"><span class="afisha__city">Тюмень</span> Дворец культуры «Нефтяник»: концерты и&nbsp;шоу-программы.</p>
+            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club112508757" target="_blank" rel="noopener">ВКонтакте</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="afisha__row" data-venue="4">
+        <h3 class="afisha__name"><button type="button" class="afisha__btn" aria-expanded="false" aria-controls="afisha-p5" id="afisha-b5"><span class="afisha__label">Тобольский драматический</span><span class="afisha__plus" aria-hidden="true"></span></button></h3>
+        <div class="afisha__panel" id="afisha-p5" role="region" aria-labelledby="afisha-b5">
+          <div class="afisha__panel-in">
+            <p class="afisha__desc"><span class="afisha__city">Тобольск</span> Тобольский драматический театр: драма в&nbsp;Тобольске.</p>
+            <p class="afisha__links"><a class="link" href="https://kto72.ru/" target="_blank" rel="noopener">Афиша на kto72.ru</a><a class="link" href="https://vk.com/club20278120" target="_blank" rel="noopener">ВКонтакте</a></p>
+          </div>
+        </div>
+      </li>
+    </ul>
+    </div>
+  </div>
+</section>

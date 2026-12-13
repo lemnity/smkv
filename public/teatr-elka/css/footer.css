@@ -1,0 +1,58 @@
+/* Сцена — the finale. The first ~70vh is a clear view of the lit tree; the closing line sits low over the stage,
+   and the house information sits in the dark at the front of the stage. */
+.foot{position:relative;color:var(--cream);overflow-x:clip}
+
+.foot__stage{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:max(72svh,520px);padding:0 0 clamp(14px,2.5vh,28px);text-align:center}
+.foot__bye{margin:0;width:100%;max-width:980px}
+.foot__kin{display:block;font-family:var(--f-display);line-height:.96;letter-spacing:-.02em;color:var(--cream);text-shadow:0 2px 40px rgba(3,5,20,.75),0 1px 3px rgba(3,5,20,.5);font-size:clamp(2.4rem,7vw,7.6rem)}
+.foot__row{display:block;white-space:nowrap}
+.foot__k1{font-weight:200}
+.foot__k2{font-weight:800}
+
+/* the game: a small glowing bauble and two lines, hung at the left wing so the tree stays clear */
+.foot__game{position:absolute;left:0;top:clamp(110px,16vh,180px);display:grid;justify-items:start;gap:6px;max-width:15rem;padding:12px 0;text-align:left;text-decoration:none;color:var(--cream);-webkit-tap-highlight-color:transparent;transition:transform .4s var(--spring)}
+.foot__ball{width:40px;height:40px;margin-bottom:8px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff 0 9%,rgba(255,255,255,.4) 16%,transparent 32%),radial-gradient(circle at 50% 55%,var(--amber-2),var(--amber) 55%,#C8641E);
+  box-shadow:0 0 24px 4px rgba(255,201,77,.55),0 0 80px 10px rgba(255,201,77,.25);transform-origin:50% -40%;animation:foot-sway 4.5s ease-in-out infinite}
+@keyframes foot-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.foot__game-text{max-width:22ch;font-size:1.0625rem;line-height:1.35;text-shadow:0 1px 14px rgba(40,10,0,.7)}
+.foot__game-go{font-weight:600;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:.25em}
+.foot__game:hover{transform:translateY(-3px)}
+.foot__game:hover .foot__game-go{color:var(--amber-2)}
+
+/* front of the stage: falls into darkness so the small print reads */
+.foot__base{position:relative;padding:clamp(64px,8vw,112px) 0 max(28px,env(safe-area-inset-bottom));
+  background:linear-gradient(to bottom,rgba(5,7,26,0),rgba(5,7,26,.78) clamp(48px,6vw,96px),rgba(4,5,18,.93))}
+.foot__prog{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(36px,5vw,80px)}
+.foot__col{min-width:0}
+.foot__brand{margin:0 0 14px;font-family:var(--f-display);font-size:clamp(1.4rem,1.9vw,1.85rem);letter-spacing:-.035em;line-height:1.05}
+.foot__brand b{font-weight:800}
+.foot__brand span{font-weight:200;color:var(--amber-2)}
+.foot__tag{margin:0 0 26px;max-width:36ch;color:var(--cream-2)}
+.foot__h{margin:0 0 14px;font-family:var(--f-display);font-size:1.0625rem;font-weight:400;letter-spacing:-.015em;color:var(--cream)}
+.foot__h--coop{margin-top:30px;font:500 1rem/1.45 var(--f-text);color:var(--cream-2)}
+.foot__list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot__a{color:var(--cream-2);text-decoration:underline;text-decoration-color:rgba(255,241,222,.3);text-decoration-thickness:1px;text-underline-offset:.24em;transition:color .2s,text-decoration-color .2s}
+.foot__a:hover{color:var(--amber-2);text-decoration-color:currentColor}
+.foot__coop{margin:0;line-height:1.8}
+.foot__tel{font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:var(--amber-2);text-decoration:none}
+.foot__tel:hover{color:var(--cream)}
+
+.foot__legal{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-top:clamp(48px,6vw,80px);padding-top:24px;border-top:1px solid rgba(255,241,222,.16);font-size:.875rem;line-height:1.55;color:rgba(255,241,222,.68)}
+.foot__notice{margin:0;max-width:96ch}
+.foot__copy{margin:0;justify-self:end;text-align:right}
+
+@media (max-width:900px){
+  .foot__prog{grid-template-columns:1fr 1fr}
+  .foot__col--brand{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .foot__stage{height:max(72svh,480px)}
+  .foot__game{top:96px;max-width:11.5rem}
+  .foot__game-text{font-size:.9375rem}
+  .foot__prog{grid-template-columns:1fr}
+  .foot__cta{width:100%}
+  .foot__legal{grid-template-columns:1fr}
+  .foot__copy{justify-self:start;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.foot__ball{animation:none}}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 856 540" width="856" height="540" role="img" aria-label="Пушкинская карта">
+<defs><clipPath id="card"><rect width="856" height="540" rx="44"/></clipPath>
+<linearGradient id="body" x1="0" y1="0" x2="599.1999999999999" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#25262B"/><stop offset=".5" stop-color="#1D1E22"/><stop offset="1" stop-color="#1C1D21"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="856" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".28" stop-color="#fff" stop-opacity=".025"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".045"/><stop offset=".68" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F5F8"/><stop offset=".45" stop-color="#B8C0C9"/><stop offset=".7" stop-color="#E4E8ED"/><stop offset="1" stop-color="#8D96A1"/></linearGradient>
+<filter id="key" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  5.5 0 0 0 -0.62"/></filter>
+<style>@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@900&amp;display=block");.l{font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;fill:#7CFF3A}</style></defs>
+<g clip-path="url(#card)"><rect width="856" height="540" fill="url(#body)"/>
+<text class="l" x="-16" y="168" font-size="168" textLength="890" lengthAdjust="spacingAndGlyphs">ПУШКИН</text>
+<text class="l" x="-22" y="300" font-size="168" textLength="506" lengthAdjust="spacingAndGlyphs">СКАЯ</text>
+<text class="l" x="286" y="432" font-size="168" textLength="606" lengthAdjust="spacingAndGlyphs">КАРТА</text>
+<g stroke="#282E38" stroke-opacity=".55" stroke-width="2.2" fill="none"><rect x="64" y="322" width="112" height="86" rx="14" fill="url(#chip)"/><path d="M64 351.24h38.080000000000005M64 378.76h38.080000000000005M176 351.24h-38.080000000000005M176 378.76h-38.080000000000005M120 322v18.92M120 408v-18.92"/><rect x="102.08000000000001" y="340.92" width="35.84" height="48.160000000000004" rx="8"/></g>
+<image href="pushkin-bust-magenta.png" xlink:href="pushkin-bust-magenta.png" x="432" y="168.2" width="401.5" height="371.8" filter="url(#key)"/>
+<rect width="856" height="540" fill="url(#sheen)"/></g>
+<rect x="1.5" y="1.5" width="853" height="537" rx="42.5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/></svg>

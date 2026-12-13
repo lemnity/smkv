@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070B1F">
+<title>Театральная Ёлка 2027 — встречаем Новый год с ТКТО</title>
+<meta name="description" content="Театральная Ёлка 2027 от Тюменского концертно-театрального объединения: пять сцен Тюмени и Тобольска, билеты по Пушкинской карте для молодёжи 14–22 лет, корпоративные праздники для команд.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 46 26H38L52 46H12L26 26H18Z' fill='%23FF5C93'/%3E%3Crect x='28' y='46' width='8' height='12' fill='%23FF9A1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@200;300;400;600;700;800;900&family=Onest:wght@400;500;600&family=Unbounded:wght@200..900&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","opentype":"https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js","lenis":"https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.mjs"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<style>
+/* loader: a real glass bauble (three.js, studio reflections) slowly turns on its thread while a ring of sparks orbits it;
+   its gold glitter lights up with progress; on ready it pops into sparks and the page opens through an iris from its centre */
+html.te-loading,html.te-loading body{overflow:hidden}
+.te-loader{position:fixed;inset:0;z-index:9999;overflow:hidden;color:#FFF6E6;
+  background:radial-gradient(70% 60% at 50% 40%,#18204F 0%,#0B1030 52%,#05081A 100%);
+  --r:0px;--soft:0px;-webkit-mask:radial-gradient(circle at 50% 40%,transparent var(--r),#000 calc(var(--r) + var(--soft) + 1px));mask:radial-gradient(circle at 50% 40%,transparent var(--r),#000 calc(var(--r) + var(--soft) + 1px))}
+.te-loader.is-open{pointer-events:none}
+.te-loader canvas{position:absolute;inset:0;width:100%;height:100%}
+#teLoaderGL{opacity:0;transition:opacity .9s ease}
+#teLoaderGL.is-on{opacity:1}
+.te-loader__cap{position:absolute;left:50%;top:calc(40% + var(--capY,0px));z-index:3;transform:translate(-50%,0);text-align:center;display:grid;gap:14px;justify-items:center;width:min(92vw,720px);
+  transition:opacity .6s ease,filter .6s ease,transform .9s cubic-bezier(.5,0,.2,1)}
+.te-loader.is-open .te-loader__cap{opacity:0;filter:blur(10px);transform:translate(-50%,24px)}
+.te-loader__title{font:300 clamp(24px,3.6vw,46px)/1.05 'Montserrat Alternates','Unbounded',system-ui,sans-serif;letter-spacing:.01em}
+.te-loader__title b{font-weight:800}
+.te-loader__title i{font-style:normal;font-weight:300;color:#FFC94D}
+.te-loader__title span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.35em) scale(1.25);animation:teIn 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes teIn{to{opacity:1;filter:blur(0);transform:none}}
+.te-loader__pct{font:500 12px/1 'Onest',system-ui,sans-serif;letter-spacing:.18em;color:rgba(255,231,176,.55);font-variant-numeric:tabular-nums;opacity:0;animation:teFade .8s ease 1s forwards}
+@keyframes teFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.te-loader__title span{animation:none;opacity:1;filter:none;transform:none}.te-loader__pct{animation:none;opacity:1}}
+</style>
+<link rel="stylesheet" href="css/base.css">
+<!-- @css -->
+</head>
+<body>
+<div class="te-loader" id="teLoader" role="status" aria-live="polite" aria-label="Загрузка">
+  <canvas id="teLoaderBack" aria-hidden="true"></canvas>
+  <canvas id="teLoaderGL" aria-hidden="true"></canvas>
+  <canvas id="teLoaderFx" aria-hidden="true"></canvas>
+  <div class="te-loader__cap">
+    <div class="te-loader__title" id="teLoaderTitle" aria-hidden="true">Театральная <b>Ёлка</b> <i>2027</i></div>
+    <div class="te-loader__pct"><span id="teLoaderPct">0</span>%</div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, L=document.getElementById('teLoader');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(!location.hash) scrollTo(0,0);
+  root.classList.add('te-loading');
+  // title: letters arrive out of blur one by one
+  var T=document.getElementById('teLoaderTitle'), k=0;
+  (function split(n){[].slice.call(n.childNodes).forEach(function(c){
+    if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){
+      if(ch===' '){f.appendChild(document.createTextNode(' '));return;}
+      var s=document.createElement('span');s.textContent=ch;s.style.animationDelay=(0.5+k++*0.05)+'s';f.appendChild(s);});
+      n.replaceChild(f,c);} else split(c);});})(T);
+
+  var fontsOk=false, worldOk=false, loadOk=false, minOk=false;
+  var bk=document.getElementById('teLoaderBack'), bx=bk.getContext('2d');
+  var cv=document.getElementById('teLoaderFx'), cx=cv.getContext('2d'), dpr=Math.min(2,devicePixelRatio||1), W,H,CX,CY,R;
+  function size(){W=innerWidth;H=innerHeight;[bk,cv].forEach(function(c){c.width=W*dpr;c.height=H*dpr;});
+    bx.setTransform(dpr,0,0,dpr,0,0);cx.setTransform(dpr,0,0,dpr,0,0);
+    CX=W/2;CY=H*.40;R=Math.min(W,H)*.14;L.style.setProperty('--capY',(R*1.5)+'px');}
+  size(); addEventListener('resize',size);
+  // shared with the 3D bauble module below
+  var B=window.__teLoader={cx:function(){return CX;},cy:function(){return CY;},r:function(){return R;},progress:0,opened:false,openAt:0,gl:false};
+  var cols=['#FFE7B0','#FFC94D','#E8384F','#1FA36B','#5AA8FF'];
+  // a tilted ring of sparks orbiting the bauble; back half is drawn behind it, front half in front
+  var N=W<700?420:900, P=[];
+  for(var i=0;i<N;i++){var a=Math.random()*6.283, d=Math.max(W,H)*(0.5+Math.random()*0.6);
+    P.push({ang:Math.random()*6.283, rad:1.45+Math.random()*0.75+Math.pow(Math.random(),3)*0.8, yoff:(Math.random()-.5)*0.22, sp:.25+Math.random()*.35,
+      x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d,vx:0,vy:0,c:Math.random()<.7?'#FFF3D6':cols[(Math.random()*5)|0],s:.5+Math.random()*1.5,delay:Math.random()*1.2,tw:Math.random()*6.283});}
+  var S=[];for(var j=0;j<(W<700?60:120);j++)S.push({x:Math.random()*W,y:Math.random()*H,r:.4+Math.random()*1.6,v:.15+Math.random()*.5,p:Math.random()*6.283});
+
+  var pctEl=document.getElementById('teLoaderPct'), target=5, shown=0, ready=false, opened=false, t0=performance.now(), last=t0, openAt=0, gone=false;
+  function set(v){target=Math.max(target,v);}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function frame(now){
+    var dt=Math.min(50,now-last)/16.67, t=(now-t0)/1000; last=now;
+    if(!ready&&target<92) target+=(92-target)*0.0035*dt;
+    shown+=(target-shown)*Math.min(1,0.08*dt);
+    var v=Math.min(100,Math.round(shown)); pctEl.textContent=v; B.progress=shown/100;
+    if(ready&&v>=100&&!opened) open(now);
+    var ot=opened?(now-openAt)/1000:0, fade=opened?Math.max(0,1-ot*1.6):1;
+    bx.clearRect(0,0,W,H); cx.clearRect(0,0,W,H);
+    // snow
+    bx.fillStyle='#fff';
+    for(var j=0;j<S.length;j++){var f=S[j];f.y+=f.v*dt;f.p+=.015*dt;f.x+=Math.sin(f.p)*.25*dt;if(f.y>H+3){f.y=-3;f.x=Math.random()*W;}
+      bx.globalAlpha=.32*fade;bx.beginPath();bx.arc(f.x,f.y,f.r,0,6.283);bx.fill();}
+    // warm halo behind the bauble, grows with progress
+    var hg=bx.createRadialGradient(CX,CY,R*.6,CX,CY,R*3.2);hg.addColorStop(0,'rgba(255,190,90,'+((0.10+0.22*B.progress)*fade)+')');hg.addColorStop(1,'rgba(255,190,90,0)');
+    bx.globalAlpha=1;bx.fillStyle=hg;bx.fillRect(CX-R*3.3,CY-R*3.3,R*6.6,R*6.6);
+    // thread
+    var th=Math.min(1,t/1.1), topY=CY-R*1.22;
+    bx.globalAlpha=.5*fade;bx.strokeStyle='rgba(255,231,176,.7)';bx.lineWidth=1;
+    bx.beginPath();bx.moveTo(CX,0);bx.lineTo(CX,topY*ease(th));bx.stroke();
+    // fallback disc while three.js loads (or if WebGL is missing)
+    if(!B.gl){var g=bx.createRadialGradient(CX-R*.35,CY-R*.4,R*.1,CX,CY,R);g.addColorStop(0,'#E0455A');g.addColorStop(.6,'#8E1124');g.addColorStop(1,'#3E0610');
+      bx.globalAlpha=Math.min(1,t/1.2)*fade;bx.fillStyle=g;bx.beginPath();bx.arc(CX,CY,R,0,6.283);bx.fill();}
+    // sparks
+    var rot=t*.5;
+    for(var i=0;i<N;i++){var p=P[i];
+      var ang=p.ang+rot*p.sp, ox=Math.cos(ang)*p.rad, oz=Math.sin(ang)*p.rad, tilt=.38;
+      var tx=CX+ox*R, ty=CY+(p.yoff+oz*Math.sin(tilt))*R*0.9, depth=(oz/p.rad+1)/2;
+      if(!opened){var k2=Math.max(0,Math.min(1,(t-p.delay)/1.8)), pull=0.035+0.1*ease(k2), dx=tx-p.x, dy=ty-p.y;
+        p.x+=(dx*pull-dy*0.025*(1-k2))*dt; p.y+=(dy*pull+dx*0.025*(1-k2))*dt;}
+      else{if(!p.burst){var a2=Math.atan2(p.y-CY,p.x-CX), sp=(5+Math.random()*15)*(0.6+depth);p.vx=Math.cos(a2)*sp;p.vy=Math.sin(a2)*sp-2;p.burst=1;}
+        p.vx*=Math.pow(.965,dt);p.vy=p.vy*Math.pow(.965,dt)+.05*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}
+      p.tw+=.09*dt;
+      var a=(0.3+0.7*depth)*(0.65+0.35*Math.sin(p.tw))*(opened?Math.max(0,1-ot/1.7):1); if(a<=.01)continue;
+      var ctx=(!opened&&depth<.5)?bx:cx;
+      ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a;ctx.fillStyle=p.c;var rr=p.s*(0.55+depth*0.9);
+      ctx.beginPath();ctx.arc(p.x,p.y,rr,0,6.283);ctx.fill();
+      if(opened){ctx.globalAlpha=a*.35;ctx.beginPath();ctx.arc(p.x-p.vx*1.4,p.y-p.vy*1.4,rr*.8,0,6.283);ctx.fill();}
+      ctx.globalCompositeOperation='source-over';
+    }
+    bx.globalAlpha=1;cx.globalAlpha=1;
+    if(opened){var rt=Math.min(1,Math.max(0,(ot-.25)/1.5)), maxR=Math.hypot(W,H);
+      L.style.setProperty('--soft',(R*.9+ease(Math.min(1,ot/1.2))*200)+'px');
+      L.style.setProperty('--r',(ease(rt)*maxR)+'px');
+      if(rt>=1&&!gone){gone=true;if(B.dispose)B.dispose();L.remove();return;}}
+    requestAnimationFrame(frame);
+  }
+  function open(now){
+    opened=true;openAt=now;B.opened=true;B.openAt=now;L.classList.add('is-open');root.classList.remove('te-loading');
+    window.dispatchEvent(new Event('te:loaded'));
+    if(reduce){L.style.transition='opacity .4s';L.style.opacity='0';setTimeout(function(){gone=true;if(B.dispose)B.dispose();L.remove();},450);}
+  }
+  requestAnimationFrame(frame);
+  function check(){ if(fontsOk&&worldOk&&loadOk&&minOk&&!ready){ready=true;set(100);} }
+  setTimeout(function(){minOk=true;check();},2600);
+  document.addEventListener('DOMContentLoaded',function(){set(22);});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fontsOk=true;set(42);check();});} else fontsOk=true;
+  addEventListener('load',function(){loadOk=true;set(64);check();});
+  // the world fires journey:ready after its first frame; wait two more frames so it is on screen
+  addEventListener('journey:ready',function(){requestAnimationFrame(function(){requestAnimationFrame(function(){worldOk=true;set(90);check();});});});
+  // never block the page for more than 15 s
+  setTimeout(function(){fontsOk=worldOk=loadOk=minOk=true;check();},15000);
+})();
+</script>
+<script type="module">
+// the real bauble: deep crimson glass with clearcoat, hand-painted gold glitter swirls that light up with loading, ridged gold cap
+const B = window.__teLoader;
+const cvs = document.getElementById('teLoaderGL');
+if (B && cvs && !matchMedia('(prefers-reduced-motion: reduce)').matches) (async () => {
+  try {
+    const THREE = await import('three');
+    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+    if (B.opened) return;
+    const renderer = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const scene = new THREE.Scene();
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture;
+    const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+
+    // painted surface: crimson base + gold glitter swirls and dots (colour, metal and glow maps from one canvas)
+    const tw = 1024, thh = 512, mk = () => { const c = document.createElement('canvas'); c.width = tw; c.height = thh; return c; };
+    const cCol = mk(), cMet = mk(), cEm = mk();
+    const xc = cCol.getContext('2d'), xm = cMet.getContext('2d'), xe = cEm.getContext('2d');
+    xc.fillStyle = '#7A0A1A'; xc.fillRect(0, 0, tw, thh);
+    xm.fillStyle = '#000'; xm.fillRect(0, 0, tw, thh); xe.fillStyle = '#000'; xe.fillRect(0, 0, tw, thh);
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const glitter = (x, y, r) => { for (const [c, col] of [[xc, '#E6B24A'], [xm, '#fff'], [xe, '#FFC14D']]) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); } };
+    // a soft band of dense glitter round the equator with a wavy edge
+    for (let x = 0; x < tw; x += 0.7) {
+      const edge = Math.sin(x / tw * Math.PI * 8) * thh * 0.025;
+      for (let n = 0; n < 4; n++) { const y = thh * 0.5 + edge + (Math.random() + Math.random() - 1) * thh * 0.085; glitter(x + rnd(-2, 2), y, rnd(0.5, 1.5)); }
+    }
+    // painted snowflakes above and below the band
+    const flake = (x, y, r) => {
+      for (const [c, col, w] of [[xc, '#EBC06A', 2.2], [xm, '#fff', 2.2], [xe, '#FFC14D', 2.2]]) {
+        c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+        for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, ex = x + Math.cos(a) * r, ey = y + Math.sin(a) * r * 0.9;
+          c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.stroke();
+          for (const f of [0.55, 0.8]) { const bx = x + Math.cos(a) * r * f, by = y + Math.sin(a) * r * f * 0.9;
+            for (const s of [-1, 1]) { const b2 = a + s * 0.7; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + Math.cos(b2) * r * 0.22, by + Math.sin(b2) * r * 0.2); c.stroke(); } } }
+        c.fillStyle = col; c.beginPath(); c.arc(x, y, 2.4, 0, 6.283); c.fill();
+      }
+    };
+    for (let i = 0; i < 8; i++) { flake((i + 0.25) * tw / 8, thh * 0.3, rnd(20, 26)); flake((i + 0.75) * tw / 8, thh * 0.7, rnd(16, 22)); }
+    // loose gold dust
+    for (let n = 0; n < 900; n++) glitter(rnd(0, tw), thh * (0.18 + Math.random() * 0.64), rnd(0.4, 1.1));
+    // a fine glitter ring under the cap
+    for (let x = 0; x < tw; x += 1) glitter(x, thh * 0.1 + rnd(-3, 3), rnd(0.5, 1.3));
+    const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+    const mat = new THREE.MeshPhysicalMaterial({
+      map: tex(cCol, true), metalnessMap: tex(cMet), emissiveMap: tex(cEm, true), emissive: new THREE.Color('#FFB040'), emissiveIntensity: 0,
+      metalness: 1, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.03, iridescence: 0.1, iridescenceIOR: 1.3, envMapIntensity: 0.8,
+    });
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), mat);
+    // ridged gold cap + wire loop
+    const gold = new THREE.MeshPhysicalMaterial({ color: '#D4A44A', metalness: 1, roughness: 0.28, clearcoat: 0.6, envMapIntensity: 1.3 });
+    const prof = []; for (let i = 0; i <= 24; i++) { const y = i / 24 * 0.22; prof.push(new THREE.Vector2(0.2 + Math.sin(i * 1.9) * 0.008 + (i < 3 ? (3 - i) * 0.012 : 0), y)); }
+    const cap = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), gold); cap.position.y = 0.95;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 64), gold); top.position.y = 1.17;
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.012, 16, 48), gold); loop.position.y = 1.25;
+    const grp = new THREE.Group(); grp.add(ball, cap, top, loop); scene.add(grp);
+    const key = new THREE.PointLight('#FFD9A0', 30, 0, 2); key.position.set(-2.5, 2.5, 3); scene.add(key);
+    const rim = new THREE.PointLight('#7FA8FF', 18, 0, 2); rim.position.set(3, -1, -2); scene.add(rim);
+    const inner = new THREE.PointLight('#FFB040', 0, 0, 2); inner.position.set(0, 0, 2.2); scene.add(inner);
+
+    let W = 0, H = 0;
+    const fit = () => {
+      W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
+      cam.aspect = W / H;
+      // place the camera so the unit sphere renders with radius R at (CX, CY)
+      const R = B.r(), fovR = THREE.MathUtils.degToRad(cam.fov);
+      const dist = (H / 2) / (R * Math.tan(fovR / 2));
+      cam.position.set(0, 0, dist);
+      cam.setViewOffset(W, H, 0, (H / 2 - B.cy()), W, H);
+      cam.updateProjectionMatrix();
+    };
+    fit(); addEventListener('resize', fit);
+    const t0 = performance.now();
+    let alive = true;
+    B.gl = true; cvs.classList.add('is-on');
+    B.dispose = () => { alive = false; removeEventListener('resize', fit); renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss(); pm.dispose(); };
+    const loop3 = (now) => {
+      if (!alive) return;
+      const t = (now - t0) / 1000, p = B.progress;
+      grp.rotation.y = t * 0.45;
+      grp.rotation.z = Math.sin(t * 0.9) * 0.05;
+      mat.emissiveIntensity = 0.15 + p * 1.6 + Math.sin(t * 3) * 0.05 * p;
+      inner.intensity = p * 6;
+      if (B.opened) { // pop: a quick swell, then it shrinks into the burst of sparks
+        const o = (now - B.openAt) / 1000;
+        const s = o < 0.12 ? 1 + o * 0.9 : Math.max(0, 1.1 - (o - 0.12) * 4.2);
+        grp.scale.setScalar(s); mat.emissiveIntensity = 2.5;
+        if (s <= 0) { cvs.style.opacity = '0'; return; }
+      }
+      renderer.render(scene, cam);
+      requestAnimationFrame(loop3);
+    };
+    requestAnimationFrame(loop3);
+  } catch (e) { /* the 2D disc stays as the fallback */ }
+})();
+</script>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<!-- @part header -->
+<main id="main">
+<!-- @part hero -->
+<!-- @part pushka -->
+<!-- @part afisha -->
+<!-- @part team -->
+<!-- @part partner -->
+</main>
+<!-- @part footer -->
+<script src="js/core.js"></script>
+<script src="js/swell.js"></script>
+<script type="module" src="js/journey.module.js"></script>
+<!-- @js -->
+</body>
+</html>

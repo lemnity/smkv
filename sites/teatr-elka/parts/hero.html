@@ -1,0 +1,52 @@
+<section class="hero" id="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <svg class="hero__defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <!-- «Ёлка» as frosted glass: glassy bevel highlight, cold glow, and snow settling on every upward-facing edge of the letters -->
+    <filter id="te-frost" x="-6%" y="-30%" width="112%" height="150%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+      <feGaussianBlur in="a" stdDeviation="3.2" result="bump"/>
+      <feSpecularLighting in="bump" surfaceScale="7" specularConstant="1.7" specularExponent="20" lighting-color="#FFFFFF" result="spec"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+      <feComposite in="spec" in2="a" operator="in" result="shine"/>
+      <feOffset in="a" dy="12" result="down" data-frost-depth/>
+      <feComposite in="a" in2="down" operator="out" result="rim"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="rim" in2="noise" scale="9" data-frost-lump xChannelSelector="R" yChannelSelector="G" result="lumpy"/>
+      <feMorphology in="lumpy" operator="dilate" radius="1.6" result="fat" data-frost-fat/>
+      <feGaussianBlur in="fat" stdDeviation="1" result="soft"/>
+      <feComponentTransfer in="soft" result="snowA"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer>
+      <feFlood flood-color="#FFFFFF"/>
+      <feComposite in2="snowA" operator="in" result="snow"/>
+      <feOffset in="snowA" dy="2.5" result="snowDrop"/>
+      <feFlood flood-color="#6E98C8" flood-opacity="0.6"/>
+      <feComposite in2="snowDrop" operator="in" result="snowShade"/>
+      <feGaussianBlur in="a" stdDeviation="16" result="halo"/>
+      <feFlood flood-color="#A8D4FF" flood-opacity="0.42"/>
+      <feComposite in2="halo" operator="in" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shine"/><feMergeNode in="snowShade"/><feMergeNode in="snow"/></feMerge>
+    </filter>
+  </svg>
+  <div class="hero__top">
+    <h1 class="hero__title" id="hero-title" data-hero-title>
+      <span class="hero__t1">Театральная</span>
+      <span class="hero__t2">Ёлка</span>
+      <span class="hero__year">2027</span>
+    </h1>
+  </div>
+  <div class="hero__bottom">
+    <p class="hero__lead">Встречаем Новый год с&nbsp;ТКТО. Большие события, самые яркие встречи, эмоции и&nbsp;праздник на&nbsp;пяти сценах Тюмени и&nbsp;Тобольска.</p>
+    <div class="hero__actions">
+      <a class="cta" href="#afisha">Смотреть афишу</a>
+      <a class="hero__link" href="#team">Праздник для команды</a>
+    </div>
+    <div class="hero__count" role="timer" aria-label="Обратный отсчёт до Нового 2027 года" data-hero-count>
+      <p class="hero__count-label">До Нового года</p>
+      <div class="hero__count-row" data-hero-count-row>
+        <span class="hero__unit" style="--u:0"><b data-u="d">00</b><small data-l="d">дней</small></span>
+        <span class="hero__unit" style="--u:1"><b data-u="h">00</b><small data-l="h">часов</small></span>
+        <span class="hero__unit" style="--u:2"><b data-u="m">00</b><small data-l="m">минут</small></span>
+        <span class="hero__unit" style="--u:3"><b data-u="s">00</b><small data-l="s">секунд</small></span>
+      </div>
+      <p class="hero__count-done" data-hero-done hidden>С Новым 2027 годом!</p>
+    </div>
+  </div>
+</section>
