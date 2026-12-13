@@ -1140,5 +1140,9 @@ html { overflow-x: clip; }
 #winter .wb::before { top: calc(-1 * clamp(160px, 14vw, 240px)); height: calc(100% + clamp(160px, 14vw, 240px)); }
 #winter .wb::before { display: none; }
 #winter::after { content: ""; position: absolute; top: 0; right: calc(50% - 50vw); width: 62vw; height: min(760px, 75%); z-index: -1; pointer-events: none; background: url(img/aerial-alley.jpg) center 60%/cover; opacity: .32; -webkit-mask-image: radial-gradient(110% 100% at 100% 0, #000 25%, transparent 72%); mask-image: radial-gradient(110% 100% at 100% 0, #000 25%, transparent 72%); }
-/* white breath between the dark 2474 km film and the dark winter section */
-#winter { margin-top: clamp(72px, 8vw, 128px); padding-bottom: clamp(56px, 6vw, 96px); }
+#winter { padding-bottom: clamp(56px, 6vw, 96px); }
+/* the 2474 km film never fills the screen edge to edge, so it never merges with the dark sections around it */
+@media (prefers-reduced-motion: no-preference) { .film__frame { --i: calc(1 - var(--k, 0) * .82); } }
+#directions { padding-bottom: var(--sec); }
+.rep-tel { font: 600 clamp(26px, 2.2vw, 36px)/1.1 Gilroy, sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+.film + section.navy { margin-top: 0; }
