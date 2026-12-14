@@ -1,0 +1,31 @@
+/* finale — «VII» assembles from half-module tiles on scroll, then the slogan.
+   Two layouts, chosen in JS: .is-side (numeral left, text right) or stacked (numeral above the text). */
+.finale { position: relative; height: 220vh; }
+.finale__stage { position: sticky; top: var(--top); height: calc(100vh - var(--top)); height: calc(100svh - var(--top)); overflow: hidden;
+  align-content: center; align-items: start; row-gap: calc(var(--m) * .5); }
+.finale__num { --h: calc(var(--m) / 2); grid-column: 1 / -1; grid-row: 1; justify-self: center; position: relative; z-index: 1;
+  width: calc(var(--h) * var(--nw, 14)); height: calc(var(--h) * var(--nh, 8)); }
+.finale__t { position: absolute; left: calc(var(--x) * var(--h)); top: calc(var(--y) * var(--h)); width: var(--h); height: var(--h); will-change: transform, opacity; }
+.finale__t > .f { transform-origin: 50% 50%; }
+.finale.is-built .finale__t > .f { animation: finale-ripple 1.6s var(--ease) both; animation-delay: calc(var(--o) * 1100ms); }
+@keyframes finale-ripple {
+  0% { transform: none; }
+  35% { transform: scale(.72) rotate(90deg); }
+  100% { transform: rotate(90deg); }
+}
+
+.finale__text { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 2; padding-inline: var(--pad); display: grid; gap: calc(var(--m) * .25); justify-items: start; }
+/* the slogan never breaks inside a word: sized to the column it has */
+.finale__h { font-size: min(clamp(40px, calc(var(--m) * .9), 132px), calc((var(--vw) - var(--pad) * 2) / 6.6)); }
+.finale__lead { max-width: 34ch; color: var(--fg); }
+
+.finale.is-side .finale__stage { align-items: end; }
+.finale.is-side .finale__num { grid-column: 1 / span var(--ns, 7); justify-self: start; }
+.finale.is-side .finale__text { grid-column: calc(var(--ns, 7) + 1) / -1; grid-row: 1; padding: 0 var(--pad) 0 calc(var(--m) * .5); }
+.finale.is-side .finale__h { font-size: min(clamp(32px, calc(var(--m) * .9), 132px), calc((var(--m) * (var(--cols) - var(--ns, 7) - .5) - var(--pad)) / 6.6)); }
+
+.finale__text > * { clip-path: inset(0 0 100% 0); transform: translateY(24px); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.finale.is-text .finale__text > * { clip-path: inset(-10px); transform: none; }
+
+.finale.is-static { height: auto; }
+.finale.is-static .finale__stage { position: relative; top: 0; height: auto; min-height: calc(100vh - var(--top)); padding-block: var(--m); }

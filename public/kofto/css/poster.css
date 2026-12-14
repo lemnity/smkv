@@ -1,0 +1,91 @@
+/* poster — the forum's press wall rebuilt cell by cell (KD.poster). Every cell is one module or a whole multiple. */
+
+.poster { padding-block: calc(var(--m) * .5) var(--m); }
+.poster .poster__in { grid-template-rows: calc(var(--m) * .5) repeat(4, var(--m)); }
+
+.poster .poster__h,
+.poster .poster__cap { grid-row: 1; align-self: start; padding-inline: var(--pad); }
+.poster .poster__h { grid-column: 3 / span 4; color: var(--red); }
+.poster .poster__cap { grid-column: 7 / span 4; text-align: right; }
+
+.poster .poster__wall {
+  grid-column: 3 / span 8; grid-row: 2 / span 4;
+  display: grid; grid-template-columns: repeat(8, var(--m)); grid-auto-rows: var(--m); grid-auto-flow: row dense;
+}
+
+/* ---------- cells ---------- */
+.poster .pc { position: relative; min-width: 0; overflow: hidden; background: var(--bg); }
+.poster .pc--2 { grid-column: span 2; }
+.poster .pc--4 { grid-column: span 4; }
+.poster .pr { position: relative; }
+.poster .pr > .f { opacity: var(--fo, 1); }
+
+/* word stacks: a vertical label hugging the list, all left-aligned */
+.poster .pc--list {
+  --py: calc(var(--m) * .09);
+  --fs: min(calc((var(--m) - var(--py) * 2) / (var(--rows) * 1.06)), calc(var(--m) * .15));
+  display: flex; align-items: center; gap: calc(var(--m) * .07);
+  padding: var(--py) var(--pad);
+  font-size: calc(var(--fs) * var(--fit, 1));
+}
+.poster .pc__vert {
+  flex: none; writing-mode: vertical-rl; transform: rotate(180deg);
+  font-weight: 800; font-size: calc(var(--m) * .13 * var(--fit, 1)); line-height: .9; letter-spacing: .02em; text-transform: uppercase; color: var(--red);
+  white-space: nowrap;
+}
+.poster .pc__stack { min-width: 0; }
+.poster .pc__head { display: block; margin-bottom: .18em; font-weight: 800; font-size: 1.3em; line-height: 1; letter-spacing: -.01em; color: var(--red); white-space: nowrap; }
+.poster .pc__ul li { font-weight: 600; line-height: 1.06; letter-spacing: -.005em; white-space: nowrap; }
+
+/* big words */
+.poster .pc--big {
+  display: flex; flex-direction: column; justify-content: center; padding-inline: var(--pad);
+  font-weight: 800; line-height: .9; letter-spacing: -.035em; text-transform: uppercase; color: var(--red);
+  font-size: calc(var(--m) * .235 * var(--fit, 1));
+}
+.poster .pc--4.pc--big { font-size: calc(var(--m) * .33 * var(--fit, 1)); }
+.poster .pc--big span { display: block; white-space: nowrap; }
+
+/* words on tiles: only on the clean area — the empty half of `half`, the hole of `disc` */
+.poster .pc__diag {
+  position: absolute; left: 35.86%; top: 64.14%; z-index: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  font-weight: 800; font-size: calc(var(--m) * .125 * var(--fit, 1)); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink);
+  white-space: nowrap;
+}
+.poster .pc__circ {
+  position: absolute; inset: 22%; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-weight: 800; font-size: calc(var(--m) * .105 * var(--fit, 1)); line-height: .98; letter-spacing: -.01em; text-transform: uppercase; color: var(--red);
+  text-align: center; white-space: nowrap;
+}
+
+/* plain tiles answer the pointer */
+.poster .pc--plain, .poster .pr { cursor: crosshair; }
+
+/* ---------- motion: cells wipe in along the grid, in reading order ---------- */
+.poster.js-wipe .pc,
+.poster.js-wipe .pr { clip-path: inset(0 100% 0 0); transition: clip-path .75s var(--ease); transition-delay: calc(var(--o, 0) * 42ms); }
+.poster.js-wipe.is-in .pc,
+.poster.js-wipe.is-in .pr { clip-path: inset(0 0 0 0); }
+.poster.js-wipe .pc__diag, .poster.js-wipe .pc__circ, .poster.js-wipe .pc--big span, .poster.js-wipe .pc--list > * {
+  opacity: 0; transition: opacity .6s var(--ease); transition-delay: calc(var(--o, 0) * 42ms + 280ms);
+}
+.poster.js-wipe.is-in .pc__diag, .poster.js-wipe.is-in .pc__circ, .poster.js-wipe.is-in .pc--big span, .poster.js-wipe.is-in .pc--list > * { opacity: 1; }
+
+/* ---------- tablet: the wall is the grid ---------- */
+@media (max-width: 1099px) {
+  .poster .poster__h { grid-column: 1 / span 4; }
+  .poster .poster__cap { grid-column: 5 / span 4; }
+  .poster .poster__wall { grid-column: 1 / -1; }
+  .poster .pr { display: none; }
+}
+
+/* ---------- mobile: 4 modules, the wall reflows dense ---------- */
+@media (max-width: 640px) {
+  .poster { padding-block: calc(var(--m) * .5) calc(var(--m) * .75); }
+  .poster .poster__in { grid-template-rows: calc(var(--m) * .5) auto calc(var(--m) * .5); }
+  .poster .poster__h { grid-column: 1 / -1; }
+  .poster .poster__cap { grid-column: 1 / -1; grid-row: 3; align-self: end; text-align: left; }
+  .poster .poster__wall { grid-row: 2; grid-template-columns: repeat(4, var(--m)); }
+  .poster .pc--list { --py: calc(var(--m) * .07); gap: calc(var(--m) * .06); }
+}

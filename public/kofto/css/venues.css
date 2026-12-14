@@ -1,0 +1,61 @@
+/* venues — «Площадки V форума»: the main venue on a 2×2 tile, four more on 1-module tiles.
+   Blocks snap to whole modules (venues.js sets min-height), so the section sits on its own gridlines. */
+
+.venues { align-items: start; }
+.venues > * { grid-column: 1 / -1; }
+
+/* ---------- heading: one band of modules, type sits on the lower module line ---------- */
+.venues__head { display: grid; grid-template-columns: subgrid; align-content: end; align-items: end; }
+.venues__h { grid-column: 1 / span 9; grid-row: 1; padding: 0 var(--pad) calc(var(--pad) * .6); }
+.venues__nw { white-space: nowrap; }
+.venues__kicker { grid-column: 10 / -1; grid-row: 1; padding: 0 var(--pad) var(--pad); color: var(--red); text-align: right; }
+
+/* ---------- main venue ---------- */
+.venues__main { display: grid; grid-template-columns: subgrid; grid-template-rows: var(--m) var(--m); margin-top: var(--m); }
+.vn-main__tile { grid-column: 1 / span 2; grid-row: 1 / span 2; width: calc(var(--m) * 2); height: calc(var(--m) * 2); --cut: var(--bg); }
+.vn-main__kind { grid-column: 3 / span 4; grid-row: 1; align-self: start; padding: var(--pad); color: var(--red); }
+.vn-main__name { grid-column: 3 / span 7; grid-row: 2; align-self: end; padding: 0 var(--pad) calc(var(--pad) * .7);
+  font-weight: 800; font-size: calc(var(--m) * .56); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; color: var(--ink); }
+.vn-main__n { grid-column: -2 / -1; grid-row: 1; justify-self: end; padding: var(--pad); color: var(--mute); }
+
+/* ---------- the other four ---------- */
+.venues__list { display: grid; grid-template-columns: subgrid; margin-top: var(--m); }
+.vn { grid-column: span 3; display: grid; grid-template-columns: repeat(3, var(--m)); grid-template-rows: var(--m) auto; align-content: start; }
+.vn__tile { grid-column: 1; grid-row: 1; width: var(--m); height: var(--m); --cut: var(--bg); }
+.vn__n { grid-column: 3; grid-row: 1; justify-self: end; padding: var(--pad); color: var(--mute); }
+.vn__txt { grid-column: 1 / -1; grid-row: 2; padding: var(--pad) var(--pad) 0; }
+.vn__kind { color: var(--red); }
+.vn__name { margin-top: 8px; font-weight: 700; font-size: 18px; line-height: 1.28; letter-spacing: -.005em; color: var(--ink); text-wrap: balance; }
+
+/* tile feedback: the face turns, the name answers */
+.venues .tl > .f { transition: transform .32s var(--ease); }
+.vn__name, .vn-main__name { transition: color .35s var(--ease); }
+.vn:hover .vn__name, .venues__main:hover .vn-main__name { color: var(--red); }
+
+/* ---------- 8 columns: tile beside the text ---------- */
+@media (max-width: 1099px) {
+  .venues__h { grid-column: 1 / span 6; }
+  .venues__kicker { grid-column: 7 / -1; }
+  .vn-main__kind { grid-column: 3 / span 4; }
+  .vn-main__name { grid-column: 3 / -1; }
+  .vn { grid-column: span 4; grid-template-columns: repeat(4, var(--m)); grid-template-rows: auto; }
+  .vn__tile { grid-row: 1; }
+  .vn__n { grid-column: 4; grid-row: 1; align-self: start; }
+  .vn__txt { grid-column: 2 / span 3; grid-row: 1; padding: calc(var(--pad) * .6) calc(var(--pad) * 2.4) var(--pad) var(--pad); }
+  .vn__name { font-size: 17px; }
+}
+
+/* ---------- 4 columns: a clean stack ---------- */
+@media (max-width: 640px) {
+  .venues__h { grid-column: 1 / -1; grid-row: 2; }
+  .venues__kicker { grid-column: 1 / -1; grid-row: 1; text-align: left; padding-bottom: 10px; }
+  .venues__main { grid-template-rows: var(--m) var(--m) auto; margin-top: calc(var(--m) * .5); }
+  .vn-main__name { grid-column: 1 / -1; grid-row: 3; align-self: start; padding: var(--pad) var(--pad) 0; font-size: calc(var(--m) * .44); }
+  .vn-main__kind { grid-column: 3 / -1; }
+  .vn-main__n { grid-row: 2; align-self: end; }
+  .venues__list { margin-top: calc(var(--m) * .5); }
+  .vn { grid-column: 1 / -1; }
+  .vn__name { font-size: 16.5px; }
+}
+@media (max-width: 640px) { .venues.gridlines { background-image: none; } }
+@media (max-width: 640px) { .venues__h { font-size: calc(var(--m) * .48); } }

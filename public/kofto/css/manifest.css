@@ -1,0 +1,59 @@
+/* manifest — the sentence lights word by word while a column of modules fills; then one ribbon of forum words */
+.manifest { position: relative; padding-bottom: var(--m); }
+.manifest__pin { position: relative; height: 190vh; }
+.manifest__stage {
+  --lr: min(var(--m), calc((100vh - var(--top) - var(--m) * 2.2) / 4));
+  position: sticky; top: var(--top); height: calc(100vh - var(--top));
+  grid-template-rows: var(--m) repeat(4, var(--lr)) var(--m);
+  align-content: center; overflow: hidden;
+}
+
+.manifest__kicker { grid-column: 2 / span 6; grid-row: 1; align-self: end; padding: 0 var(--pad) calc(var(--pad) * 1.2); color: var(--mute); }
+
+/* one module per line, filled when the line is lit */
+.manifest__slots { grid-column: 1; grid-row: 2 / span 4; display: grid; grid-template-rows: repeat(4, var(--lr)); justify-items: end; align-items: center; }
+.manifest__slot { position: relative; width: var(--lr); height: var(--lr); box-shadow: inset 0 0 0 1px var(--line); }
+.manifest__slot > .f { clip-path: polygon(0 0, 0 0, 0 0); transition: clip-path .8s var(--ease), transform .32s var(--ease); }
+.manifest__slot.is-on > .f { clip-path: polygon(0 0, 200% 0, 0 200%); }
+
+.manifest__text { grid-column: 2 / -1; grid-row: 2 / span 4; display: grid; grid-template-rows: repeat(4, var(--lr));
+  font-weight: 800; font-size: var(--mf, calc(var(--lr) * .8)); line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
+.manifest__line { display: flex; align-items: center; gap: .26em; padding-left: var(--pad); white-space: nowrap; }
+.manifest__w { color: rgba(15, 15, 18, .1); transition: color .45s var(--ease); }
+.manifest__w.is-lit { color: var(--red); }
+
+/* pillars: tile + word, appear as the sentence completes */
+.manifest__pillars { grid-column: 2 / span 9; grid-row: 6; display: grid; grid-template-columns: repeat(3, calc(var(--m) * 3)); }
+.manifest__p { display: grid; grid-template-columns: var(--m) 1fr; align-items: center; }
+.manifest__pt { position: relative; width: var(--m); height: var(--m); }
+.manifest__pt > .f { clip-path: polygon(0 0, 0 0, 0 0); transition: clip-path .8s var(--ease) calc(var(--i) * 120ms), transform .32s var(--ease); }
+.manifest__pw { padding-left: var(--pad); font-weight: 800; font-size: clamp(16px, calc(var(--m) * .17), 24px); letter-spacing: .02em; text-transform: uppercase;
+  opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 120ms + 200ms); }
+.manifest__stage.is-done .manifest__pt > .f { clip-path: polygon(0 0, 200% 0, 0 200%); }
+.manifest__stage.is-done .manifest__pw { opacity: 1; transform: none; }
+
+/* the ribbon: one row, square tiles, solid words */
+.manifest__ribbon { --rh: var(--m); position: relative; margin-top: calc(var(--m) * .5); height: var(--rh); overflow: hidden; box-shadow: 0 -1px 0 var(--line), 0 1px 0 var(--line); }
+.manifest__track { display: flex; align-items: center; height: 100%; width: max-content; will-change: transform; }
+.manifest__rt { flex: none; width: var(--rh); height: var(--rh); }
+.manifest__rw { flex: none; padding-inline: calc(var(--rh) * .3); font-weight: 800; font-size: calc(var(--rh) * .42); line-height: 1; letter-spacing: -.03em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+
+/* reduced motion: no pin, final state */
+.manifest.is-static .manifest__pin { height: auto; }
+.manifest.is-static .manifest__stage { position: relative; top: 0; height: auto; padding-block: var(--m); }
+
+@media (max-width: 1099px) {
+  .manifest__stage { --lr: min(calc(var(--m) * .75), calc((100vh - var(--top) - var(--m) * 2.5) / 4)); grid-template-rows: var(--m) repeat(4, var(--lr)) auto; }
+  .manifest__pillars { grid-column: 2 / -1; grid-template-columns: none; grid-auto-rows: calc(var(--m) * .5); align-self: start; padding-top: calc(var(--m) * .25); }
+  .manifest__p { grid-template-columns: calc(var(--m) * .5) 1fr; }
+  .manifest__pt { width: calc(var(--m) * .5); height: calc(var(--m) * .5); }
+}
+@media (max-width: 640px) {
+  .manifest__stage { --lr: calc(var(--m) * .55); grid-template-rows: calc(var(--m) * .5) var(--m) calc(var(--m) * .25) repeat(4, var(--lr)) auto; }
+  .manifest__kicker { grid-column: 1 / -1; grid-row: 1; padding-bottom: calc(var(--pad) * .75); }
+  .manifest__slots { grid-column: 1 / -1; grid-row: 2; grid-template-rows: none; grid-template-columns: repeat(4, var(--m)); }
+  .manifest__slot { width: var(--m); height: var(--m); }
+  .manifest__text { grid-column: 1 / -1; grid-row: 4 / span 4; }
+  .manifest__pillars { grid-column: 1 / -1; grid-row: 8; padding-top: calc(var(--m) * .35); }
+  .manifest__p { padding-left: 0; }
+}

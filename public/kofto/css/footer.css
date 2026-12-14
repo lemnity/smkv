@@ -1,0 +1,33 @@
+/* footer — red, white type; a band of half-module tiles where the white page turns red */
+.ftr { --bg: var(--red); --fg: #fff; --cut: #fff; background: var(--red); color: #fff; }
+.ftr__band { background: #fff; grid-auto-rows: calc(var(--m) / 2); grid-template-columns: repeat(calc(var(--cols) * 2), calc(var(--m) / 2)); }
+.ftr__band > span { width: calc(var(--m) / 2); height: calc(var(--m) / 2); }
+
+.ftr__body { padding-block: calc(var(--m) * .5); row-gap: calc(var(--m) * .5); align-items: start; }
+.ftr__body > * { padding-inline: var(--pad); }
+.ftr .t-label { color: rgba(255, 255, 255, .78); }
+
+.ftr__brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: var(--pad); align-items: center; }
+.ftr__mark { grid-row: 1 / span 2; width: calc(var(--m) * .5); height: calc(var(--m) * .5); }
+.ftr__name { font-weight: 800; font-size: clamp(28px, calc(var(--m) * .36), 48px); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; }
+.ftr__when { align-self: start; margin-top: 6px; }
+.ftr__brand .t-label { color: #fff; }
+
+.ftr__col { display: grid; gap: 12px; align-content: start; grid-column: span 4; }
+.ftr__col a, .ftr__up { color: #fff; font-weight: 700; font-size: 14px; line-height: 1.45; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  text-decoration-color: rgba(255, 255, 255, .45); transition: text-decoration-color .3s; }
+.ftr__col a:hover, .ftr__up:hover, .ftr__col a:focus-visible, .ftr__up:focus-visible { text-decoration-color: #fff; }
+.ftr__col ul { display: grid; gap: 8px; }
+.ftr__col--org { grid-column: 1 / span 4; }
+
+.ftr__bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: var(--pad); position: relative; }
+.ftr__bottom::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(255, 255, 255, .35); }
+.ftr__up.t-label { color: #fff; font-size: 12.5px; letter-spacing: .14em; }
+
+@media (max-width: 1099px) {
+  .ftr__col--arch { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .ftr__col, .ftr__col--org, .ftr__col--arch { grid-column: 1 / -1; }
+}
+.ftr__band > span > .f { inset: -.5px; }

@@ -1,0 +1,96 @@
+/* finale — the numeral «VII» assembles from solid tiles while the stage is pinned */
+(() => {
+  'use strict';
+  const K = window.K, KD = window.KD;
+  const sec = document.querySelector('.finale');
+  if (!sec || !K || !KD) return;
+  const stage = sec.querySelector('.finale__stage');
+  const num = sec.querySelector('.finale__num');
+  const text = sec.querySelector('.finale__text');
+  sec.querySelectorAll('[data-kd-href]').forEach((a) => {
+    const v = a.dataset.kdHref.split('.').reduce((o, k) => (o == null ? o : o[k]), KD);
+    if (v) a.href = v;
+  });
+
+  /* pixel patterns on the half-module grid. Big: V with 2-cell strokes, 14×8. Small (4 cols): 8×5. */
+  const V8 = ['XX....XX', 'XX....XX', '.XX..XX.', '.XX..XX.', '..XXXX..', '..XXXX..', '...XX...', '...XX...'];
+  const BIG = V8.map((r) => r + '.XX.XX');
+  const V4 = ['X..X', 'X..X', 'X..X', '.XX.', '.XX.'];
+  const SMALL = V4.map((r) => r + '.X.X');
+  // solid motifs only, weighted towards the fullest shapes so the numeral reads
+  const SET = ['ddisc', 'disc', 'fade', 'dframe', 'ddisc', 'disc', 'play', 'fade'].filter((m) => K.SOLID.includes(m));
+
+  let tiles = [], side = true, lastP = -1;
+
+  /* 12 cols: big numeral beside the text. 4 cols: small numeral above the text.
+     8 cols: big numeral above the text if the screen is tall enough, else the small one beside it. */
+  function layout() {
+    const c = K.grid.cols, m = K.grid.m, stageH = innerHeight - 64;
+    if (c >= 12) return { rows: BIG, side: true };
+    if (c <= 4) return { rows: SMALL, side: false };
+    return stageH >= m * 4 + m * 1.5 + m * 1.8 + 200 ? { rows: BIG, side: false } : { rows: SMALL, side: true };
+  }
+  function build() {
+    const L = layout(), rows = L.rows;
+    sec.classList.toggle('is-side', L.side);
+    sec.style.setProperty('--ns', Math.ceil(rows[0].length / 2));
+    const W = rows[0].length, H = rows.length;
+    num.style.setProperty('--nw', W);
+    num.style.setProperty('--nh', H);
+    num.textContent = '';
+    tiles = [];
+    rows.forEach((row, y) => [...row].forEach((ch, x) => {
+      if (ch !== 'X') return;
+      const h = K.hash('vii·' + x + '·' + y);
+      const el = document.createElement('span');
+      el.className = 'finale__t';
+      const o = (x + y) / (W + H - 2); // diagonal order, top-left → bottom-right
+      el.style.cssText = `--x:${x};--y:${y};--o:${o.toFixed(3)}`;
+      K.face(el, K.motif(SET[h % SET.length], { a: 135, rot: (h >>> 7) % 4 }));
+      num.appendChild(el);
+      tiles.push({ el, x, y, o, h });
+    }));
+    measure();
+  }
+
+  /* scattered start positions: deterministic, inside the free zone (never where the text is) */
+  function measure() {
+    side = sec.classList.contains('is-side');
+    const s = stage.getBoundingClientRect(), n = num.getBoundingClientRect(), t = text.getBoundingClientRect();
+    const cell = K.grid.m / 2;
+    const zone = side
+      ? { x: 0, y: 0, w: Math.max(cell, t.left - s.left - cell * .5), h: s.height }
+      : { x: 0, y: 0, w: s.width, h: Math.max(cell, n.bottom - s.top + cell) };
+    tiles.forEach((tl) => {
+      const u = ((tl.h >>> 3) % 1000) / 999, v = ((tl.h >>> 13) % 1000) / 999;
+      const sx = zone.x + u * (zone.w - cell), sy = zone.y + v * (zone.h - cell);
+      const fx = n.left - s.left + tl.x * cell, fy = n.top - s.top + tl.y * cell;
+      tl.dx = sx - fx; tl.dy = sy - fy;
+      tl.r = (((tl.h >>> 21) % 7) - 3) * 45;
+    });
+    lastP = -1;
+  }
+
+  const A0 = .04, SPREAD = .3, DUR = .28, BUILT = .64, TEXT = .66;
+  function render(p) {
+    if (Math.abs(p - lastP) < .0008) return;
+    lastP = p;
+    for (const tl of tiles) {
+      const e = K.easeOut(K.clamp((p - A0 - tl.o * SPREAD) / DUR)), k = 1 - e;
+      tl.el.style.transform = k < .001 ? '' : `translate3d(${(tl.dx * k).toFixed(1)}px,${(tl.dy * k).toFixed(1)}px,0) rotate(${(tl.r * k).toFixed(1)}deg) scale(${(.55 + .45 * e).toFixed(3)})`;
+      tl.el.style.opacity = (.22 + .78 * e).toFixed(3);
+    }
+    if (p >= BUILT) sec.classList.add('is-built'); else if (p < BUILT - .12) sec.classList.remove('is-built');
+    if (p >= TEXT) sec.classList.add('is-text'); else if (p < TEXT - .12) sec.classList.remove('is-text');
+  }
+
+  build();
+  if (K.reduce) {
+    sec.classList.add('is-static', 'is-built', 'is-text');
+    return;
+  }
+  K.onScroll(() => { if (K.inView(sec, 200)) render(K.progress(sec)); });
+  let hT;
+  addEventListener('resize', () => { clearTimeout(hT); hT = setTimeout(() => { build(); render(K.progress(sec)); }, 200); });
+  addEventListener('load', () => { measure(); render(K.progress(sec)); });
+})();

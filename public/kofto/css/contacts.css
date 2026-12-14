@@ -1,0 +1,25 @@
+/* contacts — the team of the V forum on the module grid: tile + role + name + link */
+.contacts { align-items: start; row-gap: calc(var(--m) * .5); padding-bottom: calc(var(--m) * .5); }
+.contacts__head { grid-column: 1 / -1; padding-inline: var(--pad); }
+.contacts__kicker { color: var(--red); margin-bottom: calc(var(--m) * .25); }
+.contacts__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, calc(var(--m) * 4)); }
+
+.contacts__card { display: grid; grid-template-columns: calc(var(--m) * .5) 1fr; position: relative; }
+.contacts__card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+.contacts__tile { grid-column: 1; width: calc(var(--m) * .5); height: calc(var(--m) * .5); }
+.contacts__body { grid-column: 2; padding: 0 var(--pad) calc(var(--m) * .5); display: flex; flex-direction: column; min-width: 0; }
+.contacts__role { color: var(--red); padding-top: 2px; }
+.contacts__name { margin-top: 10px; font-weight: 700; font-size: clamp(20px, calc(var(--m) * .19), 26px); line-height: 1.15; letter-spacing: -.01em; }
+.contacts__link { align-self: flex-start; margin-top: 14px; font-weight: 500; font-size: 16px; line-height: 1.3; color: var(--ink); text-decoration: none;
+  background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size .45s var(--ease), color .3s; overflow-wrap: anywhere; }
+.contacts__link:hover, .contacts__link:focus-visible { color: var(--red); background-size: 100% 2px; }
+.contacts__card--vk .contacts__link { font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); background-size: 100% 2px; }
+.contacts__card--vk .contacts__link .arr { display: inline-block; transition: transform .35s var(--ease); }
+.contacts__card--vk .contacts__link:hover .arr { transform: translateX(5px); }
+
+@media (max-width: 1099px) {
+  .contacts__list { grid-template-columns: repeat(2, calc(var(--m) * 4)); }
+}
+@media (max-width: 640px) {
+  .contacts__list { grid-template-columns: calc(var(--m) * 4); }
+}

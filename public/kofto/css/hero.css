@@ -1,0 +1,39 @@
+/* hero — the title as a clean rectangle of white modules, the rest a choreographed tile field */
+.hero {
+  --rows: 6; --tc: 6; --tr: 6;
+  position: relative; overflow: hidden; margin-top: var(--top);
+  grid-template-rows: repeat(var(--rows), var(--m));
+  min-height: calc(var(--m) * var(--rows));
+}
+.hero__title {
+  position: relative; z-index: 2; grid-column: 1 / span var(--tc); grid-row: 1 / span var(--tr);
+  display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--m) * .25);
+  padding: var(--pad); background: var(--bg); min-width: 0;
+}
+.hero__h1 { display: flex; flex-direction: column; gap: calc(var(--m) * .3); font-weight: 400; }
+.hero__kicker { display: block; max-width: calc(var(--m) * 3.4); color: var(--fg); }
+.hero__lockup { display: flex; flex-direction: column; gap: calc(var(--m) * .08); }
+.hero__vii, .hero__name { display: block; align-self: flex-start; white-space: nowrap; }
+.hero__vii { font-size: var(--fs-vii, calc(var(--m) * 2.6)); line-height: .78; margin-left: -.005em; }
+.hero__name { font-size: var(--fs-name, calc(var(--m) * 1.3)); line-height: .8; margin-left: -.06em; }
+.hero__foot { display: flex; flex-direction: column; gap: calc(var(--pad) * 1.1); }
+.hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--fg); }
+.hero__meta i { width: 6px; height: 6px; background: var(--red); transform: rotate(45deg); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* the field */
+.hero__c { position: relative; z-index: 1; opacity: 0; transform: scale(.35) rotate(-90deg);
+  transition: opacity .5s ease, transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+.hero.is-in .hero__c { opacity: 1; transform: none; }
+.hero .hero__t { position: absolute; inset: 0; display: block; transition: transform .6s var(--ease); will-change: transform; }
+.hero__c.is-ink { --cut: var(--white); }
+
+@media (max-width: 640px) {
+  .hero__title { padding: var(--pad) var(--pad) calc(var(--pad) * 1.25); }
+  .hero__h1 { gap: calc(var(--m) * .22); }
+  .hero__kicker { max-width: none; }
+  .hero__cta .btn { flex: 1 1 auto; padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__c { opacity: 1; transform: none; }
+}
