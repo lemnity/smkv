@@ -157,3 +157,64 @@
 .sched__row.is-now .sched__vb { box-shadow: inset 0 0 0 1.5px rgba(225, 1, 2, .4); }
 .sched__row.is-now .sched__vb:hover { box-shadow: inset 0 0 0 1.5px var(--red); }
 .sched__row.is-now .sched__vb[aria-pressed="true"] { background: var(--red); color: #fff; }
+
+/* vote tooltips — above the button, on hover (mouse) or keyboard focus */
+.sched__vb { position: relative; }
+.sched__vb::after, .sched__vb::before { position: absolute; left: 50%; pointer-events: none; opacity: 0; z-index: 5;
+  transition: opacity .2s ease, transform .25s var(--ease); }
+.sched__vb::after { content: attr(data-tip); bottom: calc(100% + 10px); transform: translate(-50%, 4px);
+  padding: 7px 10px; background: var(--ink); color: #fff; white-space: nowrap;
+  font: 600 12.5px/1 var(--font); letter-spacing: .02em; text-transform: none; }
+.sched__vb::before { content: ""; bottom: calc(100% + 4px); width: 10px; height: 6px; margin-left: -5px; background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); transform: translateY(4px); }
+@media (hover: hover) { .sched__vb:hover::after, .sched__vb:hover::before { opacity: 1; transform: translate(-50%, 0); } .sched__vb:hover::before { transform: none; } }
+.sched__vb:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.sched__vb:focus-visible::before { opacity: 1; transform: none; }
+
+/* «what was wrong» — floats over the page under the dislike button; a bottom sheet on phones */
+.sched__fb { position: absolute; z-index: 900; width: min(440px, calc(100vw - 24px)); padding: 22px 22px 22px; margin: 0;
+  background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(15, 15, 18, .08), 0 24px 60px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .12);
+  display: grid; gap: 14px; animation: sched-fb .38s var(--ease); transform-origin: var(--ax, 90%) 0; }
+.sched__fb::before { content: ""; position: absolute; top: -9px; left: calc(var(--ax, 90%) - 9px); width: 18px; height: 10px; background: #fff;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.sched__fb.is-out { opacity: 0; transform: translateY(-6px) scale(.97); transition: opacity .25s ease, transform .28s var(--ease); }
+@keyframes sched-fb { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
+.sched__fb-bg { display: none; }
+.sched__fb:focus { outline: none; }
+.sched__fb-ev { padding-right: 28px; font: 600 12px/1.35 var(--font); letter-spacing: .06em; text-transform: uppercase; color: #6b6b73;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sched__fb-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; background: transparent; color: #6b6b73;
+  font: 400 26px/1 var(--font); cursor: pointer; transition: color .2s ease; }
+.sched__fb-close:hover { color: var(--red); }
+.sched__fb-h { font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -.01em; color: var(--red); margin-top: -6px; }
+.sched__fb-ok { margin: 0; padding-right: 20px; font-size: 17px; color: var(--ink); }
+.sched__fb-ok::before { content: "✓"; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; background: var(--red); color: #fff; font-size: 14px; vertical-align: 1px; }
+.sched__fb-why { display: flex; flex-wrap: wrap; gap: 8px; }
+.sched__fb-chip { min-height: 36px; padding: 0 14px; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px rgba(15, 15, 18, .22); font: 600 14px/1 var(--font); transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.sched__fb-chip:hover { box-shadow: inset 0 0 0 1.5px var(--red); color: var(--red); }
+.sched__fb-chip[aria-pressed="true"] { background: var(--red); color: #fff; box-shadow: none; }
+.sched__fb-chip[aria-pressed="true"]::before { content: "✓ "; }
+.sched__fb-l { display: grid; gap: 6px; font: 600 12px/1.2 var(--font); letter-spacing: .08em; text-transform: uppercase; color: #6b6b73; }
+.sched__fb-l textarea { resize: vertical; min-height: 64px; padding: 10px 12px; border: 0; background: #f4f4f5; color: var(--ink);
+  font: 500 15px/1.4 var(--font); letter-spacing: 0; text-transform: none; }
+.sched__fb-l textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--red); background: #fff; }
+.sched__fb-go { display: flex; gap: 10px; flex-wrap: wrap; }
+.sched__fb-send, .sched__fb-x { min-height: 44px; padding: 0 22px; border: 2px solid var(--red); cursor: pointer;
+  font: 700 13px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.sched__fb-send { background: var(--red); color: #fff; }
+.sched__fb-send:hover { background: var(--red-d); border-color: var(--red-d); }
+.sched__fb-x { background: transparent; color: var(--ink); border-color: rgba(15, 15, 18, .2); }
+.sched__fb-x:hover { border-color: var(--ink); }
+.sched__fb :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .sched__fb { position: fixed; left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-height: 88vh; overflow: auto;
+    padding: 22px 16px calc(18px + env(safe-area-inset-bottom)); animation-name: sched-sheet; }
+  .sched__fb::before { display: none; }
+  .sched__fb.is-out { transform: translateY(40px); }
+  @keyframes sched-sheet { from { transform: translateY(100%); } }
+  .sched__fb-bg { display: block; position: fixed; inset: 0; z-index: 899; background: rgba(15, 15, 18, .5); animation: sched-bg .3s ease; }
+  .sched__fb-bg.is-out { opacity: 0; transition: opacity .25s ease; }
+  @keyframes sched-bg { from { opacity: 0; } }
+  .sched__fb-send, .sched__fb-x { flex: 1; }
+}

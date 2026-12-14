@@ -92,27 +92,117 @@
 
   const shown = (x) => (track === 'all' || x.t === track) && (svc || !x.svc);
   let rows = [];
-  /* ---------- likes / dislikes: one vote per event, kept on this device ---------- */
-  const VKEY = 'kofto-votes';
-  let votes = {};
-  try { votes = JSON.parse(localStorage.getItem(VKEY)) || {}; } catch (e) { votes = {}; }
-  const VOTE = [[1, 'Понравилось'], [-1, 'Не понравилось']];
+  /* ---------- likes / dislikes: one vote per event, kept on this device ----------
+     a dislike opens a short «what was wrong» form under the event; the answer is kept here too */
+  const VKEY = 'kofto-votes', FKEY = 'kofto-feedback';
+  const load = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: lives until reload */ } };
+  const votes = load(VKEY), notes = load(FKEY);
+  // KD.schedule.feedbackUrl — where to POST votes and answers (JSON); not set → they stay in this browser only
+  const POST = S.feedbackUrl || '';
+  const send = (body) => { if (POST) fetch(POST, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => {}); };
+  const VOTE = [[1, 'Нравится'], [-1, 'Не понравилось']];
+  const tip = (v, on) => (on ? 'Убрать оценку' : v > 0 ? 'Нравится' : 'Не понравилось');
+  const WHY = ['Скучно', 'Сложно и непонятно', 'Слишком долго', 'Не моя тема', 'Плохо слышно или видно', 'Организация'];
   const THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 21h4V9H2v12Zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6c-.4.3-.6.8-.6 1.4v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2Z"/></svg>';
+  const vbtn = (x, v, l) => {
+    const on = votes[x.id] === v;
+    return `<button class="sched__vb sched__vb--${v > 0 ? 'up' : 'down'}" type="button" data-vote="${v}" aria-pressed="${on}" aria-label="${l}" data-tip="${tip(v, on)}">${THUMB}</button>`;
+  };
+
+  /* the form floats over the page: under the dislike button on wide screens, a bottom sheet on phones */
+  let open = null; // { row, f, bg, btn }
+  const phone = matchMedia('(max-width: 640px)');
+  function closeForm(back) {
+    if (!open) return;
+    const { f, bg, btn } = open;
+    open = null;
+    f.classList.add('is-out'); bg.classList.add('is-out');
+    setTimeout(() => { f.remove(); bg.remove(); }, K.reduce ? 0 : 280);
+    if (back && btn.isConnected) btn.focus({ preventScroll: true });
+  }
+  function place() {
+    if (!open || phone.matches) return;
+    const { f, btn } = open;
+    const r = btn.getBoundingClientRect(), w = f.offsetWidth;
+    const left = Math.max(12, Math.min(innerWidth - w - 12, r.right - w + 6));
+    f.style.left = left + scrollX + 'px';
+    f.style.top = r.bottom + scrollY + 12 + 'px';
+    f.style.setProperty('--ax', r.left + r.width / 2 - left + 'px');
+  }
+  function openForm(row) {
+    closeForm();
+    const id = row.dataset.id, was = notes[id] || { why: [], text: '' };
+    const x = rows.find((q) => q.li === row).x;
+    const btn = row.querySelector('.sched__vb--down');
+    const bg = document.createElement('div');
+    bg.className = 'sched__fb-bg';
+    const f = document.createElement('form');
+    f.className = 'sched__fb';
+    f.setAttribute('role', 'dialog');
+    f.setAttribute('aria-label', 'Что не понравилось');
+    f.innerHTML =
+      `<p class="sched__fb-ev">${x.a} · ${txt(x.title)}</p>` +
+      `<p class="sched__fb-h">Что не понравилось?</p>` +
+      `<div class="sched__fb-why" role="group" aria-label="Можно выбрать несколько">` +
+        WHY.map((w) => `<button type="button" class="sched__fb-chip" aria-pressed="${was.why.includes(w)}">${w}</button>`).join('') + `</div>` +
+      `<label class="sched__fb-l"><span>Расскажите подробнее — по желанию</span>` +
+        `<textarea rows="2" maxlength="500" placeholder="Например: не хватило времени на вопросы">${K.esc(was.text)}</textarea></label>` +
+      `<div class="sched__fb-go"><button type="submit" class="sched__fb-send">${POST ? 'Отправить' : 'Сохранить'}</button><button type="button" class="sched__fb-x" data-close>Отмена</button></div>` +
+      `<button type="button" class="sched__fb-close" data-close aria-label="Закрыть">×</button>`;
+    f.addEventListener('click', (e) => {
+      const c = e.target.closest('.sched__fb-chip');
+      if (c) c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+      if (e.target.closest('[data-close]')) closeForm(true);
+    });
+    f.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeForm(true); } });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const why = [...f.querySelectorAll('.sched__fb-chip[aria-pressed="true"]')].map((c) => c.textContent);
+      const text = f.querySelector('textarea').value.trim();
+      if (why.length || text) notes[id] = { why, text, at: new Date().toISOString() }; else delete notes[id];
+      save(FKEY, notes);
+      send({ type: 'feedback', id, why, text });
+      f.innerHTML = `<p class="sched__fb-h sched__fb-ok" role="status">${POST ? 'Спасибо! Ответ отправлен организаторам.' : 'Спасибо! Ответ сохранён.'}</p>`;
+      place();
+      setTimeout(() => { if (open && open.f === f) closeForm(); }, 1700);
+    });
+    bg.addEventListener('click', () => closeForm(true));
+    document.body.append(bg, f);
+    open = { row, f, bg, btn };
+    place();
+    f.tabIndex = -1;
+    f.focus({ preventScroll: true }); // the dialog itself takes focus; Tab goes on to the choices
+    if (!phone.matches) {
+      const fr = f.getBoundingClientRect();
+      if (fr.bottom > innerHeight - 12) scrollBy({ top: fr.bottom - innerHeight + 24, behavior: K.reduce ? 'auto' : 'smooth' });
+    }
+  }
+  addEventListener('resize', place);
+  document.addEventListener('pointerdown', (e) => {
+    if (open && !open.f.contains(e.target) && !e.target.closest('.sched__vb')) closeForm();
+  });
+
   list.addEventListener('click', (e) => {
     const b = e.target.closest('[data-vote]');
     if (!b) return;
-    const id = b.closest('.sched__row').dataset.id, v = +b.dataset.vote;
+    const row = b.closest('.sched__row'), id = row.dataset.id, v = +b.dataset.vote;
     votes[id] = votes[id] === v ? 0 : v;
     if (!votes[id]) delete votes[id];
-    try { localStorage.setItem(VKEY, JSON.stringify(votes)); } catch (err) { /* private mode: the vote lives until reload */ }
+    if (votes[id] !== -1) { delete notes[id]; save(FKEY, notes); if (open && open.row === row) closeForm(); }
+    save(VKEY, votes);
+    send({ type: 'vote', id, vote: votes[id] || 0 });
     b.parentNode.querySelectorAll('[data-vote]').forEach((o) => {
       const on = votes[id] === +o.dataset.vote;
       o.setAttribute('aria-pressed', String(on));
+      o.dataset.tip = tip(+o.dataset.vote, on);
       if (on && o === b && !K.reduce) { o.classList.remove('is-pop'); void o.offsetWidth; o.classList.add('is-pop'); }
     });
+    if (votes[id] === -1) openForm(row);
   });
 
   function draw() {
+    closeForm(); // the rows it points at are about to be rebuilt
     const has = S.days.map((_, i) => ev.some((x) => x.i === i && shown(x)));
     if (!has[day]) day = Math.max(0, has.indexOf(true));
     tabs.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === day)); b.disabled = !has[i]; });
@@ -128,7 +218,7 @@
         `<span class="sched__what"><span class="sched__title">${txt(x.title)}</span>${x.place ? `<span class="sched__place">${txt(x.place)}</span>` : ''}</span>` +
         `<span class="sched__tag">${TRACK[x.t]}</span>` +
         `<span class="sched__left"><span class="sched__vote" role="group" aria-label="Оценка события">` +
-          VOTE.map(([v, l]) => `<button class="sched__vb sched__vb--${v > 0 ? 'up' : 'down'}" type="button" data-vote="${v}" aria-pressed="${votes[x.id] === v}" aria-label="${l}" title="${l}">${THUMB}</button>`).join('') +
+          VOTE.map(([v, l]) => vbtn(x, v, l)).join('') +
         `</span><span class="sched__st" data-st></span><span class="sched__tm" data-left></span></span>`;
       li.dataset.id = x.id;
       list.append(li);
