@@ -157,7 +157,7 @@
     if (K.swap(cell.t, svgFor(cell.c, cell.r, ++hk))) cell.filled = true;
   });
 
-  /* cursor proximity: nearby tiles ease back and turn a little, like pressed cards */
+  /* cursor proximity: nearby tiles ease back a little, like pressed cards — they stay straight, never tilt */
   if (!K.reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let px = -1e4, py = -1e4, raf = 0, touched = [];
     const apply = () => {
@@ -172,8 +172,7 @@
         const dx = cx - px, dy = cy - py, dd = Math.hypot(dx, dy);
         if (dd > R) return;
         const s = 1 - dd / R, e = s * s;
-        const rot = (dx >= 0 ? 1 : -1) * e * 9;
-        cell.t.style.transform = `scale(${(1 - e * 0.14).toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+        cell.t.style.transform = `scale(${(1 - e * 0.1).toFixed(3)})`;
         touched.push(cell.t);
       });
     };
