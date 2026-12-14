@@ -5,4 +5,20 @@
   </header>
   <div class="venues__main" data-main></div>
   <ul class="venues__list" data-list></ul>
+
+  <div class="venues__map">
+    <div class="vmap" data-map role="region" aria-label="Карта площадок V форума" aria-roledescription="карта">
+      <div class="vmap__base" data-base aria-hidden="true"><!-- @inline img/tyumen.svg --></div>
+      <span class="vmap__label" data-label="57.1641,65.5600" aria-hidden="true">р. Тура</span>
+      <svg class="vmap__links" data-links aria-hidden="true"></svg>
+      <div class="vmap__pins" data-pins></div>
+      <div class="vmap__zoom">
+        <button type="button" class="vmap__btn" data-zoom="1" aria-label="Приблизить">+</button>
+        <button type="button" class="vmap__btn" data-zoom="-1" aria-label="Отдалить">−</button>
+        <button type="button" class="vmap__btn vmap__btn--fit" data-fit aria-label="Показать все площадки"><span aria-hidden="true">◇</span></button>
+      </div>
+      <p class="vmap__attr">Карта: данные © участники <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, ODbL</p>
+    </div>
+    <div class="vmap__card" data-card aria-live="polite"></div>
+  </div>
 </section>

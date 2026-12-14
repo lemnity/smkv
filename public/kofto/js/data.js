@@ -85,6 +85,9 @@ window.KD = {
   // timer.js lays this week onto the VII forum: KD.forum.start when it is announced, otherwise the same week of April as in 2025.
   schedule: {
     year: 2025, start: '2025-04-14', utc: 5,
+    // showcase of the timer: the page opens as if it were day 1 at 15:35 — finished sessions up to 15:15–16:15, that one on now.
+    // set demo: null to run on real time.
+    demo: { day: 0, at: '15:35' },
     places: {
       v: 'Отель «Восток», зал Юпитер',
       vs: 'Отель «Восток», залы Юпитер и Сатурн',
@@ -175,12 +178,13 @@ window.KD = {
       ],
     ],
   },
+  // venues: names from the archived site; addresses and coordinates from OpenStreetMap (Nominatim), [lat, lon]
   venues: [
-    { kind: 'Основная площадка', name: 'Отель «Восток»', motif: 'dframe' },
-    { kind: '16 апреля · пленарное заседание', name: 'ДК «Нефтяник» им. В. И. Муравленко', motif: 'ddisc' },
-    { kind: 'Дополнительная площадка', name: 'Музейный комплекс им. И. Я. Словцова', motif: 'ring' },
-    { kind: 'Дополнительная площадка', name: 'Тюменский драматический театр', motif: 'play' },
-    { kind: 'Дополнительная площадка', name: 'Тюменская областная научная библиотека им. Д. И. Менделеева', motif: 'disc' },
+    { kind: 'Основная площадка', name: 'Отель «Восток»', addr: 'ул. Республики, 159', ll: [57.1363022, 65.5744837], motif: 'dframe' },
+    { kind: '16 апреля · пленарное заседание', name: 'ДК «Нефтяник» им. В. И. Муравленко', addr: 'ул. Осипенко, 1', ll: [57.1603710, 65.5437612], motif: 'ddisc' },
+    { kind: 'Дополнительная площадка', name: 'Музейный комплекс им. И. Я. Словцова', addr: 'Советская ул., 63', ll: [57.1540095, 65.5499624], motif: 'ring' },
+    { kind: 'Дополнительная площадка', name: 'Тюменский драматический театр', addr: 'ул. Республики, 129', ll: [57.1445287, 65.5598832], motif: 'play' },
+    { kind: 'Дополнительная площадка', name: 'Тюменская областная научная библиотека им. Д. И. Менделеева', addr: 'ул. Орджоникидзе, 59', ll: [57.1501093, 65.5439696], motif: 'disc' },
   ],
   contacts: [
     { role: 'Служба гостеприимства', name: 'Светлана Казанцева', mail: 'kazantsevasn@kto72.ru' },

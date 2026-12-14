@@ -74,3 +74,14 @@
   .sp-lead__role { font-size: 14.5px; }
   .sp { grid-column: span 4; }
 }
+
+/* air: a quarter module between rows, the text steps away from the next card's sign */
+.speakers__list { row-gap: calc(var(--m) * .25); }
+.sp { box-shadow: none; }
+.sp__txt { padding: calc(var(--pad) * .5) calc(var(--pad) * 1.4) calc(var(--pad) * .35) calc(var(--pad) * 1.1); border-top: 1px solid var(--line); align-self: stretch; }
+.sp__role { margin-top: 8px; }
+.sp__top { gap: 16px; }
+@media (max-width: 640px) {
+  .speakers__list { row-gap: calc(var(--m) * .2); }
+  .sp__txt { padding-right: var(--pad); }
+}

@@ -56,6 +56,9 @@
     const t = Date.parse(iso);
     if (!Number.isNaN(t)) shift = t - Date.now();
   }
+  // showcase: with no ?now, S.demo pretends the forum is on (e.g. day 1, mid-afternoon) so the states are visible; null → real time
+  if (!q && S.demo) shift = at(S.demo.day, S.demo.at) - Date.now();
+  const demo = !q && !!S.demo;
   const now = () => Date.now() + shift;
 
   /* ---------- static copy ---------- */
@@ -153,7 +156,7 @@
       const next = prog.find((x) => x.s > t);
       goal = next ? next.s : last;
       title.textContent = 'Форум сейчас';
-      const html = (cur ? tag('Сейчас') + txt(cur.title) + '. ' : '') +
+      const html = (demo ? tag('Пример', 1) : '') + (cur ? tag('Сейчас') + txt(cur.title) + '. ' : '') +
         (next ? tag('Далее', 1) + txt(next.title) + ' — ' + txt(when(next)) : 'Последний час форума');
       if (target.dataset.h !== html) { target.innerHTML = html; target.dataset.h = html; }
     } else {

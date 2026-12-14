@@ -28,6 +28,8 @@ for (const name of ORDER) {
   if (has) present.push(name);
   html = html.replace(`<!-- @part ${name} -->`, has ? readFileSync(file, 'utf8').trim() : '');
 }
+// <!-- @inline img/x.svg --> pastes that file in place (the venues map works from file:// too)
+html = html.replace(/<!-- @inline ([\w./-]+) -->/g, (_, f) => readFileSync(join(out, f), 'utf8').trim());
 const v = Date.now().toString(36);
 const css = present.filter((n) => existsSync(join(out, 'css', `${n}.css`))).map((n) => `<link rel="stylesheet" href="css/${n}.css?v=${v}">`).join('\n');
 const js = present.filter((n) => existsSync(join(out, 'js', `${n}.js`))).map((n) => `<script src="js/${n}.js?v=${v}" defer></script>`).join('\n');
