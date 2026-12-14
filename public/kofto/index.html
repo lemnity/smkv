@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e10102">
+<title>V КОФТО: Территория смыслов — культурно-образовательный форум Тюменской области</title>
+<meta name="description" content="V Культурно-образовательный форум Тюменской области «Территория смыслов». Тюмень, 14–18 апреля 2025. Программа КОФТО и КОФТО_Ю, спикеры, площадки, контакты.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e10102'/%3E%3Cpath d='M50 6 94 50 50 94 6 50Z' fill='%23fff'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23e10102'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/roboto-condensed-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roboto-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#main" aria-label="V КОФТО, наверх">
+    <span class="brand__mark" data-motif="ddisc" aria-hidden="true"></span>
+    <span class="brand__t">V КОФТО<small>Территория смыслов</small></span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#program">Программа</a>
+    <a href="#speakers">Спикеры</a>
+    <a href="#team">Организаторы</a>
+    <a href="#venues">Площадки</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="btn btn--sm top__cta" href="https://disk.yandex.ru/i/1DahQB8D5ebfIw" target="_blank" rel="noopener">Программа PDF</a>
+  <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Меню">
+    <a href="#program"><i data-motif="disc"></i>Программа</a>
+    <a href="#speakers"><i data-motif="bubble"></i>Спикеры</a>
+    <a href="#team"><i data-motif="dframe"></i>Организаторы</a>
+    <a href="#venues"><i data-motif="ddisc"></i>Площадки</a>
+    <a href="#contacts"><i data-motif="play"></i>Контакты</a>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- HERO: a living wall of tiles, the title sits in cells cut out of it -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wall" id="wall">
+      <div class="wall__title">
+        <p class="kicker">Культурно-образовательный форум Тюменской области</p>
+        <h1 id="heroTitle"><span class="h1__v">V</span> КОФТО<span class="h1__sub">Территория смыслов</span></h1>
+      </div>
+      <div class="wall__date">
+        <b>14–18</b>
+        <span>апреля 2025<br>Тюмень</span>
+      </div>
+      <ul class="wall__words" aria-label="О чём форум">
+        <li>Развитие</li><li>Вдохновение</li><li>Нетворкинг</li>
+      </ul>
+      <div class="wall__cta">
+        <a class="btn" href="#program">Смотреть программу</a>
+      </div>
+    </div>
+    <p class="hero__hint" aria-hidden="true">Наведите на плитки — они меняют знак</p>
+  </section>
+
+  <!-- marquee of meanings -->
+  <div class="tape" aria-hidden="true">
+    <div class="tape__row" data-dir="1"></div>
+    <div class="tape__row" data-dir="-1"></div>
+  </div>
+
+  <!-- ATTENTION: scroll lights up the words -->
+  <section class="attn" id="attn" aria-label="Внимание">
+    <div class="attn__stick">
+      <span class="attn__deco attn__deco--a" data-motif="dframe" aria-hidden="true"></span>
+      <span class="attn__deco attn__deco--b" data-motif="bubble" aria-hidden="true"></span>
+      <span class="attn__deco attn__deco--c" data-motif="bow" aria-hidden="true"></span>
+      <span class="attn__deco attn__deco--d" data-motif="disc" aria-hidden="true"></span>
+      <p class="attn__text" id="attnText">Внимание! Вы входите на территорию смыслов!</p>
+      <ol class="pillars">
+        <li><span data-motif="ddisc" aria-hidden="true"></span>Развитие</li>
+        <li><span data-motif="dframe" aria-hidden="true"></span>Вдохновение</li>
+        <li><span data-motif="bubble" aria-hidden="true"></span>Нетворкинг</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- POSTER: the forum's press wall, rebuilt as a living grid of tiles and word stacks -->
+  <section class="sec poster-sec" aria-labelledby="posterTitle">
+    <div class="wrap">
+      <h2 id="posterTitle" class="vh">Слова форума</h2>
+      <div class="poster" id="poster"></div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="sec program" id="program" aria-labelledby="programTitle">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 id="programTitle" class="h2">Программа</h2>
+        <p class="sec__note">В программе возможны изменения</p>
+        <div class="sec__actions">
+          <a class="btn" href="https://disk.yandex.ru/i/1DahQB8D5ebfIw" target="_blank" rel="noopener">Скачать программу КОФТО</a>
+          <a class="btn btn--ghost" href="https://disk.yandex.ru/i/qOoyZi6BEbZpbg" target="_blank" rel="noopener">Скачать программу КОФТО_Ю</a>
+        </div>
+      </header>
+      <div class="seg" role="group" aria-label="Показать трек">
+        <button type="button" class="seg__b is-on" data-track="all" aria-pressed="true">Все дни</button>
+        <button type="button" class="seg__b" data-track="k" aria-pressed="false">КОФТО</button>
+        <button type="button" class="seg__b" data-track="y" aria-pressed="false">КОФТО_Ю</button>
+      </div>
+      <ol class="days" id="days"></ol>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="sec team" id="team" aria-labelledby="teamTitle">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 id="teamTitle" class="h2">Организаторы</h2>
+        <p class="sec__note">Культура будущего</p>
+      </header>
+      <ul class="team__list" id="teamList"></ul>
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section class="sec speakers" id="speakers" aria-labelledby="speakersTitle">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 id="speakersTitle" class="h2">Спикеры</h2>
+        <p class="sec__note">У каждого спикера свой знак — его собирает имя</p>
+      </header>
+      <div class="spk">
+        <ol class="spk__list" id="spkList"></ol>
+        <aside class="spk__card" aria-live="polite">
+          <div class="spk__sign" id="spkSign"></div>
+          <p class="spk__name" id="spkName"></p>
+          <p class="spk__role" id="spkRole"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUES -->
+  <section class="sec venues" id="venues" aria-labelledby="venuesTitle">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 id="venuesTitle" class="h2">Площадки</h2>
+        <p class="sec__note">Тюмень</p>
+      </header>
+      <ul class="venues__grid" id="venuesGrid"></ul>
+    </div>
+  </section>
+
+  <!-- FINALE: the V assembles itself from tiles -->
+  <section class="finale" id="finale" aria-labelledby="finaleTitle">
+    <div class="finale__stick">
+      <div class="vgrid" id="vgrid" aria-hidden="true"></div>
+      <div class="finale__txt">
+        <h2 id="finaleTitle" class="h2">Расширяя горизонты</h2>
+        <p>Пятый культурно-образовательный форум Тюменской области. Событие, которому доверяют.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="sec contacts" id="contacts" aria-labelledby="contactsTitle">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 id="contactsTitle" class="h2">Контакты КОФТО</h2>
+      </header>
+      <ul class="contacts__list" id="contactsList"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <span class="brand__mark" data-motif="ddisc" aria-hidden="true"></span>
+      <p><b>V КОФТО: Территория смыслов</b><br>Тюмень, 14–18 апреля 2025</p>
+    </div>
+    <div class="foot__org">
+      <small>Организатор</small>
+      <a href="https://depkult.admtyumen.ru/" target="_blank" rel="noopener">Департамент культуры Тюменской области</a>
+    </div>
+    <div class="foot__links">
+      <a href="https://vk.com/culture_forum" target="_blank" rel="noopener">Сообщество ВКонтакте</a>
+      <a href="https://disk.yandex.ru/i/1DahQB8D5ebfIw" target="_blank" rel="noopener">Программа КОФТО</a>
+      <a href="https://disk.yandex.ru/i/qOoyZi6BEbZpbg" target="_blank" rel="noopener">Программа КОФТО_Ю</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
