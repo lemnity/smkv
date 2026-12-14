@@ -117,8 +117,11 @@
         snap();
       } else {
         rest.forEach((li) => { li.hidden = true; li.classList.remove('is-wave'); });
-        const r = btn.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > innerHeight) btn.scrollIntoView({ block: 'center', behavior: K.reduce ? 'auto' : 'smooth' });
+        // bring the head of the list back: the page just got ~20 cards shorter
+        const head = list.previousElementSibling;
+        const top = head.getBoundingClientRect().top;
+        const topbar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        if (top < topbar || top > innerHeight * .5) head.scrollIntoView({ block: 'start', behavior: K.reduce ? 'auto' : 'smooth' });
       }
       setBtn(open);
     });

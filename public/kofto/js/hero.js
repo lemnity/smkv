@@ -19,7 +19,6 @@
   /* weighted alphabet: the banner's signature shapes come up most */
   const WEIGHTS = { ring: 4, ddisc: 3, half: 3, dframe: 2, disc: 2, corner: 2, play: 1, bow: 1, roof: 1, fade: 1 };
   const BAG = Object.entries(WEIGHTS).flatMap(([k, n]) => Array(n).fill(k));
-  const INKABLE = ['disc', 'ddisc', 'dframe', 'play'];
   const SEED = 'kofto-vii';
   const h = (...a) => K.hash(SEED + a.join(':'));
   const u = (...a) => (h(...a) % 10007) / 10007;
@@ -31,10 +30,7 @@
     const type = BAG[h(c, r, k, 't') % BAG.length];
     const a = K.ANGLES[h(c, r, k, 'a') % 8];
     const rot = h(c, r, k, 'r') % 4;
-    let svg = K.motif(type, { a, rot });
-    const ink = INKABLE.includes(type) && u(c, r, k, 'i') < 0.09;
-    if (ink) svg = svg.replaceAll('#e10102', '#0f0f12');
-    return { svg, ink };
+    return K.motif(type, { a, rot });
   }
 
   let L = null, cells = [];
@@ -48,25 +44,26 @@
     let tc, tr;
     if (cols >= 12) { tc = 6; rows = Math.max(rows, 5); tr = rows; }
     else if (cols >= 8) {
-      tc = 6;
-      if (rows >= 8) { tr = 5; } else { rows = Math.max(rows, 5); tr = rows; }
+      tc = 5;
+      if (avail / m >= 8) { tr = 5; rows = Math.max(Math.ceil(avail / m), 7); } // tall tablet: title on top, field around and below
+      // landscape: the title keeps whole rows inside the first screen, the field runs one row lower to the fold
+      else { tr = Math.max(5, Math.floor(avail / m)); rows = Math.max(tr, Math.ceil(avail / m)); }
     } else { tc = 4; tr = 6; rows = Math.max(rows, tr + 2); }
     return { cols, m, rows, tc, tr };
   }
 
   function dist(c, r) {
     if (L.cols <= 4) return r - L.tr + 2; // only two rows of field on phones: keep them full
-    if (r < L.tr) return c - L.tc;
-    if (c < L.tc) return r - L.tr;
-    return Math.min(c - L.tc, r - L.tr);
+    const o = L.cols >= 12 ? 0 : 1; // a 3-column field starts one step denser, so it reads as the same wall
+    if (r < L.tr) return c - L.tc + o;
+    if (c < L.tc) return r - L.tr + o;
+    return Math.min(c - L.tc, r - L.tr) + o;
   }
 
   function paint(cell, k, filled) {
     cell.filled = filled;
-    if (!filled) { cell.t.innerHTML = ''; cell.el.classList.remove('is-ink'); return; }
-    const { svg, ink } = svgFor(cell.c, cell.r, k);
-    K.face(cell.t, svg);
-    cell.el.classList.toggle('is-ink', ink);
+    if (!filled) { cell.t.innerHTML = ''; return; }
+    K.face(cell.t, svgFor(cell.c, cell.r, k));
   }
 
   function build() {
@@ -135,11 +132,8 @@
       const next = u(cell.c, cell.r, k, 'p') < dens(cell.d);
       if (!next && !cell.filled) return;
       const step = (cell.c - L.c0) + (flipDir ? (L.rows - 1 - cell.r) : cell.r);
-      const { svg, ink } = next ? svgFor(cell.c, cell.r, k) : { svg: '', ink: false };
-      if (K.swap(cell.t, svg, Math.max(0, step) * 85)) {
-        cell.filled = next;
-        setTimeout(() => cell.el.classList.toggle('is-ink', ink), Math.max(0, step) * 85 + 260);
-      }
+      const svg = next ? svgFor(cell.c, cell.r, k) : '';
+      if (K.swap(cell.t, svg, Math.max(0, step) * 85)) cell.filled = next;
     });
   }
   function loop() {
@@ -160,8 +154,7 @@
     if (!el) return;
     const cell = cells.find((x) => x.el === el);
     if (!cell) return;
-    const { svg, ink } = svgFor(cell.c, cell.r, ++hk);
-    if (K.swap(cell.t, svg)) { cell.filled = true; setTimeout(() => el.classList.toggle('is-ink', ink), 260); }
+    if (K.swap(cell.t, svgFor(cell.c, cell.r, ++hk))) cell.filled = true;
   });
 
   /* cursor proximity: nearby tiles ease back and turn a little, like pressed cards */

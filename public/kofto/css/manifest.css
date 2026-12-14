@@ -8,7 +8,7 @@
   align-content: center; overflow: hidden;
 }
 
-.manifest__kicker { grid-column: 2 / span 6; grid-row: 1; align-self: end; padding: 0 var(--pad) calc(var(--pad) * 1.2); color: var(--mute); }
+.manifest__kicker { grid-column: 2 / span 6; grid-row: 1; align-self: end; padding: 0 var(--pad) calc(var(--pad) * 1.2); color: var(--red); }
 
 /* one module per line, filled when the line is lit */
 .manifest__slots { grid-column: 1; grid-row: 2 / span 4; display: grid; grid-template-rows: repeat(4, var(--lr)); justify-items: end; align-items: center; }
@@ -43,7 +43,7 @@
 .manifest.is-static .manifest__stage { position: relative; top: 0; height: auto; padding-block: var(--m); }
 
 @media (max-width: 1099px) {
-  .manifest__stage { --lr: min(calc(var(--m) * .75), calc((100vh - var(--top) - var(--m) * 2.5) / 4)); grid-template-rows: var(--m) repeat(4, var(--lr)) auto; }
+  .manifest__stage { --lr: min(calc(var(--m) * .75), calc((100vh - var(--top) - var(--m) * 2.9) / 4)); grid-template-rows: var(--m) repeat(4, var(--lr)) auto; }
   .manifest__pillars { grid-column: 2 / -1; grid-template-columns: none; grid-auto-rows: calc(var(--m) * .5); align-self: start; padding-top: calc(var(--m) * .25); }
   .manifest__p { grid-template-columns: calc(var(--m) * .5) 1fr; }
   .manifest__pt { width: calc(var(--m) * .5); height: calc(var(--m) * .5); }

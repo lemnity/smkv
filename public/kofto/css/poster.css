@@ -1,12 +1,7 @@
 /* poster — the forum's press wall rebuilt cell by cell (KD.poster). Every cell is one module or a whole multiple. */
 
-.poster { padding-block: calc(var(--m) * .5) var(--m); }
-.poster .poster__in { grid-template-rows: calc(var(--m) * .5) repeat(4, var(--m)); }
-
-.poster .poster__h,
-.poster .poster__cap { grid-row: 1; align-self: start; padding-inline: var(--pad); }
-.poster .poster__h { grid-column: 3 / span 4; color: var(--red); }
-.poster .poster__cap { grid-column: 7 / span 4; text-align: right; }
+.poster .poster__in { grid-template-rows: auto repeat(4, var(--m)); }
+.poster .sec-head { grid-row: 1; }
 
 .poster .poster__wall {
   grid-column: 3 / span 8; grid-row: 2 / span 4;
@@ -23,7 +18,7 @@
 /* word stacks: a vertical label hugging the list, all left-aligned */
 .poster .pc--list {
   --py: calc(var(--m) * .09);
-  --fs: min(calc((var(--m) - var(--py) * 2) / (var(--rows) * 1.06)), calc(var(--m) * .15));
+  --fs: max(13px, min(calc((var(--m) - var(--py) * 2) / (var(--rows) * 1.06)), calc(var(--m) * .15)));
   display: flex; align-items: center; gap: calc(var(--m) * .07);
   padding: var(--py) var(--pad);
   font-size: calc(var(--fs) * var(--fit, 1));
@@ -74,18 +69,13 @@
 
 /* ---------- tablet: the wall is the grid ---------- */
 @media (max-width: 1099px) {
-  .poster .poster__h { grid-column: 1 / span 4; }
-  .poster .poster__cap { grid-column: 5 / span 4; }
   .poster .poster__wall { grid-column: 1 / -1; }
   .poster .pr { display: none; }
 }
 
 /* ---------- mobile: 4 modules, the wall reflows dense ---------- */
 @media (max-width: 640px) {
-  .poster { padding-block: calc(var(--m) * .5) calc(var(--m) * .75); }
-  .poster .poster__in { grid-template-rows: calc(var(--m) * .5) auto calc(var(--m) * .5); }
-  .poster .poster__h { grid-column: 1 / -1; }
-  .poster .poster__cap { grid-column: 1 / -1; grid-row: 3; align-self: end; text-align: left; }
+  .poster .poster__in { grid-template-rows: auto auto; }
   .poster .poster__wall { grid-row: 2; grid-template-columns: repeat(4, var(--m)); }
   .poster .pc--list { --py: calc(var(--m) * .07); gap: calc(var(--m) * .06); }
 }

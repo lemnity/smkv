@@ -17,11 +17,12 @@
     const el = document.createElement('div');
     el.className = 'pc pc--' + c.k + (c.span ? ' pc--' + c.span : '');
     if (c.k === 'list') {
-      const rows = c.list.length + (c.head ? 1.4 : 0);
+      const list = c.list.slice(0, 6); // one module tall: 6 words keep the type ≥ 13px
+      const rows = list.length + (c.head ? 1.4 : 0);
       el.style.setProperty('--rows', rows);
       el.innerHTML = (c.vert ? `<span class="pc__vert">${esc(c.vert)}</span>` : '') +
         `<div class="pc__stack">${c.head ? `<b class="pc__head">${esc(c.head)}</b>` : ''}` +
-        `<ul class="pc__ul">${c.list.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
+        `<ul class="pc__ul">${list.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
     } else if (c.k === 'big') {
       el.innerHTML = c.lines.map((l) => `<span>${esc(l)}</span>`).join('');
     } else {

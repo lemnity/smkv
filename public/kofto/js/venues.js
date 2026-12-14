@@ -10,7 +10,6 @@
   const A = [315, 45, 135, 225, 0]; // gradient angle per venue, a calm 90° rhythm
 
   const [main, ...rest] = KD.venues;
-  const total = KD.venues.length;
 
   /* each tile keeps its motif and angle; hover turns it a quarter, clockwise */
   function tile(el, v, i) {
@@ -30,7 +29,7 @@
     `<span class="vn-main__tile" aria-hidden="true"></span>` +
     `<p class="t-label vn-main__kind" data-reveal>${txt(main.kind)}</p>` +
     `<h3 class="vn-main__name" data-reveal style="--i:1">${txt(main.name)}</h3>` +
-    `<span class="t-label vn-main__n" aria-hidden="true">01 / ${pad2(total)}</span>`;
+    `<span class="t-label vn-main__n" aria-hidden="true">01</span>`;
   const mainTile = box.querySelector('.vn-main__tile');
   tile(mainTile, main, 0);
   box.addEventListener('mouseenter', () => turn(mainTile));

@@ -5,13 +5,11 @@
 .venues > * { grid-column: 1 / -1; }
 
 /* ---------- heading: one band of modules, type sits on the lower module line ---------- */
-.venues__head { display: grid; grid-template-columns: subgrid; align-content: end; align-items: end; }
-.venues__h { grid-column: 1 / span 9; grid-row: 1; padding: 0 var(--pad) calc(var(--pad) * .6); }
+.venues__head { align-content: end; }
 .venues__nw { white-space: nowrap; }
-.venues__kicker { grid-column: 10 / -1; grid-row: 1; padding: 0 var(--pad) var(--pad); color: var(--red); text-align: right; }
 
 /* ---------- main venue ---------- */
-.venues__main { display: grid; grid-template-columns: subgrid; grid-template-rows: var(--m) var(--m); margin-top: var(--m); }
+.venues__main { display: grid; grid-template-columns: subgrid; grid-template-rows: var(--m) var(--m); margin-top: calc(var(--m) * .5); }
 .vn-main__tile { grid-column: 1 / span 2; grid-row: 1 / span 2; width: calc(var(--m) * 2); height: calc(var(--m) * 2); --cut: var(--bg); }
 .vn-main__kind { grid-column: 3 / span 4; grid-row: 1; align-self: start; padding: var(--pad); color: var(--red); }
 .vn-main__name { grid-column: 3 / span 7; grid-row: 2; align-self: end; padding: 0 var(--pad) calc(var(--pad) * .7);
@@ -34,8 +32,6 @@
 
 /* ---------- 8 columns: tile beside the text ---------- */
 @media (max-width: 1099px) {
-  .venues__h { grid-column: 1 / span 6; }
-  .venues__kicker { grid-column: 7 / -1; }
   .vn-main__kind { grid-column: 3 / span 4; }
   .vn-main__name { grid-column: 3 / -1; }
   .vn { grid-column: span 4; grid-template-columns: repeat(4, var(--m)); grid-template-rows: auto; }
@@ -47,9 +43,7 @@
 
 /* ---------- 4 columns: a clean stack ---------- */
 @media (max-width: 640px) {
-  .venues__h { grid-column: 1 / -1; grid-row: 2; }
-  .venues__kicker { grid-column: 1 / -1; grid-row: 1; text-align: left; padding-bottom: 10px; }
-  .venues__main { grid-template-rows: var(--m) var(--m) auto; margin-top: calc(var(--m) * .5); }
+  .venues__main { grid-template-rows: var(--m) var(--m) auto; margin-top: 0; }
   .vn-main__name { grid-column: 1 / -1; grid-row: 3; align-self: start; padding: var(--pad) var(--pad) 0; font-size: calc(var(--m) * .44); }
   .vn-main__kind { grid-column: 3 / -1; }
   .vn-main__n { grid-row: 2; align-self: end; }
@@ -58,4 +52,3 @@
   .vn__name { font-size: 16.5px; }
 }
 @media (max-width: 640px) { .venues.gridlines { background-image: none; } }
-@media (max-width: 640px) { .venues__h { font-size: calc(var(--m) * .48); } }

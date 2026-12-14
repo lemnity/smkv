@@ -11,7 +11,7 @@
   padding: var(--pad); background: var(--bg); min-width: 0;
 }
 .hero__h1 { display: flex; flex-direction: column; gap: calc(var(--m) * .3); font-weight: 400; }
-.hero__kicker { display: block; max-width: calc(var(--m) * 3.4); color: var(--fg); }
+.hero__kicker { display: block; max-width: 27.5em; color: var(--fg); }
 .hero__lockup { display: flex; flex-direction: column; gap: calc(var(--m) * .08); }
 .hero__vii, .hero__name { display: block; align-self: flex-start; white-space: nowrap; }
 .hero__vii { font-size: var(--fs-vii, calc(var(--m) * 2.6)); line-height: .78; margin-left: -.005em; }
@@ -26,7 +26,6 @@
   transition: opacity .5s ease, transform .9s var(--ease); transition-delay: var(--d, 0ms); }
 .hero.is-in .hero__c { opacity: 1; transform: none; }
 .hero .hero__t { position: absolute; inset: 0; display: block; transition: transform .6s var(--ease); will-change: transform; }
-.hero__c.is-ink { --cut: var(--white); }
 
 @media (max-width: 640px) {
   .hero__title { padding: var(--pad) var(--pad) calc(var(--pad) * 1.25); }

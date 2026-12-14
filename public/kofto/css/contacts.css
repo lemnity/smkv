@@ -1,7 +1,5 @@
 /* contacts — the team of the V forum on the module grid: tile + role + name + link */
-.contacts { align-items: start; row-gap: calc(var(--m) * .5); padding-bottom: calc(var(--m) * .5); }
-.contacts__head { grid-column: 1 / -1; padding-inline: var(--pad); }
-.contacts__kicker { color: var(--red); margin-bottom: calc(var(--m) * .25); }
+.contacts { align-items: start; padding-bottom: calc(var(--m) * .5); }
 .contacts__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, calc(var(--m) * 4)); }
 
 .contacts__card { display: grid; grid-template-columns: calc(var(--m) * .5) 1fr; position: relative; }

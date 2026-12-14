@@ -5,17 +5,14 @@
 .speakers > * { grid-column: 1 / -1; }
 
 /* ---------- heading ---------- */
-.speakers__head { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; row-gap: calc(var(--m) * .2); }
-.speakers__kicker { grid-column: 1 / span 4; padding-inline: var(--pad); color: var(--red); }
-.speakers__h { grid-column: 1 / span 9; padding-inline: var(--pad); }
+.speakers__head { align-content: end; }
 .speakers__nw { white-space: nowrap; }
-.speakers__note { grid-column: 10 / -1; align-self: end; padding-inline: var(--pad); font-size: 15px; line-height: 1.45; max-width: 34ch; }
 
 /* ---------- a block: rule + label, then cards ---------- */
-.speakers__block { display: grid; grid-template-columns: subgrid; margin-top: var(--m); }
+.speakers__block { display: grid; grid-template-columns: subgrid; margin-top: calc(var(--m) * .5); }
 .speakers__block + .speakers__block { margin-top: calc(var(--m) * .5); }
 .speakers__sub { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--pad);
-  min-height: calc(var(--m) * .5); padding: 14px var(--pad) 0; border-top: 2px solid var(--ink); font-size: inherit; }
+  min-height: calc(var(--m) * .5); padding: 14px var(--pad) 0; border-top: 1px solid var(--line); font-size: inherit; }
 .speakers__sub .t-label:first-child { color: var(--ink); }
 .speakers__count { font-variant-numeric: tabular-nums; }
 
@@ -62,8 +59,6 @@
 
 /* ---------- 8 columns ---------- */
 @media (max-width: 1099px) {
-  .speakers__h { grid-column: 1 / -1; }
-  .speakers__note { grid-column: 1 / span 5; }
   .sp-lead { grid-column: span 4; grid-template-columns: repeat(4, var(--m)); grid-template-rows: auto auto auto; }
   .sp-lead .sg { grid-row: 1 / span 2; }
   .sp-lead__n { grid-column: 3 / -1; grid-row: 1; padding-bottom: 0; }
@@ -73,10 +68,8 @@
 
 /* ---------- 4 columns ---------- */
 @media (max-width: 640px) {
-  .speakers__kicker, .speakers__note { grid-column: 1 / -1; }
   .speakers__block { margin-top: calc(var(--m) * .5); }
   .sp-lead__name { font-size: 19px; }
   .sp-lead__role { font-size: 14.5px; }
   .sp { grid-column: span 4; }
 }
-@media (max-width: 640px) { .speakers__h { font-size: calc(var(--m) * .48); } }

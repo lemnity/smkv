@@ -56,6 +56,18 @@ h1, h2, h3, h4, p { margin: 0; }
 .t-lead { font-weight: 500; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.35; }
 .t-mute { color: var(--mute); }
 
+/* ---------- one section head for every section ----------
+   <header class="sec-head grid"><p class="sec-head__label t-label">…</p><h2 class="sec-head__title t-h2">…</h2><p class="sec-head__lead t-lead">…</p></header>
+   label (red) above the title (cols 1–8), lead from col 9 on the title's baseline; the head is one module from the section top (.sec). */
+.sec-head { grid-column: 1 / -1; row-gap: 16px; margin-bottom: calc(var(--m) * .5); align-items: end; }
+.sec-head__label { grid-column: 1 / span 8; grid-row: 1; padding-inline: var(--pad); color: var(--red); }
+.sec-head__title { grid-column: 1 / span 8; grid-row: 2; padding-inline: var(--pad); color: var(--red); }
+.sec-head__lead { grid-column: 9 / -1; grid-row: 2; padding-inline: var(--pad); color: var(--fg); max-width: 30ch; }
+@media (max-width: 1099px) {
+  .sec-head__label, .sec-head__title { grid-column: 1 / -1; }
+  .sec-head__lead { grid-column: 1 / -1; grid-row: 3; }
+}
+
 /* ---------- tiles ---------- */
 .tl { position: relative; display: block; overflow: hidden; }
 .tl > .f { position: absolute; inset: 0; transition: transform .32s var(--ease); }

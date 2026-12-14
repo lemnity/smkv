@@ -5,6 +5,7 @@
   align-content: center; align-items: start; row-gap: calc(var(--m) * .5); }
 .finale__num { --h: calc(var(--m) / 2); grid-column: 1 / -1; grid-row: 1; justify-self: center; position: relative; z-index: 1;
   width: calc(var(--h) * var(--nw, 14)); height: calc(var(--h) * var(--nh, 8)); }
+.finale.is-q .finale__num { --h: calc(var(--m) / 4); }
 .finale__t { position: absolute; left: calc(var(--x) * var(--h)); top: calc(var(--y) * var(--h)); width: var(--h); height: var(--h); will-change: transform, opacity; }
 .finale__t > .f { transform-origin: 50% 50%; }
 .finale.is-built .finale__t > .f { animation: finale-ripple 1.6s var(--ease) both; animation-delay: calc(var(--o) * 1100ms); }
@@ -16,13 +17,14 @@
 
 .finale__text { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 2; padding-inline: var(--pad); display: grid; gap: calc(var(--m) * .25); justify-items: start; }
 /* the slogan never breaks inside a word: sized to the column it has */
-.finale__h { font-size: min(clamp(40px, calc(var(--m) * .9), 132px), calc((var(--vw) - var(--pad) * 2) / 6.6)); }
+.finale__h { font-size: min(clamp(40px, calc(var(--m) * .9), 132px), calc((var(--vw) - var(--pad) * 2) / 6.4)); }
 .finale__lead { max-width: 34ch; color: var(--fg); }
 
 .finale.is-side .finale__stage { align-items: end; }
-.finale.is-side .finale__num { grid-column: 1 / span var(--ns, 7); justify-self: start; }
-.finale.is-side .finale__text { grid-column: calc(var(--ns, 7) + 1) / -1; grid-row: 1; padding: 0 var(--pad) 0 calc(var(--m) * .5); }
-.finale.is-side .finale__h { font-size: min(clamp(32px, calc(var(--m) * .9), 132px), calc((var(--m) * (var(--cols) - var(--ns, 7) - .5) - var(--pad)) / 6.6)); }
+.finale.is-side .finale__num { grid-column: 1 / span var(--ns, 7); justify-self: center; }
+.finale.is-side .finale__text { grid-column: calc(var(--ns, 7) + 1) / -1; grid-row: 1; }
+/* the column decides: standard .t-h2 size when «горизонты» fits, else capped to the column */
+.finale.is-side .finale__h { font-size: min(clamp(32px, calc(var(--m) * .9), 132px), calc((var(--m) * (var(--cols) - var(--ns, 7)) - var(--pad) * 2) / 6.4)); }
 
 .finale__text > * { clip-path: inset(0 0 100% 0); transform: translateY(24px); transition: clip-path .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .finale.is-text .finale__text > * { clip-path: inset(-10px); transform: none; }

@@ -12,28 +12,29 @@
     if (v) a.href = v;
   });
 
-  /* pixel patterns on the half-module grid. Big: V with 2-cell strokes, 14×8. Small (4 cols): 8×5. */
+  /* the numeral as a pixel mask, 14×8: V with 2-cell strokes, two I of 2 cells, 1-cell gaps */
   const V8 = ['XX....XX', 'XX....XX', '.XX..XX.', '.XX..XX.', '..XXXX..', '..XXXX..', '...XX...', '...XX...'];
-  const BIG = V8.map((r) => r + '.XX.XX');
-  const V4 = ['X..X', 'X..X', 'X..X', '.XX.', '.XX.'];
-  const SMALL = V4.map((r) => r + '.X.X');
+  const MASK = V8.map((r) => r + '.XX.XX');
   // solid motifs only, weighted towards the fullest shapes so the numeral reads
-  const SET = ['ddisc', 'disc', 'fade', 'dframe', 'ddisc', 'disc', 'play', 'fade'].filter((m) => K.SOLID.includes(m));
+  const SET = ['ddisc', 'disc', 'fade', 'dframe', 'ddisc', 'disc', 'fade', 'disc'].filter((m) => K.SOLID.includes(m));
 
   let tiles = [], side = true, lastP = -1;
 
-  /* 12 cols: big numeral beside the text. 4 cols: small numeral above the text.
-     8 cols: big numeral above the text if the screen is tall enough, else the small one beside it. */
+  /* one mask, two cell sizes (½ or ¼ module), two layouts:
+     12 cols — ½-module cells (7×4 modules) beside the text;
+      8 cols — ½-module cells above the text if the screen is tall enough, else ¼-module cells (3.5×2) beside it;
+      4 cols — ¼-module cells (3.5×2 modules) above the text. */
   function layout() {
     const c = K.grid.cols, m = K.grid.m, stageH = innerHeight - 64;
-    if (c >= 12) return { rows: BIG, side: true };
-    if (c <= 4) return { rows: SMALL, side: false };
-    return stageH >= m * 4 + m * 1.5 + m * 1.8 + 200 ? { rows: BIG, side: false } : { rows: SMALL, side: true };
+    if (c >= 12) return { q: false, side: true, ns: 7 };
+    if (c <= 4) return { q: true, side: false };
+    return stageH >= m * 4 + m * 1.5 + m * 1.8 + 200 ? { q: false, side: false } : { q: true, side: true, ns: 4 };
   }
   function build() {
-    const L = layout(), rows = L.rows;
+    const L = layout(), rows = MASK;
     sec.classList.toggle('is-side', L.side);
-    sec.style.setProperty('--ns', Math.ceil(rows[0].length / 2));
+    sec.classList.toggle('is-q', L.q);
+    if (L.ns) sec.style.setProperty('--ns', L.ns); else sec.style.removeProperty('--ns');
     const W = rows[0].length, H = rows.length;
     num.style.setProperty('--nw', W);
     num.style.setProperty('--nh', H);
@@ -57,7 +58,7 @@
   function measure() {
     side = sec.classList.contains('is-side');
     const s = stage.getBoundingClientRect(), n = num.getBoundingClientRect(), t = text.getBoundingClientRect();
-    const cell = K.grid.m / 2;
+    const cell = K.grid.m / (sec.classList.contains('is-q') ? 4 : 2);
     const zone = side
       ? { x: 0, y: 0, w: Math.max(cell, t.left - s.left - cell * .5), h: s.height }
       : { x: 0, y: 0, w: s.width, h: Math.max(cell, n.bottom - s.top + cell) };

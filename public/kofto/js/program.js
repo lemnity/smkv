@@ -34,7 +34,7 @@
   const dayWord = (n) => (n === 1 ? 'день' : n < 5 ? 'дня' : 'дней');
   $('[data-formats]').innerHTML = KD.formats.map((f) => {
     const c = count(f);
-    return `<li class="fmt" style="--c:${c}" data-fmt="${esc(f)}">${esc(nb(f))}${c ? `<small>${c} ${dayWord(c)}</small>` : ''}</li>`;
+    return `<li class="fmt" data-fmt="${esc(f)}"><span>${esc(nb(f))}</span>${c ? `<small>${c} ${dayWord(c)}</small>` : ''}</li>`;
   }).join('');
 
   /* ---------- the week ---------- */
