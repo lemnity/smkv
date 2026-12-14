@@ -31,7 +31,13 @@
     const G = `url(#${g})`, H = `url(#${h})`;
     let b;
     switch (type) {
-      case 'bubble': b = `<path fill="${G}" d="M0 100L19.3 58A38 38 0 1 1 42 80.7Z"/><circle class="p" cx="55" cy="45" r="31"/><circle fill="${H}" cx="55" cy="45" r="25"/>`; break;
+      // banner tile: a diagonal half-square and a ringed circle on its diagonal, drawn as one shape
+      case 'bubble': {
+        const m = 'k' + (++uid);
+        b = `<mask id="${m}"><path fill="#fff" d="M0 0H100V100Z"/><circle fill="#fff" cx="50" cy="50" r="36"/></mask>` +
+          `<rect width="100" height="100" fill="${G}" mask="url(#${m})"/><circle class="p" cx="50" cy="50" r="29"/><circle fill="${H}" cx="50" cy="50" r="23"/>`;
+        break;
+      }
       case 'disc': b = `<rect width="100" height="100" fill="${G}"/><circle class="p" cx="50" cy="50" r="34"/>`; break;
       case 'dframe': b = `<rect width="100" height="100" fill="${G}"/><path class="p" d="M50 3 97 50 50 97 3 50Z"/><path fill="${H}" d="M50 16 84 50 50 84 16 50Z"/><path class="p" d="M50 33 67 50 50 67 33 50Z"/>`; break;
       case 'ddisc': b = `<rect width="100" height="100" fill="${G}"/><path class="p" d="M50 0 100 50 50 100 0 50Z"/><circle fill="${H}" cx="50" cy="50" r="23"/>`; break;
