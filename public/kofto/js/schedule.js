@@ -44,7 +44,7 @@
 
   const ev = [];
   S.days.forEach((rows, i) => rows.forEach(([a, b, t, title, place, svc]) =>
-    ev.push({ i, a, b, t, title, place: S.places[place] || '', svc: !!svc, s: at(i, a), e: at(i, b) })));
+    ev.push({ id: `${S.year}-${i + 1}-${a}-${t}-${title.length}`, i, a, b, t, title, place: S.places[place] || '', svc: !!svc, s: at(i, a), e: at(i, b) })));
   const prog = ev.filter((x) => !x.svc).sort((p, q) => p.s - q.s);
   const first = Math.min(...ev.map((x) => x.s)), last = Math.max(...ev.map((x) => x.e));
 
@@ -92,6 +92,26 @@
 
   const shown = (x) => (track === 'all' || x.t === track) && (svc || !x.svc);
   let rows = [];
+  /* ---------- likes / dislikes: one vote per event, kept on this device ---------- */
+  const VKEY = 'kofto-votes';
+  let votes = {};
+  try { votes = JSON.parse(localStorage.getItem(VKEY)) || {}; } catch (e) { votes = {}; }
+  const VOTE = [[1, 'Понравилось'], [-1, 'Не понравилось']];
+  const THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 21h4V9H2v12Zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6c-.4.3-.6.8-.6 1.4v10c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2Z"/></svg>';
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vote]');
+    if (!b) return;
+    const id = b.closest('.sched__row').dataset.id, v = +b.dataset.vote;
+    votes[id] = votes[id] === v ? 0 : v;
+    if (!votes[id]) delete votes[id];
+    try { localStorage.setItem(VKEY, JSON.stringify(votes)); } catch (err) { /* private mode: the vote lives until reload */ }
+    b.parentNode.querySelectorAll('[data-vote]').forEach((o) => {
+      const on = votes[id] === +o.dataset.vote;
+      o.setAttribute('aria-pressed', String(on));
+      if (on && o === b && !K.reduce) { o.classList.remove('is-pop'); void o.offsetWidth; o.classList.add('is-pop'); }
+    });
+  });
+
   function draw() {
     const has = S.days.map((_, i) => ev.some((x) => x.i === i && shown(x)));
     if (!has[day]) day = Math.max(0, has.indexOf(true));
@@ -107,7 +127,10 @@
         `<span class="sched__time">${x.a}<i>–${x.b}</i></span>` +
         `<span class="sched__what"><span class="sched__title">${txt(x.title)}</span>${x.place ? `<span class="sched__place">${txt(x.place)}</span>` : ''}</span>` +
         `<span class="sched__tag">${TRACK[x.t]}</span>` +
-        `<span class="sched__left"><span class="sched__st" data-st></span><span class="sched__tm" data-left></span></span>`;
+        `<span class="sched__left"><span class="sched__vote" role="group" aria-label="Оценка события">` +
+          VOTE.map(([v, l]) => `<button class="sched__vb sched__vb--${v > 0 ? 'up' : 'down'}" type="button" data-vote="${v}" aria-pressed="${votes[x.id] === v}" aria-label="${l}" title="${l}">${THUMB}</button>`).join('') +
+        `</span><span class="sched__st" data-st></span><span class="sched__tm" data-left></span></span>`;
+      li.dataset.id = x.id;
       list.append(li);
       return { x, li, left: li.querySelector('[data-left]'), stEl: li.querySelector('[data-st]'), st: '' };
     });
@@ -120,20 +143,44 @@
   ['d', 'h', 'm', 's'].forEach((u) => { nums[u] = $(`[data-u="${u}"]`); units[u] = $(`[data-ul="${u}"]`); });
   const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
   const UNIT = { d: ['день', 'дня', 'дней'], h: ['час', 'часа', 'часов'], m: ['минута', 'минуты', 'минут'], s: ['секунда', 'секунды', 'секунд'] };
+  /* roulette: every digit is a reel with 9…0 repeated; a change rolls it forward (down the strip), the first show spins it */
+  const LAPS = 4, STRIP = Array.from({ length: LAPS * 10 }, (_, i) => 9 - (i % 10)).map((d) => `<span>${d}</span>`).join('');
+  function reel(el) {
+    const r = document.createElement('span');
+    r.className = 'rl';
+    r.innerHTML = `<span class="rl__s">${STRIP}</span>`;
+    const s = r.firstChild;
+    r._pos = 0;
+    s.addEventListener('transitionend', () => { // back to the first lap, unseen
+      if (r._pos >= 10) { r._pos = r._pos % 10; s.style.transition = 'none'; s.style.transform = `translateY(${-r._pos}em)`; void s.offsetWidth; s.style.transition = ''; }
+      r.classList.remove('is-spin');
+    });
+    el.append(r);
+    return r;
+  }
+  function roll(r, c, spin, k) {
+    const want = 9 - c;
+    let to = want + 10 * Math.floor(r._pos / 10);
+    if (to < r._pos) to += 10;
+    if (spin) to = want + 10 * (LAPS - 1);
+    if (to === r._pos) return;
+    r._pos = to;
+    const s = r.firstChild;
+    if (K.reduce) { s.style.transition = 'none'; r._pos = want; }
+    else if (spin) { r.classList.add('is-spin'); s.style.transitionDuration = 1.4 + k * .18 + 's'; void s.offsetWidth; } // a new reel needs a first frame at 0 to roll from
+    else s.style.transitionDuration = '';
+    s.style.transform = `translateY(${-r._pos}em)`;
+  }
+  let k0 = 0, spun = false; // the reels spin up the first time the clock is seen
   function setNum(u, v) {
     const s = u === 'd' ? String(v).padStart(v > 99 ? 3 : 2, '0') : pad(v);
     const el = nums[u];
     units[u].textContent = plural(v, UNIT[u]);
     if (el.dataset.v === s) return;
-    const old = el.dataset.v || '';
+    const fresh = !el._reels || el._reels.length !== s.length;
+    if (fresh) { el.textContent = ''; el._reels = [...s].map(() => reel(el)); el.setAttribute('aria-hidden', 'true'); }
     el.dataset.v = s;
-    el.textContent = '';
-    [...s].forEach((c, i) => {
-      const sp = document.createElement('span');
-      sp.textContent = c;
-      if (!K.reduce && old && old.length === s.length && old[i] !== c) sp.className = 'is-new';
-      el.append(sp);
-    });
+    [...s].forEach((c, i) => roll(el._reels[i], +c, fresh && spun, fresh ? k0++ : 0));
   }
   const split = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); return { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 }; };
   const hms = (ms) => { const p = split(ms); return (p.d ? `${p.d} д ` : '') + `${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`; };
@@ -192,6 +239,10 @@
   draw();
   let timer = 0, seen = false;
   const run = (on) => { clearInterval(timer); timer = 0; if (on) { tick(); timer = setInterval(tick, 1000); } };
-  K.visible(root, (v) => { seen = v; run(v && !document.hidden); }, '200px');
+  K.visible(root, (v) => {
+    seen = v;
+    if (v && !spun) { spun = true; k0 = 0; Object.values(nums).forEach((el) => { el._reels = null; el.dataset.v = ''; }); }
+    run(v && !document.hidden);
+  }, '200px');
   document.addEventListener('visibilitychange', () => run(seen && !document.hidden));
 })();

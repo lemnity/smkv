@@ -11,9 +11,13 @@
   min-height: calc(var(--m) * 1.5); padding: var(--pad); position: relative; }
 .sched__cell + .sched__cell { box-shadow: inset 1px 0 0 var(--line); }
 .sched__num { display: flex; font-weight: 800; font-size: calc(var(--m) * .92); line-height: .82; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.sched__num > span { display: inline-block; }
-.sched__num > .is-new { animation: sched-digit .55s var(--ease); }
-@keyframes sched-digit { from { clip-path: inset(0 0 100% 0); transform: translateY(-30%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+/* roulette reels: a strip of 9…0 slides up through a one-digit window, with a little overshoot like a drum settling */
+.sched__num { line-height: 1; }
+.sched__num .rl { display: block; height: 1em; overflow: hidden; margin-right: -.04em;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.sched__num .rl__s { display: block; transition: transform .6s cubic-bezier(.3, 1.45, .45, 1); will-change: transform; }
+.sched__num .rl__s > span { display: block; height: 1em; text-align: center; }
+.sched__num .rl.is-spin .rl__s { transition-timing-function: cubic-bezier(.12, .62, .18, 1.04); }
 .sched__cell .t-label { color: var(--mute); }
 
 .sched__target { padding: 18px var(--pad) 0; max-width: 72ch; font-weight: 500; font-size: 17px; line-height: 1.5; }
@@ -135,3 +139,21 @@
   .sched__row.is-now .sched__title { font-size: 18px; }
   .sched__row:hover > .sched__time, .sched__row:hover > .sched__what { transform: none; }
 }
+
+/* likes / dislikes — only for what has happened or is on now; the vote is kept in this browser */
+.sched__vote { display: none; gap: 4px; }
+.sched__row.is-past .sched__vote, .sched__row.is-now .sched__vote { display: inline-flex; }
+.sched__vb { display: inline-grid; place-items: center; width: 34px; height: 30px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45); transition: background-color .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease); }
+.sched__vb svg { width: 15px; height: 15px; fill: currentColor; }
+.sched__vb--down svg { transform: scaleY(-1); }
+.sched__vb:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+.sched__vb[aria-pressed="true"] { background: #fff; color: var(--red); box-shadow: none; }
+.sched__vb.is-pop svg { animation: sched-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes sched-pop { 40% { transform: scale(1.45) rotate(-12deg); } }
+.sched__vb--down.is-pop svg { animation-name: sched-pop-d; }
+@keyframes sched-pop-d { from, to { transform: scaleY(-1); } 40% { transform: scale(1.45, -1.45) rotate(12deg); } }
+.sched__row.is-past:has(.sched__vb[aria-pressed="true"]) { opacity: .85; }
+.sched__row.is-now .sched__vb { box-shadow: inset 0 0 0 1.5px rgba(225, 1, 2, .4); }
+.sched__row.is-now .sched__vb:hover { box-shadow: inset 0 0 0 1.5px var(--red); }
+.sched__row.is-now .sched__vb[aria-pressed="true"] { background: var(--red); color: #fff; }

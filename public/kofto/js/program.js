@@ -1,114 +1,67 @@
-/* program — tracks, formats and the week of the V forum from KD; track filter (aria-pressed) that lights matching items. */
+/* program — «Как устроен форум»: the 2025 week as one picture.
+   Five day columns, two programme bars laid on them (КОФТО_Ю Mon–Wed, КОФТО Wed–Fri), Wednesday as the relay.
+   Phones get the same week as a plain list by day. Then four numbers and the way to the hour-by-hour schedule. */
 (() => {
   'use strict';
   const K = window.K, KD = window.KD;
   const sec = document.getElementById('program');
-  if (!K || !KD || !sec) return;
+  if (!K || !KD || !sec || !KD.week) return;
   const $ = (s) => sec.querySelector(s);
-  const { esc, nb } = K;
+  const txt = (s) => K.nb(K.esc(s));
+  const W = KD.week;
+  const TR = {
+    y: { name: 'КОФТО_Ю', about: 'Молодёжная программа', motif: 'ring' },
+    k: { name: 'КОФТО', about: 'Основная программа', motif: 'ddisc' },
+  };
+  const span = (id) => { const i = W.map((d, k) => (d[id] ? k : -1)).filter((k) => k >= 0); return [i[0], i[i.length - 1]]; };
+  const month = 'апреля';
 
-  /* one motif per track, the same everywhere in the section (legend = tiles) */
-  const MOTIF = { y: 'ring', k: 'ddisc', all: 'bow' };
-  const track = Object.fromEntries(KD.tracks.map((t) => [t.id, t]));
-  const days = KD.days2025;
-  const month = (KD.past.dates.match(/[а-я]+/i) || [''])[0]; // «апреля»
-  const range = (ds) => (ds.length > 1 ? `${ds[0]}–${ds[ds.length - 1]}` : `${ds[0]}`) + ' ' + month;
-  const daysOf = (id) => days.filter((d) => d.t.some(([t]) => t === id)).map((d) => d.d);
-
-  /* ---------- tracks ---------- */
-  $('[data-tracks]').innerHTML = KD.tracks.map((t) => `
-    <article class="trk" data-reveal>
-      <span class="trk__tile" data-tile="${t.id}" aria-hidden="true"></span>
-      <h3 class="trk__name">${esc(t.name)}</h3>
-      <div class="trk__meta">
-        <p class="trk__about">${esc(t.about)}</p>
-        ${t.note ? `<span class="tag tag--line">${esc(t.note)}</span>` : ''}
-        <p class="trk__when">В 2025 году — <b>${esc(range(daysOf(t.id)))}</b></p>
-      </div>
-    </article>`).join('');
-  sec.querySelectorAll('.trk__tile').forEach((el) => K.face(el, K.motif(MOTIF[el.dataset.tile], { a: 90 })));
-
-  /* ---------- formats: size = number of days of the 2025 week that had it ---------- */
-  const items = (d) => d.t.flatMap(([, list]) => list);
-  const count = (f) => days.filter((d) => items(d).some((x) => x.startsWith(f))).length;
-  const dayWord = (n) => (n === 1 ? 'день' : n < 5 ? 'дня' : 'дней');
-  $('[data-formats]').innerHTML = KD.formats.map((f) => {
-    const c = count(f);
-    return `<li class="fmt" data-fmt="${esc(f)}"><span>${esc(nb(f))}</span>${c ? `<small>${c} ${dayWord(c)}</small>` : ''}</li>`;
-  }).join('');
-
-  /* ---------- the week ---------- */
-  $('[data-dates]').textContent = KD.past.dates;
-  const week = $('[data-week]');
-  week.innerHTML = days.map((d) => {
-    const ids = d.t.map(([t]) => t);
-    const m = ids.length > 1 ? MOTIF.all : MOTIF[ids[0]];
-    return `<li class="day" data-tracks="${ids.join(' ')}">
-      <span class="day__tile" data-m="${m}" aria-hidden="true"></span>
-      <div class="day__body">
-        <h4><span class="day__num">${d.d}</span><span class="day__wd t-label">${esc(d.wd)}</span></h4>
-        ${d.t.map(([t, list]) => `<div class="grp" data-track="${t}">
-          <span class="tag${t === 'y' ? ' tag--line' : ''}">${esc(track[t].name)}</span>
-          <ul>${list.map((x) => {
-            const [name, place] = x.split(' · ');
-            return `<li data-item="${esc(name)}">${esc(nb(name))}${place ? `<em>${esc(nb(place))}</em>` : ''}</li>`;
-          }).join('')}</ul>
-        </div>`).join('')}
-      </div>
-    </li>`;
-  }).join('');
-  const dayTiles = [...week.querySelectorAll('.day__tile')];
-  dayTiles.forEach((el) => K.face(el, K.motif(el.dataset.m, { a: 90 })));
-
-  /* ---------- formats → week: hovering a format lights its items ---------- */
-  const lis = [...week.querySelectorAll('li[data-item]')];
-  sec.querySelectorAll('.fmt').forEach((chip) => {
-    const f = chip.dataset.fmt;
-    chip.addEventListener('pointerenter', () => lis.forEach((li) => li.classList.toggle('is-hit', li.dataset.item.startsWith(f))));
-    chip.addEventListener('pointerleave', () => lis.forEach((li) => li.classList.remove('is-hit')));
+  /* ---------- desktop / tablet: the week as a chart ---------- */
+  const wk = $('[data-wk]');
+  let html = '<span class="wk__corner t-label" aria-hidden="true">2025</span>';
+  W.forEach((d, i) => {
+    const relay = d.y && d.k;
+    html += `<span class="wk__col${relay ? ' is-relay' : ''}" style="--c:${i}" aria-hidden="true"></span>` +
+      `<div class="wk__day" style="--c:${i}">` +
+      (relay ? '<span class="wk__relay t-label">эстафета</span>' : '') +
+      `<span class="wk__wd t-label">${d.wd}</span><b class="wk__d">${d.d}</b></div>`;
   });
-
-  /* ---------- filter ---------- */
-  const OPTS = [['all', 'Вся неделя'], ...KD.tracks.slice().reverse().map((t) => [t.id, t.name])];
-  const bar = $('[data-filter]');
-  bar.innerHTML = OPTS.map(([id, label]) =>
-    `<button type="button" class="flt" data-f="${id}" aria-pressed="${id === 'all'}"><span class="flt__ic" data-m="${MOTIF[id]}"></span>${esc(label)}</button>`).join('');
-  bar.querySelectorAll('.flt__ic').forEach((el) => { K.face(el, K.motif(el.dataset.m, { a: 135 })); el.setAttribute('aria-hidden', 'true'); });
-
-  const dayEls = [...week.querySelectorAll('.day')];
-  function apply(id) {
-    bar.querySelectorAll('.flt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === id)));
-    if (id === 'all') sec.removeAttribute('data-f'); else sec.dataset.f = id;
-    let first = null, n = 0;
-    dayEls.forEach((day, i) => {
-      const on = id === 'all' || day.dataset.tracks.split(' ').includes(id);
-      day.classList.toggle('is-off', !on);
-      if (on) {
-        if (!first) first = day;
-        const t = dayTiles[i];
-        K.swap(t, K.motif(t.dataset.m, { a: 90 }), n++ * 80);
-      }
-    });
-    // on the scroll strip (tablet, mobile) bring the first matching day to the grid line
-    if (first && week.scrollWidth > week.clientWidth + 1) {
-      week.scrollTo({ left: first.offsetLeft - dayEls[0].offsetLeft, behavior: K.reduce ? 'auto' : 'smooth' });
-    }
-  }
-  bar.addEventListener('click', (e) => {
-    const b = e.target.closest('.flt');
-    if (b) apply(b.dataset.f);
-  });
-
-  /* ---------- pdf ---------- */
-  $('[data-pdf]').innerHTML = KD.past.pdf.map((p) =>
-    `<a class="link-arrow" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)} <span class="arr" aria-hidden="true">↗</span></a>`).join('');
-
-  /* ---------- tiles: hover turns the gradient (feedback only) ---------- */
-  sec.querySelectorAll('.trk__tile, .day__tile').forEach((el) => {
-    let a = 90;
-    el.addEventListener('pointerenter', () => {
-      const m = el.dataset.tile ? MOTIF[el.dataset.tile] : el.dataset.m;
-      if (K.swap(el, K.motif(m, { a: a + 90 }))) a += 90;
+  ['y', 'k'].forEach((id, r) => {
+    const [a, b] = span(id), t = TR[id];
+    const n = b - a + 1;
+    html += `<div class="wk__row t-label" style="--r:${r}"><span class="wk__tile" data-motif-tr="${id}" aria-hidden="true"></span>` +
+      `<span><b>${t.name}</b><br>${t.about}</span></div>`;
+    html += `<div class="wk__bar wk__bar--${id}" style="--r:${r};--a:${a};--n:${n}" data-reveal>` +
+      `<span class="wk__bar-name">${t.name}</span><span class="wk__bar-len">${n} ${n === 1 ? 'день' : n < 5 ? 'дня' : 'дней'} · ${W[a].d}–${W[b].d} ${month}</span></div>`;
+    W.forEach((d, i) => {
+      if (!d[id]) return;
+      const part = d[id + 'Part'];
+      html += `<p class="wk__cell wk__cell--${id}" style="--r:${r};--c:${i}" data-reveal>` +
+        (part ? `<span class="wk__part t-label">${part}</span>` : '') + `${txt(d[id])}</p>`;
     });
   });
+  wk.innerHTML = html;
+  wk.querySelectorAll('[data-motif-tr]').forEach((el) => K.face(el, K.motif(TR[el.dataset.motifTr].motif, { a: 90 })));
+
+  /* ---------- phones: the same week as a list ---------- */
+  $('[data-wk-list]').innerHTML = W.map((d) => `
+    <li class="wkl${d.y && d.k ? ' is-relay' : ''}" data-reveal>
+      <p class="wkl__day"><b>${d.d}</b><span class="t-label">${d.wd} · ${month}</span>${d.y && d.k ? '<span class="t-label wkl__relay">эстафета</span>' : ''}</p>
+      ${['y', 'k'].filter((id) => d[id]).map((id) => `
+        <p class="wkl__it wkl__it--${id}"><span class="wkl__tag">${TR[id].name}${d[id + 'Part'] ? ' · ' + d[id + 'Part'] : ''}</span>${txt(d[id])}</p>`).join('')}
+    </li>`).join('');
+
+  /* ---------- numbers ---------- */
+  const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
+  const nums = [
+    [W.length, ['день', 'дня', 'дней']],
+    [Object.keys(TR).length, ['программа', 'программы', 'программ']],
+    [(KD.venues || []).length, ['площадка', 'площадки', 'площадок']],
+    [(KD.speakers || []).length, ['спикер', 'спикера', 'спикеров']],
+  ].filter(([n]) => n);
+  $('[data-nums]').innerHTML = nums.map(([n, f], i) => `<li data-reveal style="--i:${i}"><b>${n}</b><span class="t-label">${plural(n, f)}</span></li>`).join('');
+
+  /* ---------- printed programmes ---------- */
+  $('[data-pdf]').innerHTML = (KD.past.pdf || []).map((p) =>
+    `<a class="link-arrow" href="${K.esc(p.url)}" target="_blank" rel="noopener">${txt(p.label)} <span class="arr" aria-hidden="true">↗</span></a>`).join('');
 })();
