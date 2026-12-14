@@ -188,6 +188,12 @@
   const tag = (s, line) => `<span class="sched__now${line ? ' sched__now--line' : ''}">${s}</span> `;
 
   let phase = '', autoDay = true;
+  const setTitle = (s) => { // only when it changes, so a decoding heading is not reset every second
+    if (title.dataset.t === s) return;
+    const first = !title.dataset.t;
+    title.dataset.t = s; title.textContent = s;
+    if (!first && K.scramble) K.scramble(title);
+  };
   function tick(force) {
     const t = now();
     let goal;
@@ -202,14 +208,14 @@
       const cur = prog.filter((x) => x.s <= t && t < x.e).pop();
       const next = prog.find((x) => x.s > t);
       goal = next ? next.s : last;
-      title.textContent = 'Форум сейчас';
+      setTitle('Форум сейчас');
       const html = (demo ? tag('Пример', 1) : '') + (cur ? tag('Сейчас') + txt(cur.title) + '. ' : '') +
         (next ? tag('Далее', 1) + txt(next.title) + ' — ' + txt(when(next)) : 'Последний час форума');
       if (target.dataset.h !== html) { target.innerHTML = html; target.dataset.h = html; }
     } else {
       goal = ph === 'before' ? first : t;
       if (ph !== phase || force) {
-        title.textContent = ph === 'before' ? 'До VII форума' : 'Форум прошёл';
+        setTitle(ph === 'before' ? 'До VII форума' : 'Форум прошёл');
         target.innerHTML = ph === 'before'
           ? tag(official ? 'Даты объявлены' : 'Ориентир', 1) + txt(`${span} · ${F.city} · первый час — ${when(ev.find((x) => x.s === first))}`)
           : tag(txt(span), 1) + 'Спасибо всем, кто был с нами. Следите за новостями о следующем форуме.';

@@ -100,3 +100,13 @@ h1, h2, h3, h4, p { margin: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
   [data-reveal] { clip-path: none; transform: none; }
 }
+
+/* digital headings (K.scramble): the letter keeps its width, a glyph is drawn over it and cross-fades into the letter */
+.dg { position: relative; transition: color .6s var(--ease); }
+.dg.is-on { color: transparent; transition: none; }
+.dg::after { content: attr(data-g); position: absolute; left: 50%; top: 0; pointer-events: none;
+  color: var(--dgc, currentColor); font-variant-numeric: tabular-nums;
+  opacity: 0; transform: translate(-50%, -.12em); filter: blur(3px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease), filter .55s var(--ease); }
+.dg.is-on::after { opacity: .38; transform: translate(-50%, 0); filter: none; transition: opacity .3s ease; }
+.dg.is-cur::after { opacity: .85; }

@@ -161,13 +161,75 @@
   /** keep initials and short words with the next word: «Д. И. Менделеева», «им. Словцова» */
   const nb = (s) => String(s).replace(/(^|\s)((?:[А-ЯЁA-Z]\.|им\.|г\.|и|в|на|с|к|о|у|по|для))\s/g, '$1$2 ').replace(/([А-ЯЁ]\.)\s(?=[А-ЯЁ])/g, '$1 ');
 
+  /* ---------- digital headings: letters decode from digits and noise, left to right ----------
+     Each letter is wrapped in .dg; while it is still «encoded» it stays in place but transparent (so the line never moves)
+     and a glyph from GLYPHS is drawn over it; a block cursor runs ahead of the decoded part. Afterwards the markup is restored. */
+  const GLYPHS = '0123456789010110#%/<>_=+▓▒░';
+  function scramble(el, opts = {}) {
+    if (reduce || !el || el._dg) return;
+    const html = el.innerHTML;
+    const label = el.textContent.replace(/\s+/g, ' ').trim();
+    const chars = [];
+    const walk = (n) => [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        [...c.nodeValue].forEach((ch) => {
+          if (/\s/.test(ch)) { frag.append(ch); return; }
+          const sp = document.createElement('span');
+          sp.className = 'dg is-on'; sp.textContent = ch; frag.append(sp); chars.push(sp);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) walk(c);
+    });
+    walk(el);
+    if (!chars.length) { el.innerHTML = html; return; }
+    el._dg = true;
+    el.setAttribute('aria-label', label);
+    el.style.setProperty('--dgc', getComputedStyle(el).color);
+    const dur = opts.dur || 1500, n = chars.length, step = Math.min(70, dur / n);
+    const at = chars.map((_, i) => 200 + i * step + Math.random() * step * 1.5);
+    const t0 = performance.now() + (opts.delay || 0);
+    let last = 0;
+    const frame = (now) => {
+      const t = now - t0, swap = now - last > 110;
+      if (swap) last = now;
+      let left = 0, cursor = true;
+      chars.forEach((c, i) => {
+        if (t >= at[i]) { if (c.classList.contains('is-on')) c.classList.remove('is-on', 'is-cur'); return; }
+        left++;
+        if (t < 0) { if (swap) c.dataset.g = pick(GLYPHS); return; }
+        if (cursor) { cursor = false; c.classList.add('is-cur'); c.dataset.g = '█'; return; }
+        c.classList.remove('is-cur');
+        if (swap) c.dataset.g = pick(GLYPHS);
+      });
+      if (left) requestAnimationFrame(frame);
+      else setTimeout(() => { if (chars[0].isConnected) el.innerHTML = html; el.removeAttribute('aria-label'); el._dg = false; }, 650); // after the last cross-fade; text replaced meanwhile → leave it
+    };
+    requestAnimationFrame(frame);
+  }
+  /** decode every big heading once when it comes into view, and again (shorter) on hover */
+  function digitalHeads(scope = document) {
+    if (reduce) return;
+    const heads = [...scope.querySelectorAll('.t-h2')];
+    const io = 'IntersectionObserver' in window && new IntersectionObserver((ens) => ens.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      scramble(en.target, { delay: 120 });
+    }), { rootMargin: '0px 0px -12% 0px' });
+    heads.forEach((h) => {
+      if (io) io.observe(h);
+      h.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') scramble(h, { dur: 900 }); });
+    });
+  }
+
   window.K = { reduce, grid, MOTIFS, SOLID, ANGLES, motif, random, face, swap, hash, sign, onScroll, onResize: (f) => resizeFns.push(f),
-    progress, inView, reveal, visible, rnd, pick, clamp, easeOut, esc, nb };
+    progress, inView, reveal, visible, scramble, rnd, pick, clamp, easeOut, esc, nb };
 
   document.addEventListener('DOMContentLoaded', () => {
     // static marks in markup: <span data-motif="ddisc"></span>
     document.querySelectorAll('[data-motif]').forEach((el) => face(el, motif(el.dataset.motif, { a: +el.dataset.a || 0 })));
     // deferred part scripts have already run by now, so reveal also sees the markup they generated
     reveal();
+    digitalHeads();
   });
 })();
