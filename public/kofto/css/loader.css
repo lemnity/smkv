@@ -1,0 +1,43 @@
+/* loader (.ld) — a red screen with four turning tiles and a 000→100 counter; leaves upwards when the page is ready */
+
+html.is-loading { overflow: hidden; }
+.ld {
+  position: fixed; inset: 0; z-index: 1000; background: var(--red); color: #fff;
+  display: grid; grid-template-rows: auto 1fr auto auto; padding: var(--pad);
+  clip-path: inset(0 0 0 0); transition: clip-path 1s var(--ease) .1s;
+}
+.ld.is-done { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.ld > * { transition: opacity .45s ease, transform .6s var(--ease); }
+.ld.is-done > * { opacity: 0; transform: translateY(-24px); }
+
+.ld__top { display: flex; justify-content: space-between; gap: 16px; font: 700 13px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; }
+
+/* 2×2 tiles: the site's motifs in white, each turning a quarter at a time */
+.ld__tiles { align-self: center; justify-self: center; display: grid; grid-template-columns: repeat(2, clamp(44px, 6vw, 84px)); }
+.ld__t { position: relative; display: block; aspect-ratio: 1; background: #fff; animation: ld-turn 4.8s var(--ease) infinite; }
+.ld__t--a { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ld__t--a::after { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: var(--red); }
+.ld__t--b { clip-path: polygon(0 0, 100% 0, 0 100%); animation-delay: .15s; }
+.ld__t--c { border-radius: 50%; transform: scale(.86); animation-name: ld-pulse; animation-delay: .3s; }
+.ld__t--d { clip-path: polygon(0 0, 100% 50%, 0 100%); animation-delay: .45s; }
+@keyframes ld-turn {
+  0%, 15% { transform: rotate(0); } 25%, 40% { transform: rotate(90deg); }
+  50%, 65% { transform: rotate(180deg); } 75%, 90% { transform: rotate(270deg); } 100% { transform: rotate(360deg); }
+}
+@keyframes ld-pulse { 0%, 100% { transform: scale(.86); } 50% { transform: scale(.5); } }
+
+.ld__bot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 18px; }
+.ld__n { font-weight: 800; font-size: clamp(88px, 16vw, 240px); line-height: .8; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.ld__lb { max-width: 22ch; text-align: right; font: 600 14px/1.35 var(--font); letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.ld__bar { height: 3px; background: rgba(255, 255, 255, .3); }
+.ld__bar i { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+
+@media (max-width: 640px) {
+  .ld__bot { flex-direction: column; align-items: flex-start; }
+  .ld__lb { text-align: left; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld__t { animation: none; }
+  .ld { transition: opacity .3s ease; }
+  .ld.is-done { clip-path: none; opacity: 0; }
+}
