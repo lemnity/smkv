@@ -1,0 +1,95 @@
+/* schedule — the timer band: red surface, white type. Clock on module cells, then the day, hour by hour. */
+.sched { --bg: var(--red); --fg: #fff; --cut: var(--red); --mute: rgba(255, 255, 255, .78); --line: rgba(255, 255, 255, .28);
+  background: var(--red); color: #fff; align-items: start; }
+.sched > * { grid-column: 1 / -1; }
+.sched .sec-head__label, .sched .sec-head__title { color: #fff; }
+.sched .sec-head__lead { max-width: 36ch; }
+
+/* ---------- clock: four cells, three modules each ---------- */
+.sched__clock { display: grid; grid-template-columns: subgrid; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sched__cell { grid-column: span 3; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  min-height: calc(var(--m) * 1.5); padding: var(--pad); position: relative; }
+.sched__cell + .sched__cell { box-shadow: inset 1px 0 0 var(--line); }
+.sched__num { display: flex; font-weight: 800; font-size: calc(var(--m) * .92); line-height: .82; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.sched__num > span { display: inline-block; }
+.sched__num > .is-new { animation: sched-digit .55s var(--ease); }
+@keyframes sched-digit { from { clip-path: inset(0 0 100% 0); transform: translateY(-30%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+.sched__cell .t-label { color: var(--mute); }
+
+.sched__target { padding: 18px var(--pad) 0; max-width: 72ch; font-weight: 500; font-size: 17px; line-height: 1.5; }
+.sched__now { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; margin-right: 6px; background: #fff; color: var(--red);
+  font: 700 11px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; vertical-align: 2px; }
+.sched__now--line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+
+/* ---------- day tabs and filters ---------- */
+.sched__bar { display: grid; grid-template-columns: subgrid; margin-top: calc(var(--m) * .5); row-gap: 12px; align-items: end; }
+.sched__days { grid-column: 1 / span 7; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+.sched__day { display: grid; gap: 6px; justify-items: start; padding: 14px var(--pad) 12px; border: 0; background: none; color: #fff; cursor: pointer; text-align: left;
+  transition: background-color .3s var(--ease), color .3s var(--ease); }
+.sched__day + .sched__day { border-left: 1px solid var(--line); }
+.sched__dn { font-weight: 800; font-size: clamp(22px, calc(var(--m) * .26), 34px); line-height: 1; letter-spacing: -.02em; }
+.sched__dd { font: 600 11.5px/1.2 var(--font); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.sched__day:hover { background: rgba(255, 255, 255, .1); }
+.sched__day[aria-pressed="true"] { background: #fff; color: var(--red); }
+.sched__day:disabled { opacity: .35; cursor: default; background: none; }
+.sched__opts { grid-column: 8 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-inline: var(--pad); padding-bottom: 10px; }
+.sched__flt { display: flex; flex-wrap: wrap; gap: 8px; }
+.sched__chip { min-height: 36px; padding: 0 14px; border: 1.5px solid rgba(255, 255, 255, .6); background: transparent; color: #fff; cursor: pointer;
+  font: 700 12px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s; }
+.sched__chip:hover { border-color: #fff; }
+.sched__chip[aria-pressed="true"] { background: #fff; color: var(--red); border-color: #fff; }
+
+/* ---------- rows ---------- */
+.sched__list { display: grid; grid-template-columns: subgrid; border-top: 2px solid #fff; }
+.sched__row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; position: relative; isolation: isolate;
+  padding-block: 14px; border-bottom: 1px solid var(--line); transition: opacity .4s var(--ease); }
+.sched__row > * { padding-inline: var(--pad); }
+.sched__time { grid-column: 1 / span 2; font-weight: 800; font-size: 20px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sched__time i { font-style: normal; font-weight: 500; opacity: .7; }
+.sched__what { grid-column: 3 / span 6; display: grid; gap: 4px; }
+.sched__title { font-weight: 600; font-size: 18px; line-height: 1.35; }
+.sched__place { font-size: 14px; line-height: 1.4; opacity: .78; }
+.sched__tag { grid-column: 9; justify-self: start; font: 700 11px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; opacity: .85; white-space: nowrap; }
+.sched__left { grid-column: 10 / -1; justify-self: end; text-align: right; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.sched__row.is-svc .sched__title { font-weight: 500; font-size: 15.5px; opacity: .8; }
+.sched__row.is-svc .sched__time { font-size: 16px; font-weight: 600; }
+.sched__row.is-past { opacity: .5; }
+/* the session that is on: a white band that fills up with the time */
+.sched__row.is-now::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .16); }
+.sched__row.is-now::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 4px; width: 100%; background: #fff; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 1s linear; }
+.sched__row.is-now .sched__left { font-weight: 800; }
+.sched__row.is-now .sched__time::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: #fff; vertical-align: 2px; animation: sched-pulse 1.4s ease-in-out infinite; }
+@keyframes sched-pulse { 50% { opacity: .25; } }
+
+/* rows arrive as a quick wipe, one after another */
+.sched__list.is-in .sched__row { animation: sched-row .6s var(--ease) backwards; animation-delay: calc(min(var(--k), 12) * 35ms); }
+@keyframes sched-row { from { clip-path: inset(0 0 100% 0); transform: translateY(10px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+
+/* ---------- 8 columns ---------- */
+@media (max-width: 1099px) {
+  .sched__cell { grid-column: span 2; min-height: calc(var(--m) * 1.25); }
+  .sched__num { font-size: calc(var(--m) * .7); }
+  .sched__days, .sched__opts { grid-column: 1 / -1; }
+  .sched__opts { justify-content: flex-start; order: -1; }
+  .sched__what { grid-column: 3 / span 4; }
+  .sched__tag { grid-column: 7 / -1; justify-self: end; }
+  .sched__time, .sched__what, .sched__tag { grid-row: 1; }
+  .sched__left { grid-column: 3 / -1; grid-row: 2; justify-self: start; text-align: left; margin-top: 6px; font-size: 14px; }
+}
+
+/* ---------- 4 columns ---------- */
+@media (max-width: 640px) {
+  .sched__cell { grid-column: span 2; min-height: var(--m); }
+  .sched__cell:nth-child(3) { box-shadow: inset 0 1px 0 var(--line); }
+  .sched__cell:nth-child(4) { box-shadow: inset 1px 0 0 var(--line), inset 0 1px 0 var(--line); }
+  .sched__num { font-size: calc(var(--m) * .62); }
+  .sched__target { font-size: 15.5px; }
+  .sched__day { padding: 12px 8px 10px; }
+  .sched__dd { font-size: 10px; letter-spacing: .04em; }
+  .sched__time { grid-column: 1 / span 3; grid-row: 1; font-size: 17px; }
+  .sched__tag { grid-column: 3 / -1; grid-row: 1; justify-self: end; }
+  .sched__what { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; }
+  .sched__title { font-size: 16px; }
+  .sched__left { grid-column: 1 / -1; grid-row: 3; justify-self: start; text-align: left; margin-top: 6px; font-size: 14px; }
+}

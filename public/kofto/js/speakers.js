@@ -56,15 +56,17 @@
   /* ---------- speakers ---------- */
   const list = root.querySelector('[data-list]');
   const all = KD.speakers;
-  all.forEach(([name, role], i) => {
+  const TRACK = { k: 'КОФТО', y: 'КОФТО_Ю' };
+  all.forEach((p, i) => {
     const li = document.createElement('li');
     li.className = 'sp';
-    li.dataset.name = name;
+    li.dataset.name = p.n;
     if (i < FIRST) { li.setAttribute('data-reveal', ''); li.style.setProperty('--i', i % 3); } else li.hidden = true;
     li.innerHTML =
-      `<div class="sp__txt"><div class="sp__top"><h4 class="sp__name">${txt(name)}</h4>` +
-      `<span class="t-label sp__n" aria-hidden="true">${pad2(i + 1)}</span></div><p class="sp__role">${txt(role)}</p></div>`;
-    li.prepend(signEl(name, false));
+      `<div class="sp__txt"><div class="sp__top"><h4 class="sp__name">${txt(p.n)}</h4>` +
+      (p.d ? `<span class="t-label sp__when" title="${TRACK[p.t]}, ${p.d} апреля 2025"><span class="vh">Выступал(а) </span>${p.d}.04</span>` : '') + `</div>` +
+      `<p class="sp__role" title="${K.esc(p.r)}">${txt(p.r)}</p></div>`;
+    li.prepend(signEl(p.n, false));
     list.append(li);
   });
   root.querySelector('[data-sp-count]').textContent = pad2(all.length);
@@ -80,14 +82,19 @@
     const head = root.querySelector('.speakers__head');
     head.style.minHeight = '0px';
     if (K.grid.cols > 4) head.style.minHeight = Math.ceil(head.offsetHeight / K.grid.m - 0.02) * K.grid.m + 'px';
-    root.querySelectorAll('.sp, .sp-lead').forEach((card) => {
+    let spH = 0;
+    const cards = [...root.querySelectorAll('.sp, .sp-lead')];
+    cards.forEach((card) => card.style.removeProperty('--h'));
+    cards.forEach((card) => {
       if (card.hidden) return;
       let bottom = 0;
       for (const c of card.children) bottom = Math.max(bottom, c.offsetTop + c.offsetHeight);
       const padB = card.classList.contains('sp-lead') ? parseFloat(getComputedStyle(card.lastElementChild).paddingLeft) || 20 : 0;
       const min = card.classList.contains('sp-lead') ? 4 : 2;
-      card.style.setProperty('--h', Math.max(min, Math.ceil((bottom + padB - 1) / step)) / 2);
+      const h = Math.max(min, Math.ceil((bottom + padB - 1) / step)) / 2;
+      if (card.classList.contains('sp')) spH = Math.max(spH, h); else card.style.setProperty('--h', h);
     });
+    root.querySelector('[data-list]').style.setProperty('--h', spH || 1);
   }
 
   /* ---------- show all ---------- */

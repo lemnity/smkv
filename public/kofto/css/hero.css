@@ -36,3 +36,8 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__c { opacity: 1; transform: none; }
 }
+
+/* balloon letters (hero.js): each letter inflates on hover */
+.bl-word { display: inline-flex; }
+.bl { display: inline-block; position: relative; transform-origin: 50% 90%; cursor: default; will-change: transform; }
+.bl.is-up { z-index: 3; }

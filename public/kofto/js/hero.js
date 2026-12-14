@@ -180,6 +180,96 @@
     hero.addEventListener('pointerleave', () => { px = py = -1e4; if (!raf) raf = requestAnimationFrame(apply); });
   }
 
+  /* ---------- the title letters inflate like balloons under the cursor ----------
+     Each letter gets its own SVG filter: dilate + blur + threshold rounds and fattens the glyph,
+     a blurred copy of that shape is the height map for diffuse and specular light (volume, gloss),
+     and a soft shadow drops under it. A springy value v (0 flat → 1 inflated, overshooting) drives it all.
+     The letters only grow and lift; they never tilt. */
+  function balloons() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const defs = document.createElementNS(NS, 'svg');
+    defs.setAttribute('aria-hidden', 'true');
+    defs.setAttribute('width', '0'); defs.setAttribute('height', '0');
+    defs.style.position = 'absolute';
+    hero.prepend(defs);
+    const letters = [];
+    [vii, name].forEach((word, w) => {
+      const text = word.textContent.trim();
+      word.textContent = '';
+      const sr = document.createElement('span'); sr.className = 'vh'; sr.textContent = text;
+      const vis = document.createElement('span'); vis.className = 'bl-word'; vis.setAttribute('aria-hidden', 'true');
+      [...text].forEach((ch, i) => {
+        const id = `bl-${w}-${i}`;
+        const s = document.createElement('span');
+        s.className = 'bl'; s.textContent = ch;
+        vis.append(s);
+        defs.insertAdjacentHTML('beforeend',
+          `<filter id="${id}" x="-30%" y="-30%" width="160%" height="175%" color-interpolation-filters="sRGB">` +
+          '<feMorphology in="SourceAlpha" operator="dilate" radius="0" result="fat"/>' +
+          '<feGaussianBlur in="fat" stdDeviation="1" result="soft"/>' +
+          '<feComponentTransfer in="soft" result="shape"><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer>' +
+          '<feGaussianBlur in="shape" stdDeviation="4" result="bump"/>' +
+          '<feDiffuseLighting in="bump" surfaceScale="8" diffuseConstant="1.25" lighting-color="#fff" result="diffr"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>' +
+          '<feGaussianBlur in="diffr" stdDeviation="2" result="diff0"/>' +
+          '<feComponentTransfer in="diff0" result="diff"><feFuncR type="linear" slope=".55" intercept=".47"/><feFuncG type="linear" slope=".55" intercept=".47"/><feFuncB type="linear" slope=".55" intercept=".47"/></feComponentTransfer>' +
+          '<feSpecularLighting in="bump" surfaceScale="8" specularConstant=".75" specularExponent="18" lighting-color="#fff" result="specr"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>' +
+          '<feGaussianBlur in="specr" stdDeviation="2" result="spec"/>' +
+          '<feFlood flood-color="#e10102" result="red"/>' +
+          '<feBlend in="red" in2="diff" mode="multiply" result="lit"/>' +
+          '<feComposite in="spec" in2="lit" operator="arithmetic" k2="1" k3="1" result="glow"/>' +
+          '<feComposite in="glow" in2="shape" operator="in" result="body"/>' +
+          '<feGaussianBlur in="shape" stdDeviation="6" result="sb"/>' +
+          '<feOffset in="sb" dy="10" result="so"/>' +
+          '<feComponentTransfer in="so" result="shadow"><feFuncA type="linear" slope=".28"/></feComponentTransfer>' +
+          '<feMerge><feMergeNode in="shadow"/><feMergeNode in="body"/></feMerge></filter>');
+        const f = defs.lastElementChild;
+        letters.push({ el: s, id, word, v: 0, vel: 0, goal: 0,
+          dil: f.querySelector('feMorphology'), blur: f.querySelector('[result="soft"]'), bump: f.querySelector('[result="bump"]'),
+          lights: f.querySelectorAll('feDiffuseLighting, feSpecularLighting'), smooth: f.querySelectorAll('[result="diff0"], [result="spec"]'), sb: f.querySelector('[result="sb"]'), off: f.querySelector('feOffset') });
+      });
+      word.append(sr, vis);
+    });
+
+    let raf = 0, last = 0;
+    const set = (L, on) => { L.goal = on ? 1 : 0; if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+    function step(t) {
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+      let busy = false;
+      letters.forEach((L) => {
+        // an underdamped spring: overshoots, then settles — the rubber of a balloon
+        const k = L.goal ? 210 : 150, c = L.goal ? 11 : 14;
+        for (let i = 0; i < n; i++) { L.vel += (k * (L.goal - L.v) - c * L.vel) * h; L.v += L.vel * h; }
+        if (Math.abs(L.goal - L.v) < 0.002 && Math.abs(L.vel) < 0.01) { L.v = L.goal; L.vel = 0; } else busy = true;
+        paint(L);
+      });
+      raf = busy ? requestAnimationFrame(step) : 0;
+    }
+    function paint(L) {
+      const v = L.v, a = Math.max(0, v);
+      if (a < 0.003) { if (L.el.style.filter) { L.el.style.filter = ''; L.el.style.transform = ''; L.el.classList.remove('is-up'); } return; }
+      const fs = parseFloat(getComputedStyle(L.word).fontSize) || 100;
+      L.dil.setAttribute('radius', (a * fs * 0.013).toFixed(2));
+      L.blur.setAttribute('stdDeviation', (0.4 + a * fs * 0.02).toFixed(2));
+      const g = Math.max(0.5, a * fs * 0.06);
+      L.bump.setAttribute('stdDeviation', g.toFixed(2));
+      L.lights.forEach((n) => n.setAttribute('surfaceScale', (g * 1.15).toFixed(2)));
+      L.smooth.forEach((n) => n.setAttribute('stdDeviation', Math.max(0.6, fs * 0.012).toFixed(2)));
+      L.sb.setAttribute('stdDeviation', (a * fs * 0.035).toFixed(2));
+      L.off.setAttribute('dy', (a * fs * 0.06).toFixed(2));
+      L.el.style.filter = `url(#${L.id})`;
+      L.el.style.transform = `translateY(${(-v * 0.025).toFixed(4)}em) scale(${(1 + v * 0.05).toFixed(4)}, ${(1 + v * 0.07).toFixed(4)})`;
+      L.el.classList.add('is-up');
+    }
+    letters.forEach((L) => {
+      L.el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(L, true); });
+      L.el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(L, false); });
+      // touch: a tap puffs it up, then it lets the air out
+      L.el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { set(L, true); setTimeout(() => set(L, false), 700); } });
+    });
+  }
+  if (!K.reduce) balloons();
+
   build();
   if (K.reduce) hero.classList.add('is-in');
   else requestAnimationFrame(() => requestAnimationFrame(() => { hero.classList.add('is-in'); }));

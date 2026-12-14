@@ -38,10 +38,11 @@
 .sp { grid-column: span 4; display: grid; grid-template-columns: var(--m) 1fr; align-items: start; position: relative;
   min-height: calc(var(--m) * var(--h, 1)); box-shadow: inset 0 1px 0 var(--line); }
 .sp__txt { padding: 10px var(--pad) 14px; min-width: 0; }
-.sp__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .sp__name { font-weight: 800; font-size: 16.5px; line-height: 1.15; letter-spacing: .01em; text-transform: uppercase; color: var(--ink); transition: color .35s var(--ease); }
-.sp__n { flex: none; font-size: 11.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
-.sp__role { margin-top: 5px; font-size: 14.5px; line-height: 1.36; color: var(--mute); }
+.sp__role { margin-top: 6px; font-size: 14.5px; line-height: 1.36; color: #4a4a52;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.sp__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sp__when { flex: none; font-size: 11.5px; color: var(--red); font-variant-numeric: tabular-nums; }
 .sp:hover .sp__name { color: var(--red); }
 
 /* the rest arrive as a diagonal wave */

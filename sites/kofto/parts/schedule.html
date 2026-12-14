@@ -1,0 +1,24 @@
+<section id="schedule" class="sched on-red sec grid" aria-labelledby="schedule-h">
+  <header class="sec-head grid">
+    <p class="sec-head__label t-label" data-reveal>Таймер · расписание</p>
+    <h2 class="sec-head__title t-h2" id="schedule-h" data-reveal style="--i:1" data-title>До VII форума</h2>
+    <p class="sec-head__lead t-lead" data-reveal style="--i:2" data-lead></p>
+  </header>
+
+  <div class="sched__clock" role="timer" aria-live="off" data-clock>
+    <div class="sched__cell"><b class="sched__num" data-u="d">000</b><span class="t-label" data-ul="d">дней</span></div>
+    <div class="sched__cell"><b class="sched__num" data-u="h">00</b><span class="t-label" data-ul="h">часов</span></div>
+    <div class="sched__cell"><b class="sched__num" data-u="m">00</b><span class="t-label" data-ul="m">минут</span></div>
+    <div class="sched__cell"><b class="sched__num" data-u="s">00</b><span class="t-label" data-ul="s">секунд</span></div>
+  </div>
+  <p class="sched__target" data-target></p>
+
+  <div class="sched__bar">
+    <div class="sched__days" role="group" aria-label="День форума" data-days></div>
+    <div class="sched__opts">
+      <div class="sched__flt" role="group" aria-label="Трек" data-flt></div>
+      <button class="sched__chip" type="button" aria-pressed="false" data-svc>Питание и переезды</button>
+    </div>
+  </div>
+  <ol class="sched__list" data-list aria-label="Расписание дня"></ol>
+</section>

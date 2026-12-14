@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '../../public/kofto');
-const ORDER = ['header', 'hero', 'manifest', 'poster', 'program', 'speakers', 'venues', 'finale', 'contacts', 'footer'];
+const ORDER = ['header', 'hero', 'manifest', 'poster', 'program', 'schedule', 'speakers', 'venues', 'finale', 'contacts', 'footer'];
 
 // fonts.css: Onest variable, cyrillic + latin subsets, as data URIs
 const fontsCss = join(out, 'css/fonts.css');
