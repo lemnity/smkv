@@ -93,3 +93,15 @@
   .sched__title { font-size: 16px; }
   .sched__left { grid-column: 1 / -1; grid-row: 3; justify-self: start; text-align: left; margin-top: 6px; font-size: 14px; }
 }
+
+/* status: finished / on now */
+.sched__left { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.sched__st:empty, .sched__tm:empty { display: none; }
+.sched__st { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; font: 700 11.5px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.sched__row.is-past .sched__st { box-shadow: inset 0 0 0 1.5px currentColor; }
+.sched__row.is-now .sched__st { background: #fff; color: var(--red); }
+.sched__row.is-now .sched__st::before { content: ""; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--red); animation: sched-pulse 1.4s ease-in-out infinite; }
+.sched__row.is-now .sched__time::before { display: none; }
+.sched__row.is-past { opacity: .62; }
+.sched__row.is-past .sched__title { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: rgba(255, 255, 255, .55); }
+@media (max-width: 1099px) { .sched__left { justify-content: flex-start; } }

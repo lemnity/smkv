@@ -104,9 +104,9 @@
         `<span class="sched__time">${x.a}<i>–${x.b}</i></span>` +
         `<span class="sched__what"><span class="sched__title">${txt(x.title)}</span>${x.place ? `<span class="sched__place">${txt(x.place)}</span>` : ''}</span>` +
         `<span class="sched__tag">${TRACK[x.t]}</span>` +
-        `<span class="sched__left" data-left></span>`;
+        `<span class="sched__left"><span class="sched__st" data-st></span><span class="sched__tm" data-left></span></span>`;
       list.append(li);
-      return { x, li, left: li.querySelector('[data-left]'), st: '' };
+      return { x, li, left: li.querySelector('[data-left]'), stEl: li.querySelector('[data-st]'), st: '' };
     });
     if (!K.reduce) { list.classList.remove('is-in'); void list.offsetWidth; list.classList.add('is-in'); }
     tick(true);
@@ -174,10 +174,13 @@
     rows.forEach((r) => {
       const { x } = r;
       let st, label, f = 0;
-      if (t >= x.e) { st = 'past'; label = 'прошло'; }
-      else if (t >= x.s) { st = 'now'; f = (t - x.s) / (x.e - x.s); label = 'идёт · ещё ' + hms(x.e - t).replace(/^00:/, ''); }
+      if (t >= x.e) { st = 'past'; label = ''; }
+      else if (t >= x.s) { st = 'now'; f = (t - x.s) / (x.e - x.s); label = 'ещё ' + hms(x.e - t).replace(/^00:/, ''); }
       else { st = 'soon'; label = 'через ' + hms(x.s - t); }
-      if (st !== r.st) { r.li.classList.toggle('is-past', st === 'past'); r.li.classList.toggle('is-now', st === 'now'); r.st = st; }
+      if (st !== r.st) {
+        r.li.classList.toggle('is-past', st === 'past'); r.li.classList.toggle('is-now', st === 'now'); r.st = st;
+        r.stEl.textContent = st === 'past' ? '✓ Завершено' : st === 'now' ? 'Сейчас идёт' : '';
+      }
       r.li.style.setProperty('--p', f.toFixed(4));
       r.left.textContent = label;
     });
