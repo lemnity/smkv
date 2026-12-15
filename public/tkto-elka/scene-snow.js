@@ -81,7 +81,7 @@ function normalizePalette(p, dark = true) {
 
 function makeCanvas(w, h = w) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
-/** 4 варианта плоских 6-лучевых снежинок в атласе 2×2 (белые линии, альфа — форма). */
+/** Атлас 2×2: три варианта 6-лучевых снежинок и театральные маски (вариант 3). Белое, альфа — форма. */
 function flakeAtlas() {
   const S = 1024, C = 512;
   const c = makeCanvas(S); const g = c.getContext('2d');
@@ -90,13 +90,35 @@ function flakeAtlas() {
   for (let v = 0; v < 4; v++) {
     g.save();
     g.translate((v % 2) * C + C / 2, Math.floor(v / 2) * C + C / 2);
-    drawFlake(g, R, v);
+    if (v === 3) drawMasks(g, R); else drawFlake(g, R, v);
     g.restore();
   }
   const t = new THREE.CanvasTexture(c);
   t.anisotropy = 4;
   t.needsUpdate = true;
   return t;
+}
+/** Маски комедии и трагедии (те же контуры, что в логотипе страницы), вписаны в круг радиуса R. */
+const MASK_FACE = 'M0,-50 C27,-50 42,-36 42,-8 C42,26 24,52 0,52 C-24,52 -42,26 -42,-8 C-42,-36 -27,-50 0,-50Z';
+const MASK_COMEDY = MASK_FACE + ' M-29,-10 Q-17,-26 -5,-10 Q-17,-17 -29,-10Z M5,-10 Q17,-26 29,-10 Q17,-17 5,-10Z M-25,12 Q0,46 25,12 Q0,26 -25,12Z';
+const MASK_TRAGEDY = MASK_FACE + ' M-29,-18 Q-17,-2 -5,-12 Q-17,-10 -29,-18Z M5,-12 Q17,-2 29,-18 Q17,-10 5,-12Z M-20,34 Q0,10 20,34 Q0,24 -20,34Z';
+function drawMasks(g, R) {
+  const k = (R * 2) / 240;
+  g.save();
+  g.scale(k, k); g.translate(-120, -100);
+  g.fillStyle = '#fff';
+  const put = (d, x, y, rot, sc, mode, stroke) => {
+    g.save(); g.translate(x, y); g.rotate(rot * Math.PI / 180); g.scale(sc, sc);
+    g.globalCompositeOperation = mode;
+    const p = new Path2D(d);
+    if (stroke) { g.lineWidth = stroke; g.strokeStyle = '#fff'; g.stroke(p); }
+    g.fill(p, 'evenodd');
+    g.restore();
+  };
+  put(MASK_TRAGEDY, 162, 84, 16, 1.02, 'source-over');
+  put(MASK_FACE, 80, 110, -14, 1.08, 'destination-out', 12);   // зазор между масками
+  put(MASK_COMEDY, 80, 110, -14, 1.08, 'source-over');
+  g.restore();
 }
 function drawFlake(g, R, v) {
   const lw = R * (v === 3 ? 0.072 : 0.085);
@@ -276,6 +298,7 @@ void main() {
   vec2 p = position.xy;
   float sd = fract(aAnim.x * 13.7) > 0.5 ? 1.0 : -1.0;
   float a = aAnim.z * uTime + aAnim.x * 6.2831 + uSpin * sd * (0.6 + fract(aAnim.x * 7.3) * 0.8);
+  if (aAnim.w > 2.5) a = 0.22 * sin(a * 3.0);   // маски не вращаются, а покачиваются
   float ca = cos(a), sa = sin(a);
   vec2 pr = vec2(ca * p.x - sa * p.y, sa * p.x + ca * p.y);
   vec2 o = fieldOff(c.xy, aAnim.x * 6.2831, aAnim.y);
@@ -332,7 +355,8 @@ void main() {
   float far = 1.0 - vShade.y;
   float a = texture2D(uMap, (uv + cell) * 0.5, uBias + far * 2.2).a * uAlpha * vShade.y;
   if (a < 0.003) discard;
-  gl_FragColor = vec4(uColor * vShade.x * a, a);
+  vec3 col = (vVar > 2.5 && uBias < 1.0) ? vec3(1.0, 0.8, 0.42) : uColor;   // маски — золото
+  gl_FragColor = vec4(col * vShade.x * a, a);
 }
 `;
 
