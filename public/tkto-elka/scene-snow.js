@@ -840,23 +840,25 @@ export async function createTreeScene(container, opts = {}) {
   medallion.position.z = STAR_H + 0.8;
   medallion.renderOrder = 7;
   starGroup.add(medallion);
-  // лучи света от звезды волнами: лучи изгибаются, по ним бегут импульсы, вокруг расходятся мягкие кольца
+  // волны света от звезды: дуги расходятся влево и вправо, как радиоволны (как в «Радио ёлке»), тёплое золото
   const waveMat = track(new THREE.ShaderMaterial({
-    uniforms: { uTime: U.uTime, uCol: { value: DARK ? new THREE.Vector3(1.0, 0.85, 0.55) : new THREE.Vector3(0.7, 0.45, 0.12) }, uA: { value: DARK ? 0.55 : 0.35 } },
+    uniforms: { uTime: U.uTime, uCol: { value: DARK ? new THREE.Vector3(1.0, 0.86, 0.58) : new THREE.Vector3(0.7, 0.45, 0.12) }, uA: { value: DARK ? 0.34 : 0.25 } },
     vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
     fragmentShader: `
       varying vec2 vP; uniform float uTime; uniform vec3 uCol; uniform float uA;
       void main(){
         vec2 p = vP / ${(STAR_R * 4.2).toFixed(1)};
         float d = length(p);
-        float ang = atan(p.y, p.x) - 1.5707963;           // 0 — вверх, к верхнему лучу звезды
-        float bend = sin(d * 11.0 - uTime * 1.5) * 0.07;   // луч изгибается волной
-        float main = pow(max(0.0, cos(ang * 5.0 + 3.14159 + bend)), 7.0);          // между гранями звезды
-        float thin = pow(max(0.0, cos(ang * 5.0 + bend * 1.4 + uTime * 0.06)), 60.0) * 0.55;
-        float pulse = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(d * 20.0 - uTime * 2.4), 2.0);  // импульсы бегут от звезды
-        float fall = smoothstep(0.2, 0.3, d) * (1.0 - smoothstep(0.32, 1.0, d));
-        float rings = pow(0.5 + 0.5 * sin(d * 20.0 - uTime * 2.4), 10.0) * 0.18 * fall;
-        float a = ((main + thin) * pulse * fall + rings) * uA;
+        float side = smoothstep(0.42, 0.8, abs(p.x) / max(d, 1e-4));   // только боковые дуги
+        float a = 0.0;
+        for (int i = 0; i < 4; i++) {
+          float ph = fract(uTime * 0.28 + float(i) * 0.25);
+          float r = mix(0.3, 1.0, ph);
+          float w = 0.007 + 0.016 * ph;
+          float ring = exp(-pow((d - r) / w, 2.0));
+          a += ring * pow(1.0 - ph, 1.6) * smoothstep(0.0, 0.12, ph);
+        }
+        a *= side * uA;
         gl_FragColor = vec4(uCol * a, a);
       }`,
     transparent: true, depthTest: false, depthWrite: false,
