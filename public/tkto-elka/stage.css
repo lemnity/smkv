@@ -1,0 +1,243 @@
+/* ==========================================================================
+   «Театральная ёлка» ТКТО — stage.css
+   Слой поверх art.css (клон «Радио ёлки»), в фирменном направлении
+   «Театральной ёлки 2027» (sites/teatr-elka/BRIEF.md, v3):
+   насыщенный хвойный зелёный, candy-pink и мандарин, Unbounded как
+   выразительная ось веса. Без золота, свечения, стекла и блёсток.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap");
+
+:root {
+  --spruce: #0E3B2E;
+  --spruce-2: #164D3C;
+  --needle: #1F6B4F;
+  --frost: #E6F4FF;
+  --frost-2: #A9C9BE;
+  --candy: #FF5C93;
+  --tangerine: #FF9A1F;
+  --ink-dark: #06140F;
+
+  /* токены art.css → палитра ТКТО */
+  --night-0: #0A2E23; --night-1: var(--spruce); --night-2: var(--spruce-2);
+  --ink: var(--frost);
+  --ink-2: rgba(230, 244, 255, .78);
+  --ink-3: rgba(230, 244, 255, .56);
+  --gold: var(--candy); --gold-2: var(--candy); --gold-deep: #B3245A;
+  --onair: var(--tangerine);
+  --glass: var(--spruce-2);
+  --glass-2: var(--spruce-2);
+  --glass-strong: var(--spruce-2);
+  --stroke: rgba(230, 244, 255, .14);
+  --stroke-2: rgba(230, 244, 255, .24);
+  --hairline-top: none;
+  --blur: none; --blur-strong: none;
+  --shadow-1: none; --shadow-2: none;
+
+  --ball-ruby: #FF5C93;     --ball-ruby-light: #FFB8CF;     --ball-ruby-dark: #B3245A;
+  --ball-gold: #FF9A1F;     --ball-gold-light: #FFD394;     --ball-gold-dark: #B35F00;
+  --ball-sapphire: #4D6BFF; --ball-sapphire-light: #AEBBFF; --ball-sapphire-dark: #1F2FA8;
+  --ball-emerald: #B8F25A;  --ball-emerald-light: #E8FFBF;  --ball-emerald-dark: #6A9A18;
+  --ball-silver: #E6F4FF;   --ball-silver-light: #FFFFFF;   --ball-silver-dark: #8DB0C6;
+
+  --font-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --r-l: 36px;
+}
+
+body.elka { background: var(--spruce); }
+body.elka ::selection { background: var(--candy); color: var(--ink-dark); }
+
+/* ---------- задник: гигантское название за ёлкой ---------- */
+body.elka.has-css-bg .elka-bg { background: var(--spruce); }
+body.elka.has-css-bg .elka-bg::after { content: none; }
+
+.stage-title {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  margin: 0;
+  transform: translateY(-54%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--needle);
+  font: 200 min(10.4vw, 230px)/.9 var(--font-display);
+  letter-spacing: -.035em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  transition: font-weight 1.6s cubic-bezier(.7, 0, .2, 1) .15s;
+}
+.stage-title span:last-child { color: var(--spruce-2); -webkit-text-stroke: 2px var(--needle); }
+body.stage-open .stage-title { font-weight: 900; }
+.stage-year {
+  position: absolute;
+  right: var(--pad); bottom: calc(var(--safe-b) + 18px);
+  margin: 0;
+  color: var(--needle);
+  font: 800 clamp(28px, 4vw, 64px)/1 var(--font-display);
+  letter-spacing: -.02em;
+}
+@media (max-width: 760px) {
+  .stage-title { top: 46%; }
+  .stage-year { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-title { transition: none; font-weight: 900; }
+}
+
+/* ---------- шапка ---------- */
+.elka-top { background: none; }
+
+.stage-logo { gap: 10px; color: var(--frost); text-decoration: none; }
+.elka-logo .stage-logo__mark { height: clamp(30px, 2.8vw, 40px); width: auto; }
+.stage-logo__word {
+  display: flex;
+  flex-direction: column;
+  font: 700 clamp(14px, 1.3vw, 18px)/1 var(--font-display);
+  letter-spacing: -.01em;
+}
+.stage-logo__word b { margin-top: 3px; color: var(--candy); font-weight: 900; font-size: 1.2em; }
+@media (max-width: 420px) { .stage-logo__word { font-size: 13px; } }
+
+body.elka .elka-onair,
+body.elka .elka-counter {
+  background: var(--spruce-2);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.elka .elka-onair { color: var(--frost); letter-spacing: .02em; text-transform: none; font-size: 13px; font-weight: 600; }
+/* «Третий звонок»: огонёк мигает тремя короткими вспышками */
+body.elka .elka-onair::before { background: var(--tangerine); box-shadow: none; animation: stage-bell 3s steps(1) infinite; }
+@keyframes stage-bell {
+  0%, 30%, 100% { opacity: 1; }
+  5%, 15%, 25% { opacity: .15; }
+  10%, 20% { opacity: 1; }
+}
+body.elka .elka-counter b { color: var(--candy); font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { body.elka .elka-onair::before { animation: none; } }
+
+/* ---------- фильтр по цвету ---------- */
+body.elka .elka-chips {
+  background: var(--spruce-2);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-radius: 24px;
+}
+body.elka .elka-chip::before { background: var(--c); box-shadow: none; }
+body.elka .elka-chip[data-color="all"]::before {
+  background: conic-gradient(var(--ball-ruby) 0 72deg, var(--ball-gold) 0 144deg, var(--ball-sapphire) 0 216deg, var(--ball-emerald) 0 288deg, var(--ball-silver) 0);
+}
+body.elka .elka-chips .elka-chip { color: var(--frost-2); font-weight: 500; }
+body.elka .elka-chips .elka-chip:hover { background: rgba(230, 244, 255, .06); color: var(--frost); }
+body.elka .elka-chips .elka-chip.is-active,
+body.elka .elka-chips .elka-chip[aria-pressed="true"] { background: var(--frost); color: var(--ink-dark); }
+
+/* ---------- подсказка, «наверх», тост ---------- */
+body.elka .elka-hint,
+body.elka .elka-totop,
+body.elka .elka-toast {
+  background: var(--spruce-2);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: var(--frost);
+}
+
+/* ---------- главная кнопка: candy, без бликов ---------- */
+body.elka .elka-cta {
+  border: 0;
+  background: var(--candy);
+  color: var(--ink-dark);
+  text-shadow: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  font: 700 16px/1 var(--font-text);
+  transition: transform .25s var(--ease-spring), background-color .2s;
+}
+body.elka .elka-cta::after { content: none; }
+body.elka .elka-cta::before,
+body.elka .elka-cta:hover::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 12v14M12 19h14' stroke='%23FF5C93' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    var(--ink-dark);
+  box-shadow: none;
+  animation: none;
+}
+body.elka .elka-cta:hover { filter: none; background: #FF7AA8; transform: translateY(-2px); }
+body.elka .elka-cta:hover::before { transform: rotate(90deg); }
+body.elka .elka-cta:active { transform: translateY(0); }
+
+/* ---------- подвал ---------- */
+body.elka .elka-footer { color: var(--frost-2); text-shadow: none; }
+body.elka .elka-footer::before { background: linear-gradient(180deg, rgba(14, 59, 46, 0), rgba(14, 59, 46, .9) 70%); }
+body.elka .elka-footer a { color: var(--frost); text-decoration-color: rgba(230, 244, 255, .4); }
+body.elka .elka-footer a:hover { color: var(--candy); }
+
+/* ---------- окна: форма и карточка ---------- */
+body.elka .elka-modal__panel {
+  background: var(--spruce-2);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.elka .elka-submit {
+  border: 0;
+  background: var(--candy);
+  color: var(--ink-dark);
+  box-shadow: none;
+  font-weight: 700;
+}
+body.elka .elka-submit:hover { background: #FF7AA8; }
+
+/* фокус: candy-обводка на всём интерактивном */
+body.elka :focus-visible { outline: 3px solid var(--candy); outline-offset: 3px; }
+
+/* ---------- лоадер: хвойный фон, маски рисуются линией ---------- */
+body.elka .elka-loader {
+  --ld-line: var(--candy);
+  --ld-word: var(--frost);
+  --ld-accent: var(--candy);
+  --ld-track: rgba(230, 244, 255, .12);
+  background: var(--spruce);
+}
+.elka-loader__word { font-weight: 700 !important; }
+.elka-loader__word b { font-weight: 900 !important; }
+.elka-loader__mark.stage-loader-mark { width: 110px; }
+.stage-loader-mark .elka-loader__wave { stroke-width: 5; }
+
+/* узкие экраны: в шапке остаются логотип и счётчик */
+@media (max-width: 640px) { body.elka .elka-onair { display: none; } }
+
+/* ---------- открытка: форма и карточка шарика в палитре ТКТО ---------- */
+body.elka:not(.theme-snow) #form-modal .elka-modal__panel,
+body.elka:not(.theme-snow) #card .elka-modal__panel {
+  background: var(--spruce-2);
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.elka:not(.theme-snow) #form-modal .elka-modal__panel::before,
+body.elka:not(.theme-snow) #form-modal .elka-modal__panel::after { content: none; }
+body.elka:not(.theme-snow) #form-modal .elka-submit,
+body.elka #form-modal .elka-pc .elka-submit {
+  border: 0;
+  background: var(--candy);
+  color: var(--ink-dark);
+  text-shadow: none;
+  font-weight: 700;
+  box-shadow: 0 -14px 24px 6px var(--spruce-2);   /* липкая кнопка: текст под ней не просвечивает */
+}
+body.elka:not(.theme-snow) #form-modal .elka-submit:hover { filter: none; background: #FF7AA8; }
+/* «авиапочта» → полосы candy / молоко / хвоя */
+.elka-pc__paper,
+.elka-card__paper {
+  border-image: repeating-linear-gradient(-45deg,
+      #FF5C93 0 16px, #FBF8F1 16px 27px, #0E3B2E 27px 43px, #FBF8F1 43px 54px) 11;
+}
+/* поле марки: хвоя вместо ночного неба */
+.elka-pc__stamp::before,
+.elka-card__stamp::before { background: linear-gradient(var(--spruce), var(--needle)); }
+body.elka .elka-card__stamp-label { color: var(--frost); }
+
+body.elka .elka-modal__panel:focus-visible { outline: none; }

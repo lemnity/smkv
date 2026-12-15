@@ -1,0 +1,7 @@
+{
+  "ruby":     { "name": "Розовый",      "base": "#FF5C93", "light": "#FFB8CF", "dark": "#B3245A" },
+  "gold":     { "name": "Мандариновый", "base": "#FF9A1F", "light": "#FFD394", "dark": "#B35F00" },
+  "sapphire": { "name": "Синий",        "base": "#4D6BFF", "light": "#AEBBFF", "dark": "#1F2FA8" },
+  "emerald":  { "name": "Лаймовый",     "base": "#B8F25A", "light": "#E8FFBF", "dark": "#6A9A18" },
+  "silver":   { "name": "Снежный",      "base": "#E6F4FF", "light": "#FFFFFF", "dark": "#8DB0C6" }
+}
