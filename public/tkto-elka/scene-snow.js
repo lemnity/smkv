@@ -187,16 +187,20 @@ function starInsetCanvas(mark, variant) {
     return k;
   };
   if (variant === 'b') {
-    // вставка эмали: диск чуть больше знака, тонкий золотой ободок, знак светлым золотом
+    // вставка: белая эмаль в золотом ободке, на ней цветной знак ТКТО (корона из лучей прожекторов) как есть
     const R = S / 2 - 4;
     const rim = g.createLinearGradient(0, 0, S, S);
     rim.addColorStop(0, '#fff1c8'); rim.addColorStop(1, '#d9a23a');
     g.fillStyle = rim; g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.fill();
     const Ri = R * 0.9;
     const en = g.createRadialGradient(C - Ri * 0.3, C - Ri * 0.35, Ri * 0.05, C, C, Ri);
-    en.addColorStop(0, '#F03A4C'); en.addColorStop(0.7, '#C8102E'); en.addColorStop(1, '#8E0A20');
+    en.addColorStop(0, '#FFFFFF'); en.addColorStop(0.75, '#FBF8F1'); en.addColorStop(1, '#E9E2D2');
     g.fillStyle = en; g.beginPath(); g.arc(C, C, Ri, 0, Math.PI * 2); g.fill();
-    if (mark) { const w = Ri * 1.32, m = tint(mark, w, '#FFFFFF'); g.drawImage(m, C - m.width / 2, C - m.height / 2); }
+    if (mark) {
+      const w = Ri * 1.5, h = w * (mark.naturalHeight || mark.height) / (mark.naturalWidth || mark.width);
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(mark, C - w / 2, C - h * 0.56, w, h);
+    }
     const hl = g.createRadialGradient(C - Ri * 0.4, C - Ri * 0.5, 0, C - Ri * 0.4, C - Ri * 0.5, Ri * 0.6);
     hl.addColorStop(0, 'rgba(255,255,255,0.22)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = hl; g.beginPath(); g.arc(C, C, Ri, 0, Math.PI * 2); g.fill();
@@ -825,9 +829,9 @@ export async function createTreeScene(container, opts = {}) {
   const star = new THREE.Mesh(starGeo, starMat);
   star.renderOrder = 6;
   starGroup.add(star);
-  // театральные маски в центре звезды: эмалевая вставка (?star=a — знак без подложки)
+  // логотип ТКТО в центре звезды: эмалевая вставка (?star=a — знак без подложки)
   const STAR_VARIANT = (opts.star || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('star')) || 'b') === 'b' ? 'b' : 'a';
-  const INSET_R = STAR_R * (STAR_VARIANT === 'b' ? 0.42 : 0.40);   // целиком внутри пятиугольника (вписанный радиус ≈ 0.453·R)
+  const INSET_R = STAR_R * (STAR_VARIANT === 'b' ? 0.44 : 0.40);   // целиком внутри пятиугольника (вписанный радиус ≈ 0.453·R)
   const medTex = track(new THREE.CanvasTexture(starInsetCanvas(null, STAR_VARIANT)));
   medTex.colorSpace = THREE.SRGBColorSpace;
   medTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -890,7 +894,7 @@ export async function createTreeScene(container, opts = {}) {
   glints.visible = false;   // без искр: в стиле ТКТО 2027 нет блёсток
   glints.renderOrder = 8;
   starGroup.add(glints);
-  const logoReady = loadImg(STAR_VARIANT === 'b' ? './assets/masks.svg' : './assets/masks.svg')
+  const logoReady = loadImg(STAR_VARIANT === 'b' ? './assets/tkto-mark.svg' : './assets/tkto-mark.svg')
     .then((mark) => {
       if (disposed) return;
       medTex.image = starInsetCanvas(mark, STAR_VARIANT);

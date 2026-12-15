@@ -40,42 +40,17 @@
 body.elka { background: var(--spruce); }
 body.elka ::selection { background: var(--candy); color: var(--ink-dark); }
 
-/* ---------- задник: гигантское название за ёлкой ---------- */
-body.elka.has-css-bg .elka-bg { background: var(--spruce); }
-body.elka.has-css-bg .elka-bg::after { content: none; }
-
-.stage-title {
-  position: absolute;
-  left: 0; right: 0; top: 50%;
-  margin: 0;
-  transform: translateY(-54%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: var(--needle);
-  font: 200 min(10.4vw, 230px)/.9 var(--font-display);
-  letter-spacing: -.035em;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
-  transition: font-weight 1.6s cubic-bezier(.7, 0, .2, 1) .15s;
+/* ---------- задник: зимняя ночь — сияние и луна, внизу снежные холмы с ельником ---------- */
+body.elka.has-css-bg .elka-bg {
+  background:
+    url("assets/bg-hills.svg") center bottom / max(100%, 1500px) auto no-repeat,
+    url("assets/bg-sky.webp") center top / cover no-repeat,
+    linear-gradient(180deg, #070F26 0%, #0D1B3D 60%, #1E2D5E 100%);
 }
-.stage-title span:last-child { color: var(--spruce-2); -webkit-text-stroke: 2px var(--needle); }
-body.stage-open .stage-title { font-weight: 900; }
-.stage-year {
-  position: absolute;
-  right: var(--pad); bottom: calc(var(--safe-b) + 18px);
-  margin: 0;
-  color: var(--needle);
-  font: 800 clamp(28px, 4vw, 64px)/1 var(--font-display);
-  letter-spacing: -.02em;
-}
-@media (max-width: 760px) {
-  .stage-title { top: 46%; }
-  .stage-year { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stage-title { transition: none; font-weight: 900; }
+/* мягкая виньетка по краям, чтобы интерфейс читался */
+body.elka.has-css-bg .elka-bg::after {
+  content: "";
+  background: radial-gradient(130% 95% at 50% 40%, transparent 60%, rgba(5, 10, 28, .55) 100%);
 }
 
 /* ---------- шапка ---------- */
