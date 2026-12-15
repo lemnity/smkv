@@ -190,13 +190,13 @@ function starInsetCanvas(mark, variant) {
     // вставка эмали: диск чуть больше знака, тонкий золотой ободок, знак светлым золотом
     const R = S / 2 - 4;
     const rim = g.createLinearGradient(0, 0, S, S);
-    rim.addColorStop(0, '#ffffff'); rim.addColorStop(1, '#e6f4ff');
+    rim.addColorStop(0, '#fff1c8'); rim.addColorStop(1, '#d9a23a');
     g.fillStyle = rim; g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.fill();
     const Ri = R * 0.9;
     const en = g.createRadialGradient(C - Ri * 0.3, C - Ri * 0.35, Ri * 0.05, C, C, Ri);
-    en.addColorStop(0, '#164D3C'); en.addColorStop(0.7, '#0E3B2E'); en.addColorStop(1, '#0E3B2E');
+    en.addColorStop(0, '#F03A4C'); en.addColorStop(0.7, '#C8102E'); en.addColorStop(1, '#8E0A20');
     g.fillStyle = en; g.beginPath(); g.arc(C, C, Ri, 0, Math.PI * 2); g.fill();
-    if (mark) { const w = Ri * 1.32, m = tint(mark, w, '#FF9A1F'); g.drawImage(m, C - m.width / 2, C - m.height / 2); }
+    if (mark) { const w = Ri * 1.32, m = tint(mark, w, '#FFFFFF'); g.drawImage(m, C - m.width / 2, C - m.height / 2); }
     const hl = g.createRadialGradient(C - Ri * 0.4, C - Ri * 0.5, 0, C - Ri * 0.4, C - Ri * 0.5, Ri * 0.6);
     hl.addColorStop(0, 'rgba(255,255,255,0.22)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = hl; g.beginPath(); g.arc(C, C, Ri, 0, Math.PI * 2); g.fill();
@@ -811,7 +811,7 @@ export async function createTreeScene(container, opts = {}) {
   // шампань-золото: светлее в центре, теплее к лучам
   {
     const pos = starGeo.attributes.position, col = new Float32Array(pos.count * 3);
-    const cIn = new THREE.Color('#ffd0e0'), cOut = new THREE.Color('#ff5c93')   /* звезда candy-pink, как в фирменном стиле «Театральной ёлки 2027» */, tc = new THREE.Color();
+    const cIn = new THREE.Color('#fff3c4'), cOut = new THREE.Color('#f2b33d')   /* золотая новогодняя звезда */, tc = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
       const t = smooth(0.15, 1.0, Math.hypot(pos.getX(i), pos.getY(i)) / STAR_R);
       tc.copy(cIn).lerp(cOut, t);
@@ -819,7 +819,7 @@ export async function createTreeScene(container, opts = {}) {
     }
     starGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   }
-  const starMat = track(new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, specular: 0xffffff, shininess: 70, emissive: DARK ? 0x8a1f48 : 0x3a1424, emissiveIntensity: DARK ? 0.35 : 0.25 }));
+  const starMat = track(new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, specular: 0xffffff, shininess: 70, emissive: DARK ? 0x9a6a14 : 0x3a2a10, emissiveIntensity: DARK ? 0.35 : 0.25 }));
   const starGroup = new THREE.Group();   // звезда всегда смотрит на зрителя
   world.add(starGroup);
   const star = new THREE.Mesh(starGeo, starMat);
@@ -901,7 +901,7 @@ export async function createTreeScene(container, opts = {}) {
     uniforms: { uAlpha: { value: alpha }, uShCol: { value: col } }, vertexShader: PHOTO_VS, fragmentShader: BLOB_FS,
     transparent: true, depthTest: false, depthWrite: false, premultipliedAlpha: true,
   }));
-  const starShadow = new THREE.Mesh(track(new THREE.PlaneGeometry(2, 2)), DARK ? blobMat(0.22, new THREE.Vector3(1.0, 0.36, 0.58)) : blobMat(0.22));
+  const starShadow = new THREE.Mesh(track(new THREE.PlaneGeometry(2, 2)), DARK ? blobMat(0.22, new THREE.Vector3(1.0, 0.82, 0.45)) : blobMat(0.22));
   starShadow.renderOrder = 2;
   world.add(starShadow);
   const ground = new THREE.Mesh(track(new THREE.PlaneGeometry(2, 2)), DARK ? blobMat(0.38, new THREE.Vector3(0.0, 0.01, 0.04)) : blobMat(0.34));   // под ёлкой — тёмная тень, не белое пятно

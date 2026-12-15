@@ -292,7 +292,7 @@ async function setPhotoFile(file) {
 $('#photo-input').addEventListener('change', (e) => setPhotoFile(e.target.files[0]));
 $('#photo-zoom').addEventListener('input', (e) => { photo.zoom = +e.target.value; drawPhoto(); });
 const preview = $('#photo-preview');
-const COLOR_NAMES = { ruby: 'Розовый', gold: 'Мандариновый', sapphire: 'Синий', emerald: 'Лаймовый', silver: 'Снежный' };
+const COLOR_NAMES = { ruby: 'Рубиновый', gold: 'Золотой', sapphire: 'Сапфировый', emerald: 'Изумрудный', silver: 'Серебряный' };
 preview.addEventListener('dragover', (e) => { e.preventDefault(); preview.classList.add('is-drag'); });
 preview.addEventListener('dragleave', () => preview.classList.remove('is-drag'));
 preview.addEventListener('drop', (e) => {

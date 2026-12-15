@@ -1,43 +1,37 @@
 /* ==========================================================================
    «Театральная ёлка» ТКТО — stage.css
    Слой поверх art.css (клон «Радио ёлки»), в фирменном направлении
-   «Театральной ёлки 2027» (sites/teatr-elka/BRIEF.md, v3):
-   насыщенный хвойный зелёный, candy-pink и мандарин, Unbounded как
-   выразительная ось веса. Без золота, свечения, стекла и блёсток.
+   новогодняя гамма: зимняя ночь, снег, праздничный красный и золото;
+   Unbounded как выразительная ось веса. Без стекла и бликов.
    ========================================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap");
 
 :root {
-  --spruce: #0E3B2E;
-  --spruce-2: #164D3C;
-  --needle: #1F6B4F;
-  --frost: #E6F4FF;
-  --frost-2: #A9C9BE;
-  --candy: #FF5C93;
-  --tangerine: #FF9A1F;
-  --ink-dark: #06140F;
+  /* новогодняя гамма: зимняя ночь, снег, праздничный красный и золото огней */
+  --spruce: #0D1B3D;     /* фон — глубокая зимняя ночь */
+  --spruce-2: #172B5C;   /* поднятые поверхности */
+  --needle: #22397A;     /* линии и тихие заливки, гигантский заголовок */
+  --frost: #F3F7FF;      /* текст — снег */
+  --frost-2: #B4C3E6;
+  --candy: #E8283B;      /* главный акцент — праздничный красный */
+  --tangerine: #FFC24B;  /* второй акцент — тёплое золото огоньков */
+  --ink-dark: #FFFFFF;   /* текст на красном */
 
-  /* токены art.css → палитра ТКТО */
-  --night-0: #0A2E23; --night-1: var(--spruce); --night-2: var(--spruce-2);
+  /* токены art.css → новогодняя палитра */
+  --night-0: #081431; --night-1: var(--spruce); --night-2: var(--spruce-2);
   --ink: var(--frost);
-  --ink-2: rgba(230, 244, 255, .78);
-  --ink-3: rgba(230, 244, 255, .56);
-  --gold: var(--candy); --gold-2: var(--candy); --gold-deep: #B3245A;
+  --ink-2: rgba(243, 247, 255, .78);
+  --ink-3: rgba(243, 247, 255, .56);
+  --gold: var(--tangerine); --gold-2: var(--tangerine); --gold-deep: #A36E1E;
   --onair: var(--tangerine);
   --glass: var(--spruce-2);
   --glass-2: var(--spruce-2);
   --glass-strong: var(--spruce-2);
-  --stroke: rgba(230, 244, 255, .14);
-  --stroke-2: rgba(230, 244, 255, .24);
+  --stroke: rgba(243, 247, 255, .14);
+  --stroke-2: rgba(243, 247, 255, .24);
   --hairline-top: none;
   --blur: none; --blur-strong: none;
   --shadow-1: none; --shadow-2: none;
-
-  --ball-ruby: #FF5C93;     --ball-ruby-light: #FFB8CF;     --ball-ruby-dark: #B3245A;
-  --ball-gold: #FF9A1F;     --ball-gold-light: #FFD394;     --ball-gold-dark: #B35F00;
-  --ball-sapphire: #4D6BFF; --ball-sapphire-light: #AEBBFF; --ball-sapphire-dark: #1F2FA8;
-  --ball-emerald: #B8F25A;  --ball-emerald-light: #E8FFBF;  --ball-emerald-dark: #6A9A18;
-  --ball-silver: #E6F4FF;   --ball-silver-light: #FFFFFF;   --ball-silver-dark: #8DB0C6;
 
   --font-display: "Unbounded", "Onest", system-ui, sans-serif;
   --r-l: 36px;
@@ -131,7 +125,7 @@ body.elka .elka-chip[data-color="all"]::before {
 body.elka .elka-chips .elka-chip { color: var(--frost-2); font-weight: 500; }
 body.elka .elka-chips .elka-chip:hover { background: rgba(230, 244, 255, .06); color: var(--frost); }
 body.elka .elka-chips .elka-chip.is-active,
-body.elka .elka-chips .elka-chip[aria-pressed="true"] { background: var(--frost); color: var(--ink-dark); }
+body.elka .elka-chips .elka-chip[aria-pressed="true"] { background: var(--frost); color: var(--spruce); }
 
 /* ---------- подсказка, «наверх», тост ---------- */
 body.elka .elka-hint,
@@ -159,18 +153,18 @@ body.elka .elka-cta::after { content: none; }
 body.elka .elka-cta::before,
 body.elka .elka-cta:hover::before {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 12v14M12 19h14' stroke='%23FF5C93' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
-    var(--ink-dark);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 12v14M12 19h14' stroke='%23E8283B' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    #FFFFFF;
   box-shadow: none;
   animation: none;
 }
-body.elka .elka-cta:hover { filter: none; background: #FF7AA8; transform: translateY(-2px); }
+body.elka .elka-cta:hover { filter: none; background: #FF4255; transform: translateY(-2px); }
 body.elka .elka-cta:hover::before { transform: rotate(90deg); }
 body.elka .elka-cta:active { transform: translateY(0); }
 
 /* ---------- подвал ---------- */
 body.elka .elka-footer { color: var(--frost-2); text-shadow: none; }
-body.elka .elka-footer::before { background: linear-gradient(180deg, rgba(14, 59, 46, 0), rgba(14, 59, 46, .9) 70%); }
+body.elka .elka-footer::before { background: linear-gradient(180deg, rgba(13, 27, 61, 0), rgba(13, 27, 61, .9) 70%); }
 body.elka .elka-footer a { color: var(--frost); text-decoration-color: rgba(230, 244, 255, .4); }
 body.elka .elka-footer a:hover { color: var(--candy); }
 
@@ -188,7 +182,7 @@ body.elka .elka-submit {
   box-shadow: none;
   font-weight: 700;
 }
-body.elka .elka-submit:hover { background: #FF7AA8; }
+body.elka .elka-submit:hover { background: #FF4255; }
 
 /* фокус: candy-обводка на всём интерактивном */
 body.elka :focus-visible { outline: 3px solid var(--candy); outline-offset: 3px; }
@@ -228,16 +222,16 @@ body.elka #form-modal .elka-pc .elka-submit {
   font-weight: 700;
   box-shadow: 0 -14px 24px 6px var(--spruce-2);   /* липкая кнопка: текст под ней не просвечивает */
 }
-body.elka:not(.theme-snow) #form-modal .elka-submit:hover { filter: none; background: #FF7AA8; }
+body.elka:not(.theme-snow) #form-modal .elka-submit:hover { filter: none; background: #FF4255; }
 /* «авиапочта» → полосы candy / молоко / хвоя */
 .elka-pc__paper,
 .elka-card__paper {
   border-image: repeating-linear-gradient(-45deg,
-      #FF5C93 0 16px, #FBF8F1 16px 27px, #0E3B2E 27px 43px, #FBF8F1 43px 54px) 11;
+      #C8102E 0 16px, #FBF8F1 16px 27px, #1F3F8A 27px 43px, #FBF8F1 43px 54px) 11;
 }
 /* поле марки: хвоя вместо ночного неба */
 .elka-pc__stamp::before,
-.elka-card__stamp::before { background: linear-gradient(var(--spruce), var(--needle)); }
+.elka-card__stamp::before { background: radial-gradient(1px 1px at 20% 18%, #fff, transparent), radial-gradient(1px 1px at 72% 12%, #fff, transparent), radial-gradient(1px 1px at 84% 40%, #fff, transparent), linear-gradient(var(--spruce), var(--needle)); }
 body.elka .elka-card__stamp-label { color: var(--frost); }
 
 body.elka .elka-modal__panel:focus-visible { outline: none; }
