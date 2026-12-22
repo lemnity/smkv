@@ -252,36 +252,42 @@ slides.push(`<section class="slide">
   <p class="foot-note">Расчёт: ${fmt(RATE)}${NB}₽ за час работы. Каждая следующая цифра включает предыдущие этапы. Подключение к «Архимеду» и «1С» не входит — считаем после техобследования. Точность предварительной оценки ±20${NB}%.</p>
 </section>`)
 
-// 9. MIS integration
+// 9. MIS integration — what public sources say about each MIS (checked 22.12.2026)
 slides.push(`<section class="slide">
   ${frame('Интеграция с МИС')}
-  <h2 class="h2">Главный риск — МИС</h2>
-  <p class="lead dim" style="max-width:1400px;margin-top:20px">Вся польза завязана на то, отдаст ли МИС данные и события. Слой интеграции закладываем в ядро, а подключение к каждой МИС считаем отдельно.</p>
+  <h2 class="h2">API у обеих МИС есть</h2>
+  <p class="lead dim" style="max-width:1500px;margin-top:20px">Но доступ выдаёт разработчик МИС, а состав данных нужно проверить. Подключение к каждой МИС считаем отдельно, после техобследования.</p>
   <div class="mis-grid">
     <div class="card">
-      <p class="tag">Что выясняем на техобследовании</p>
+      <p class="tag">«Архимед+» · Клиника №1</p>
       <ul class="dash">
-        <li>Есть ли у «Архимеда» и «1С» API или вебхуки</li>
-        <li>Какие события и поля доступны: визиты, диагнозы, расписание, контакты</li>
-        <li>Можно ли записывать обратно — запись на приём, отметки</li>
-        <li>Кто даёт доступ: клиника или разработчик МИС, и сколько это стоит</li>
+        <li><b>Открытый REST API</b>, версия 4, ответы в JSON</li>
+        <li>Готовые связки с ПроДокторов, СберЗдоровье, Medflex, Битрикс24</li>
+        <li><b>Уточнить:</b> отдаёт ли коды диагнозов, создаёт ли запись, цена ключа</li>
       </ul>
     </div>
     <div class="card">
-      <p class="tag">Если полного API нет</p>
+      <p class="tag">«1С» · Клиника 2</p>
       <ul class="dash">
-        <li><b>Выгрузка по расписанию</b> — файлы раз в час или сутки</li>
-        <li><b>Локальный агент</b> в сети клиники читает базу и отправляет нам</li>
-        <li><b>Ручной импорт Excel</b> на старте — запуск без ожидания</li>
+        <li>У «1С:Медицина. Поликлиника» есть <b>REST- и веб-сервисы</b></li>
+        <li>Недостающее дописывается HTTP-сервисом внутри 1С</li>
+        <li><b>Уточнить:</b> какая именно конфигурация стоит у клиники</li>
       </ul>
-      <p class="card-p">Запись «вживую» без API превращается в заявку администратору — так MVP работает с первого дня.</p>
     </div>
-    <div class="range">
-      <p>Ориентир на одну МИС</p>
-      <b>${thousands(60 * RATE, 160 * RATE)}</b>
-      <span>60–160 часов, 2–5 недель. При обходных путях дешевле, но без записи в реальном времени.</span>
+    <div class="card">
+      <p class="tag">Если API не хватит</p>
+      <ul class="dash">
+        <li><b>Выгрузка по расписанию</b> — раз в час или сутки</li>
+        <li><b>Локальный агент</b> в сети клиники</li>
+        <li><b>Импорт Excel</b> на старте; запись — заявкой администратору</li>
+      </ul>
     </div>
   </div>
+  <div class="mis-cost">
+    <div><p>«Архимед+»</p><b>${thousands(60 * RATE, 100 * RATE)}</b><span>60–100 ч · API и готовые интеграции уже есть</span></div>
+    <div><p>«1С»</p><b>${thousands(80 * RATE, 160 * RATE)}</b><span>80–160 ч · зависит от конфигурации и доработок в 1С</span></div>
+  </div>
+  <p class="foot-note">До техобследования клиники запрашивают у разработчиков МИС документацию API и тестовый ключ. Данные из открытых источников на ${DATE}.</p>
 </section>`)
 
 // 10. Ready vs built, team
@@ -494,6 +500,12 @@ body{font-family:Gilroy,system-ui,sans-serif;color:var(--ink);-webkit-print-colo
 .mis-grid .card{padding:36px 40px}
 .mis-grid .dash li{font-size:23px}
 .mis-grid .card-p{font-size:21px}
+.mis-grid{grid-template-columns:repeat(3,1fr)}
+.mis-cost{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.mis-cost div{background:var(--night);color:#F1F7F6;border-radius:28px;padding:24px 40px;display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:baseline}
+.mis-cost p{font-size:24px;color:rgba(241,247,246,.75)}
+.mis-cost b{font-size:44px;font-weight:600;color:var(--mint);text-align:right;white-space:nowrap}
+.mis-cost span{grid-column:1/-1;font-size:21px;color:rgba(241,247,246,.82);margin-top:6px}
 .range{background:var(--night);color:#F1F7F6;border-radius:36px;padding:40px 40px}
 .range p{font-size:23px;color:rgba(241,247,246,.75)}
 .range b{display:block;font-size:52px;font-weight:600;color:var(--mint);margin-top:14px;line-height:1.1}
@@ -562,7 +574,7 @@ const overflow = await pg.evaluate(() =>
       const limit = s.querySelector('.bot').getBoundingClientRect().top - 8
       const note = s.querySelector('.foot-note')
       const stop = note ? note.getBoundingClientRect().top - 8 : limit
-      const low = [...s.querySelectorAll('h2, li, p, tr, .card, .tri-card, .range, .risks div, .g-row, .price, .mis, .core')]
+      const low = [...s.querySelectorAll('h2, li, p, tr, .card, .mis-cost div, .tri-card, .range, .risks div, .g-row, .price, .mis, .core')]
         .filter((el) => !el.closest('.bot') && !el.classList.contains('foot-note'))
         .some((el) => el.getBoundingClientRect().bottom > stop)
       return low ? i + 1 : null
