@@ -1,0 +1,427 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Clinic Assistant — предварительная оценка</title><style>
+@font-face{font-family:Gilroy;font-weight:400;src:url(../public/fonts/gilroy-regular.woff2) format('woff2')}@font-face{font-family:Gilroy;font-weight:500;src:url(../public/fonts/gilroy-medium.woff2) format('woff2')}@font-face{font-family:Gilroy;font-weight:600;src:url(../public/fonts/gilroy-semibold.woff2) format('woff2')}@font-face{font-family:Gilroy;font-weight:700;src:url(../public/fonts/gilroy-bold.woff2) format('woff2')}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F1F7F6;--ink:#0B1D26;--dim:#46585F;--teal:#0F6E78;--mint:#5BD1C2;--night:#07161D;--line:#D5E4E2}
+html,body{background:var(--bg)}
+body{font-family:Gilroy,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{position:relative;width:1920px;height:1080px;padding:150px 120px 120px;overflow:hidden;page-break-after:always;break-after:page;background:var(--bg)}
+.top{position:absolute;top:56px;left:120px;right:120px;display:flex;justify-content:space-between;align-items:center}
+.lbl{font-size:20px;color:var(--dim);font-weight:500}
+.bot{position:absolute;left:120px;right:120px;bottom:48px;display:flex;justify-content:space-between;font-size:18px;color:var(--dim);border-top:1px solid var(--line);padding-top:20px}
+.logo{display:block;width:auto}
+.h2{font-weight:500;font-size:80px;line-height:1.04;letter-spacing:-.03em}
+.lead{font-size:30px;line-height:1.5;margin-top:32px;max-width:900px}
+.dim{color:var(--dim)}
+.mint{color:var(--mint)}
+.tag{font-size:20px;font-weight:600;color:var(--teal)}
+.foot-note{position:absolute;left:120px;right:120px;bottom:104px;font-size:19px;line-height:1.5;color:var(--dim)}
+
+/* dark slides */
+.dark{background:var(--night);color:#F1F7F6;padding:110px 120px}
+.dark .bot{color:rgba(241,247,246,.6);border-color:rgba(255,255,255,.12)}
+.dark .lead{color:rgba(241,247,246,.82)}
+.halo{position:absolute;right:-160px;top:-120px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(91,209,194,.28),rgba(61,139,242,.08) 45%,transparent 68%)}
+.cover-body{position:relative;z-index:2;max-width:1000px}
+.kicker{margin-top:96px;font-size:24px;color:var(--mint);font-weight:500}
+.mega{font-weight:500;font-size:112px;line-height:1;letter-spacing:-.035em;margin-top:24px}
+.cover-chat{position:absolute;right:120px;top:190px;width:640px;z-index:1;background:rgba(241,247,246,.06);border:1px solid rgba(255,255,255,.12);border-radius:36px;padding:34px;display:flex;flex-direction:column;gap:16px;box-shadow:0 60px 140px -30px rgba(91,209,194,.35)}
+.msg{font-size:24px;line-height:1.4;padding:14px 22px;border-radius:24px;max-width:86%}
+.msg.me{align-self:flex-end;background:rgba(241,247,246,.12);border-bottom-right-radius:8px}
+.msg.them{align-self:flex-start;background:var(--teal);color:#fff;border-bottom-left-radius:8px}
+
+/* cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.card{background:#fff;border:1px solid var(--line);border-radius:36px;padding:44px 48px}
+.card-h{display:block;font-size:40px;font-weight:600;line-height:1.15;margin-top:14px}
+.card-p{font-size:23px;line-height:1.5;color:var(--dim);margin-top:26px}
+.dash{list-style:none;display:grid;gap:20px;margin-top:28px}
+.dash li{font-size:26px;line-height:1.35;padding-left:40px;position:relative}
+.dash li::before{content:'';position:absolute;left:2px;top:15px;width:18px;height:3px;border-radius:2px;background:var(--mint)}
+.dash b{font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.stats b{display:block;font-size:76px;font-weight:600;color:var(--teal);letter-spacing:-.02em;line-height:1}
+.stats span{display:block;font-size:21px;line-height:1.4;color:var(--dim);margin-top:12px}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
+.face{background:#fff;border:1px solid var(--line);border-radius:32px;padding:32px 40px}
+.face.ai{background:var(--night);color:#F1F7F6;border:0}
+.face.ai .tag{color:var(--mint)}
+.face b{display:block;font-size:38px;font-weight:600;margin-top:10px}
+.face span{display:block;font-size:23px;color:var(--dim);margin-top:8px}
+.face.ai span{color:rgba(241,247,246,.75)}
+.core{grid-column:1/-1;background:var(--teal);color:#fff;border-radius:32px;padding:30px 40px}
+.core .tag{color:var(--mint)}
+.core-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.core-grid span{font-size:23px;font-weight:500;background:rgba(255,255,255,.12);border-radius:16px;padding:14px 20px}
+.mis{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border:2px dashed #B7C7C5;border-radius:28px;padding:22px 40px}
+.mis b{font-size:28px;font-weight:600}
+.mis span{font-size:23px;color:var(--dim)}
+
+/* scenario */
+.prod{display:grid;grid-template-columns:560px 1fr;gap:72px;align-items:start}
+.url{display:inline-block;font-size:20px;font-weight:600;color:var(--teal);background:rgba(91,209,194,.22);padding:10px 20px;border-radius:999px;margin-bottom:28px}
+.who{font-size:27px;line-height:1.4;color:var(--dim);margin-top:22px}
+.price{margin-top:40px;background:#fff;border-radius:32px;padding:36px 40px;border:1px solid var(--line)}
+.price-main{font-size:68px;font-weight:600;letter-spacing:-.02em;color:var(--teal);white-space:nowrap}
+.price-sub{display:inline-block;margin-top:18px;font-size:24px;font-weight:600;background:var(--bg);padding:12px 22px;border-radius:999px}
+.price-cum{margin-top:22px;font-size:23px;color:var(--dim)}
+.price-cum b{color:var(--ink);font-weight:600;white-space:nowrap}
+.list-title{font-size:24px;font-weight:600;color:var(--teal);margin-bottom:12px}
+.gets{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.gets li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.gets li>div{flex:1}
+.gets i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(91,209,194,.28);color:var(--teal)}
+.gets i svg{width:21px;height:21px}
+.gets b{display:block;font-size:24px;font-weight:600;line-height:1.2}
+.gets span{display:block;font-size:19px;line-height:1.38;color:var(--dim);margin-top:4px}
+.gets em{flex:none;font-style:normal;font-size:18px;font-weight:600;color:var(--teal);padding-top:4px;white-space:nowrap}
+.gets li.ai{grid-column:1/-1;background:var(--night);border-radius:22px;padding:18px 26px;margin-top:14px;border:0;color:#F1F7F6}
+.gets li.ai+li.ai{margin-top:10px}
+.gets li.ai i{background:rgba(91,209,194,.2);color:var(--mint)}
+.gets li.ai span{color:rgba(241,247,246,.75)}
+.gets li.ai em{color:var(--mint)}
+
+/* three numbers */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.tri-card{background:#fff;border:1px solid var(--line);border-radius:36px;padding:42px 44px}
+.tri-card.hot{background:var(--night);color:#F1F7F6;border:0;box-shadow:0 50px 90px -40px rgba(7,22,29,.6)}
+.tri-card.hot .tag{color:var(--mint)}
+.tri-name{display:block;font-size:44px;font-weight:600;margin-top:10px}
+.tri-sum{font-size:64px;font-weight:600;color:var(--teal);letter-spacing:-.02em;margin-top:26px;white-space:nowrap}
+.tri-card.hot .tri-sum{color:var(--mint)}
+.tri-line{font-size:23px;line-height:1.45;color:var(--dim);margin-top:8px}
+.tri-card.hot .tri-line{color:rgba(241,247,246,.75)}
+.tri-line span{display:block}
+.tri-line b{display:block;font-size:28px;font-weight:600;color:var(--ink);margin-top:4px}
+.tri-card.hot .tri-line b{color:#F1F7F6}
+.tri-card hr{border:0;border-top:1px solid var(--line);margin:26px 0 18px}
+.tri-card.hot hr{border-color:rgba(255,255,255,.15)}
+
+/* MIS */
+.mis-grid{display:grid;grid-template-columns:1fr 1fr 460px;gap:24px;margin-top:44px;align-items:stretch}
+.mis-grid .card{padding:36px 40px}
+.mis-grid .dash li{font-size:23px}
+.mis-grid .card-p{font-size:21px}
+.range{background:var(--night);color:#F1F7F6;border-radius:36px;padding:40px 40px}
+.range p{font-size:23px;color:rgba(241,247,246,.75)}
+.range b{display:block;font-size:52px;font-weight:600;color:var(--mint);margin-top:14px;line-height:1.1}
+.range span{display:block;font-size:22px;line-height:1.5;margin-top:22px;color:rgba(241,247,246,.82)}
+
+/* ready vs build */
+.rb{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:44px}
+.hl{list-style:none;display:grid;gap:10px}
+.hl li{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:13px 22px}
+.hl i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(91,209,194,.28);color:var(--teal)}
+.hl i svg{width:22px;height:22px}
+.hl.own i{background:var(--night);color:var(--mint)}
+.hl b{display:block;font-size:24px;font-weight:600}
+.hl span{display:block;font-size:19px;line-height:1.38;color:var(--dim);margin-top:2px}
+.team{display:flex;flex-wrap:wrap;gap:10px}
+.team span{font-size:21px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px}
+
+/* risks */
+.risks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.risks div{background:#fff;border:1px solid var(--line);border-radius:32px;padding:34px 38px;min-height:300px}
+.rn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--mint);font-size:24px;font-weight:600;color:var(--night)}
+.risks b{display:block;font-size:32px;font-weight:600;line-height:1.15;margin-top:26px}
+.risks p{font-size:23px;line-height:1.45;color:var(--dim);margin-top:14px}
+
+/* monthly */
+.mt{width:100%;border-collapse:collapse;margin-top:48px}
+.mt th{font-size:30px;font-weight:600;text-align:right;padding:0 0 18px;color:var(--teal)}
+.mt td{padding:22px 0;border-top:1px solid var(--line);font-size:28px;text-align:right;white-space:nowrap}
+.mt td:first-child{text-align:left;white-space:normal;width:40%}
+.mt td b{display:block;font-size:28px;font-weight:600}
+.mt td span{display:block;font-size:20px;color:var(--dim);margin-top:4px}
+.mt tr.sum td{background:var(--night);color:var(--mint);font-weight:600;font-size:32px;padding:26px 28px}
+.mt tr.sum td:first-child{color:#F1F7F6;border-radius:24px 0 0 24px}
+.mt tr.sum td:last-child{border-radius:0 24px 24px 0}
+
+/* timeline */
+.miles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.miles div{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px 34px}
+.miles b{display:block;font-size:48px;font-weight:600;color:var(--teal)}
+.miles span{display:block;font-size:24px;color:var(--dim);margin-top:6px}
+.gantt{display:grid;gap:12px;margin-top:40px}
+.g-months,.g-row{display:grid;grid-template-columns:340px 1fr;align-items:center}
+.g-months{font-size:18px;color:var(--dim);padding-bottom:6px}
+.g-row>span{font-size:24px;font-weight:500}
+.g-track{position:relative;height:44px}
+.g-track i{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--teal))}
+
+/* contacts */
+.contacts{display:grid;grid-template-columns:repeat(3,auto);gap:70px;margin-top:64px;justify-content:start}
+.contacts span{display:block;font-size:20px;color:rgba(241,247,246,.6)}
+.contacts b{display:block;font-size:34px;font-weight:500;margin-top:10px}
+</style></head><body><section class="slide dark cover">
+  <div class="halo"></div>
+  <div class="cover-chat">
+    <div class="msg them">Здравствуйте, Анна! Вы у нас по ДМС. Подскажу, к какому врачу записаться.</div>
+    <div class="msg me">Болит спина после смены, к кому идти?</div>
+    <div class="msg them">Начните с терапевта, он направит дальше. Свободно завтра в 8:30 или в 18:00.</div>
+    <div class="msg me">В 18:00</div>
+    <div class="msg them">Записала. Напомню за день и за два часа.</div>
+  </div>
+  <div class="cover-body">
+    <svg class="logo" style="height:44px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#F1F7F6"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#F1F7F6"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#F1F7F6"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#F1F7F6"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#F1F7F6"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#F1F7F6"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#c4ee18"/></svg>
+    <p class="kicker">Clinic Assistant · предварительная оценка</p>
+    <h1 class="mega">Пациент на связи<br><span class="mint">между визитами</span></h1>
+    <p class="lead">Три сценария первой версии: часы, деньги, команда, риски и обслуживание. Цифры для разговора с собственником.</p>
+  </div>
+  <footer class="bot"><span>Александр Симаков, студия SIMAKOOV</span><span>22 декабря 2026</span></footer>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Что услышали</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>2 из 14</span></footer>
+  <h2 class="h2">Две клиники — одна потребность</h2>
+  <p class="lead dim" style="max-width:1300px;margin-top:20px">Держать связь с пациентом между приёмами и убрать ручную работу.</p>
+  <div class="two">
+    <div class="card">
+      <p class="tag">Клиника №1 · МИС «Архимед»</p>
+      <b class="card-h">Вернуть пациента вовремя</b>
+      <ul class="dash">
+        <li>Excel из МИС, коды диагнозов и рассылка — всё вручную</li>
+        <li>Номер блокируют за рассылки, конверсия ниже 3–5 %</li>
+        <li>Аллергики забывают: весна → осень → зима → весна</li>
+        <li>Отзывы и жалобы никто не собирает системно</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="tag">Клиника 2 · МИС на «1С»</p>
+      <b class="card-h">Довести ДМС-пациента до врача</b>
+      <ul class="dash">
+        <li>Сотрудник завода с ДМС не знает, к кому записаться</li>
+        <li>Запись только через колл-центр — неудобно</li>
+        <li>Стационар чек-апов нужно заполнять, в том числе клиентами с Севера</li>
+        <li>Назначения контролируют звонками, до пациента не дозвониться</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Рынок</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>3 из 14</span></footer>
+  <h2 class="h2">Крупные сети уже так делают</h2>
+  <p class="lead dim" style="max-width:1300px;margin-top:20px">Мы предлагаем то же частной клинике — без своего IT-отдела и бюджета федеральной сети.</p>
+  <div class="two">
+    <div class="card">
+      <p class="tag">АО «Медицина», Москва · ИИ-ассистент «София»</p>
+      <div class="stats"><div><b>80 %</b><span>записей на диагностику бот доводит до конца без оператора</span></div><div><b>−43 %</b><span>критических ошибок операторов после речевой аналитики</span></div></div>
+      <p class="card-p">Ассистент отвечает по данным пациента, предлагает запись только с подтверждения, диагнозы не ставит. Данные и модель — в России.</p>
+    </div>
+    <div class="card">
+      <p class="tag">«Полимедика», 12 клиник · платформа «Диалог»</p>
+      <div class="stats"><div><b>24/7</b><span>регистратура работает круглосуточно без новых сотрудников</span></div><div><b>15+</b><span>сценариев: запись, перенос, напоминания, вызов врача, чек-апы</span></div></div>
+      <p class="card-p">Робот связан с МИС: видит расписание, записывает сам, напоминает за день и зовёт на профилактику.</p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Как устроено</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>4 из 14</span></footer>
+  <h2 class="h2">Одно ядро — два лица</h2>
+  <p class="lead dim" style="max-width:1300px;margin-top:20px">Ядро пишем заново и общее для всех клиник. Новая клиника или МИС — это новый адаптер, а не новый продукт.</p>
+  <div class="arch">
+    <div class="face"><p class="tag">Контур «1»</p><b>Коммуникации и база</b><span>Сегменты, рассылки, обратная связь, отзывы</span></div>
+    <div class="face ai"><p class="tag">Контур «2»</p><b>ИИ-консультант ДМС</b><span>Навигация к врачу и запись на приём</span></div>
+    <div class="core">
+      <p class="tag">Общее ядро</p>
+      <div class="core-grid">
+        <span>Клиники, роли, доступы</span><span>Профиль пациента и согласия</span><span>Сценарии «событие → действие»</span>
+        <span>Панель клиники и аналитика</span><span>Журнал действий, 152-ФЗ</span><span>Серверы в России</span>
+      </div>
+    </div>
+    <div class="mis"><b>Адаптеры МИС</b><span>«Архимед» · «1С» · следующие МИС</span></div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Сценарий 1</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>5 из 14</span></footer>
+  <div class="prod">
+    <div class="prod-left">
+      <span class="url">Сценарий 1 · Первая версия</span>
+      <h2 class="h2">MVP</h2>
+      <p class="who">Общее ядро, коммуникации для Клиники №1 и ИИ-консультант ДМС для Клиники 2. Обе клиники на старте.</p>
+      <div class="price">
+        <div class="price-main">2 080 000 ₽</div>
+        <div class="price-sub">1 040 часов · 16 недель</div>
+        
+      </div>
+    </div>
+    <div class="prod-right">
+      <p class="list-title">Что входит</p>
+      <ul class="gets"><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Проектирование</b><span>Сценарии и экраны вместе с клиниками</span></div><em>60 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Доступы, профиль, согласия</b><span>Роли, журнал действий, 152‑ФЗ</span></div><em>100 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Сценарии «событие → действие»</b><span>Спасибо, напоминание, день рождения</span></div><em>110 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Интеграционный слой</b><span>Адаптер под МИС, на старте — Excel</span></div><em>60 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Панель клиники и аналитика</b><span>Кампании, отклики, отзывы, обращения</span></div><em>90 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Сегментация базы</b><span>Диагноз, услуга, сезон, давность</span></div><em>80 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Рассылки по каналам</b><span>Email, SMS, мессенджер, отписка</span></div><em>100 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Обратная связь 1–5</b><span>5 → Яндекс Карты и 2ГИС, ниже → админу</span></div><em>40 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Серверы в РФ</b><span>Защита и резервные копии</span></div><em>40 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Тестирование и запуск</b><span>В двух клиниках, управление проектом</span></div><em>160 ч</em></li><li class="ai"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>ИИ-консультант ДМС в личном кабинете</b><span>После оформления ДМС подсказывает, к какому врачу идти, и записывает. Диагнозы не ставит</span></div><em>200 ч</em></li></ul>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Сценарий 2</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>6 из 14</span></footer>
+  <div class="prod">
+    <div class="prod-left">
+      <span class="url">Сценарий 2 · Поверх MVP</span>
+      <h2 class="h2">Расширенная</h2>
+      <p class="who">ИИ знает клинику целиком и готовит к приёму, кампании считают деньги, каналов больше.</p>
+      <div class="price">
+        <div class="price-main">+1 060 000 ₽</div>
+        <div class="price-sub">530 часов · 10 недель</div>
+        <div class="price-cum">Вместе с предыдущими: <b>3 140 000 ₽</b></div>
+      </div>
+    </div>
+    <div class="prod-right">
+      <p class="list-title">Что входит</p>
+      <ul class="gets"><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Сезонные циклы сами</b><span>Аллергия: весна → осень → зима АСИТ</span></div><em>40 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Расширенная сегментация</b><span>Сочетания условий, порог бонусов</span></div><em>50 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Аналитика кампаний</b><span>Доставлено → записались → выручка</span></div><em>90 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Дополнительные каналы</b><span>Push, ВКонтакте, Telegram, Max</span></div><em>60 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Чек-апы для компаний</b><span>Стационар и заявки компаний Севера</span></div><em>40 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Тестирование и управление</b><span>На реальных кампаниях клиник</span></div><em>70 ч</em></li><li class="ai"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>ИИ знает всю клинику</b><span>База знаний: врачи, услуги, цены и подготовка к процедурам. Клиника правит её сама</span></div><em>120 ч</em></li><li class="ai"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>ИИ-навигатор в мессенджере</b><span>Запись и ответы 24/7 без входа в личный кабинет</span></div><em>60 ч</em></li></ul>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Сценарий 3</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>7 из 14</span></footer>
+  <div class="prod">
+    <div class="prod-left">
+      <span class="url">Сценарий 3 · Поверх расширенной</span>
+      <h2 class="h2">Развитие</h2>
+      <p class="who">Медицинские документы, годовые планы, контроль назначений и кабинеты для менеджеров и компаний.</p>
+      <div class="price">
+        <div class="price-main">+1 720 000 ₽</div>
+        <div class="price-sub">860 часов · 14 недель</div>
+        <div class="price-cum">Вместе с предыдущими: <b>4 860 000 ₽</b></div>
+      </div>
+    </div>
+    <div class="prod-right">
+      <p class="list-title">Что входит</p>
+      <ul class="gets"><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Загрузка документов</b><span>Анализы, УЗИ, заключения, OCR</span></div><em>120 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Годовой план</b><span>Лечение или профилактика на год</span></div><em>80 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Контроль назначений</b><span>Лекарства, диета, активность</span></div><em>100 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Кабинет менеджера</b><span>VIP: задачи, кто не отвечает</span></div><em>100 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Кабинет компании ДМС</b><span>HR видит программы и чек-апы</span></div><em>80 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Дополнительные интеграции</b><span>Лаборатории, телефония, отзывы</span></div><em>80 ч</em></li><li class=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Тестирование и управление</b><span>Ответы ИИ проверяют врачи</span></div><em>100 ч</em></li><li class="ai"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>Предварительный разбор документов</b><span>ИИ отмечает «красные флаги» и готовит вопросы к врачу. Решение и ответственность — за врачом</span></div><em>200 ч</em></li></ul>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Три цифры</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>8 из 14</span></footer>
+  <h2 class="h2">Три цифры для собственника</h2>
+  <div class="tri">
+    <div class="tri-card hot">
+      <p class="tag">Сценарий 1</p>
+      <b class="tri-name">MVP</b>
+      <div class="tri-sum">2 080 000 ₽</div>
+      <p class="tri-line">1 040 часов </p>
+      <p class="tri-line">16 недель до запуска</p>
+      <hr>
+      <p class="tri-line"><span>Обслуживание</span><b>60–80 тыс. ₽ в месяц</b></p>
+    </div><div class="tri-card">
+      <p class="tag">Сценарий 2</p>
+      <b class="tri-name">Расширенная</b>
+      <div class="tri-sum">3 140 000 ₽</div>
+      <p class="tri-line">1 570 часов всего</p>
+      <p class="tri-line">этап: +1 060 000 ₽, 10 недель</p>
+      <hr>
+      <p class="tri-line"><span>Обслуживание</span><b>90–115 тыс. ₽ в месяц</b></p>
+    </div><div class="tri-card">
+      <p class="tag">Сценарий 3</p>
+      <b class="tri-name">Развитие</b>
+      <div class="tri-sum">4 860 000 ₽</div>
+      <p class="tri-line">2 430 часов всего</p>
+      <p class="tri-line">этап: +1 720 000 ₽, 14 недель</p>
+      <hr>
+      <p class="tri-line"><span>Обслуживание</span><b>130–165 тыс. ₽ в месяц</b></p>
+    </div>
+  </div>
+  <p class="foot-note">Расчёт: 2 000 ₽ за час работы. Каждая следующая цифра включает предыдущие этапы. Подключение к «Архимеду» и «1С» не входит — считаем после техобследования. Точность предварительной оценки ±20 %.</p>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Интеграция с МИС</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>9 из 14</span></footer>
+  <h2 class="h2">Главный риск — МИС</h2>
+  <p class="lead dim" style="max-width:1400px;margin-top:20px">Вся польза завязана на то, отдаст ли МИС данные и события. Слой интеграции закладываем в ядро, а подключение к каждой МИС считаем отдельно.</p>
+  <div class="mis-grid">
+    <div class="card">
+      <p class="tag">Что выясняем на техобследовании</p>
+      <ul class="dash">
+        <li>Есть ли у «Архимеда» и «1С» API или вебхуки</li>
+        <li>Какие события и поля доступны: визиты, диагнозы, расписание, контакты</li>
+        <li>Можно ли записывать обратно — запись на приём, отметки</li>
+        <li>Кто даёт доступ: клиника или разработчик МИС, и сколько это стоит</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="tag">Если полного API нет</p>
+      <ul class="dash">
+        <li><b>Выгрузка по расписанию</b> — файлы раз в час или сутки</li>
+        <li><b>Локальный агент</b> в сети клиники читает базу и отправляет нам</li>
+        <li><b>Ручной импорт Excel</b> на старте — запуск без ожидания</li>
+      </ul>
+      <p class="card-p">Запись «вживую» без API превращается в заявку администратору — так MVP работает с первого дня.</p>
+    </div>
+    <div class="range">
+      <p>Ориентир на одну МИС</p>
+      <b>120–320 тыс. ₽</b>
+      <span>60–160 часов, 2–5 недель. При обходных путях дешевле, но без записи в реальном времени.</span>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Готовое и своё</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>10 из 14</span></footer>
+  <h2 class="h2">Что берём готовым, что пишем</h2>
+  <div class="rb">
+    <div>
+      <p class="list-title">Берём готовое — платим по тарифу</p>
+      <ul class="hl"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Языковая модель</b><span>YandexGPT или GigaChat — данные пациентов не уходят за границу</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>SMS и почта</b><span>Российские шлюзы рассылок со статусами доставки</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Мессенджеры</b><span>Официальные боты Max и Telegram — без блокировок номера</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Вход и роли</b><span>Готовый сервер авторизации вместо самописного</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Серверы</b><span>Облако в РФ с аттестацией под персональные данные</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Распознавание документов</b><span>Готовый OCR-сервис — для сценария 3</span></div></li></ul>
+    </div>
+    <div>
+      <p class="list-title">Пишем сами — это и есть продукт</p>
+      <ul class="hl own"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>Ядро: клиники, профиль, сценарии «событие → действие»</b></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>Сегментация и конструктор кампаний</b></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>Виджет-консультант и правила маршрутизации</b></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>Адаптеры к МИС</b></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1z" fill="currentColor"/></svg></i><div><b>Панель клиники и аналитика</b></div></li></ul>
+      <p class="list-title" style="margin-top:36px">Команда MVP</p>
+      <p class="team"><span>Аналитик и менеджер проекта</span><span>Дизайнер</span><span>2 бэкенд-разработчика</span><span>Фронтенд-разработчик</span><span>ИИ-инженер</span><span>Тестировщик</span><span>DevOps (частично)</span></p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Риски</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>11 из 14</span></footer>
+  <h2 class="h2">Что может увеличить сроки и бюджет</h2>
+  <div class="risks"><div><span class="rn">1</span><b>МИС не отдаёт данные</b><p>Техобследование до старта, импорт Excel как запасной путь</p></div><div><span class="rn">2</span><b>Блокировки рассылок</b><p>Только официальные каналы, согласия пациентов, лимиты и отписка</p></div><div><span class="rn">3</span><b>Закон о рекламе и 152-ФЗ</b><p>Рекламные рассылки — только с согласия, данные — в России</p></div><div><span class="rn">4</span><b>Ответственность ИИ</b><p>ИИ не ставит диагноз, при риске передаёт врачу или оператору</p></div><div><span class="rn">5</span><b>Личный кабинет чужой</b><p>Встраивание виджета зависит от разработчика ЛК — проверяем заранее</p></div><div><span class="rn">6</span><b>Правила площадок отзывов</b><p>Просим отзыв у всех, а не только у довольных, иначе Яндекс и 2ГИС могут снять отзывы</p></div></div>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Обслуживание</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>12 из 14</span></footer>
+  <h2 class="h2">Обслуживание в месяц</h2>
+  <table class="mt">
+    <thead><tr><th></th><th>MVP</th><th>Расширенная</th><th>Развитие</th></tr></thead>
+    <tbody>
+      <tr><td><b>Поддержка и обновления</b><span>Исправления, мелкие доработки, обновления</span></td><td>20 ч · 40 000 ₽</td><td>30 ч · 60 000 ₽</td><td>40 ч · 80 000 ₽</td></tr>
+      <tr><td><b>Серверы в России</b><span>С аттестацией под персональные данные</span></td><td>15–25 тыс. ₽</td><td>20–30 тыс. ₽</td><td>30–45 тыс. ₽</td></tr>
+      <tr><td><b>Работа ИИ</b><span>Зависит от числа диалогов и документов</span></td><td>5–15 тыс. ₽</td><td>10–25 тыс. ₽</td><td>20–40 тыс. ₽</td></tr>
+      <tr class="sum"><td><b>Итого в месяц</b></td><td>60–80 тыс. ₽</td><td>90–115 тыс. ₽</td><td>130–165 тыс. ₽</td></tr>
+    </tbody>
+  </table>
+  <p class="foot-note">Отдельно, по факту и по тарифу канала: SMS (около 3–5 ₽ за сообщение), платные мессенджер-рассылки, доступ к API МИС, если разработчик МИС берёт за него плату.</p>
+</section>
+<section class="slide">
+  <header class="top"><svg class="logo" style="height:24px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#0B1D26"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#0B1D26"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#0B1D26"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#0B1D26"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#0B1D26"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#0B1D26"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#0F6E78"/></svg><span class="lbl">Сроки</span></header>
+  <footer class="bot"><span>Clinic Assistant · предварительная оценка</span><span>13 из 14</span></footer>
+  <h2 class="h2">Когда будет готово</h2>
+  <div class="miles">
+    <div><b>3,5 мес.</b><span>MVP в двух клиниках</span></div><div><b>6 мес.</b><span>расширенная версия</span></div><div><b>9 мес.</b><span>документы и сопровождение</span></div>
+  </div>
+  <div class="gantt">
+    <div class="g-months" style="grid-template-columns:340px repeat(10,1fr)"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+    <div class="g-row"><span>Техобследование МИС</span><div class="g-track" style="background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/10))"><i style="left:0%;width:6.928406466512703%"></i></div></div><div class="g-row"><span>1. MVP</span><div class="g-track" style="background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/10))"><i style="left:0%;width:36.95150115473441%"></i></div></div><div class="g-row"><span>2. Расширенная</span><div class="g-track" style="background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/10))"><i style="left:36.95150115473441%;width:23.09468822170901%"></i></div></div><div class="g-row"><span>3. Развитие</span><div class="g-track" style="background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/10))"><i style="left:60.04618937644343%;width:32.33256351039262%"></i></div></div><div class="g-row"><span>Подключение МИС</span><div class="g-track" style="background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/10))"><i style="left:6.928406466512703%;width:20.785219399538107%"></i></div></div>
+  </div>
+  <p class="foot-note">Месяцы от старта работ. Каждый следующий сценарий можно не запускать — решение принимается после итогов предыдущего.</p>
+</section>
+<section class="slide dark contact">
+  <div class="halo"></div>
+  <div class="cover-body">
+    <svg class="logo" style="height:44px" viewBox="0 0 400 55" xmlns="http://www.w3.org/2000/svg"><path d="M19.5283 54.9031C14.6521 54.9031 10.5334 53.7467 7.1722 51.4339C3.81097 49.1212 1.42024 45.9286 0 41.8561L8.3794 36.6523C10.3204 42.032 14.1314 44.7219 19.8123 44.7219C22.4634 44.7219 24.4518 44.2191 25.7773 43.2136C27.1029 42.208 27.7656 40.8505 27.7656 39.1411C27.7656 37.2808 26.9845 35.8479 25.4222 34.8424C23.86 33.7865 21.0669 32.6553 17.0428 31.4486C12.6875 30.0408 9.25521 28.4068 6.74613 26.5466C3.6216 24.083 2.05934 20.463 2.05934 15.6866C2.05934 10.86 3.64528 7.064 6.81714 4.29873C9.989 1.43291 13.8473 0 18.3921 0C22.3687 0 25.8957 1.03069 28.9728 3.09207C32.05 5.15345 34.4408 8.06955 36.145 11.8404L27.9077 16.8933C25.9193 12.3683 22.7475 10.1058 18.3921 10.1058C16.4037 10.1058 14.8178 10.6086 13.6343 11.6141C12.4507 12.5694 11.859 13.8263 11.859 15.3849C11.859 17.0441 12.4981 18.4016 13.7763 19.4574C15.1965 20.5132 17.7056 21.6194 21.3036 22.7757L24.7121 23.9824C25.3276 24.1835 26.3927 24.6109 27.9077 25.2645C29.3279 25.8175 30.3694 26.3454 31.0322 26.8482C33.3519 28.3565 34.9142 29.9151 35.719 31.524C36.9498 33.6357 37.5653 36.1244 37.5653 38.9902C37.5653 43.8672 35.8847 47.7385 32.5234 50.6044C29.1622 53.4702 24.8305 54.9031 19.5283 54.9031Z" fill="#F1F7F6"/><path d="M46.2341 54.9031V0H57.7927V54.9031H46.2341Z" fill="#F1F7F6"/><path d="M109.051 0H120.188V54.9031H109.443V19.2945L93.9916 44.7852H92.7367L77.2854 19.373V54.9031H66.4617V0H77.5992L93.3642 25.9613L109.051 0Z" fill="#F1F7F6"/><path d="M180.78 54.9031H169.015L165.72 45.0205H143.838L140.543 54.9031H128.857L148.073 0H161.485L180.78 54.9031ZM154.818 12.4708L147.289 34.9027H162.348L154.818 12.4708Z" fill="#F1F7F6"/><path d="M211.253 26.6672L232.352 54.9031H219.881L200.273 29.1771V54.9031H189.449V0H200.273V24.2358L219.097 0H231.567L211.253 26.6672Z" fill="#F1F7F6"/><path d="M381.49 54.9031H368.078L349.646 0H361.411L374.823 42.197L388.157 0H400L381.49 54.9031Z" fill="#F1F7F6"/><path d="M340.477 8.03121C329.768 -2.67699 312.344 -2.67654 301.636 8.03121L270.419 39.2479C267.167 42.5001 262.895 44.1262 258.623 44.1262C254.35 44.1262 250.079 42.5001 246.826 39.2479C240.322 32.7434 240.322 22.1599 246.826 15.6552C253.331 9.15051 263.915 9.1512 270.419 15.6552L277.353 22.589L284.977 14.9648L278.043 8.03098C267.335 -2.67676 249.911 -2.67722 239.202 8.03098C228.494 18.7396 228.494 36.1634 239.202 46.8719C249.911 57.5803 267.335 57.5801 278.043 46.8719L309.26 15.655C315.764 9.1512 326.348 9.15028 332.853 15.655C339.357 22.1597 339.357 32.7432 332.853 39.2476C329.601 42.4996 325.328 44.126 321.056 44.126C316.784 44.126 312.513 42.5001 309.26 39.2476L302.326 32.3138L294.702 39.9381L301.636 46.8719C312.344 57.5801 329.768 57.5803 340.477 46.8719C351.185 36.1634 351.185 18.7399 340.477 8.03121Z" fill="#c4ee18"/></svg>
+    <h2 class="mega" style="margin-top:96px">Начнём<br>с <span class="mint">техобследования</span></h2>
+    <p class="lead">Неделя на «Архимед» и «1С»: смотрим, что отдают МИС, и фиксируем цену MVP до старта разработки.</p>
+    <div class="contacts">
+      <div><span>Почта</span><b>thesimakov@gmail.com</b></div>
+      <div><span>Telegram</span><b>t.me/simakoov</b></div>
+      <div><span>Сайт</span><b>simakoov.ru</b></div>
+    </div>
+  </div>
+  <footer class="bot"><span>Александр Симаков, студия SIMAKOOV</span><span>14 из 14</span></footer>
+</section></body></html>
